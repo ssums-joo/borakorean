@@ -1,41 +1,54 @@
 name: BoraKorean Auto Check
 
 on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
+push:
+branches:
+- main
+pull_request:
+branches:
+- main
 
 jobs:
-  validate:
-    runs-on: ubuntu-latest
-    steps:
-      - name: 코드 가져오기
-        uses: actions/checkout@v4
+validate:
+runs-on: ubuntu-latest
+steps:
+- name: 코드 가져오기
+uses: actions/checkout@v4
 
-      - name: Node.js 준비
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
+  - name: Node.js 준비
+    uses: actions/setup-node@v4
+    with:
+      node-version: '20'
 
-      - name: 1. JSON 콘텐츠 오타 검사
-        run: |
-          node -e "
-            const fs = require('fs');
-            const data = JSON.parse(fs.readFileSync('data/content.json', 'utf8'));
-            if (!data.lessonsData || !data.CORE_WORDS) {
-              throw new Error('필수 데이터(lessonsData 또는 CORE_WORDS)가 없습니다!');
-            }
-            console.log('JSON 검사 통과! 단어 수:', data.CORE_WORDS.length);
-          "
+  - name: 1. manifest.webmanifest JSON 유효성 검사
+    run: |
+      node -e "
+        const fs = require('fs');
+        const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
+        if (!manifest.name || !manifest.start_url) {
+          throw new Error('manifest.webmanifest 필수 항목(name 또는 start_url)이 없습니다!');
+        }
+        console.log('Manifest JSON 검사 통과! 앱 이름:', manifest.name);
+      "
 
-      - name: 2. 학습 로직(JS) 문법 검사
-        run: |
-          node --check js/app.js
-          echo "JS 문법 검사 통과!"
+  - name: 2. sw.js 및 index.html 인라인 스크립트 문법 검사
+    run: |
+      node --check sw.js
+      node -e "
+        const fs = require('fs');
+        const vm = require('vm');
+        const html = fs.readFileSync('index.html', 'utf8');
+        const scripts = [...html.matchAll(/<script(?:\s+[^>]*)?>([\s\S]*?)<\/script>/gi)]
+          .filter(m => !m[0].includes('src='))
+          .map(m => m[1]);
+        scripts.forEach((code, idx) => new vm.Script(code, { filename: 'index.html-script-' + (idx + 1) }));
+        console.log('JS 문법 검사 통과! 검사된 인라인 스크립트 수:', scripts.length);
+      "
 
-      - name: 3. index.html 필수 파일 연결 검사
-        run: grep -q "manifest.webmanifest" index.html && grep -q "sw.js" index.html || (echo "PWA 필수 파일 연결이 없습니다!" && exit 1)
-          echo "HTML 연결 검사 통과!"
+  - name: 3. index.html 필수 데이터 및 PWA 연결 검사
+    run: |
+      grep -q "manifest.webmanifest" index.html || (echo "manifest.webmanifest 연결이 없습니다!" && exit 1)
+      grep -q "sw.js" index.html || (echo "sw.js 등록 코드가 없습니다!" && exit 1)
+      grep -q "lessonsData" index.html || (echo "lessonsData가 없습니다!" && exit 1)
+      grep -q "CORE_WORDS" index.html || (echo "CORE_WORDS가 없습니다!" && exit 1)
+      echo "HTML 필수 연결 및 데이터 검사 통과!"
