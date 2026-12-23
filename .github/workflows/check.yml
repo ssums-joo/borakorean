@@ -37,6 +37,5 @@ jobs:
           echo "JS 문법 검사 통과!"
 
       - name: 3. index.html 필수 파일 연결 검사
-        run: |
-          grep -q "js/app.js" index.html || (echo "index.html에 js/app.js 연결이 없습니다!" && exit 1)
+        run: grep -q "manifest.webmanifest" index.html && grep -q "sw.js" index.html || (echo "PWA 필수 파일 연결이 없습니다!" && exit 1)
           echo "HTML 연결 검사 통과!"
