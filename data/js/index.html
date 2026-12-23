@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BoraKorean — Learn Korean, feel the culture</title>
+  <meta name="description" content="5-minute daily Korean learning PWA with real travel, cafe, and K-culture phrases, built-in voice, and SRS review." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bora: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html.large-text { font-size: 18px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: 0;
+      width: 9px;
+      height: 14px;
+      border-radius: 3px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-bora-50 via-white to-purple-50 min-h-screen text-slate-800 antialiased">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-extrabold shadow-xl whitespace-nowrap"></div>
+
+  <!-- Main Responsive Layout -->
+  <div class="max-w-6xl mx-auto min-h-screen flex flex-col lg:flex-row lg:items-start lg:justify-center lg:gap-8 lg:py-8 lg:px-6">
+
+    <!-- PC Sidebar (Visible on lg+) -->
+    <aside class="hidden lg:flex lg:flex-col w-80 shrink-0 space-y-5 sticky top-8">
+      <div class="bg-white rounded-3xl p-6 border border-bora-100 shadow-sm space-y-4">
+        <button onclick="goHome()" class="flex items-center gap-2.5 text-left">
+          <div class="w-10 h-10 rounded-2xl bg-bora-600 text-white flex items-center justify-center font-black text-lg shadow-sm">B</div>
+          <div>
+            <p class="text-lg font-black text-slate-900 leading-none">BoraKorean</p>
+            <p class="text-[11px] font-bold text-bora-600">borakorean.com</p>
+          </div>
+        </button>
+        <h1 data-i18n="heroTitle" class="text-2xl font-black text-slate-900 leading-tight">Learn Korean,<br><span class="text-bora-600">feel the culture.</span></h1>
+        <p data-i18n="heroDesc" class="text-xs text-slate-500 leading-relaxed">5-minute daily habits with real travel, cafe, and K-culture phrases. 100% free with built-in voice.</p>
+
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <div class="bg-bora-50 rounded-2xl p-2.5 text-center">
+            <p class="text-base font-black text-bora-700" id="pc-streak">0</p>
+            <p data-i18n="statStreak" class="text-[10px] font-bold text-slate-500">Streak</p>
+          </div>
+          <div class="bg-purple-50 rounded-2xl p-2.5 text-center">
+            <p class="text-base font-black text-purple-700" id="pc-xp">0</p>
+            <p data-i18n="statXp" class="text-[10px] font-bold text-slate-500">Total XP</p>
+          </div>
+          <div class="bg-emerald-50 rounded-2xl p-2.5 text-center">
+            <p class="text-base font-black text-emerald-700" id="pc-daily">0</p>
+            <p data-i18n="statDaily" class="text-[10px] font-bold text-slate-500">Today</p>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <button id="pc-lang-en" onclick="setLanguage('en')" class="flex-1 py-2 rounded-xl text-xs font-bold border border-bora-200 bg-bora-600 text-white">EN</button>
+          <button id="pc-lang-es" onclick="setLanguage('es')" class="flex-1 py-2 rounded-xl text-xs font-bold border border-bora-200 bg-white text-slate-600">ES</button>
+        </div>
+        <div class="flex gap-2">
+          <button id="pc-roman-btn" onclick="toggleRomanization()" class="flex-1 py-2 rounded-xl text-[11px] font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-700">ABC: ON</button>
+          <button id="pc-sound-btn" onclick="toggleSound()" class="w-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center"><i class="fa-solid fa-volume-high"></i></button>
+          <button onclick="toggleTextSize()" class="w-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black">Aa</button>
+        </div>
+      </div>
+
+      <!-- PC Category Menu -->
+      <div class="bg-white rounded-3xl p-4 border border-bora-100 shadow-sm space-y-3 max-h-[55vh] overflow-y-auto no-scrollbar">
+        <div>
+          <p data-i18n="catGroupReal" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-3 mb-1.5">Real-Life Essentials</p>
+          <div class="space-y-0.5">
+            <button data-cat="cafe" onclick="switchLessonCategory('cafe')" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between"><span data-cat-label="cafe">☕ Cafe Ordering</span><span data-cat-count="cafe" class="text-[10px] opacity-75">0</span></button>
+            <button data-cat="streetfood" onclick="switchLessonCategory('streetfood')" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between"><span data-cat-label="streetfood">🍢 Restaurant & Dining</span><span data-cat-count="streetfood" class="text-[10px] opacity-75">0</span></button>
+            <button data-cat="travel" onclick="switchLessonCategory('travel')" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between"><span data-cat-label="travel">🚇 Transport & Subway</span><span data-cat-count="travel" class="text-[10px] opacity-75">0</span></button>
+            <button data-cat="shopping" onclick="switchLessonCategory('shopping')" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between"><span data-cat-label="shopping">🛍️ Shopping & Payment</span><span data-cat-count="shopping" class="text-[10px] opacity-75">0</span></button>
+            <button data-cat="friends" onclick="switchLessonCategory('friends')" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between"><span data-cat-label="friends">🤝 Making Korean Friends</span><span data-cat-count="friends" class="text-[10px] opacity-75">0</span></button>
+          </div>
+        </div>
+        <div>
+          <p data-i18n="catGroupDaily" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-3 mb-1.5">Beginner & Daily</p>
+          <div class="space-y-0.5">
+            <button data-cat="basic" onclick="switchLessonCategory('basic')" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between"><span data-cat-label="basic">👋 Greetings & Basics</span><span data-cat-count="basic" class="text-[10px] opacity-75">0</span></button>
+            <button data-cat="airport" onclick="switchLessonCategory('airport')" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between"><span data-cat-label="airport">✈️ Airport Arrival</span><span data-cat-count="airport" class="text-[10px] opacity-75">0</span></button>
+            <button data-cat="unit2_meal" onclick="switchLessonCategory('unit2_meal')" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between"><span data-cat-label="unit2_meal">🍚 Have You Eaten?</span><span data-cat-count="unit2_meal" class="text-[10px] opacity-75">0</span></button>
+            <button data-cat="unit3_seongsu" onclick="switchLessonCategory('unit3_seongsu')" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between"><span data-cat-label="unit3_seongsu">🥐 Seongsu Cafe</span><span data-cat-count="unit3_seongsu" class="text-[10px] opacity-75">0</span></button>
+          </div>
+        </div>
+        <div>
+          <p data-i18n="catGroupCulture" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-3 mb-1.5">Culture Track</p>
+          <div class="space-y-0.5">
+            <button data-cat="drama" onclick="switchLessonCategory('drama')" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between"><span data-cat-label="drama">🎬 K-Drama Expressions</span><span data-cat-count="drama" class="text-[10px] opacity-75">0</span></button>
+            <button data-cat="kpop" onclick="switchLessonCategory('kpop')" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between"><span data-cat-label="kpop">🎤 K-Pop & Fandom</span><span data-cat-count="kpop" class="text-[10px] opacity-75">0</span></button>
+            <button data-cat="culture" onclick="switchLessonCategory('culture')" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between"><span data-cat-label="culture">🏯 Korean Traditions</span><span data-cat-count="culture" class="text-[10px] opacity-75">0</span></button>
+            <button data-cat="culture2" onclick="switchLessonCategory('culture2')" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between"><span data-cat-label="culture2">✨ Modern Life & Etiquette</span><span data-cat-count="culture2" class="text-[10px] opacity-75">0</span></button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile App Frame -->
+    <div id="mobile-frame" class="w-full max-w-md mx-auto lg:mx-0 bg-slate-50 min-h-screen lg:min-h-[820px] lg:max-h-[880px] lg:rounded-[2.5rem] lg:border-8 lg:border-slate-900 lg:shadow-2xl flex flex-col relative overflow-hidden">
+
+      <!-- App Header -->
+      <header class="bg-white/95 backdrop-blur border-b border-bora-100 px-4 py-3 flex items-center justify-between shrink-0 z-20">
+        <button onclick="goHome()" class="flex items-center gap-2 text-left">
+          <div class="w-8 h-8 rounded-xl bg-bora-600 text-white flex items-center justify-center font-black text-sm">B</div>
+          <div>
+            <p class="text-sm font-black text-slate-900 leading-none">BoraKorean</p>
+            <p id="header-track-label" class="text-[10px] font-bold text-bora-600">borakorean.com</p>
+          </div>
+        </button>
+        <div class="flex items-center gap-1.5">
+          <span class="lg:hidden px-2 py-1 rounded-lg bg-amber-50 text-amber-700 text-[11px] font-black">🔥 <span id="mob-streak">0</span></span>
+          <span class="lg:hidden px-2 py-1 rounded-lg bg-bora-50 text-bora-700 text-[11px] font-black">⚡ <span id="mob-xp">0</span></span>
+          <button id="mob-roman-btn" onclick="toggleRomanization()" class="lg:hidden px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-extrabold">ABC</button>
+          <button id="mob-lang-btn" onclick="toggleLanguageQuick()" class="lg:hidden px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-extrabold">EN</button>
+          <button id="mob-sound-btn" onclick="toggleSound()" class="lg:hidden w-7 h-7 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-xs"><i class="fa-solid fa-volume-high"></i></button>
+        </div>
+      </header>
+
+      <!-- Scrollable Tab Content -->
+      <main class="flex-1 overflow-y-auto no-scrollbar pb-24">
+
+        <!-- TAB 1: LEARN -->
+        <section id="tab-learn" class="p-4 space-y-4">
+          <!-- Daily Goal Card -->
+          <div class="bg-white rounded-2xl p-3.5 border border-bora-100 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <p data-i18n="dailyGoalLabel" class="text-[11px] font-extrabold text-slate-700">Daily Goal (50 XP)</p>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-extrabold text-sky-600">❄️ <span id="freeze-count">1</span></span>
+                <span class="text-[11px] font-black text-bora-700"><span id="daily-xp-text">0</span>/50 XP</span>
+              </div>
+            </div>
+            <div class="h-2.5 bg-bora-50 rounded-full overflow-hidden">
+              <div id="daily-xp-bar" class="h-full bg-gradient-to-r from-bora-500 to-purple-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <div id="weekly-stamps" class="grid grid-cols-7 gap-1 pt-0.5"></div>
+          </div>
+
+          <!-- Phrase of the Day -->
+          <button onclick="claimPotdBonus()" class="w-full text-left relative overflow-hidden rounded-2xl bg-gradient-to-r from-bora-700 via-purple-600 to-fuchsia-600 text-white p-4 shadow-md flex items-center gap-3 active:scale-[0.99] transition-all">
+            <div class="flex-1 min-w-0 z-10">
+              <div class="flex items-center gap-2 mb-1">
+                <span data-i18n="potdLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-purple-100">✨ Phrase of the Day</span>
+                <span id="potd-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20 text-white">+5 XP</span>
+              </div>
+              <p id="potd-ko" class="text-base font-black truncate">안녕하세요</p>
+              <p id="potd-meaning" class="text-xs text-purple-100 truncate">Hello (polite)</p>
+            </div>
+            <img id="potd-thumb" alt="Seoul landmark" class="hidden w-14 h-14 rounded-xl object-cover border border-white/30 shrink-0" />
+          </button>
+
+          <!-- Today's Review (Dynamic) -->
+          <div id="today-review-card" class="hidden bg-rose-50 rounded-2xl p-3.5 border border-rose-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <p class="text-[11px] font-extrabold text-rose-800">Today's Review (<span id="today-review-count">0</span>)</p>
+              <span class="text-[10px] font-bold text-rose-600">Tap to retry</span>
+            </div>
+            <div id="today-review-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Continue Learning CTA -->
+          <button onclick="continueLearning()" class="w-full text-left bg-slate-900 text-white rounded-2xl p-4 shadow-md flex items-center justify-between gap-3 active:scale-[0.99] transition-all">
+            <div class="min-w-0">
+              <p id="continue-label" class="text-[10px] font-extrabold uppercase tracking-wider text-bora-300">Continue Learning</p>
+              <p id="continue-title" class="text-base font-black truncate mt-0.5">아아 한 잔 주세요.</p>
+              <p id="continue-sub" class="text-[11px] text-slate-300 truncate">Real-Life · Cafe</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-bora-600 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-play text-xs"></i>
+            </div>
+          </button>
+
+          <!-- Mobile Track Selector -->
+          <div class="lg:hidden">
+            <select id="mobile-cat-select" onchange="switchLessonCategory(this.value)" class="w-full bg-white border border-bora-200 rounded-2xl px-3.5 py-2.5 text-xs font-extrabold text-slate-800 shadow-sm">
+              <option value="cafe">☕ Cafe Ordering</option>
+              <option value="streetfood">🍢 Restaurant & Dining</option>
+              <option value="travel">🚇 Transport & Subway</option>
+              <option value="shopping">🛍️ Shopping & Payment</option>
+              <option value="friends">🤝 Making Korean Friends</option>
+              <option value="basic">👋 Greetings & Basics</option>
+              <option value="airport">✈️ Airport Arrival</option>
+              <option value="unit2_meal">🍚 Have You Eaten?</option>
+              <option value="unit3_seongsu">🥐 Seongsu Cafe</option>
+              <option value="drama">🎬 K-Drama Expressions</option>
+              <option value="kpop">🎤 K-Pop & Fandom</option>
+              <option value="culture">🏯 Korean Traditions</option>
+              <option value="culture2">✨ Modern Life & Etiquette</option>
+            </select>
+          </div>
+
+          <!-- Track Banner -->
+          <div class="relative rounded-2xl overflow-hidden bg-slate-800 text-white shadow-sm min-h-[124px] flex flex-col justify-end p-4">
+            <img id="track-banner-img" alt="Track banner" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/50 to-slate-900/20"></div>
+            <div class="relative z-10 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span id="track-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-bora-600/90">Real-Life</span>
+                <span id="track-progress" class="text-[11px] font-black bg-white/20 px-2 py-0.5 rounded-full">0/0</span>
+              </div>
+              <h2 id="track-title" class="text-lg font-black leading-tight">Cafe Ordering</h2>
+              <p id="track-goal" class="text-[11px] text-slate-200 leading-snug"></p>
+              <p id="track-location" class="text-[10px] font-bold text-amber-200 pt-0.5"></p>
+            </div>
+          </div>
+
+          <!-- Level Filter -->
+          <div class="flex gap-1.5">
+            <button data-lv="all" onclick="setLevelFilter('all')" class="lv-btn flex-1 py-1.5 rounded-xl text-[11px] font-extrabold bg-bora-600 text-white">All</button>
+            <button data-lv="1" onclick="setLevelFilter(1)" class="lv-btn flex-1 py-1.5 rounded-xl text-[11px] font-extrabold bg-white text-slate-600 border border-bora-100">LV.1</button>
+            <button data-lv="2" onclick="setLevelFilter(2)" class="lv-btn flex-1 py-1.5 rounded-xl text-[11px] font-extrabold bg-white text-slate-600 border border-bora-100">LV.2</button>
+            <button data-lv="3" onclick="setLevelFilter(3)" class="lv-btn flex-1 py-1.5 rounded-xl text-[11px] font-extrabold bg-white text-slate-600 border border-bora-100">LV.3</button>
+          </div>
+
+          <!-- Lesson List -->
+          <div id="lesson-track" class="space-y-2.5"></div>
+
+          <!-- Mini Roleplays -->
+          <div class="bg-white rounded-2xl p-4 border border-bora-100 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <p data-i18n="rpSectionTitle" class="text-xs font-black text-slate-800">Interactive Mini Roleplays</p>
+              <span data-i18n="rpXpEach" class="text-[10px] font-bold text-bora-600">+15 XP each</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="openRoleplay('cafe')" class="p-3 rounded-xl bg-bora-50 hover:bg-bora-100 border border-bora-100 text-left">
+                <p data-i18n="rpCafeTitle" class="text-xs font-black text-bora-900">☕ Cafe</p>
+                <p id="rp-status-cafe" class="text-[10px] text-bora-600 font-semibold mt-0.5">Order drink</p>
+              </button>
+              <button onclick="openRoleplay('restaurant')" class="p-3 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-100 text-left">
+                <p data-i18n="rpRestTitle" class="text-xs font-black text-purple-900">🍢 Restaurant</p>
+                <p id="rp-status-restaurant" class="text-[10px] text-purple-600 font-semibold mt-0.5">Spicy & bill</p>
+              </button>
+              <button onclick="openRoleplay('transport')" class="p-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-100 text-left">
+                <p data-i18n="rpTransTitle" class="text-xs font-black text-sky-900">🚇 Transport</p>
+                <p id="rp-status-transport" class="text-[10px] text-sky-600 font-semibold mt-0.5">Subway & taxi</p>
+              </button>
+              <button onclick="openRoleplay('shopping')" class="p-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-100 text-left">
+                <p data-i18n="rpShopTitle" class="text-xs font-black text-emerald-900">🛍️ Shopping</p>
+                <p id="rp-status-shopping" class="text-[10px] text-emerald-600 font-semibold mt-0.5">Size & card</p>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: HANGUL -->
+        <section id="tab-hangul" class="hidden p-4 space-y-4">
+          <div class="bg-white rounded-2xl p-4 border border-bora-100 shadow-sm space-y-3">
+            <h2 data-i18n="hangulTitle" class="text-sm font-black text-slate-900">Hangul Syllable Builder</h2>
+            <div class="bg-bora-50 rounded-2xl py-6 text-center border border-bora-100">
+              <p id="hangul-result" class="text-6xl font-black text-bora-700 leading-none">가</p>
+              <p id="hangul-roman" class="text-sm font-bold text-bora-500 mt-2">ga</p>
+            </div>
+            <div>
+              <p data-i18n="consonantsLabel" class="text-[10px] font-extrabold text-slate-400 uppercase mb-1.5">Consonants (14)</p>
+              <div id="hangul-consonants" class="grid grid-cols-7 gap-1.5"></div>
+            </div>
+            <div>
+              <p data-i18n="vowelsLabel" class="text-[10px] font-extrabold text-slate-400 uppercase mb-1.5">Vowels (10)</p>
+              <div id="hangul-vowels" class="grid grid-cols-5 gap-1.5"></div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-bora-100 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 data-i18n="writePadTitle" class="text-xs font-black text-slate-900">Writing Practice</h3>
+              <div class="flex gap-1.5">
+                <button id="trace-mode-btn" onclick="toggleTraceMode()" class="px-2.5 py-1 rounded-lg bg-bora-50 text-bora-700 text-[10px] font-extrabold">Trace: ON</button>
+                <button onclick="clearCanvas()" data-i18n="clearBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-extrabold">Clear</button>
+              </div>
+            </div>
+            <div class="relative w-full h-48 rounded-2xl bg-slate-50 border-2 border-dashed border-bora-200 overflow-hidden touch-none">
+              <div id="hangul-trace-guide" class="pointer-events-none absolute inset-0 flex items-center justify-center text-[120px] font-black text-slate-200/80 select-none">가</div>
+              <canvas id="hangul-canvas" class="relative z-10 w-full h-full"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: WORDS & SRS -->
+        <section id="tab-wordbook" class="hidden p-4 space-y-4">
+          <div class="flex gap-1.5 bg-white p-1.5 rounded-2xl border border-bora-100 shadow-sm">
+            <button id="ws-tab-deck" onclick="switchWordSubTab('deck')" class="flex-1 py-2 rounded-xl text-xs font-extrabold bg-bora-600 text-white">Flashcards</button>
+            <button id="ws-tab-srs" onclick="switchWordSubTab('srs')" class="flex-1 py-2 rounded-xl text-xs font-extrabold text-slate-500">SRS Review (<span id="srs-tab-count">0</span>)</button>
+          </div>
+
+          <div id="word-deck-view" class="space-y-3">
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 px-1">
+              <span>Today: <strong id="wc-today-seen" class="text-bora-700">0</strong>/20</span>
+              <span>Card <strong id="wc-index">1</strong>/<span id="wc-total">10</span></span>
+            </div>
+            <div id="word-swipe-card" onclick="flipWordCard()" class="bg-white rounded-3xl p-8 border border-bora-100 shadow-md text-center space-y-3 cursor-pointer select-none min-h-[240px] flex flex-col items-center justify-center">
+              <span id="wc-category" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-bora-50 text-bora-700">Basics</span>
+              <p id="wc-ko" class="text-4xl font-black text-slate-900">안녕하세요</p>
+              <p id="wc-roman" class="text-sm font-bold text-bora-600">annyeonghaseyo</p>
+              <p id="wc-meaning" class="hidden text-lg font-extrabold text-emerald-700 pt-2">Hello (polite)</p>
+              <p id="wc-hint" class="text-[11px] text-slate-400 font-semibold pt-2">Tap card to reveal meaning</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="prevWordCard()" class="w-12 py-3 rounded-2xl bg-white border border-bora-100 text-slate-600 font-black"><i class="fa-solid fa-chevron-left"></i></button>
+              <button onclick="speakCurrentWord()" class="flex-1 py-3 rounded-2xl bg-bora-600 text-white text-xs font-extrabold flex items-center justify-center gap-1.5"><i class="fa-solid fa-volume-high"></i>Listen</button>
+              <button onclick="addCurrentWordToSrs()" class="flex-1 py-3 rounded-2xl bg-amber-500 text-white text-xs font-extrabold"><i class="fa-solid fa-bookmark mr-1"></i>SRS</button>
+              <button onclick="nextWordCard()" class="w-12 py-3 rounded-2xl bg-white border border-bora-100 text-slate-600 font-black"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+
+          <div id="word-srs-view" class="hidden space-y-3">
+            <div class="bg-white rounded-2xl p-4 border border-bora-100 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 data-i18n="wordbookTitle" class="text-sm font-black text-slate-900">SRS Wordbook & Review</h2>
+                  <p data-i18n="wordbookDesc" class="text-[11px] text-slate-500">Missed phrases return today, +1d, +3d, and +7d.</p>
+                </div>
+                <span id="wordbook-count" class="px-2.5 py-1 rounded-xl bg-bora-50 text-bora-700 text-xs font-black">0</span>
+              </div>
+              <div class="flex gap-2">
+                <button id="wb-filter-all" onclick="setWordbookFilter('all')" data-i18n="filterAll" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-bora-600 text-white">All</button>
+                <button id="wb-filter-due" onclick="setWordbookFilter('due')" data-i18n="filterDue" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600">Due Today</button>
+              </div>
+              <div id="wordbook-list" class="space-y-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: SPEAK & LISTEN -->
+        <section id="tab-speak" class="hidden p-4 space-y-4">
+          <div class="bg-white rounded-2xl p-4 border border-bora-100 shadow-sm space-y-3">
+            <div>
+              <h2 data-i18n="speakTitle" class="text-sm font-black text-slate-900">Speaking & Listening Studio</h2>
+              <p data-i18n="speakDesc" class="text-[11px] text-slate-500">Listen normally or slowly (🐢 0.65x), then check Speech Recognition Match.</p>
+            </div>
+            <div class="flex gap-1.5 bg-slate-100 p-1 rounded-xl">
+              <button id="studio-mode-speak" onclick="setStudioMode('speak')" class="flex-1 py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-bora-700 shadow-sm">Speak</button>
+              <button id="studio-mode-listen" onclick="setStudioMode('listen')" class="flex-1 py-1.5 rounded-lg text-[11px] font-extrabold text-slate-500">Listen Quiz</button>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1 bg-slate-50 p-1 rounded-xl border border-slate-100">
+                <button data-rate="0.75" onclick="setListenRate(0.75)" class="listen-rate-btn px-2 py-1 rounded-lg text-[10px] font-extrabold text-slate-600">0.75x</button>
+                <button data-rate="1" onclick="setListenRate(1)" class="listen-rate-btn px-2 py-1 rounded-lg text-[10px] font-extrabold bg-bora-600 text-white shadow-sm">1.0x</button>
+                <button data-rate="1.2" onclick="setListenRate(1.2)" class="listen-rate-btn px-2 py-1 rounded-lg text-[10px] font-extrabold text-slate-600">1.2x</button>
+              </div>
+              <button id="play-all-btn" onclick="togglePlayAllTrack()" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-[11px] font-extrabold flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-play text-[10px]"></i><span data-i18n="btnPlayAll">Play All</span>
+              </button>
+            </div>
+            <p data-i18n="speakNotice" class="text-[10px] text-slate-400">ℹ️ Score shows recognized text match, not true phonetic grading.</p>
+          </div>
+          <div id="speaking-list" class="space-y-3"></div>
+        </section>
+
+        <!-- TAB 5: PROFILE -->
+        <section id="tab-profile" class="hidden p-4 space-y-4">
+          <div class="bg-white rounded-2xl p-4 border border-bora-100 shadow-sm space-y-3">
+            <h2 data-i18n="profileTitle" class="text-sm font-black text-slate-900">My Progress</h2>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-amber-50 rounded-2xl p-3 text-center">
+                <p id="prof-streak" class="text-2xl font-black text-amber-700">0</p>
+                <p data-i18n="statStreak" class="text-[10px] font-bold text-amber-600">Streak</p>
+              </div>
+              <div class="bg-bora-50 rounded-2xl p-3 text-center">
+                <p id="prof-xp" class="text-2xl font-black text-bora-700">0</p>
+                <p data-i18n="statXp" class="text-[10px] font-bold text-bora-600">Total XP</p>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="verifySavedData()" data-i18n="btnVerifySave" class="flex-1 py-2 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-extrabold">Verify</button>
+              <button onclick="exportBackupJson()" data-i18n="btnExport" class="flex-1 py-2 rounded-xl bg-bora-600 text-white text-[11px] font-extrabold">Export</button>
+              <button onclick="triggerImportBackup()" data-i18n="btnImport" class="flex-1 py-2 rounded-xl bg-purple-600 text-white text-[11px] font-extrabold">Import</button>
+            </div>
+            <input id="import-file-input" type="file" accept=".json" onchange="handleImportFile(event)" class="hidden" />
+            <p id="save-verify-msg" class="hidden text-[11px] font-bold text-emerald-700 bg-emerald-50 rounded-xl p-2.5"></p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-bora-100 shadow-sm space-y-2.5">
+            <h3 data-i18n="badgesTitle" class="text-xs font-black text-slate-900">Badges & Milestones</h3>
+            <div id="badges-grid" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-bora-100 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 data-i18n="sheetSyncTitle" class="text-xs font-black text-slate-900">Sheet Content Sync</h3>
+              <span id="sheet-lesson-count" class="text-[10px] font-bold text-bora-600">0 lessons · 0 words</span>
+            </div>
+            <p data-i18n="sheetSyncDesc" class="text-[11px] text-slate-500">Export all lessons as CSV or sync lessons & words from Google Sheets.</p>
+            <div class="flex gap-2">
+              <button onclick="exportLessonsCsv()" data-i18n="btnExportCsv" class="flex-1 py-2 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-extrabold">Export CSV</button>
+              <button onclick="exportWordsCsv()" class="flex-1 py-2 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-extrabold">Words CSV</button>
+              <button onclick="syncAllSheets(false)" data-i18n="btnSyncNow" class="flex-1 py-2 rounded-xl bg-bora-600 text-white text-[11px] font-extrabold">Sync Now</button>
+            </div>
+            <p id="sheet-sync-status" class="hidden text-[10px] font-bold text-bora-700 bg-bora-50 rounded-xl p-2"></p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-bora-100 shadow-sm space-y-2.5">
+            <h3 data-i18n="legalSectionTitle" class="text-xs font-black text-slate-900">About & Legal</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="openLegalModal('about')" data-i18n="btnAbout" class="py-2 rounded-xl bg-slate-50 text-slate-700 text-[11px] font-bold">About</button>
+              <button onclick="openLegalModal('privacy')" data-i18n="btnPrivacy" class="py-2 rounded-xl bg-slate-50 text-slate-700 text-[11px] font-bold">Privacy Policy</button>
+              <button onclick="openLegalModal('terms')" data-i18n="btnTerms" class="py-2 rounded-xl bg-slate-50 text-slate-700 text-[11px] font-bold">Terms of Use</button>
+              <button onclick="openLegalModal('contact')" data-i18n="btnContact" class="py-2 rounded-xl bg-slate-50 text-slate-700 text-[11px] font-bold">Contact</button>
+            </div>
+            <button onclick="openResetConfirm()" class="w-full py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-extrabold">Reset Local Data</button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-bora-100 px-2 py-2 flex items-center justify-around z-20">
+        <button data-tab="learn" onclick="switchTab('learn')" class="nav-btn flex flex-col items-center gap-0.5 text-bora-600 px-3 py-1">
+          <i class="fa-solid fa-house text-sm"></i>
+          <span data-i18n="navLearn" class="text-[10px] font-extrabold">Learn</span>
+        </button>
+        <button data-tab="hangul" onclick="switchTab('hangul')" class="nav-btn flex flex-col items-center gap-0.5 text-slate-400 px-3 py-1">
+          <i class="fa-solid fa-font text-sm"></i>
+          <span data-i18n="navHangul" class="text-[10px] font-extrabold">Hangul</span>
+        </button>
+        <button data-tab="wordbook" onclick="switchTab('wordbook')" class="nav-btn flex flex-col items-center gap-0.5 text-slate-400 px-3 py-1">
+          <i class="fa-solid fa-book-open text-sm"></i>
+          <span data-i18n="navWords" class="text-[10px] font-extrabold">Words</span>
+        </button>
+        <button data-tab="speak" onclick="switchTab('speak')" class="nav-btn flex flex-col items-center gap-0.5 text-slate-400 px-3 py-1">
+          <i class="fa-solid fa-microphone text-sm"></i>
+          <span data-i18n="navSpeak" class="text-[10px] font-extrabold">Speak</span>
+        </button>
+        <button data-tab="profile" onclick="switchTab('profile')" class="nav-btn flex flex-col items-center gap-0.5 text-slate-400 px-3 py-1">
+          <i class="fa-solid fa-user text-sm"></i>
+          <span data-i18n="navProfile" class="text-[10px] font-extrabold">Profile</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MODAL: Quiz -->
+  <div id="quiz-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-slate-50 w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto no-scrollbar p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="closeQuiz()" class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark text-sm"></i></button>
+        <div class="flex items-center gap-2">
+          <span id="quiz-tone" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">존댓말</span>
+          <span id="quiz-step-counter" class="text-xs font-black text-bora-700">0/3</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="openShareCardCurrent()" class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-share-nodes text-xs"></i></button>
+          <button id="quiz-bookmark-btn" onclick="toggleBookmarkCurrent()" class="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center"><i class="fa-regular fa-bookmark text-slate-400 text-sm"></i></button>
+        </div>
+      </div>
+
+      <div class="flex gap-1 bg-slate-200/70 p-1 rounded-xl">
+        <button id="qm-meaning" onclick="setQuizMode('meaning')" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold">Meaning</button>
+        <button id="qm-listen" onclick="setQuizMode('listen')" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold">Listen</button>
+        <button id="qm-build" onclick="setQuizMode('build')" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold">Build</button>
+        <button id="qm-tone" onclick="setQuizMode('tone')" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold">Tone</button>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-bora-100 text-center space-y-2.5">
+        <p id="quiz-prompt" class="text-[11px] font-bold text-slate-400">Choose the correct meaning</p>
+        <div id="quiz-speech-toggle" class="hidden flex items-center justify-center gap-1.5">
+          <button id="qst-polite" onclick="setQuizSpeechStyle('polite')" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-bora-600 text-white">존댓말</button>
+          <button id="qst-casual" onclick="setQuizSpeechStyle('casual')" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-white border border-bora-200 text-slate-600">반말</button>
+        </div>
+        <p id="quiz-korean" class="text-2xl font-black text-slate-900 leading-snug"></p>
+        <p id="quiz-roman" class="text-xs font-semibold text-bora-600"></p>
+        <div class="flex items-center justify-center gap-2 pt-1">
+          <button onclick="speakCurrentQuiz(1)" class="px-3.5 py-1.5 rounded-xl bg-bora-600 text-white text-xs font-extrabold"><i class="fa-solid fa-volume-high mr-1"></i>Listen</button>
+          <button onclick="speakCurrentQuiz(0.65)" class="px-2.5 py-1.5 rounded-xl bg-purple-100 text-purple-700 text-xs font-extrabold">🐢 0.65x</button>
+          <button id="listen-hint-btn" onclick="revealListenHint()" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-800 text-xs font-extrabold">Hint</button>
+          <span id="listen-replay-badge" class="hidden text-[10px] font-bold text-slate-400">×<span id="listen-replay-count">0</span></span>
+        </div>
+      </div>
+
+      <div id="quiz-options" class="space-y-2"></div>
+      <div id="quiz-feedback" class="hidden rounded-2xl p-3.5 text-xs font-semibold"></div>
+
+      <div class="bg-white rounded-2xl overflow-hidden border border-bora-100">
+        <div class="relative h-24 bg-slate-100">
+          <img id="quiz-culture-img" alt="Culture" class="hidden w-full h-full object-cover" />
+          <span id="quiz-photo-loc" class="hidden absolute bottom-2 left-2 px-2 py-0.5 rounded-lg bg-slate-900/70 text-white text-[10px] font-bold"></span>
+        </div>
+        <div id="quiz-grammar-body" class="p-3.5 text-xs text-slate-600 space-y-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Word Lookup (Restored!) -->
+  <div id="word-lookup-modal" class="hidden fixed inset-0 z-[70] bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-3 text-center">
+      <div class="flex items-center justify-between">
+        <span id="wl-cat" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-bora-50 text-bora-700">Word</span>
+        <button onclick="closeWordLookup()" class="w-7 h-7 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark text-xs"></i></button>
+      </div>
+      <p id="wl-ko" class="text-2xl font-black text-slate-900"></p>
+      <p id="wl-roman" class="text-xs font-bold text-bora-600"></p>
+      <p id="wl-meaning" class="text-sm font-semibold text-slate-700 bg-slate-50 rounded-xl p-3"></p>
+      <div class="flex gap-2 pt-1">
+        <button onclick="speakLookupWord()" class="flex-1 py-2.5 rounded-xl bg-bora-600 text-white text-xs font-extrabold"><i class="fa-solid fa-volume-high mr-1"></i>Listen</button>
+        <button onclick="saveLookupWordToSrs()" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-white text-xs font-extrabold"><i class="fa-solid fa-bookmark mr-1"></i>Save SRS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Roleplay -->
+  <div id="roleplay-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-slate-50 w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-white px-4 py-3 border-b border-bora-100 flex items-center justify-between">
+        <h3 id="rp-modal-title" class="text-sm font-black text-slate-900">Roleplay</h3>
+        <button onclick="closeRoleplay()" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark text-sm"></i></button>
+      </div>
+      <div id="rp-chat-log" class="flex-1 overflow-y-auto p-4 space-y-3 min-h-[240px]"></div>
+      <div id="rp-choices" class="bg-white p-3.5 border-t border-bora-100 space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Share Card -->
+  <div id="share-modal" class="hidden fixed inset-0 z-[60] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-black text-slate-900">Share Card</h3>
+        <div class="flex gap-1.5">
+          <button id="share-bg-toggle" onclick="toggleSharePhotoBg()" class="px-2.5 py-1 rounded-lg bg-bora-50 text-bora-700 text-[10px] font-extrabold"><i class="fa-solid fa-image mr-1"></i>Photo</button>
+          <button onclick="closeShareCard()" class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark text-xs"></i></button>
+        </div>
+      </div>
+      <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-bora-600 to-purple-900 text-white p-6 text-center space-y-2 min-h-[190px] flex flex-col items-center justify-center">
+        <img id="share-bg-img" alt="Share background" class="absolute inset-0 w-full h-full object-cover" />
+        <div id="share-bg-overlay" class="absolute inset-0 bg-slate-950/55"></div>
+        <div class="relative z-10 space-y-1.5">
+          <p class="text-[10px] font-extrabold tracking-widest uppercase text-bora-200">borakorean.com</p>
+          <p id="share-ko" class="text-xl font-black"></p>
+          <p id="share-roman" class="text-xs text-purple-100"></p>
+          <p id="share-meaning" class="text-sm font-bold pt-1"></p>
+          <p id="share-location" class="text-[10px] font-bold text-amber-200 pt-1"></p>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="copyShareText()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">Copy Text</button>
+        <button onclick="downloadSharePng()" class="flex-1 py-2.5 rounded-xl bg-bora-600 text-white text-xs font-extrabold">Save PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Legal -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-[70] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="legal-modal-title" class="text-sm font-black text-slate-900">BoraKorean</h3>
+        <button onclick="closeLegalModal()" class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark text-xs"></i></button>
+      </div>
+      <div id="legal-modal-body" class="text-xs text-slate-600 space-y-2 leading-relaxed"></div>
+      <button onclick="closeLegalModal()" data-i18n="btnClose" class="w-full py-2.5 rounded-xl bg-bora-600 text-white text-xs font-extrabold">Close</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Import Confirm -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[75] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-5 space-y-3 text-center shadow-2xl">
+      <h3 class="text-sm font-black text-slate-900">Restore Backup?</h3>
+      <p id="confirm-desc" class="text-xs text-slate-600"></p>
+      <div class="flex gap-2">
+        <button onclick="cancelImportBackup()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">Cancel</button>
+        <button onclick="confirmImportBackup()" class="flex-1 py-2.5 rounded-xl bg-bora-600 text-white text-xs font-extrabold">Restore</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Reset Confirm -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-[75] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-5 space-y-3 text-center shadow-2xl">
+      <h3 class="text-sm font-black text-rose-700">Reset All Local Data?</h3>
+      <p class="text-xs text-slate-600">This deletes your XP, streak, and SRS wordbook stored in this browser.</p>
+      <div class="flex gap-2">
+        <button onclick="closeResetConfirm()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">Cancel</button>
+        <button onclick="confirmResetLocalData()" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- External App Logic -->
+  <script src="js/app.js"></script>
+</body>
+</html>
