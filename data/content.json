@@ -1,291 +1,283 @@
 {
-"TRACK_LANDMARKS": {
-"cafe": {
-"url": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=85",
-"loc": "Seongsu-dong Cafe Street, Seoul"
-},
-"streetfood": {
-"url": "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1200&q=85",
-"loc": "Gwangjang Market, Seoul"
-},
-"travel": {
-"url": "https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1200&q=85",
-"loc": "Seoul Metro & City Streets"
-},
-"shopping": {
-"url": "https://images.unsplash.com/photo-1583833008338-31a6657917ab?auto=format&fit=crop&w=1200&q=85",
-"loc": "Myeongdong & Downtown Seoul"
-},
-"friends": {
-"url": "https://images.unsplash.com/photo-1548115184-bc6544d06a58?auto=format&fit=crop&w=1200&q=85",
-"loc": "Banpo Han River Park, Seoul"
-},
-"basic": {
-"url": "https://images.unsplash.com/photo-1601621915196-2621bfb0cd6e?auto=format&fit=crop&w=1200&q=85",
-"loc": "Gwanghwamun & Seoul Cityscape"
-},
-"airport": {
-"url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=85",
-"loc": "Incheon Intl Airport (ICN)"
-},
-"unit2_meal": {
-"url": "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=1200&q=85",
-"loc": "Traditional Korean Dining Table"
-},
-"unit3_seongsu": {
-"url": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=85",
-"loc": "Seongsu-dong Bakery & Coffee"
-},
-"drama": {
-"url": "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=1200&q=85",
-"loc": "Euljiro & Seoul Night Streets"
-},
-"kpop": {
-"url": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85",
-"loc": "K-Pop Concert Arena, Seoul"
-},
-"culture": {
-"url": "https://images.unsplash.com/photo-1617634667039-8e4cb277ab46?auto=format&fit=crop&w=1200&q=85",
-"loc": "Changdeokgung Palace, Seoul"
-},
-"culture2": {
-"url": "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1200&q=85",
-"loc": "Bukchon Hanok Village, Seoul"
-}
-},
-"i18n": {
-"en": {
-"heroTitle": "Learn Korean,
-
-
-
-<span class="text-bora-600">feel the culture.",
-"heroDesc": "5-minute daily habits with real travel, cafe, and K-culture phrases. 100% free with built-in voice.",
-"statStreak": "Streak",
-"statXp": "Total XP",
-"statDaily": "Today",
-"catGroupReal": "Real-Life Essentials",
-"catGroupDaily": "Beginner & Daily",
-"catGroupCulture": "Culture Track",
-"dailyGoalLabel": "Daily Goal (50 XP)",
-"potdLabel": "✨ Phrase of the Day",
-"rpSectionTitle": "Interactive Mini Roleplays",
-"rpXpEach": "+15 XP each",
-"rpCafeTitle": "☕ Cafe",
-"rpRestTitle": "🍢 Restaurant",
-"rpTransTitle": "🚇 Transport",
-"rpShopTitle": "🛍️ Shopping",
-"navLearn": "Learn",
-"navHangul": "Hangul",
-"navWords": "Words",
-"navSpeak": "Speak",
-"navProfile": "Profile",
-"hangulTitle": "Hangul Syllable Builder",
-"consonantsLabel": "Consonants (14)",
-"vowelsLabel": "Vowels (10)",
-"writePadTitle": "Writing Practice",
-"clearBtn": "Clear",
-"btnAddSrs": "Add to SRS Review",
-"speakTitle": "Speaking & Listening Studio",
-"speakDesc": "Listen normally or slowly (🐢 0.65x), then check Speech Recognition Match.",
-"speakNotice": "ℹ️ Score shows recognized text match, not true phonetic grading.",
-"profileTitle": "My Progress",
-"btnVerifySave": "Verify",
-"btnExport": "Export",
-"btnImport": "Import",
-"badgesTitle": "Badges & Milestones",
-"sheetSyncTitle": "Sheet Content Sync",
-"sheetSyncDesc": "Export all lessons as CSV for the 간편 입력 tab, or sync lessons & words from Google Sheets.",
-"btnExportCsv": "Export CSV",
-"btnSyncNow": "Sync Now",
-"legalSectionTitle": "About & Legal",
-"btnAbout": "About",
-"btnPrivacy": "Privacy Policy",
-"btnTerms": "Terms of Use",
-"btnContact": "Contact",
-"btnClose": "Close",
-"filterAll": "All",
-"filterDue": "Due Today",
-"wordbookTitle": "SRS Wordbook & Review",
-"wordbookDesc": "Missed phrases return today, +1d, +3d, and +7d.",
-"btnDone": "Done",
-"tapToStart": "Tap to start quiz",
-"noLessons": "No lessons at this level.",
-"btnPlayAll": "Play All",
-"btnStop": "Stop",
-"btnShowAnswer": "Show Answer",
-"btnCheckMatch": "Check Match"
-},
-"es": {
-"heroTitle": "Aprende coreano,
-
-
-
-<span class="text-bora-600">vive la cultura.",
-"heroDesc": "Hábitos diarios de 5 minutos con frases reales de viaje, café y cultura K. 100% gratis con voz integrada.",
-"statStreak": "Racha",
-"statXp": "XP Total",
-"statDaily": "Hoy",
-"catGroupReal": "Esenciales de la Vida Real",
-"catGroupDaily": "Principiante y Diario",
-"catGroupCulture": "Cultura K",
-"dailyGoalLabel": "Meta diaria (50 XP)",
-"potdLabel": "✨ Frase del Día",
-"rpSectionTitle": "Mini Roleplays Interactivos",
-"rpXpEach": "+15 XP c/u",
-"rpCafeTitle": "☕ Café",
-"rpRestTitle": "🍢 Restaurante",
-"rpTransTitle": "🚇 Transporte",
-"rpShopTitle": "🛍️ Compras",
-"navLearn": "Aprender",
-"navHangul": "Hangul",
-"navWords": "Palabras",
-"navSpeak": "Hablar",
-"navProfile": "Perfil",
-"hangulTitle": "Constructor de Sílabas",
-"consonantsLabel": "Consonantes (14)",
-"vowelsLabel": "Vocales (10)",
-"writePadTitle": "Práctica de Escritura",
-"clearBtn": "Borrar",
-"btnAddSrs": "Añadir a Repaso SRS",
-"speakTitle": "Estudio de Voz y Escucha",
-"speakDesc": "Escucha normal o lento (🐢 0.65x) y comprueba la coincidencia de texto.",
-"speakNotice": "ℹ️ La puntuación muestra coincidencia de texto reconocido, no evaluación fonética real.",
-"profileTitle": "Mi Progreso",
-"btnVerifySave": "Verificar",
-"btnExport": "Exportar",
-"btnImport": "Importar",
-"badgesTitle": "Insignias y Logros",
-"sheetSyncTitle": "Sincronización con Sheets",
-"sheetSyncDesc": "Exporta todas las lecciones en CSV para la pestaña 간편 입력 o sincroniza desde Google Sheets.",
-"btnExportCsv": "Exportar CSV",
-"btnSyncNow": "Sincronizar",
-"legalSectionTitle": "Información y Legal",
-"btnAbout": "Acerca de",
-"btnPrivacy": "Privacidad",
-"btnTerms": "Términos",
-"btnContact": "Contacto",
-"btnClose": "Cerrar",
-"filterAll": "Todos",
-"filterDue": "Hoy",
-"wordbookTitle": "Vocabulario SRS y Repaso",
-"wordbookDesc": "Repasa hoy, +1d, +3d y +7d.",
-"btnDone": "Listo",
-"tapToStart": "Toca para empezar",
-"noLessons": "No hay lecciones en este nivel.",
-"btnPlayAll": "Reproducir todo",
-"btnStop": "Detener",
-"btnShowAnswer": "Ver respuesta",
-"btnCheckMatch": "Comprobar"
-}
-},
-"catMenuLabels": {
-"cafe": { "en": "☕ Cafe Ordering", "es": "☕ Pedir en Café" },
-"streetfood": { "en": "🍢 Restaurant & Dining", "es": "🍢 Restaurante y Comida" },
-"travel": { "en": "🚇 Transport & Subway", "es": "🚇 Transporte y Metro" },
-"shopping": { "en": "🛍️ Shopping & Payment", "es": "🛍️ Compras y Pagos" },
-"friends": { "en": "🤝 Making Korean Friends", "es": "🤝 Hacer Amigos Coreanos" },
-"basic": { "en": "👋 Greetings & Basics", "es": "👋 Saludos y Básicos" },
-"airport": { "en": "✈️ Airport Arrival", "es": "✈️ Llegada al Aeropuerto" },
-"unit2_meal": { "en": "🍚 Have You Eaten?", "es": "🍚 ¿Ya comiste?" },
-"unit3_seongsu": { "en": "🥐 Seongsu Cafe", "es": "🥐 Café en Seongsu" },
-"drama": { "en": "🎬 K-Drama Expressions", "es": "🎬 Expresiones K-Drama" },
-"kpop": { "en": "🎤 K-Pop & Fandom", "es": "🎤 K-Pop y Fandom" },
-"culture": { "en": "🏯 Korean Traditions", "es": "🏯 Tradiciones Coreanas" },
-"culture2": { "en": "✨ Modern Life & Etiquette", "es": "✨ Vida Moderna y Etiqueta" }
-},
-"lessonsData": {
-"cafe": {
-"badge": { "en": "Real-Life · Cafe", "es": "Real · Café" },
-"title": { "en": "Cafe Ordering", "es": "Pedir en Café" },
-"goal": { "en": "Goal: Order coffee, customize drinks, and choose for here or to go.", "es": "Meta: Pedir café, personalizar bebidas y elegir para llevar." },
-"lessons": [
-{ "id": "cafe-1", "level": 1, "tone": "존댓말", "emotion": "Warm", "icon": "fa-mug-hot", "korean": "아아 한 잔 주세요.", "roman": "A-a han jan ju-se-yo.", "meaning": { "en": "One iced americano, please.", "es": "Un americano helado, por favor." }, "grammar": ""아아" is short for 아이스 아메리카노.", "culture_note_en": "Most popular drink at Seoul cafes.", "culture_note_es": "La bebida más popular en Seúl.", "casual": "아아 한 잔 줘.", "casualRoman": "A-a han jan jwo." },
-{ "id": "cafe-2", "level": 1, "tone": "존댓말", "emotion": "Warm", "icon": "fa-bag-shopping", "korean": "포장해 주세요.", "roman": "Po-jang-hae ju-se-yo.", "meaning": { "en": "To go, please.", "es": "Para llevar, por favor." }, "grammar": ""-해 주세요" politely asks someone to do something.", "culture_note_en": "Saves you from mug-only rules inside.", "culture_note_es": "Útil cuando tienes prisa.", "casual": "포장해 줘.", "casualRoman": "Po-jang-hae jwo." },
-{ "id": "cafe-3", "level": 2, "tone": "존댓말", "emotion": "Warm", "icon": "fa-chair", "korean": "먹고 갈게요.", "roman": "Meok-go gal-ge-yo.", "meaning": { "en": "I will have it here.", "es": "Lo tomaré aquí." }, "grammar": ""-(으)ㄹ게요" expresses your intention.", "culture_note_en": "Served in a reusable mug inside.", "culture_note_es": "Se sirve en taza reutilizable.", "casual": "먹고 갈게.", "casualRoman": "Meok-go gal-ge." }
-]
-},
-"streetfood": {
-"badge": { "en": "Real-Life · Dining", "es": "Real · Comida" },
-"title": { "en": "Restaurant & Dining", "es": "Restaurante y Comida" },
-"goal": { "en": "Goal: Order food, choose spice levels, ask for refills, and pay.", "es": "Meta: Pedir comida, picante, acompañamientos y la cuenta." },
-"lessons": [
-{ "id": "u1_exp_01", "level": 1, "tone": "존댓말", "emotion": "Excited", "icon": "fa-bowl-food", "korean": "여기 떡볶이 1인분 주세요.", "roman": "yeogi tteokbokki irinbun juseyo.", "meaning": { "en": "One serving of tteokbokki here, please.", "es": "Una porción de tteokbokki aquí, por favor." }, "grammar": ""인분" counts servings/portions of food.", "culture_note_en": "'여기' politely gets the vendor's attention.", "culture_note_es": "'여기' llama amablemente la atención.", "casual": "여기 떡볶이 1인분 줘.", "casualRoman": "Yeo-gi tteok-bok-ki i-rin-bun jwo." },
-{ "id": "u1_exp_02", "level": 1, "tone": "존댓말", "emotion": "Warm", "icon": "fa-pepper-hot", "korean": "안 맵게 해 주세요.", "roman": "an maepge hae juseyo.", "meaning": { "en": "Please make it not spicy.", "es": "Sin picante, por favor." }, "grammar": ""안 + adjective + -게" negates how something is prepared.", "culture_note_en": "Great phrase for mild Korean dishes.", "culture_note_es": "Muy útil si prefieres comida suave.", "casual": "안 맵게 해 줘.", "casualRoman": "An maep-ge hae jwo." }
-]
-},
-"basic": {
-"badge": { "en": "Beginner A1 · Basics", "es": "Principiante A1 · Básicos" },
-"title": { "en": "Greetings & Basics", "es": "Saludos y Básicos" },
-"goal": { "en": "Goal: Master polite greetings and essential survival expressions.", "es": "Meta: Dominar saludos corteses y expresiones básicas." },
-"lessons": [
-{ "id": "basic-1", "level": 1, "tone": "존댓말", "emotion": "Warm", "icon": "fa-hand", "korean": "안녕하세요", "roman": "An-nyeong-ha-se-yo", "meaning": { "en": "Hello (polite)", "es": "Hola (formal)" }, "grammar": ""-세요" is a polite ending used to greet strangers and elders.", "culture_note_en": "Used with strangers, elders, and in shops.", "culture_note_es": "Se usa con desconocidos y en tiendas.", "casual": "안녕", "casualRoman": "An-nyeong" },
-{ "id": "basic-2", "level": 1, "tone": "존댓말", "emotion": "Warm", "icon": "fa-face-smile", "korean": "감사합니다", "roman": "Gam-sa-ham-ni-da", "meaning": { "en": "Thank you very much", "es": "Muchas gracias" }, "grammar": ""-합니다" is the formal declarative ending.", "culture_note_en": "A slight bow makes this greeting extra warm.", "culture_note_es": "Una ligera inclinación lo hace aún más respetuoso.", "casual": "고마워", "casualRoman": "Go-ma-wo" }
-]
-}
-},
-"CORE_WORDS": [
-{ "word_id": "w_001", "ko": "안녕하세요", "roman": "annyeonghaseyo", "en": "Hello (polite)", "es": "Hola (formal)", "cat": "Basics" },
-{ "word_id": "w_002", "ko": "감사합니다", "roman": "gamsahamnida", "en": "Thank you", "es": "Gracias", "cat": "Basics" },
-{ "word_id": "w_003", "ko": "죄송합니다", "roman": "joesonghamnida", "en": "I am sorry", "es": "Lo siento", "cat": "Basics" },
-{ "word_id": "w_004", "ko": "네", "roman": "ne", "en": "Yes", "es": "Sí", "cat": "Basics" },
-{ "word_id": "w_005", "ko": "아니요", "roman": "aniyo", "en": "No", "es": "No", "cat": "Basics" },
-{ "word_id": "w_006", "ko": "괜찮아요", "roman": "gwaenchanayo", "en": "It's okay", "es": "Está bien", "cat": "Basics" },
-{ "word_id": "w_007", "ko": "주세요", "roman": "juseyo", "en": "Please give me", "es": "Deme por favor", "cat": "Basics" },
-{ "word_id": "w_008", "ko": "잠시만요", "roman": "jamsimanyo", "en": "Excuse me / Just a moment", "es": "Un momento", "cat": "Basics" },
-{ "word_id": "w_009", "ko": "커피", "roman": "keopi", "en": "Coffee", "es": "Café", "cat": "Cafe" },
-{ "word_id": "w_010", "ko": "물", "roman": "mul", "en": "Water", "es": "Agua", "cat": "Food" }
-],
-"ROLEPLAYS": {
-"cafe": {
-"title": "☕ Seoul Cafe Roleplay",
-"steps": [
-{
-"npc": "안녕하세요! 주문 도와드릴까요?",
-"en": "Hello! May I take your order?",
-"choices": [
-{ "ko": "아아 한 잔 주세요.", "en": "One iced americano, please.", "ok": true, "reply": "네, 드시고 가세요, 포장해 드릴까요?" },
-{ "ko": "안녕히 가세요.", "en": "Goodbye (to one leaving).", "ok": false, "reply": "주문하시겠어요? Try ordering a drink." }
-]
-},
-{
-"npc": "드시고 가세요, 포장해 드릴까요?",
-"en": "For here or to go?",
-"choices": [
-{ "ko": "포장해 주세요.", "en": "To go, please.", "ok": true, "reply": "네, 잠시만 기다려 주세요! 감사합니다!" },
-{ "ko": "정말 맛있어요.", "en": "It is really delicious.", "ok": false, "reply": "Try "포장해 주세요" or "먹고 갈게요"." }
-]
-}
-]
-},
-"restaurant": {
-"title": "🍢 Restaurant Roleplay",
-"steps": [
-{
-"npc": "어서 오세요! 뭐 드릴까요?",
-"en": "Welcome! What can I get you?",
-"choices": [
-{ "ko": "여기 떡볶이 1인분 주세요.", "en": "One tteokbokki, please.", "ok": true, "reply": "네! 맵기는 어떻게 해 드릴까요?" },
-{ "ko": "지하철역이 어디예요?", "en": "Where is the subway?", "ok": false, "reply": "Try ordering food first." }
-]
-},
-{
-"npc": "맵기는 어떻게 해 드릴까요?",
-"en": "How spicy would you like it?",
-"choices": [
-{ "ko": "안 맵게 해 주세요.", "en": "Not spicy, please.", "ok": true, "reply": "알겠습니다! 맛있게 드세요!" },
-{ "ko": "환승해야 해요?", "en": "Do I need to transfer?", "ok": false, "reply": "Try asking for less spice." }
-]
-}
-]
-}
-},
-"BASE_FORM_MAP": {
-"주세요": { "ko": "주다", "roman": "juda", "en": "To give (polite request: please give)", "es": "Dar (por favor)" },
-"드세요": { "ko": "드시다", "roman": "deusida", "en": "To eat / drink (honorific)", "es": "Comer / beber (honorífico)" },
-"먹고": { "ko": "먹다", "roman": "meokda", "en": "To eat", "es": "Comer" },
-"갈게요": { "ko": "가다", "roman": "gada", "en": "To go (I will go)", "es": "Ir" },
-"있어요": { "ko": "있다", "roman": "itda", "en": "To have / be there", "es": "Tener / estar" },
-"해요": { "ko": "하다", "roman": "hada", "en": "To do", "es": "Hacer" }
-}
+  "TRACK_LANDMARKS": {
+    "cafe": {
+      "url": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=85",
+      "loc": "Seongsu-dong Cafe Street, Seoul"
+    },
+    "streetfood": {
+      "url": "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1200&q=85",
+      "loc": "Gwangjang Market, Seoul"
+    },
+    "travel": {
+      "url": "https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1200&q=85",
+      "loc": "Seoul Metro & City Streets"
+    },
+    "shopping": {
+      "url": "https://images.unsplash.com/photo-1583833008338-31a6657917ab?auto=format&fit=crop&w=1200&q=85",
+      "loc": "Myeongdong & Downtown Seoul"
+    },
+    "friends": {
+      "url": "https://images.unsplash.com/photo-1548115184-bc6544d06a58?auto=format&fit=crop&w=1200&q=85",
+      "loc": "Banpo Han River Park, Seoul"
+    },
+    "basic": {
+      "url": "https://images.unsplash.com/photo-1601621915196-2621bfb0cd6e?auto=format&fit=crop&w=1200&q=85",
+      "loc": "Gwanghwamun & Seoul Cityscape"
+    },
+    "airport": {
+      "url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=85",
+      "loc": "Incheon Intl Airport (ICN)"
+    },
+    "unit2_meal": {
+      "url": "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=1200&q=85",
+      "loc": "Traditional Korean Dining Table"
+    },
+    "unit3_seongsu": {
+      "url": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=85",
+      "loc": "Seongsu-dong Bakery & Coffee"
+    },
+    "drama": {
+      "url": "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=1200&q=85",
+      "loc": "Euljiro & Seoul Night Streets"
+    },
+    "kpop": {
+      "url": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85",
+      "loc": "K-Pop Concert Arena, Seoul"
+    },
+    "culture": {
+      "url": "https://images.unsplash.com/photo-1617634667039-8e4cb277ab46?auto=format&fit=crop&w=1200&q=85",
+      "loc": "Changdeokgung Palace, Seoul"
+    },
+    "culture2": {
+      "url": "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1200&q=85",
+      "loc": "Bukchon Hanok Village, Seoul"
+    }
+  },
+  "i18n": {
+    "en": {
+      "heroTitle": "Learn Korean,<br><span class=\"text-bora-600\">feel the culture.</span>",
+      "heroDesc": "5-minute daily habits with real travel, cafe, and K-culture phrases. 100% free with built-in voice.",
+      "statStreak": "Streak",
+      "statXp": "Total XP",
+      "statDaily": "Today",
+      "catGroupReal": "Real-Life Essentials",
+      "catGroupDaily": "Beginner & Daily",
+      "catGroupCulture": "Culture Track",
+      "dailyGoalLabel": "Daily Goal (50 XP)",
+      "potdLabel": "✨ Phrase of the Day",
+      "rpSectionTitle": "Interactive Mini Roleplays",
+      "rpXpEach": "+15 XP each",
+      "rpCafeTitle": "☕ Cafe",
+      "rpRestTitle": "🍢 Restaurant",
+      "rpTransTitle": "🚇 Transport",
+      "rpShopTitle": "🛍️ Shopping",
+      "navLearn": "Learn",
+      "navHangul": "Hangul",
+      "navWords": "Words",
+      "navSpeak": "Speak",
+      "navProfile": "Profile",
+      "hangulTitle": "Hangul Syllable Builder",
+      "consonantsLabel": "Consonants (14)",
+      "vowelsLabel": "Vowels (10)",
+      "writePadTitle": "Writing Practice",
+      "clearBtn": "Clear",
+      "btnAddSrs": "Add to SRS Review",
+      "speakTitle": "Speaking & Listening Studio",
+      "speakDesc": "Listen normally or slowly (🐢 0.65x), then check Speech Recognition Match.",
+      "speakNotice": "ℹ️ Score shows recognized text match, not true phonetic grading.",
+      "profileTitle": "My Progress",
+      "btnVerifySave": "Verify",
+      "btnExport": "Export",
+      "btnImport": "Import",
+      "badgesTitle": "Badges & Milestones",
+      "sheetSyncTitle": "Sheet Content Sync",
+      "sheetSyncDesc": "Export all lessons as CSV for the 간편 입력 tab, or sync lessons & words from Google Sheets.",
+      "btnExportCsv": "Export CSV",
+      "btnSyncNow": "Sync Now",
+      "legalSectionTitle": "About & Legal",
+      "btnAbout": "About",
+      "btnPrivacy": "Privacy Policy",
+      "btnTerms": "Terms of Use",
+      "btnContact": "Contact",
+      "btnClose": "Close",
+      "filterAll": "All",
+      "filterDue": "Due Today",
+      "wordbookTitle": "SRS Wordbook & Review",
+      "wordbookDesc": "Missed phrases return today, +1d, +3d, and +7d.",
+      "btnDone": "Done",
+      "tapToStart": "Tap to start quiz",
+      "noLessons": "No lessons at this level.",
+      "btnPlayAll": "Play All",
+      "btnStop": "Stop",
+      "btnShowAnswer": "Show Answer",
+      "btnCheckMatch": "Check Match"
+    },
+    "es": {
+      "heroTitle": "Aprende coreano,<br><span class=\"text-bora-600\">vive la cultura.</span>",
+      "heroDesc": "Hábitos diarios de 5 minutos con frases reales de viaje, café y cultura K. 100% gratis con voz integrada.",
+      "statStreak": "Racha",
+      "statXp": "XP Total",
+      "statDaily": "Hoy",
+      "catGroupReal": "Esenciales de la Vida Real",
+      "catGroupDaily": "Principiante y Diario",
+      "catGroupCulture": "Cultura K",
+      "dailyGoalLabel": "Meta diaria (50 XP)",
+      "potdLabel": "✨ Frase del Día",
+      "rpSectionTitle": "Mini Roleplays Interactivos",
+      "rpXpEach": "+15 XP c/u",
+      "rpCafeTitle": "☕ Café",
+      "rpRestTitle": "🍢 Restaurante",
+      "rpTransTitle": "🚇 Transporte",
+      "rpShopTitle": "🛍️ Compras",
+      "navLearn": "Aprender",
+      "navHangul": "Hangul",
+      "navWords": "Palabras",
+      "navSpeak": "Hablar",
+      "navProfile": "Perfil",
+      "hangulTitle": "Constructor de Sílabas",
+      "consonantsLabel": "Consonantes (14)",
+      "vowelsLabel": "Vocales (10)",
+      "writePadTitle": "Práctica de Escritura",
+      "clearBtn": "Borrar",
+      "btnAddSrs": "Añadir a Repaso SRS",
+      "speakTitle": "Estudio de Voz y Escucha",
+      "speakDesc": "Escucha normal o lento (🐢 0.65x) y comprueba la coincidencia de texto.",
+      "speakNotice": "ℹ️ La puntuación muestra coincidencia de texto reconocido, no evaluación fonética real.",
+      "profileTitle": "Mi Progreso",
+      "btnVerifySave": "Verificar",
+      "btnExport": "Exportar",
+      "btnImport": "Importar",
+      "badgesTitle": "Insignias y Logros",
+      "sheetSyncTitle": "Sincronización con Sheets",
+      "sheetSyncDesc": "Exporta todas las lecciones en CSV para la pestaña 간편 입력 o sincroniza desde Google Sheets.",
+      "btnExportCsv": "Exportar CSV",
+      "btnSyncNow": "Sincronizar",
+      "legalSectionTitle": "Información y Legal",
+      "btnAbout": "Acerca de",
+      "btnPrivacy": "Privacidad",
+      "btnTerms": "Términos",
+      "btnContact": "Contacto",
+      "btnClose": "Cerrar",
+      "filterAll": "Todos",
+      "filterDue": "Hoy",
+      "wordbookTitle": "Vocabulario SRS y Repaso",
+      "wordbookDesc": "Repasa hoy, +1d, +3d y +7d.",
+      "btnDone": "Listo",
+      "tapToStart": "Toca para empezar",
+      "noLessons": "No hay lecciones en este nivel.",
+      "btnPlayAll": "Reproducir todo",
+      "btnStop": "Detener",
+      "btnShowAnswer": "Ver respuesta",
+      "btnCheckMatch": "Comprobar"
+    }
+  },
+  "catMenuLabels": {
+    "cafe": { "en": "☕ Cafe Ordering", "es": "☕ Pedir en Café" },
+    "streetfood": { "en": "🍢 Restaurant & Dining", "es": "🍢 Restaurante y Comida" },
+    "travel": { "en": "🚇 Transport & Subway", "es": "🚇 Transporte y Metro" },
+    "shopping": { "en": "🛍️ Shopping & Payment", "es": "🛍️ Compras y Pagos" },
+    "friends": { "en": "🤝 Making Korean Friends", "es": "🤝 Hacer Amigos Coreanos" },
+    "basic": { "en": "👋 Greetings & Basics", "es": "👋 Saludos y Básicos" },
+    "airport": { "en": "✈️ Airport Arrival", "es": "✈️ Llegada al Aeropuerto" },
+    "unit2_meal": { "en": "🍚 Have You Eaten?", "es": "🍚 ¿Ya comiste?" },
+    "unit3_seongsu": { "en": "🥐 Seongsu Cafe", "es": "🥐 Café en Seongsu" },
+    "drama": { "en": "🎬 K-Drama Expressions", "es": "🎬 Expresiones K-Drama" },
+    "kpop": { "en": "🎤 K-Pop & Fandom", "es": "🎤 K-Pop y Fandom" },
+    "culture": { "en": "🏯 Korean Traditions", "es": "🏯 Tradiciones Coreanas" },
+    "culture2": { "en": "✨ Modern Life & Etiquette", "es": "✨ Vida Moderna y Etiqueta" }
+  },
+  "lessonsData": {
+    "cafe": {
+      "badge": { "en": "Real-Life · Cafe", "es": "Real · Café" },
+      "title": { "en": "Cafe Ordering", "es": "Pedir en Café" },
+      "goal": { "en": "Goal: Order coffee, customize drinks, and choose for here or to go.", "es": "Meta: Pedir café, personalizar bebidas y elegir para llevar." },
+      "lessons": [
+        { "id": "cafe-1", "level": 1, "tone": "존댓말", "emotion": "Warm", "icon": "fa-mug-hot", "korean": "아아 한 잔 주세요.", "roman": "A-a han jan ju-se-yo.", "meaning": { "en": "One iced americano, please.", "es": "Un americano helado, por favor." }, "grammar": "'아아' is short for 아이스 아메리카노.", "culture_note_en": "Most popular drink at Seoul cafes.", "culture_note_es": "La bebida más popular en Seúl.", "casual": "아아 한 잔 줘.", "casualRoman": "A-a han jan jwo." },
+        { "id": "cafe-2", "level": 1, "tone": "존댓말", "emotion": "Warm", "icon": "fa-bag-shopping", "korean": "포장해 주세요.", "roman": "Po-jang-hae ju-se-yo.", "meaning": { "en": "To go, please.", "es": "Para llevar, por favor." }, "grammar": "'-해 주세요' politely asks someone to do something.", "culture_note_en": "Saves you from mug-only rules inside.", "culture_note_es": "Útil cuando tienes prisa.", "casual": "포장해 줘.", "casualRoman": "Po-jang-hae jwo." },
+        { "id": "cafe-3", "level": 2, "tone": "존댓말", "emotion": "Warm", "icon": "fa-chair", "korean": "먹고 갈게요.", "roman": "Meok-go gal-ge-yo.", "meaning": { "en": "I will have it here.", "es": "Lo tomaré aquí." }, "grammar": "'-(으)ㄹ게요' expresses your intention.", "culture_note_en": "Served in a reusable mug inside.", "culture_note_es": "Se sirve en taza reutilizable.", "casual": "먹고 갈게.", "casualRoman": "Meok-go gal-ge." }
+      ]
+    },
+    "streetfood": {
+      "badge": { "en": "Real-Life · Dining", "es": "Real · Comida" },
+      "title": { "en": "Restaurant & Dining", "es": "Restaurante y Comida" },
+      "goal": { "en": "Goal: Order food, choose spice levels, ask for refills, and pay.", "es": "Meta: Pedir comida, picante, acompañamientos y la cuenta." },
+      "lessons": [
+        { "id": "u1_exp_01", "level": 1, "tone": "존댓말", "emotion": "Excited", "icon": "fa-bowl-food", "korean": "여기 떡볶이 1인분 주세요.", "roman": "yeogi tteokbokki irinbun juseyo.", "meaning": { "en": "One serving of tteokbokki here, please.", "es": "Una porción de tteokbokki aquí, por favor." }, "grammar": "'인분' counts servings/portions of food.", "culture_note_en": "'여기' politely gets the vendor's attention.", "culture_note_es": "'여기' llama amablemente la atención.", "casual": "여기 떡볶이 1인분 줘.", "casualRoman": "Yeo-gi tteok-bok-ki i-rin-bun jwo." },
+        { "id": "u1_exp_02", "level": 1, "tone": "존댓말", "emotion": "Warm", "icon": "fa-pepper-hot", "korean": "안 맵게 해 주세요.", "roman": "an maepge hae juseyo.", "meaning": { "en": "Please make it not spicy.", "es": "Sin picante, por favor." }, "grammar": "'안 + adjective + -게' negates how something is prepared.", "culture_note_en": "Great phrase for mild Korean dishes.", "culture_note_es": "Muy útil si prefieres comida suave.", "casual": "안 맵게 해 줘.", "casualRoman": "An maep-ge hae jwo." }
+      ]
+    },
+    "basic": {
+      "badge": { "en": "Beginner A1 · Basics", "es": "Principiante A1 · Básicos" },
+      "title": { "en": "Greetings & Basics", "es": "Saludos y Básicos" },
+      "goal": { "en": "Goal: Master polite greetings and essential survival expressions.", "es": "Meta: Dominar saludos corteses y expresiones básicas." },
+      "lessons": [
+        { "id": "basic-1", "level": 1, "tone": "존댓말", "emotion": "Warm", "icon": "fa-hand", "korean": "안녕하세요", "roman": "An-nyeong-ha-se-yo", "meaning": { "en": "Hello (polite)", "es": "Hola (formal)" }, "grammar": "'-세요' is a polite ending used to greet strangers and elders.", "culture_note_en": "Used with strangers, elders, and in shops.", "culture_note_es": "Se usa con desconocidos y en tiendas.", "casual": "안녕", "casualRoman": "An-nyeong" },
+        { "id": "basic-2", "level": 1, "tone": "존댓말", "emotion": "Warm", "icon": "fa-face-smile", "korean": "감사합니다", "roman": "Gam-sa-ham-ni-da", "meaning": { "en": "Thank you very much", "es": "Muchas gracias" }, "grammar": "'-합니다' is the formal declarative ending.", "culture_note_en": "A slight bow makes this greeting extra warm.", "culture_note_es": "Una ligera inclinación lo hace aún más respetuoso.", "casual": "고마워", "casualRoman": "Go-ma-wo" }
+      ]
+    }
+  },
+  "CORE_WORDS": [
+    { "word_id": "w_001", "ko": "안녕하세요", "roman": "annyeonghaseyo", "en": "Hello (polite)", "es": "Hola (formal)", "cat": "Basics" },
+    { "word_id": "w_002", "ko": "감사합니다", "roman": "gamsahamnida", "en": "Thank you", "es": "Gracias", "cat": "Basics" },
+    { "word_id": "w_003", "ko": "죄송합니다", "roman": "joesonghamnida", "en": "I am sorry", "es": "Lo siento", "cat": "Basics" },
+    { "word_id": "w_004", "ko": "네", "roman": "ne", "en": "Yes", "es": "Sí", "cat": "Basics" },
+    { "word_id": "w_005", "ko": "아니요", "roman": "aniyo", "en": "No", "es": "No", "cat": "Basics" },
+    { "word_id": "w_006", "ko": "괜찮아요", "roman": "gwaenchanayo", "en": "It's okay", "es": "Está bien", "cat": "Basics" },
+    { "word_id": "w_007", "ko": "주세요", "roman": "juseyo", "en": "Please give me", "es": "Deme por favor", "cat": "Basics" },
+    { "word_id": "w_008", "ko": "잠시만요", "roman": "jamsimanyo", "en": "Excuse me / Just a moment", "es": "Un momento", "cat": "Basics" },
+    { "word_id": "w_009", "ko": "커피", "roman": "keopi", "en": "Coffee", "es": "Café", "cat": "Cafe" },
+    { "word_id": "w_010", "ko": "물", "roman": "mul", "en": "Water", "es": "Agua", "cat": "Food" }
+  ],
+  "ROLEPLAYS": {
+    "cafe": {
+      "title": "☕ Seoul Cafe Roleplay",
+      "steps": [
+        {
+          "npc": "안녕하세요! 주문 도와드릴까요?",
+          "en": "Hello! May I take your order?",
+          "choices": [
+            { "ko": "아아 한 잔 주세요.", "en": "One iced americano, please.", "ok": true, "reply": "네, 드시고 가세요, 포장해 드릴까요?" },
+            { "ko": "안녕히 가세요.", "en": "Goodbye (to one leaving).", "ok": false, "reply": "주문하시겠어요? Try ordering a drink." }
+          ]
+        },
+        {
+          "npc": "드시고 가세요, 포장해 드릴까요?",
+          "en": "For here or to go?",
+          "choices": [
+            { "ko": "포장해 주세요.", "en": "To go, please.", "ok": true, "reply": "네, 잠시만 기다려 주세요! 감사합니다!" },
+            { "ko": "정말 맛있어요.", "en": "It is really delicious.", "ok": false, "reply": "Try '포장해 주세요' or '먹고 갈게요'." }
+          ]
+        }
+      ]
+    },
+    "restaurant": {
+      "title": "🍢 Restaurant Roleplay",
+      "steps": [
+        {
+          "npc": "어서 오세요! 뭐 드릴까요?",
+          "en": "Welcome! What can I get you?",
+          "choices": [
+            { "ko": "여기 떡볶이 1인분 주세요.", "en": "One tteokbokki, please.", "ok": true, "reply": "네! 맵기는 어떻게 해 드릴까요?" },
+            { "ko": "지하철역이 어디예요?", "en": "Where is the subway?", "ok": false, "reply": "Try ordering food first." }
+          ]
+        },
+        {
+          "npc": "맵기는 어떻게 해 드릴까요?",
+          "en": "How spicy would you like it?",
+          "choices": [
+            { "ko": "안 맵게 해 주세요.", "en": "Not spicy, please.", "ok": true, "reply": "알겠습니다! 맛있게 드세요!" },
+            { "ko": "환승해야 해요?", "en": "Do I need to transfer?", "ok": false, "reply": "Try asking for less spice." }
+          ]
+        }
+      ]
+    }
+  },
+  "BASE_FORM_MAP": {
+    "주세요": { "ko": "주다", "roman": "juda", "en": "To give (polite request: please give)", "es": "Dar (por favor)" },
+    "드세요": { "ko": "드시다", "roman": "deusida", "en": "To eat / drink (honorific)", "es": "Comer / beber (honorífico)" },
+    "먹고": { "ko": "먹다", "roman": "meokda", "en": "To eat", "es": "Comer" },
+    "갈게요": { "ko": "가다", "roman": "gada", "en": "To go (I will go)", "es": "Ir" },
+    "있어요": { "ko": "있다", "roman": "itda", "en": "To have / be there", "es": "Tener / estar" },
+    "해요": { "ko": "하다", "roman": "hada", "en": "To do", "es": "Hacer" }
+  }
 }
