@@ -1,0 +1,40 @@
+name: BoraKorean Auto Check
+
+on:
+push:
+branches: [ main ]
+pull_request:
+branches: [ main ]
+
+jobs:
+validate:
+runs-on: ubuntu-latest
+steps:
+- name: 코드 가져오기
+uses: actions/checkout@v4
+
+  - name: Node.js 준비
+    uses: actions/setup-node@v4
+    with:
+      node-version: '20'
+
+  - name: 1. JSON 콘텐츠 오타 검사
+    run: |
+      node -e "
+        const fs = require('fs');
+        const data = JSON.parse(fs.readFileSync('data/content.json', 'utf8'));
+        if (!data.lessonsData || !data.CORE_WORDS) {
+          throw new Error('필수 데이터(lessonsData 또는 CORE_WORDS)가 없습니다!');
+        }
+        console.log('JSON 검사 통과! 단어 수:', data.CORE_WORDS.length);
+      "
+
+  - name: 2. 학습 로직(JS) 문법 검사
+    run: |
+      node --check js/app.js
+      echo "JS 문법 검사 통과!"
+
+  - name: 3. index.html 필수 파일 연결 검사
+    run: |
+      grep -q "js/app.js" index.html || (echo "index.html에 js/app.js 연결이 없습니다!" && exit 1)
+      echo "HTML 연결 검사 통과!"
