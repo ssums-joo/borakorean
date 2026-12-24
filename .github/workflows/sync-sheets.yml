@@ -1,13 +1,180 @@
-... existing code ...
+name: Sync Google Sheets to JSON
 
-# =====================================================================
-# ★ 구글 시트 웹에 게시 CSV 주소 연결 완료 (lessons / words)
-# =====================================================================
+on:
+workflow_dispatch:
+schedule:
+# 매일 한국시간(KST) 새벽 3시 자동 동기화 (UTC 18:00)
+- cron: '0 18 * * *'
+
+permissions:
+contents: write
+
+jobs:
+sync:
+runs-on: ubuntu-latest
+
 env:
   LESSONS_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTsI6E6FzjRY8owAIQxkIiM7xXwbx5h1TRFL_QhZKy9VqOrevRq9j-Ozqh00KaE0cbbL1toXH98e0Px/pub?gid=0&single=true&output=csv"
   WORDS_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTsI6E6FzjRY8owAIQxkIiM7xXwbx5h1TRFL_QhZKy9VqOrevRq9j-Ozqh00KaE0cbbL1toXH98e0Px/pub?gid=37795351&single=true&output=csv"
 
 steps:
+  - name: Checkout repository
+    uses: actions/checkout@v4
 
+  - name: Setup Node.js
+    uses: actions/setup-node@v4
+    with:
+      node-version: '20'
 
-... existing code ...
+  - name: Fetch Google Sheets CSV and build JSON
+    run: |
+      node << 'EOF'
+      const fs = require('fs');
+      const path = require('path');
+
+      function parseCsv(text) {
+        const rows = [];
+        let row = [];
+        let val = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              val += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              val += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              row.push(val.trim());
+              val = '';
+            } else if (ch === '\n') {
+              row.push(val.trim());
+              if (row.some(cell => cell !== '')) rows.push(row);
+              row = [];
+              val = '';
+            } else if (ch !== '\r') {
+              val += ch;
+            }
+          }
+        }
+
+        if (val.length > 0 || row.length > 0) {
+          row.push(val.trim());
+          if (row.some(cell => cell !== '')) rows.push(row);
+        }
+
+        if (rows.length === 0) return [];
+        const headers = rows[0].map(h => h.replace(/^\uFEFF/, '').trim().toLowerCase());
+        return rows.slice(1).map(r => {
+          const obj = {};
+          headers.forEach((h, idx) => {
+            obj[h] = (r[idx] ?? '').trim();
+          });
+          return obj;
+        });
+      }
+
+      function isInactive(row) {
+        const v = String(row.active ?? '').trim().toLowerCase();
+        return v === 'false' || v === '0' || v === 'no' || v === 'off';
+      }
+
+      async function fetchCsvRows(url, label) {
+        const res = await fetch(url);
+        if (!res.ok) {
+          throw new Error(`${label} CSV 요청 실패: HTTP ${res.status}`);
+        }
+        const text = await res.text();
+        return parseCsv(text);
+      }
+
+      async function main() {
+        const lessonsRows = await fetchCsvRows(process.env.LESSONS_CSV_URL, 'lessons');
+        const wordsRows = await fetchCsvRows(process.env.WORDS_CSV_URL, 'words');
+
+        const lessons = lessonsRows
+          .filter(r => !isInactive(r))
+          .filter(r => (r.id || r.lesson_id) && (r.category || r.track) && r.korean)
+          .map(r => {
+            const enVal = r.meaning_en || r.en || '';
+            const esVal = r.meaning_es || r.es || enVal;
+            const item = {
+              id: r.id || r.lesson_id,
+              category: String(r.category || r.track).toLowerCase(),
+              level: Number(r.level) || 1,
+              tone: r.tone || '존댓말',
+              icon: r.icon || 'fa-comment',
+              korean: r.korean,
+              roman: r.roman || '',
+              meaning: {
+                en: enVal,
+                es: esVal
+              },
+              en: enVal,
+              es: esVal,
+              grammar: r.grammar || '',
+              culture_note_en: r.culture_note_en || r.culture || '',
+              culture_note_es: r.culture_note_es || r.culture_note_en || r.culture || ''
+            };
+            if (r.casual) {
+              item.casual = r.casual;
+              item.casualRoman = r.casual_roman || r.casualroman || '';
+            }
+            if (r.image_url) {
+              item.image_url = r.image_url;
+              item.location = r.location || 'Korea';
+            }
+            return item;
+          });
+
+        const words = wordsRows
+          .filter(r => !isInactive(r))
+          .filter(r => r.ko || r.korean)
+          .map((r, idx) => {
+            const enVal = r.en || r.meaning_en || '';
+            const esVal = r.es || r.meaning_es || enVal;
+            return {
+              word_id: r.word_id || r.id || ('w_' + String(idx + 1).padStart(3, '0')),
+              ko: r.ko || r.korean,
+              roman: r.roman || '',
+              en: enVal,
+              es: esVal,
+              cat: r.cat || r.category || 'Daily'
+            };
+          });
+
+        fs.mkdirSync(path.join(process.cwd(), 'data'), { recursive: true });
+        fs.writeFileSync(path.join(process.cwd(), 'data', 'lessons.json'), JSON.stringify(lessons, null, 2) + '\n', 'utf8');
+        fs.writeFileSync(path.join(process.cwd(), 'data', 'words.json'), JSON.stringify(words, null, 2) + '\n', 'utf8');
+
+        console.log(`Built data/lessons.json (${lessons.length} items)`);
+        console.log(`Built data/words.json (${words.length} items)`);
+      }
+
+      main().catch(err => {
+        console.error(err);
+        process.exit(1);
+      });
+      EOF
+
+  - name: Commit and push if changed
+    run: |
+      git config user.name "github-actions[bot]"
+      git config user.email "github-actions[bot]@users.noreply.github.com"
+      git add data/lessons.json data/words.json
+      if git diff --staged --quiet; then
+        echo "No changes to commit."
+      else
+        git commit -m "Auto-sync lessons.json and words.json from Google Sheets"
+        git push
+      fi
