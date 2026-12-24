@@ -1,0 +1,3282 @@
+[
+  {
+    "category": "cafe",
+    "id": "cafe-1",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-mug-hot",
+    "korean": "아아 한 잔 주세요.",
+    "roman": "A-a han jan ju-se-yo.",
+    "meaning": {
+      "en": "One iced americano, please.",
+      "es": "Un americano helado, por favor."
+    },
+    "grammar": "\"아아\" is short for 아이스 아메리카노.",
+    "culture_note_en": "Most popular drink at Seoul cafes.",
+    "culture_note_es": "La bebida más popular en Seúl."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-2",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-bag-shopping",
+    "korean": "포장해 주세요.",
+    "roman": "Po-jang-hae ju-se-yo.",
+    "meaning": {
+      "en": "To go, please.",
+      "es": "Para llevar, por favor."
+    },
+    "grammar": "\"-해 주세요\" politely asks someone to do something.",
+    "culture_note_en": "Saves you from mug-only rules inside.",
+    "culture_note_es": "Útil cuando tienes prisa."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-3",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-chair",
+    "korean": "먹고 갈게요.",
+    "roman": "Meok-go gal-ge-yo.",
+    "meaning": {
+      "en": "I will have it here.",
+      "es": "Lo tomaré aquí."
+    },
+    "grammar": "\"-(으)ㄹ게요\" expresses your intention.",
+    "culture_note_en": "Served in a reusable mug inside.",
+    "culture_note_es": "Se sirve en taza reutilizable."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-4",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-wifi",
+    "korean": "와이파이 비밀번호가 뭐예요?",
+    "roman": "Wa-i-pa-i bi-mil-beon-ho-ga mwo-ye-yo?",
+    "meaning": {
+      "en": "What is the Wi-Fi password?",
+      "es": "¿Cuál es la contraseña del Wi-Fi?"
+    },
+    "grammar": "\"비밀번호\" means password.",
+    "culture_note_en": "Often printed on the receipt.",
+    "culture_note_es": "Suele estar en el recibo."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-5",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-temperature-low",
+    "korean": "따뜻한 라떼 주세요.",
+    "roman": "Tta-tteu-tan ra-tte ju-se-yo.",
+    "meaning": {
+      "en": "A hot latte, please.",
+      "es": "Un latte caliente, por favor."
+    },
+    "grammar": "\"따뜻한\" modifies the noun (warm/hot).",
+    "culture_note_en": "Popular during Seoul winters.",
+    "culture_note_es": "Popular en invierno."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-6",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-droplet",
+    "korean": "시럽 빼 주세요.",
+    "roman": "Si-reop ppae ju-se-yo.",
+    "meaning": {
+      "en": "No syrup, please.",
+      "es": "Sin jarabe, por favor."
+    },
+    "grammar": "\"빼 주세요\" means \"please leave out\".",
+    "culture_note_en": "Helpful for less sweet drinks.",
+    "culture_note_es": "Útil para bebidas menos dulces."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-7",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-cubes",
+    "korean": "얼음 적게 넣어 주세요.",
+    "roman": "Eo-reum jeok-ge neo-eo ju-se-yo.",
+    "meaning": {
+      "en": "Less ice, please.",
+      "es": "Poco hielo, por favor."
+    },
+    "grammar": "\"적게\" means \"a small amount\".",
+    "culture_note_en": "Common custom request in Korea.",
+    "culture_note_es": "Petición muy común en Corea."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-8",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-mug-saucer",
+    "korean": "디카페인으로 바꿀 수 있어요?",
+    "roman": "Di-ka-pe-in-eu-ro ba-kkul su i-sseo-yo?",
+    "meaning": {
+      "en": "Can I change it to decaf?",
+      "es": "¿Puedo cambiarlo a descafeinado?"
+    },
+    "grammar": "\"-(으)ㄹ 수 있어요?\" asks if something is possible.",
+    "culture_note_en": "Most major chains offer decaf.",
+    "culture_note_es": "Casi todas las cadenas tienen descafeinado."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-9",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-seedling",
+    "korean": "오트 밀크로 바꿀게요.",
+    "roman": "O-teu mil-keu-ro ba-kkul-ge-yo.",
+    "meaning": {
+      "en": "I will switch to oat milk.",
+      "es": "Lo cambiaré a leche de avena."
+    },
+    "grammar": "\"-(으)로 바꾸다\" means to switch to.",
+    "culture_note_en": "Oat milk is widely available in Seoul.",
+    "culture_note_es": "Muy común en cafeterías de Seúl."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-10",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-plus",
+    "korean": "샷 하나 추가해 주세요.",
+    "roman": "Syat ha-na chu-ga-hae ju-se-yo.",
+    "meaning": {
+      "en": "Please add one extra shot.",
+      "es": "Añada un shot extra, por favor."
+    },
+    "grammar": "\"추가하다\" means to add.",
+    "culture_note_en": "Great for a strong morning coffee.",
+    "culture_note_es": "Ideal para un café más fuerte."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-11",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-glass-water",
+    "korean": "빨대 하나 주세요.",
+    "roman": "Ppal-dae ha-na ju-se-yo.",
+    "meaning": {
+      "en": "One straw, please.",
+      "es": "Una pajita, por favor."
+    },
+    "grammar": "\"하나\" is native Korean for one.",
+    "culture_note_en": "Often self-serve at the pickup bar.",
+    "culture_note_es": "Suele estar en la barra."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-12",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-receipt",
+    "korean": "영수증은 버려 주세요.",
+    "roman": "Yeong-su-jeu-ngeun beo-ryeo ju-se-yo.",
+    "meaning": {
+      "en": "Please throw away the receipt.",
+      "es": "Tire el recibo, por favor."
+    },
+    "grammar": "\"버리다\" means to throw away.",
+    "culture_note_en": "Eco-friendly everyday phrase.",
+    "culture_note_es": "Frase muy usada al pagar."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_01",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-bowl-food",
+    "korean": "여기 떡볶이 1인분 주세요.",
+    "roman": "yeogi tteokbokki irinbun juseyo.",
+    "meaning": {
+      "en": "One serving of tteokbokki here, please.",
+      "es": "Una porción de tteokbokki aquí, por favor."
+    },
+    "grammar": "\"인분\" counts servings/portions of food.",
+    "culture_note_en": "여기' politely gets the vendor's attention.",
+    "culture_note_es": "여기' llama amablemente la atención."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_02",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-pepper-hot",
+    "korean": "안 맵게 해 주세요.",
+    "roman": "an maepge hae juseyo.",
+    "meaning": {
+      "en": "Please make it not spicy.",
+      "es": "Sin picante, por favor."
+    },
+    "grammar": "\"안 + adjective + -게\" negates how something is prepared.",
+    "culture_note_en": "Great phrase for mild Korean dishes.",
+    "culture_note_es": "Muy útil si prefieres comida suave."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_03",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-utensils",
+    "korean": "정말 맛있어요!",
+    "roman": "jeongmal masisseoyo!",
+    "meaning": {
+      "en": "It is really delicious!",
+      "es": "¡Está realmente delicioso!"
+    },
+    "grammar": "\"정말\" emphasizes \"really/truly\".",
+    "culture_note_en": "Vendors love hearing this compliment.",
+    "culture_note_es": "A los vendedores les encanta oírlo."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_04",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-receipt",
+    "korean": "계산해 주세요.",
+    "roman": "gyesanhae juseyo.",
+    "meaning": {
+      "en": "Check, please.",
+      "es": "La cuenta, por favor."
+    },
+    "grammar": "\"계산하다\" means to calculate/pay the bill.",
+    "culture_note_en": "Usually paid at the counter near the exit.",
+    "culture_note_es": "Normalmente se paga en la caja."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_05",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-glass-water",
+    "korean": "물 좀 주세요.",
+    "roman": "mul jom juseyo.",
+    "meaning": {
+      "en": "Some water, please.",
+      "es": "Agua, por favor."
+    },
+    "grammar": "\"좀\" softens requests politely.",
+    "culture_note_en": "Water is free at Korean restaurants.",
+    "culture_note_es": "El agua es gratis en Corea."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_06",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-plus",
+    "korean": "반찬 더 주세요.",
+    "roman": "banchan deo juseyo.",
+    "meaning": {
+      "en": "More side dishes, please.",
+      "es": "Más guarniciones, por favor."
+    },
+    "grammar": "\"더\" means \"more\".",
+    "culture_note_en": "Side dish refills are usually free.",
+    "culture_note_es": "Las guarniciones suelen ser gratis."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_07",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-spoon",
+    "korean": "앞치마 하나 주세요.",
+    "roman": "apchima hana juseyo.",
+    "meaning": {
+      "en": "One apron, please.",
+      "es": "Un delantal, por favor."
+    },
+    "grammar": "Disposable aprons protect clothes from splashes.",
+    "culture_note_en": "Very common at BBQ and stew places.",
+    "culture_note_es": "Muy común en restaurantes de barbacoa."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_08",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-leaf",
+    "korean": "고기 빼고 주세요.",
+    "roman": "gogi ppaego juseyo.",
+    "meaning": {
+      "en": "Without meat, please.",
+      "es": "Sin carne, por favor."
+    },
+    "grammar": "\"-고\" after 빼다 means \"leaving out\".",
+    "culture_note_en": "Useful for vegetarian requests.",
+    "culture_note_es": "Útil para pedidos vegetarianos."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_09",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-users",
+    "korean": "두 명이에요.",
+    "roman": "Du myeong-i-e-yo.",
+    "meaning": {
+      "en": "Table for two, please.",
+      "es": "Somos dos personas."
+    },
+    "grammar": "\"명\" is the counter for people.",
+    "culture_note_en": "Say this right when entering a restaurant.",
+    "culture_note_es": "Dilo al entrar al restaurante."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_10",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-fire",
+    "korean": "조금만 맵게 해 주세요.",
+    "roman": "Jo-geum-man maep-ge hae ju-se-yo.",
+    "meaning": {
+      "en": "Just a little spicy, please.",
+      "es": "Un poco picante, por favor."
+    },
+    "grammar": "\"조금만\" means \"only a little\".",
+    "culture_note_en": "Good middle ground for Korean food.",
+    "culture_note_es": "Nivel medio de picante."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_11",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-utensils",
+    "korean": "앞접시 주세요.",
+    "roman": "Ap-jeop-si ju-se-yo.",
+    "meaning": {
+      "en": "Please give me a small plate.",
+      "es": "Un plato pequeño, por favor."
+    },
+    "grammar": "\"앞접시\" is an individual sharing plate.",
+    "culture_note_en": "Essential when sharing main dishes.",
+    "culture_note_es": "Esencial al compartir platos."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_12",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-credit-card",
+    "korean": "따로 계산해 주세요.",
+    "roman": "Tta-ro gye-san-hae ju-se-yo.",
+    "meaning": {
+      "en": "Please check separately.",
+      "es": "La cuenta por separado, por favor."
+    },
+    "grammar": "\"따로\" means separately.",
+    "culture_note_en": "Useful when splitting the bill with friends.",
+    "culture_note_es": "Útil al dividir la cuenta."
+  },
+  {
+    "category": "travel",
+    "id": "tr-1",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-train-subway",
+    "korean": "지하철역이 어디예요?",
+    "roman": "Ji-ha-cheol-yeo-gi eo-di-ye-yo?",
+    "meaning": {
+      "en": "Where is the subway station?",
+      "es": "¿Dónde está la estación de metro?"
+    },
+    "grammar": "\"-이\" marks the subject before \"어디예요?\".",
+    "culture_note_en": "Keep a T-money card ready for transfers.",
+    "culture_note_es": "Ten lista tu tarjeta T-money."
+  },
+  {
+    "category": "travel",
+    "id": "tr-2",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-credit-card",
+    "korean": "교통카드 충전 어디서 해요?",
+    "roman": "Gyo-tong-ka-deu chung-jeon eo-di-seo hae-yo?",
+    "meaning": {
+      "en": "Where do I top up a transit card?",
+      "es": "¿Dónde recargo la tarjeta de transporte?"
+    },
+    "grammar": "\"어디서\" is the spoken form of 어디에서.",
+    "culture_note_en": "Machines are available in every subway station.",
+    "culture_note_es": "Hay máquinas en todas las estaciones."
+  },
+  {
+    "category": "travel",
+    "id": "tr-3",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-clock",
+    "korean": "얼마나 걸려요?",
+    "roman": "Eol-ma-na geol-lyeo-yo?",
+    "meaning": {
+      "en": "How long does it take?",
+      "es": "¿Cuánto tiempo tarda?"
+    },
+    "grammar": "\"얼마나\" asks about duration or degree.",
+    "culture_note_en": "Useful for taxis and buses.",
+    "culture_note_es": "Útil para taxis y autobuses."
+  },
+  {
+    "category": "travel",
+    "id": "tr-4",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-right-left",
+    "korean": "환승해야 해요?",
+    "roman": "Hwan-seung-hae-ya hae-yo?",
+    "meaning": {
+      "en": "Do I need to transfer?",
+      "es": "¿Necesito hacer transbordo?"
+    },
+    "grammar": "\"-아/어야 하다\" means \"must / have to\".",
+    "culture_note_en": "Subway transfers are free within 30 mins.",
+    "culture_note_es": "Transbordo gratis en 30 min."
+  },
+  {
+    "category": "travel",
+    "id": "tr-5",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-location-dot",
+    "korean": "여기서 내려 주세요.",
+    "roman": "Yeo-gi-seo nae-ryeo ju-se-yo.",
+    "meaning": {
+      "en": "Please drop me off here.",
+      "es": "Déjeme aquí, por favor."
+    },
+    "grammar": "\"내리다\" means to get off a vehicle.",
+    "culture_note_en": "Essential taxi phrase.",
+    "culture_note_es": "Frase esencial en taxi."
+  },
+  {
+    "category": "travel",
+    "id": "tr-6",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-suitcase",
+    "korean": "트렁크 열어 주세요.",
+    "roman": "Teu-reong-keu yeo-reo ju-se-yo.",
+    "meaning": {
+      "en": "Please open the trunk.",
+      "es": "Abra el maletero, por favor."
+    },
+    "grammar": "\"열다\" means to open.",
+    "culture_note_en": "Very handy with airport luggage.",
+    "culture_note_es": "Útil con maletas del aeropuerto."
+  },
+  {
+    "category": "travel",
+    "id": "tr-7",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-door-open",
+    "korean": "몇 번 출구예요?",
+    "roman": "Myeot beon chul-gu-ye-yo?",
+    "meaning": {
+      "en": "Which exit number is it?",
+      "es": "¿Qué número de salida es?"
+    },
+    "grammar": "\"몇 번\" asks \"which number?\".",
+    "culture_note_en": "Seoul stations often have 8–12 exits.",
+    "culture_note_es": "Las estaciones tienen muchas salidas."
+  },
+  {
+    "category": "travel",
+    "id": "tr-8",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-bus",
+    "korean": "이 버스 명동 가요?",
+    "roman": "I beo-seu Myeong-dong ga-yo?",
+    "meaning": {
+      "en": "Does this bus go to Myeongdong?",
+      "es": "¿Este autobús va a Myeongdong?"
+    },
+    "grammar": "Just place the destination before 가요?.",
+    "culture_note_en": "Drivers appreciate quick questions.",
+    "culture_note_es": "Pregunta rápido al subir."
+  },
+  {
+    "category": "travel",
+    "id": "tr-9",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-taxi",
+    "korean": "서울역으로 가 주세요.",
+    "roman": "Seo-ul-yeo-geu-ro ga ju-se-yo.",
+    "meaning": {
+      "en": "Please go to Seoul Station.",
+      "es": "Lléveme a la estación de Seúl."
+    },
+    "grammar": "\"-(으)로\" indicates direction/destination.",
+    "culture_note_en": "Standard way to tell a taxi driver where to go.",
+    "culture_note_es": "Frase estándar para taxis."
+  },
+  {
+    "category": "travel",
+    "id": "tr-10",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-arrow-right",
+    "korean": "오른쪽으로 돌아 주세요.",
+    "roman": "O-reun-jjo-geu-ro do-ra ju-se-yo.",
+    "meaning": {
+      "en": "Please turn right.",
+      "es": "Gire a la derecha, por favor."
+    },
+    "grammar": "\"돌다\" means to turn.",
+    "culture_note_en": "Swap 오른쪽(right) with 왼쪽(left).",
+    "culture_note_es": "Cambia 오른쪽 por 왼쪽(izquierda)."
+  },
+  {
+    "category": "travel",
+    "id": "tr-11",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-arrow-up",
+    "korean": "쭉 직진해 주세요.",
+    "roman": "Jjuk jik-jin-hae ju-se-yo.",
+    "meaning": {
+      "en": "Please go straight ahead.",
+      "es": "Siga recto, por favor."
+    },
+    "grammar": "\"쭉\" adds the nuance of \"all the way straight\".",
+    "culture_note_en": "Helpful for short taxi rides.",
+    "culture_note_es": "Útil para indicar el camino."
+  },
+  {
+    "category": "travel",
+    "id": "tr-12",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-moon",
+    "korean": "막차 몇 시예요?",
+    "roman": "Mak-cha myeot si-ye-yo?",
+    "meaning": {
+      "en": "What time is the last train?",
+      "es": "¿A qué hora es el último tren?"
+    },
+    "grammar": "\"막차\" means last train/bus of the night.",
+    "culture_note_en": "Seoul subway usually stops around midnight.",
+    "culture_note_es": "El metro cierra cerca de medianoche."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-1",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-bag-shopping",
+    "korean": "카드 돼요?",
+    "roman": "Ka-deu dwae-yo?",
+    "meaning": {
+      "en": "Do you take cards?",
+      "es": "¿Aceptan tarjeta?"
+    },
+    "grammar": "\"돼요?\" literally asks \"is it okay/possible?\".",
+    "culture_note_en": "Cards are accepted almost everywhere in Seoul.",
+    "culture_note_es": "Aceptan tarjeta casi en todo Seúl."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-2",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-tags",
+    "korean": "더 큰 사이즈 있어요?",
+    "roman": "Deo keun sa-i-jeu i-sseo-yo?",
+    "meaning": {
+      "en": "Do you have a bigger size?",
+      "es": "¿Tiene una talla más grande?"
+    },
+    "grammar": "\"더\" means \"more\"; \"큰\" modifies size.",
+    "culture_note_en": "Swap 큰(big) for 작은(small).",
+    "culture_note_es": "Cambia 큰 por 작은(pequeño)."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-3",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-shirt",
+    "korean": "입어 봐도 돼요?",
+    "roman": "I-beo bwa-do dwae-yo?",
+    "meaning": {
+      "en": "Can I try this on?",
+      "es": "¿Puedo probármelo?"
+    },
+    "grammar": "\"-어 보다\" means \"to try doing\".",
+    "culture_note_en": "Used for clothes; for shoes say 신어 봐도 돼요?.",
+    "culture_note_es": "Para zapatos usa 신어 봐도 돼요?."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-4",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-money-bill-wave",
+    "korean": "이거 얼마예요?",
+    "roman": "I-geo eol-ma-ye-yo?",
+    "meaning": {
+      "en": "How much is this?",
+      "es": "¿Cuánto cuesta esto?"
+    },
+    "grammar": "\"이거\" means \"this thing\".",
+    "culture_note_en": "Universal shopping phrase.",
+    "culture_note_es": "Frase universal de compras."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-5",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-percent",
+    "korean": "할인돼요?",
+    "roman": "Ha-rin dwae-yo?",
+    "meaning": {
+      "en": "Is there a discount?",
+      "es": "¿Tiene descuento?"
+    },
+    "grammar": "\"할인\" means discount.",
+    "culture_note_en": "Ask during seasonal sales.",
+    "culture_note_es": "Pregunta en época de rebajas."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-6",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-passport",
+    "korean": "택스프리 돼요?",
+    "roman": "Taek-seu-peu-ri dwae-yo?",
+    "meaning": {
+      "en": "Do you offer tax-free?",
+      "es": "¿Tienen tax-free?"
+    },
+    "grammar": "Bring your passport for instant refund.",
+    "culture_note_en": "Widely available in Myeongdong & Hongdae.",
+    "culture_note_es": "Disponible en Myeongdong y Hongdae."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-7",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-bag-shopping",
+    "korean": "봉투 하나 주세요.",
+    "roman": "Bong-tu ha-na ju-se-yo.",
+    "meaning": {
+      "en": "One bag, please.",
+      "es": "Una bolsa, por favor."
+    },
+    "grammar": "Bags may cost 100–300 KRW.",
+    "culture_note_en": "Eco-friendly regulations apply.",
+    "culture_note_es": "La bolsa puede tener coste."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-8",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-rotate-left",
+    "korean": "교환할 수 있어요?",
+    "roman": "Gyo-hwan-hal su i-sseo-yo?",
+    "meaning": {
+      "en": "Can I exchange this?",
+      "es": "¿Puedo cambiar esto?"
+    },
+    "grammar": "\"교환\" means exchange; \"환불\" means refund.",
+    "culture_note_en": "Keep your receipt (영수증).",
+    "culture_note_es": "Guarda el recibo (영수증)."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-9",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-eye",
+    "korean": "구경만 할게요.",
+    "roman": "Gu-gyeong-man hal-ge-yo.",
+    "meaning": {
+      "en": "Just looking around, thanks.",
+      "es": "Solo estoy mirando, gracias."
+    },
+    "grammar": "\"구경하다\" means to browse/look around.",
+    "culture_note_en": "Polite response to store staff.",
+    "culture_note_es": "Respuesta cortés al personal."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-10",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-palette",
+    "korean": "다른 색깔 있어요?",
+    "roman": "Da-reun saek-kkal i-sseo-yo?",
+    "meaning": {
+      "en": "Do you have another color?",
+      "es": "¿Tiene otro color?"
+    },
+    "grammar": "\"다른\" means \"other / different\".",
+    "culture_note_en": "Useful at clothing and cosmetic shops.",
+    "culture_note_es": "Útil en tiendas de ropa."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-11",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-gift",
+    "korean": "선물 포장 돼요?",
+    "roman": "Seon-mul po-jang dwae-yo?",
+    "meaning": {
+      "en": "Can you gift-wrap this?",
+      "es": "¿Lo envuelve para regalo?"
+    },
+    "grammar": "\"선물 포장\" means gift wrapping.",
+    "culture_note_en": "Great for souvenirs.",
+    "culture_note_es": "Ideal para recuerdos."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-12",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-box-open",
+    "korean": "새 제품으로 주세요.",
+    "roman": "Sae je-pu-meu-ro ju-se-yo.",
+    "meaning": {
+      "en": "Please give me a new unopened one.",
+      "es": "Deme uno nuevo sin abrir, por favor."
+    },
+    "grammar": "\"새 제품\" means brand-new product.",
+    "culture_note_en": "Polite way to ask for stock instead of display.",
+    "culture_note_es": "Para pedir uno del almacén."
+  },
+  {
+    "category": "friends",
+    "id": "fr-1",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-handshake",
+    "korean": "우리 친구 할래요?",
+    "roman": "U-ri chin-gu hal-lae-yo?",
+    "meaning": {
+      "en": "Shall we be friends?",
+      "es": "¿Quieres que seamos amigos?"
+    },
+    "grammar": "\"-(으)ㄹ래요?\" gently suggests doing something together.",
+    "culture_note_en": "Friendly icebreaker when you feel a good vibe.",
+    "culture_note_es": "Ideal para romper el hielo."
+  },
+  {
+    "category": "friends",
+    "id": "fr-2",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-comment-dots",
+    "korean": "카톡 아이디 뭐예요?",
+    "roman": "Ka-tok a-i-di mwo-ye-yo?",
+    "meaning": {
+      "en": "What is your KakaoTalk ID?",
+      "es": "¿Cuál es tu ID de KakaoTalk?"
+    },
+    "grammar": "\"카톡\" is short for 카카오톡 (Korea's main messenger).",
+    "culture_note_en": "Most Koreans use KakaoTalk over SMS.",
+    "culture_note_es": "KakaoTalk es la app principal en Corea."
+  },
+  {
+    "category": "friends",
+    "id": "fr-3",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-id-badge",
+    "korean": "몇 살이에요?",
+    "roman": "Myeot sa-ri-e-yo?",
+    "meaning": {
+      "en": "How old are you?",
+      "es": "¿Cuántos años tienes?"
+    },
+    "grammar": "\"살\" is the counter for age.",
+    "culture_note_en": "Helps Koreans choose polite vs casual speech.",
+    "culture_note_es": "Ayuda a elegir el nivel de cortesía."
+  },
+  {
+    "category": "friends",
+    "id": "fr-4",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-comments",
+    "korean": "말 편하게 해도 돼요?",
+    "roman": "Mal pyeon-ha-ge hae-do dwae-yo?",
+    "meaning": {
+      "en": "Can we speak casually?",
+      "es": "¿Podemos hablar de forma informal?"
+    },
+    "grammar": "\"편하게\" means comfortably / casually (반말).",
+    "culture_note_en": "Always ask before switching to 반말.",
+    "culture_note_es": "Pide permiso antes de usar lenguaje informal."
+  },
+  {
+    "category": "friends",
+    "id": "fr-5",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-calendar-check",
+    "korean": "주말에 시간 있어요?",
+    "roman": "Ju-ma-re si-gan i-sseo-yo?",
+    "meaning": {
+      "en": "Do you have time this weekend?",
+      "es": "¿Tienes tiempo este fin de semana?"
+    },
+    "grammar": "\"-에\" marks the time (\"on the weekend\").",
+    "culture_note_en": "Great way to suggest meeting up.",
+    "culture_note_es": "Perfecto para proponer planes."
+  },
+  {
+    "category": "friends",
+    "id": "fr-6",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-mug-hot",
+    "korean": "다음에 같이 커피 마셔요.",
+    "roman": "Da-eu-me ga-chi keo-pi ma-syeo-yo.",
+    "meaning": {
+      "en": "Let's grab coffee together next time.",
+      "es": "Tomemos un café juntos la próxima vez."
+    },
+    "grammar": "\"같이\" means together.",
+    "culture_note_en": "Warm closing phrase after a good chat.",
+    "culture_note_es": "Despedida cálida tras una buena charla."
+  },
+  {
+    "category": "friends",
+    "id": "fr-7",
+    "level": 2,
+    "tone": "반말",
+    "icon": "fa-face-smile-wink",
+    "korean": "오늘 진짜 재밌었어!",
+    "roman": "O-neul jin-jja jae-mi-sseo-sseo!",
+    "meaning": {
+      "en": "Today was really fun!",
+      "es": "¡Hoy fue muy divertido!"
+    },
+    "grammar": "Casual past tense \"-었어!\" for close friends.",
+    "culture_note_en": "Text this after hanging out.",
+    "culture_note_es": "Escríbelo después de salir con amigos."
+  },
+  {
+    "category": "friends",
+    "id": "fr-8",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-house",
+    "korean": "조심히 들어가세요!",
+    "roman": "Jo-sim-hi deu-reo-ga-se-yo!",
+    "meaning": {
+      "en": "Get home safely!",
+      "es": "¡Que llegues bien a casa!"
+    },
+    "grammar": "\"들어가다\" is used for returning home.",
+    "culture_note_en": "Thoughtful Korean goodbye at night.",
+    "culture_note_es": "Despedida muy amable por la noche."
+  },
+  {
+    "category": "friends",
+    "id": "fr-9",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-heart",
+    "korean": "취미가 뭐예요?",
+    "roman": "Chwi-mi-ga mwo-ye-yo?",
+    "meaning": {
+      "en": "What is your hobby?",
+      "es": "¿Cuál es tu pasatiempo?"
+    },
+    "grammar": "\"취미\" means hobby.",
+    "culture_note_en": "Easy small talk starter.",
+    "culture_note_es": "Buena pregunta para conversar."
+  },
+  {
+    "category": "friends",
+    "id": "fr-10",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-location-dot",
+    "korean": "어디에 살아요?",
+    "roman": "Eo-di-e sa-ra-yo?",
+    "meaning": {
+      "en": "Where do you live?",
+      "es": "¿Dónde vives?"
+    },
+    "grammar": "\"살다\" means to live.",
+    "culture_note_en": "Common get-to-know-you question.",
+    "culture_note_es": "Pregunta común al conocerse."
+  },
+  {
+    "category": "friends",
+    "id": "fr-11",
+    "level": 2,
+    "tone": "반말",
+    "icon": "fa-phone",
+    "korean": "도착하면 연락해!",
+    "roman": "Do-cha-ka-myeon yeol-la-kae!",
+    "meaning": {
+      "en": "Text me when you arrive!",
+      "es": "¡Avísame cuando llegues!"
+    },
+    "grammar": "\"-(으)면\" means \"if / when\".",
+    "culture_note_en": "Shows warmth and care for close friends.",
+    "culture_note_es": "Muestra cariño entre amigos."
+  },
+  {
+    "category": "friends",
+    "id": "fr-12",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-face-smile",
+    "korean": "만나서 반가웠어요!",
+    "roman": "Man-na-seo ban-ga-wo-sseo-yo!",
+    "meaning": {
+      "en": "It was nice meeting you!",
+      "es": "¡Fue un placer conocerte!"
+    },
+    "grammar": "Past tense of 만나서 반가워요.",
+    "culture_note_en": "Use at the end of a first hangout.",
+    "culture_note_es": "Úsalo al despedirte tras conocerse."
+  },
+  {
+    "category": "basic",
+    "id": "basic-1",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-hand",
+    "korean": "안녕하세요",
+    "roman": "An-nyeong-ha-se-yo",
+    "meaning": {
+      "en": "Hello (polite)",
+      "es": "Hola (formal)"
+    },
+    "grammar": "\"-세요\" is a polite ending used to greet strangers and elders.",
+    "culture_note_en": "Used with strangers, elders, and in shops.",
+    "culture_note_es": "Se usa con desconocidos y en tiendas."
+  },
+  {
+    "category": "basic",
+    "id": "basic-2",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-face-smile",
+    "korean": "감사합니다",
+    "roman": "Gam-sa-ham-ni-da",
+    "meaning": {
+      "en": "Thank you very much",
+      "es": "Muchas gracias"
+    },
+    "grammar": "\"-합니다\" is the formal declarative ending.",
+    "culture_note_en": "A slight bow makes this greeting extra warm.",
+    "culture_note_es": "Una ligera inclinación lo hace aún más respetuoso."
+  },
+  {
+    "category": "basic",
+    "id": "basic-3",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-circle-check",
+    "korean": "네, 알겠습니다",
+    "roman": "Ne, al-get-seum-ni-da",
+    "meaning": {
+      "en": "Yes, I understand",
+      "es": "Sí, entendido"
+    },
+    "grammar": "\"-겠습니다\" expresses polite acknowledgment.",
+    "culture_note_en": "Commonly used in work and service settings.",
+    "culture_note_es": "Muy común en tiendas y oficinas."
+  },
+  {
+    "category": "basic",
+    "id": "basic-4",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-question",
+    "korean": "괜찮아요",
+    "roman": "Gwaen-cha-na-yo",
+    "meaning": {
+      "en": "It's okay / I'm fine",
+      "es": "Está bien / Estoy bien"
+    },
+    "grammar": "Add \"-요\" to turn 괜찮아 into polite speech.",
+    "culture_note_en": "Versatile for declining or reassuring someone.",
+    "culture_note_es": "Muy útil para decir que todo está bien."
+  },
+  {
+    "category": "basic",
+    "id": "basic-5",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-person-praying",
+    "korean": "죄송합니다",
+    "roman": "Joe-song-ham-ni-da",
+    "meaning": {
+      "en": "I am sorry (polite)",
+      "es": "Lo siento (formal)"
+    },
+    "grammar": "More polite than 미안해요 when apologizing formally.",
+    "culture_note_en": "Say this when bumping into someone on the subway.",
+    "culture_note_es": "Úsalo si chocas con alguien en el metro."
+  },
+  {
+    "category": "basic",
+    "id": "basic-6",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-ear-listen",
+    "korean": "천천히 말해 주세요.",
+    "roman": "Cheon-cheon-hi mal-hae ju-se-yo.",
+    "meaning": {
+      "en": "Please speak slowly.",
+      "es": "Hable despacio, por favor."
+    },
+    "grammar": "\"천천히\" means slowly.",
+    "culture_note_en": "Lifesaver for beginners.",
+    "culture_note_es": "Salvavidas para principiantes."
+  },
+  {
+    "category": "basic",
+    "id": "basic-7",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-repeat",
+    "korean": "다시 말해 주세요.",
+    "roman": "Da-si mal-hae ju-se-yo.",
+    "meaning": {
+      "en": "Please say it again.",
+      "es": "Repita, por favor."
+    },
+    "grammar": "\"다시\" means again.",
+    "culture_note_en": "Polite way to ask someone to repeat.",
+    "culture_note_es": "Forma cortés de pedir repetición."
+  },
+  {
+    "category": "basic",
+    "id": "basic-8",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-hand-wave",
+    "korean": "잘 부탁드립니다.",
+    "roman": "Jal bu-tak-deu-rim-ni-da.",
+    "meaning": {
+      "en": "Nice to meet you / Please take care of me.",
+      "es": "Mucho gusto / Cuento con usted."
+    },
+    "grammar": "Classic polite first-meeting phrase.",
+    "culture_note_en": "Used at work and school introductions.",
+    "culture_note_es": "Común al presentarse."
+  },
+  {
+    "category": "basic",
+    "id": "basic-9",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-door-open",
+    "korean": "안녕히 가세요.",
+    "roman": "An-nyeong-hi ga-se-yo.",
+    "meaning": {
+      "en": "Goodbye (to one leaving).",
+      "es": "Adiós (a quien se va)."
+    },
+    "grammar": "Literally: \"Go in peace.\"",
+    "culture_note_en": "Say this when someone leaves.",
+    "culture_note_es": "Dilo cuando alguien se va."
+  },
+  {
+    "category": "basic",
+    "id": "basic-10",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-house",
+    "korean": "안녕히 계세요.",
+    "roman": "An-nyeong-hi gye-se-yo.",
+    "meaning": {
+      "en": "Goodbye (to one staying).",
+      "es": "Adiós (a quien se queda)."
+    },
+    "grammar": "Literally: \"Stay in peace.\"",
+    "culture_note_en": "Say this when leaving a shop.",
+    "culture_note_es": "Dilo al salir de una tienda."
+  },
+  {
+    "category": "basic",
+    "id": "basic-11",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-language",
+    "korean": "한국어 조금 할 수 있어요.",
+    "roman": "Han-gu-geo jo-geum hal su i-sseo-yo.",
+    "meaning": {
+      "en": "I can speak a little Korean.",
+      "es": "Puedo hablar un poco de coreano."
+    },
+    "grammar": "\"조금\" means a little.",
+    "culture_note_en": "Koreans love hearing this effort!",
+    "culture_note_es": "¡A los coreanos les encanta oírlo!"
+  },
+  {
+    "category": "basic",
+    "id": "basic-12",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-circle-question",
+    "korean": "이거 한국어로 뭐예요?",
+    "roman": "I-geo han-gu-geo-ro mwo-ye-yo?",
+    "meaning": {
+      "en": "How do you say this in Korean?",
+      "es": "¿Cómo se dice esto en coreano?"
+    },
+    "grammar": "\"-(으)로\" means \"in (a language)\".",
+    "culture_note_en": "Best phrase for learning new words daily.",
+    "culture_note_es": "La mejor frase para aprender palabras."
+  },
+  {
+    "category": "basic",
+    "id": "basic-13",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-handshake",
+    "korean": "만나서 반갑습니다.",
+    "roman": "Man-na-seo ban-gap-seum-ni-da.",
+    "meaning": {
+      "en": "Nice to meet you.",
+      "es": "Mucho gusto. / Encantado de conocerte."
+    },
+    "grammar": "\"-아/어서\" means \"because/so\" (lit. \"glad because we met\"). \"-습니다\" is formal polite.",
+    "culture_note_en": "Standard formal greeting when meeting someone for the first time; pair it with a slight bow.",
+    "culture_note_es": "Saludo formal al conocer a alguien por primera vez; acompáñalo con una ligera inclinación."
+  },
+  {
+    "category": "basic",
+    "id": "basic-14",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-id-card",
+    "korean": "당신의 이름은 무엇입니까?",
+    "roman": "Dang-sin-ui i-reum-eun mu-eo-sim-ni-kka?",
+    "meaning": {
+      "en": "What is your name? (formal)",
+      "es": "¿Cuál es tu nombre? / ¿Cómo se llama? (formal)"
+    },
+    "grammar": "\"이름\" = name, \"무엇\" = what, \"-(스)ㅂ니까?\" = formal question ending.",
+    "culture_note_en": "Very formal/textbook phrasing. In daily life Koreans drop \"당신의\" and say \"이름이 뭐예요?\" (polite) or \"성함이 어떻게 되세요?\" (very polite).",
+    "culture_note_es": "Expresión muy formal/de libro. En el día a día se omite \"당신의\" y se dice \"이름이 뭐예요?\" (amable) o \"성함이 어떻게 되세요?\" (muy respetuoso)."
+  },
+  {
+    "category": "airport",
+    "id": "air-1",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-passport",
+    "korean": "여행으로 왔어요",
+    "roman": "Yeo-haeng-eu-ro wa-sseo-yo",
+    "meaning": {
+      "en": "I'm here for travel",
+      "es": "Vengo de turismo"
+    },
+    "grammar": "\"-(으)로\" indicates purpose or reason (for travel).",
+    "culture_note_en": "Common answer at Incheon Airport immigration.",
+    "culture_note_es": "Respuesta común en inmigración del aeropuerto."
+  },
+  {
+    "category": "airport",
+    "id": "air-2",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-calendar-days",
+    "korean": "일주일 있을 거예요",
+    "roman": "Il-ju-il i-sseul geo-ye-yo",
+    "meaning": {
+      "en": "I will stay for one week",
+      "es": "Me quedaré una semana"
+    },
+    "grammar": "\"-(으)ㄹ 거예요\" expresses a future plan.",
+    "culture_note_en": "Swap 일주일(1 week) with 3일(3 days) or 5일(5 days).",
+    "culture_note_es": "Cambia 일주일 por los días de tu estancia."
+  },
+  {
+    "category": "airport",
+    "id": "air-3",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-suitcase-rolling",
+    "korean": "짐 찾는 곳이 어디예요?",
+    "roman": "Jim chan-neun go-si eo-di-ye-yo?",
+    "meaning": {
+      "en": "Where is baggage claim?",
+      "es": "¿Dónde se recoge el equipaje?"
+    },
+    "grammar": "\"-는 곳\" turns a verb into \"the place where...\".",
+    "culture_note_en": "Follow the signs for Baggage Claim (수하물).",
+    "culture_note_es": "Sigue las señales de Baggage Claim (수하물)."
+  },
+  {
+    "category": "airport",
+    "id": "air-4",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-train",
+    "korean": "공항철도 어디서 타요?",
+    "roman": "Gong-hang-cheol-do eo-di-seo ta-yo?",
+    "meaning": {
+      "en": "Where do I catch the Airport Railroad?",
+      "es": "¿Dónde tomo el tren del aeropuerto?"
+    },
+    "grammar": "\"어디서\" is the spoken form of \"어디에서\" (where at).",
+    "culture_note_en": "AREX connects Incheon Airport to Seoul Station.",
+    "culture_note_es": "AREX conecta Incheon con la estación de Seúl."
+  },
+  {
+    "category": "airport",
+    "id": "air-5",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-sim-card",
+    "korean": "유심 수령 어디서 해요?",
+    "roman": "Yu-sim su-ryeong eo-di-seo hae-yo?",
+    "meaning": {
+      "en": "Where do I pick up my SIM card?",
+      "es": "¿Dónde recojo mi tarjeta SIM?"
+    },
+    "grammar": "\"수령\" means pick-up/receipt.",
+    "culture_note_en": "Counters are right outside arrivals.",
+    "culture_note_es": "Los mostradores están en llegadas."
+  },
+  {
+    "category": "airport",
+    "id": "air-6",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-right-left",
+    "korean": "환전소 어디예요?",
+    "roman": "Hwan-jeon-so eo-di-ye-yo?",
+    "meaning": {
+      "en": "Where is the currency exchange?",
+      "es": "¿Dónde está la casa de cambio?"
+    },
+    "grammar": "\"환전\" means currency exchange.",
+    "culture_note_en": "Available 24/7 in arrivals.",
+    "culture_note_es": "Disponible todo el día."
+  },
+  {
+    "category": "airport",
+    "id": "air-7",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-plane-departure",
+    "korean": "체크인 카운터 어디예요?",
+    "roman": "Che-keu-in ka-un-teo eo-di-ye-yo?",
+    "meaning": {
+      "en": "Where is the check-in counter?",
+      "es": "¿Dónde está el mostrador de check-in?"
+    },
+    "grammar": "Common Konglish term 체크인.",
+    "culture_note_en": "Check digital boards for airline letters.",
+    "culture_note_es": "Mira las pantallas para tu aerolínea."
+  },
+  {
+    "category": "airport",
+    "id": "air-8",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-ticket",
+    "korean": "창가 자리로 주세요.",
+    "roman": "Chang-ga ja-ri-ro ju-se-yo.",
+    "meaning": {
+      "en": "Window seat, please.",
+      "es": "Asiento de ventanilla, por favor."
+    },
+    "grammar": "\"창가 자리\" means window seat.",
+    "culture_note_en": "Swap with 복도 자리 (aisle seat).",
+    "culture_note_es": "Cambia por 복도 자리 (pasillo)."
+  },
+  {
+    "category": "airport",
+    "id": "air-9",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-suitcase",
+    "korean": "기내 반입 되나요?",
+    "roman": "Gi-nae ba-nip doe-na-yo?",
+    "meaning": {
+      "en": "Can I bring this carry-on?",
+      "es": "¿Puedo llevar esto en cabina?"
+    },
+    "grammar": "\"기내 반입\" means carry-on allowed.",
+    "culture_note_en": "Helpful for duty-free liquids or batteries.",
+    "culture_note_es": "Útil para líquidos o baterías."
+  },
+  {
+    "category": "airport",
+    "id": "air-10",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-bus",
+    "korean": "공항 리무진 버스 어디서 타요?",
+    "roman": "Gong-hang ri-mu-jin beo-seu eo-di-seo ta-yo?",
+    "meaning": {
+      "en": "Where do I take the airport limousine bus?",
+      "es": "¿Dónde tomo el autobús del aeropuerto?"
+    },
+    "grammar": "Limousine buses go directly to Seoul hotels.",
+    "culture_note_en": "Very comfortable with big luggage.",
+    "culture_note_es": "Muy cómodo con equipaje grande."
+  },
+  {
+    "category": "airport",
+    "id": "air-11",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-shield-halved",
+    "korean": "여권 여기 있습니다.",
+    "roman": "Yeo-gwon yeo-gi it-seum-ni-da.",
+    "meaning": {
+      "en": "Here is my passport.",
+      "es": "Aquí tiene mi pasaporte."
+    },
+    "grammar": "\"여기 있습니다\" is formal \"here it is\".",
+    "culture_note_en": "Hand it over with two hands politely.",
+    "culture_note_es": "Entrégalo con ambas manos."
+  },
+  {
+    "category": "airport",
+    "id": "air-12",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-clock",
+    "korean": "비행기가 연착됐어요.",
+    "roman": "Bi-haeng-gi-ga yeon-chak-dwae-sseo-yo.",
+    "meaning": {
+      "en": "The flight is delayed.",
+      "es": "El vuelo está retrasado."
+    },
+    "grammar": "\"연착되다\" means to be delayed.",
+    "culture_note_en": "Useful for notifying hotels or friends.",
+    "culture_note_es": "Útil para avisar a tu hotel."
+  },
+  {
+    "category": "unit2_meal",
+    "id": "u2_exp_01",
+    "level": 1,
+    "tone": "반말",
+    "icon": "fa-utensils",
+    "korean": "밥 먹었어?",
+    "roman": "Bap meo-geo-sseo?",
+    "meaning": {
+      "en": "Have you eaten?",
+      "es": "¿Ya comiste?"
+    },
+    "grammar": "Casual past tense \"-었어?\" used among close friends.",
+    "culture_note_en": "Works like \"How are you?\" among Koreans — showing genuine care.",
+    "culture_note_es": "Funciona como \"¿Cómo estás?\" en Corea."
+  },
+  {
+    "category": "unit2_meal",
+    "id": "u2_exp_02",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-clock",
+    "korean": "식사하셨어요?",
+    "roman": "Sik-sa-ha-syeo-sseo-yo?",
+    "meaning": {
+      "en": "Have you had a meal? (polite)",
+      "es": "¿Ya ha comido? (formal)"
+    },
+    "grammar": "\"식사\" is the polite word for meal; \"-셨어요\" adds honorific respect.",
+    "culture_note_en": "Use this polite version with elders, coworkers, or teachers.",
+    "culture_note_es": "Úsalo con mayores, colegas o profesores."
+  },
+  {
+    "category": "unit2_meal",
+    "id": "u2_exp_03",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-bowl-rice",
+    "korean": "같이 점심 드실래요?",
+    "roman": "Ga-chi jeom-sim deu-sil-lae-yo?",
+    "meaning": {
+      "en": "Would you like to have lunch together?",
+      "es": "¿Quieres almorzar juntos?"
+    },
+    "grammar": "\"-(으)실래요?\" makes a polite invitation; 드시다 is honorific for 먹다.",
+    "culture_note_en": "Eating together (밥 먹기) is the #1 way to bond in Korea.",
+    "culture_note_es": "Comer juntos es la mejor forma de hacer amistad."
+  },
+  {
+    "category": "unit2_meal",
+    "id": "u2_exp_04",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-heart",
+    "korean": "오늘 뭐 먹을까요?",
+    "roman": "O-neul mwo meo-geul-kka-yo?",
+    "meaning": {
+      "en": "What should we eat today?",
+      "es": "¿Qué comemos hoy?"
+    },
+    "grammar": "\"-(으)ㄹ까요?\" suggests making a decision together.",
+    "culture_note_en": "The most common question in Korean offices around 11:30 AM.",
+    "culture_note_es": "Pregunta clásica antes del almuerzo."
+  },
+  {
+    "category": "unit2_meal",
+    "id": "u2_exp_05",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-pepper-hot",
+    "korean": "맛있게 드세요!",
+    "roman": "Ma-sit-ge deu-se-yo!",
+    "meaning": {
+      "en": "Enjoy your meal!",
+      "es": "¡Buen provecho!"
+    },
+    "grammar": "\"맛있게\" turns delicious into an adverb (\"deliciously\").",
+    "culture_note_en": "Said warmly to companions or by restaurant staff.",
+    "culture_note_es": "Se dice a quienes van a comer contigo."
+  },
+  {
+    "category": "unit2_meal",
+    "id": "u2_exp_06",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-wallet",
+    "korean": "오늘은 제가 살게요.",
+    "roman": "O-neu-reun je-ga sal-ge-yo.",
+    "meaning": {
+      "en": "It's on me today.",
+      "es": "Hoy invito yo."
+    },
+    "grammar": "\"-(으)ㄹ게요\" expresses a warm promise/intention.",
+    "culture_note_en": "Koreans love taking turns paying for meals rather than always splitting.",
+    "culture_note_es": "Es común turnarse para pagar la cuenta."
+  },
+  {
+    "category": "unit2_meal",
+    "id": "u2_exp_07",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-face-smile",
+    "korean": "잘 먹었습니다!",
+    "roman": "Jal meo-geot-seum-ni-da!",
+    "meaning": {
+      "en": "Thank you for the meal! (after eating)",
+      "es": "¡Gracias por la comida! (al terminar)"
+    },
+    "grammar": "Past tense counterpart of 잘 먹겠습니다.",
+    "culture_note_en": "Always say this warmly to whoever cooked or paid.",
+    "culture_note_es": "Dilo siempre a quien cocinó o pagó."
+  },
+  {
+    "category": "unit2_meal",
+    "id": "u2_exp_08",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-calendar-check",
+    "korean": "다음에 또 같이 먹어요.",
+    "roman": "Da-eu-me tto ga-chi meo-geo-yo.",
+    "meaning": {
+      "en": "Let's eat together again next time.",
+      "es": "Comamos juntos otra vez la próxima vez."
+    },
+    "grammar": "\"또\" means \"again\"; \"-어요\" is friendly polite speech.",
+    "culture_note_en": "A warm closing phrase after a great meal.",
+    "culture_note_es": "Una despedida muy cálida tras comer."
+  },
+  {
+    "category": "unit2_meal",
+    "id": "u2_exp_09",
+    "level": 1,
+    "tone": "반말",
+    "icon": "fa-face-grin",
+    "korean": "배고파!",
+    "roman": "Bae-go-pa!",
+    "meaning": {
+      "en": "I'm hungry!",
+      "es": "¡Tengo hambre!"
+    },
+    "grammar": "Casual form of 배고파요.",
+    "culture_note_en": "Very common between close friends.",
+    "culture_note_es": "Muy común entre amigos."
+  },
+  {
+    "category": "unit2_meal",
+    "id": "u2_exp_10",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-check",
+    "korean": "배불러요!",
+    "roman": "Bae-bul-leo-yo!",
+    "meaning": {
+      "en": "I'm full!",
+      "es": "¡Estoy lleno!"
+    },
+    "grammar": "Literally: \"My stomach is full.\"",
+    "culture_note_en": "A compliment to a generous meal.",
+    "culture_note_es": "Un cumplido tras una gran comida."
+  },
+  {
+    "category": "unit2_meal",
+    "id": "u2_exp_11",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-mug-hot",
+    "korean": "후식으로 커피 마실까요?",
+    "roman": "Hu-si-geu-ro keo-pi ma-sil-kka-yo?",
+    "meaning": {
+      "en": "Shall we have coffee for dessert?",
+      "es": "¿Tomamos café de postre?"
+    },
+    "grammar": "\"후식\" means dessert/after-meal treat.",
+    "culture_note_en": "Korean meals often continue at a cafe.",
+    "culture_note_es": "En Corea se suele ir a un café después."
+  },
+  {
+    "category": "unit2_meal",
+    "id": "u2_exp_12",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-star",
+    "korean": "오늘 저녁 같이 먹어요.",
+    "roman": "O-neul jeo-nyeok ga-chi meo-geo-yo.",
+    "meaning": {
+      "en": "Let's have dinner together tonight.",
+      "es": "Cenemos juntos esta noche."
+    },
+    "grammar": "\"저녁\" means evening / dinner.",
+    "culture_note_en": "Warm invite for friends or coworkers.",
+    "culture_note_es": "Invitación cálida para cenar."
+  },
+  {
+    "category": "unit3_seongsu",
+    "id": "u3_exp_01",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-mug-hot",
+    "korean": "추천 메뉴가 뭐예요?",
+    "roman": "chucheon menyuga mwoyeyo?",
+    "meaning": {
+      "en": "What do you recommend?",
+      "es": "¿Qué recomiendan?"
+    },
+    "grammar": "\"추천\" means recommendation.",
+    "culture_note_en": "Great at signature bakeries in Seongsu.",
+    "culture_note_es": "Ideal en panaderías de Seongsu."
+  },
+  {
+    "category": "unit3_seongsu",
+    "id": "u3_exp_02",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-chair",
+    "korean": "여기 앉아도 돼요?",
+    "roman": "yeogi anjado dwaeyo?",
+    "meaning": {
+      "en": "May I sit here?",
+      "es": "¿Puedo sentarme aquí?"
+    },
+    "grammar": "\"-아/어도 돼요?\" asks for permission.",
+    "culture_note_en": "Polite to ask when cafes are crowded.",
+    "culture_note_es": "Cortés cuando el café está lleno."
+  },
+  {
+    "category": "unit3_seongsu",
+    "id": "u3_exp_03",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-camera",
+    "korean": "사진 찍어도 돼요?",
+    "roman": "sajin jjigeodo dwaeyo?",
+    "meaning": {
+      "en": "May I take a photo?",
+      "es": "¿Puedo tomar una foto?"
+    },
+    "grammar": "\"찍다\" is used for taking photos.",
+    "culture_note_en": "Polite at pop-up stores and galleries.",
+    "culture_note_es": "Cortés en galerías y tiendas."
+  },
+  {
+    "category": "unit3_seongsu",
+    "id": "u3_exp_04",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-plug",
+    "korean": "콘센트 있는 자리 있어요?",
+    "roman": "konsenteu inneun jari isseoyo?",
+    "meaning": {
+      "en": "Is there a seat with an outlet?",
+      "es": "¿Hay asiento con enchufe?"
+    },
+    "grammar": "\"있는\" modifies 자리 (seat that has).",
+    "culture_note_en": "Handy for remote workers.",
+    "culture_note_es": "Útil para trabajar con portátil."
+  },
+  {
+    "category": "unit3_seongsu",
+    "id": "u3_exp_05",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-cake-candles",
+    "korean": "소금빵 하나 주세요.",
+    "roman": "So-geum-ppang ha-na ju-se-yo.",
+    "meaning": {
+      "en": "One salt bread, please.",
+      "es": "Un pan de sal, por favor."
+    },
+    "grammar": "\"소금빵\" is Korea’s trendiest bakery item.",
+    "culture_note_en": "Crispy outside, buttery inside.",
+    "culture_note_es": "Crujiente por fuera y suave por dentro."
+  },
+  {
+    "category": "unit3_seongsu",
+    "id": "u3_exp_06",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-sparkles",
+    "korean": "팝업스토어 어디예요?",
+    "roman": "Pa-beop-seu-to-eo eo-di-ye-yo?",
+    "meaning": {
+      "en": "Where is the pop-up store?",
+      "es": "¿Dónde está la tienda pop-up?"
+    },
+    "grammar": "Seongsu is famous for weekend pop-ups.",
+    "culture_note_en": "Often requires quick QR check-in.",
+    "culture_note_es": "Famoso por sus tiendas pop-up."
+  },
+  {
+    "category": "unit3_seongsu",
+    "id": "u3_exp_07",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-clock",
+    "korean": "대기 시간 얼마나 돼요?",
+    "roman": "Dae-gi si-gan eol-ma-na dwae-yo?",
+    "meaning": {
+      "en": "How long is the wait?",
+      "es": "¿Cuánto es el tiempo de espera?"
+    },
+    "grammar": "\"대기 시간\" means waiting time.",
+    "culture_note_en": "Popular cafes use CatchTable or Kakaotalk waitlists.",
+    "culture_note_es": "Muy útil en cafés populares."
+  },
+  {
+    "category": "unit3_seongsu",
+    "id": "u3_exp_08",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-snowflake",
+    "korean": "시그니처 라떼 주세요.",
+    "roman": "Si-geu-ni-cheo ra-tte ju-se-yo.",
+    "meaning": {
+      "en": "One signature latte, please.",
+      "es": "Un latte de la casa, por favor."
+    },
+    "grammar": "Most specialty cafes have a signature menu.",
+    "culture_note_en": "Often topped with sweet cream.",
+    "culture_note_es": "Suele llevar crema dulce."
+  },
+  {
+    "category": "unit3_seongsu",
+    "id": "u3_exp_09",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-sun",
+    "korean": "테라스 자리 있나요?",
+    "roman": "Te-ra-seu ja-ri in-na-yo?",
+    "meaning": {
+      "en": "Is there a terrace seat?",
+      "es": "¿Hay asiento en la terraza?"
+    },
+    "grammar": "\"-나요?\" is a soft polite question.",
+    "culture_note_en": "Great in spring and autumn.",
+    "culture_note_es": "Ideal en primavera y otoño."
+  },
+  {
+    "category": "unit3_seongsu",
+    "id": "u3_exp_10",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-cookie",
+    "korean": "이거 데워 주세요.",
+    "roman": "I-geo de-wo ju-se-yo.",
+    "meaning": {
+      "en": "Please warm this up.",
+      "es": "Caliéntelo, por favor."
+    },
+    "grammar": "\"데우다\" means to warm up food.",
+    "culture_note_en": "Good for croissants and cookies.",
+    "culture_note_es": "Ideal para cruasanes y galletas."
+  },
+  {
+    "category": "unit3_seongsu",
+    "id": "u3_exp_11",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-heart",
+    "korean": "분위기 정말 좋아요!",
+    "roman": "Bun-wi-gi jeong-mal jo-a-yo!",
+    "meaning": {
+      "en": "The vibe is really nice!",
+      "es": "¡El ambiente es muy bueno!"
+    },
+    "grammar": "\"분위기\" means atmosphere/vibe.",
+    "culture_note_en": "Favorite phrase for Instagram-worthy cafes.",
+    "culture_note_es": "Frase favorita para cafés bonitos."
+  },
+  {
+    "category": "unit3_seongsu",
+    "id": "u3_exp_12",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-bell",
+    "korean": "진동벨 울리면 갈게요.",
+    "roman": "Jin-dong-bel ul-li-myeon gal-ge-yo.",
+    "meaning": {
+      "en": "I'll come when the buzzer rings.",
+      "es": "Iré cuando suene el avisador."
+    },
+    "grammar": "\"진동벨\" is the vibration pager.",
+    "culture_note_en": "Common at almost all Korean cafes.",
+    "culture_note_es": "Común en casi todas las cafeterías."
+  },
+  {
+    "category": "drama",
+    "id": "dr-1",
+    "level": 1,
+    "tone": "반말",
+    "icon": "fa-film",
+    "korean": "진짜?",
+    "roman": "Jin-jja?",
+    "meaning": {
+      "en": "Really?",
+      "es": "¿En serio?"
+    },
+    "grammar": "Add \"-요\" (진짜요?) for polite speech.",
+    "culture_note_en": "One of the most frequent words in dramas.",
+    "culture_note_es": "Una de las palabras más usadas en dramas."
+  },
+  {
+    "category": "drama",
+    "id": "dr-2",
+    "level": 1,
+    "tone": "반말",
+    "icon": "fa-star",
+    "korean": "대박!",
+    "roman": "Dae-bak!",
+    "meaning": {
+      "en": "Awesome! / No way!",
+      "es": "¡Increíble!"
+    },
+    "grammar": "Used as a standalone exclamation.",
+    "culture_note_en": "Everyday slang for amazing news.",
+    "culture_note_es": "Expresión popular para noticias geniales."
+  },
+  {
+    "category": "drama",
+    "id": "dr-3",
+    "level": 2,
+    "tone": "반말",
+    "icon": "fa-face-laugh",
+    "korean": "말도 안 돼!",
+    "roman": "Mal-do an dwae!",
+    "meaning": {
+      "en": "No way! / That makes no sense!",
+      "es": "¡No puede ser!"
+    },
+    "grammar": "\"-도\" adds \"even\".",
+    "culture_note_en": "Classic dramatic reaction line.",
+    "culture_note_es": "Reacción clásica en escenas dramáticas."
+  },
+  {
+    "category": "drama",
+    "id": "dr-4",
+    "level": 2,
+    "tone": "반말",
+    "icon": "fa-heart",
+    "korean": "보고 싶었어.",
+    "roman": "Bo-go si-peo-sseo.",
+    "meaning": {
+      "en": "I missed you.",
+      "es": "Te extrañé."
+    },
+    "grammar": "\"-고 싶다\" means \"want to\".",
+    "culture_note_en": "Iconic emotional line in dramas.",
+    "culture_note_es": "Frase clásica de K-Dramas."
+  },
+  {
+    "category": "drama",
+    "id": "dr-5",
+    "level": 1,
+    "tone": "반말",
+    "icon": "fa-hand",
+    "korean": "잠깐만!",
+    "roman": "Jam-kkan-man!",
+    "meaning": {
+      "en": "Wait a second!",
+      "es": "¡Espera un segundo!"
+    },
+    "grammar": "Add \"-요\" (잠깐만요) for strangers.",
+    "culture_note_en": "Heard in almost every chase or goodbye scene.",
+    "culture_note_es": "Muy común en escenas emocionales."
+  },
+  {
+    "category": "drama",
+    "id": "dr-6",
+    "level": 1,
+    "tone": "반말",
+    "icon": "fa-circle-exclamation",
+    "korean": "어떡해!",
+    "roman": "Eo-tteo-kae!",
+    "meaning": {
+      "en": "What should I do!",
+      "es": "¡¿Qué hago?!"
+    },
+    "grammar": "Short for 어떻게 해.",
+    "culture_note_en": "Expresses panic or cute worry.",
+    "culture_note_es": "Expresa preocupación o sorpresa."
+  },
+  {
+    "category": "drama",
+    "id": "dr-7",
+    "level": 2,
+    "tone": "반말",
+    "icon": "fa-shield-heart",
+    "korean": "걱정하지 마.",
+    "roman": "Geok-jeong-ha-ji ma.",
+    "meaning": {
+      "en": "Don't worry.",
+      "es": "No te preocupes."
+    },
+    "grammar": "\"-지 마\" is casual \"don't\".",
+    "culture_note_en": "Warm reassuring line.",
+    "culture_note_es": "Frase para tranquilizar."
+  },
+  {
+    "category": "drama",
+    "id": "dr-8",
+    "level": 2,
+    "tone": "반말",
+    "icon": "fa-face-meh",
+    "korean": "설마?",
+    "roman": "Seol-ma?",
+    "meaning": {
+      "en": "Don't tell me... / No way?",
+      "es": "¿Acaso...?"
+    },
+    "grammar": "Expresses disbelief or suspicion.",
+    "culture_note_en": "Classic plot-twist reaction.",
+    "culture_note_es": "Reacción típica ante un giro de trama."
+  },
+  {
+    "category": "drama",
+    "id": "dr-9",
+    "level": 2,
+    "tone": "반말",
+    "icon": "fa-heart-pulse",
+    "korean": "심쿵했어!",
+    "roman": "Sim-kung-hae-sseo!",
+    "meaning": {
+      "en": "My heart skipped a beat!",
+      "es": "¡Me dio un vuelco el corazón!"
+    },
+    "grammar": "Slang from 심장이 쿵.",
+    "culture_note_en": "Used for romantic or cute moments.",
+    "culture_note_es": "Usado en momentos románticos."
+  },
+  {
+    "category": "drama",
+    "id": "dr-10",
+    "level": 2,
+    "tone": "반말",
+    "icon": "fa-check",
+    "korean": "알았어.",
+    "roman": "A-ra-sseo.",
+    "meaning": {
+      "en": "Okay, got it.",
+      "es": "Vale, entendido."
+    },
+    "grammar": "Casual form of 알겠어요.",
+    "culture_note_en": "Used with friends or younger people.",
+    "culture_note_es": "Usado con amigos."
+  },
+  {
+    "category": "drama",
+    "id": "dr-11",
+    "level": 2,
+    "tone": "반말",
+    "icon": "fa-face-smile",
+    "korean": "다행이다!",
+    "roman": "Da-haeng-i-da!",
+    "meaning": {
+      "en": "What a relief!",
+      "es": "¡Qué alivio!"
+    },
+    "grammar": "\"다행\" means fortunate/relief.",
+    "culture_note_en": "Very natural daily Korean expression.",
+    "culture_note_es": "Expresión muy natural."
+  },
+  {
+    "category": "drama",
+    "id": "dr-12",
+    "level": 3,
+    "tone": "반말",
+    "icon": "fa-star",
+    "korean": "네가 있어서 좋아.",
+    "roman": "Ne-ga i-sseo-seo jo-a.",
+    "meaning": {
+      "en": "I'm glad you're here.",
+      "es": "Me alegra que estés aquí."
+    },
+    "grammar": "\"-어서\" gives a warm reason.",
+    "culture_note_en": "Heartwarming drama confession.",
+    "culture_note_es": "Frase emotiva de K-Drama."
+  },
+  {
+    "category": "kpop",
+    "id": "kp-1",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-music",
+    "korean": "응원해요!",
+    "roman": "Eung-won-hae-yo!",
+    "meaning": {
+      "en": "I cheer for you!",
+      "es": "¡Te apoyo!"
+    },
+    "grammar": "Polite verb ending \"-해요\".",
+    "culture_note_en": "Popular message at concerts and live chats.",
+    "culture_note_es": "Popular en conciertos y directos."
+  },
+  {
+    "category": "kpop",
+    "id": "kp-2",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-heart",
+    "korean": "최애가 누구예요?",
+    "roman": "Choe-ae-ga nu-gu-ye-yo?",
+    "meaning": {
+      "en": "Who is your bias?",
+      "es": "¿Quién es tu favorito?"
+    },
+    "grammar": "최애 means \"ultimate favorite\".",
+    "culture_note_en": "Fun icebreaker among K-Pop fans.",
+    "culture_note_es": "Ideal para conversar con fans."
+  },
+  {
+    "category": "kpop",
+    "id": "kp-3",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-star",
+    "korean": "무대 너무 멋있었어요!",
+    "roman": "Mu-dae neo-mu meo-si-sseo-sseo-yo!",
+    "meaning": {
+      "en": "The stage was so cool!",
+      "es": "¡El escenario estuvo genial!"
+    },
+    "grammar": "\"무대\" means stage/performance.",
+    "culture_note_en": "Great fan comment after a show.",
+    "culture_note_es": "Buen comentario tras un concierto."
+  },
+  {
+    "category": "kpop",
+    "id": "kp-4",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-headphones",
+    "korean": "신곡 정말 좋아요!",
+    "roman": "Sin-gok jeong-mal jo-a-yo!",
+    "meaning": {
+      "en": "The new song is really good!",
+      "es": "¡La nueva canción es muy buena!"
+    },
+    "grammar": "\"신곡\" means new song.",
+    "culture_note_en": "Used during comeback season.",
+    "culture_note_es": "Usado en época de comeback."
+  },
+  {
+    "category": "kpop",
+    "id": "kp-5",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-microphone",
+    "korean": "콘서트 가고 싶어요!",
+    "roman": "Kon-seo-teu ga-go si-peo-yo!",
+    "meaning": {
+      "en": "I want to go to the concert!",
+      "es": "¡Quiero ir al concierto!"
+    },
+    "grammar": "\"-고 싶다\" means want to.",
+    "culture_note_en": "Every fan’s dream line.",
+    "culture_note_es": "El deseo de todo fan."
+  },
+  {
+    "category": "kpop",
+    "id": "kp-6",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-ticket",
+    "korean": "티켓팅 성공했어요!",
+    "roman": "Ti-ke-ting seong-gong-hae-sseo-yo!",
+    "meaning": {
+      "en": "I got the tickets!",
+      "es": "¡Conseguí las entradas!"
+    },
+    "grammar": "\"티켓팅\" is Korean for ticket booking.",
+    "culture_note_en": "Celebration phrase among fans.",
+    "culture_note_es": "Frase de celebración."
+  },
+  {
+    "category": "kpop",
+    "id": "kp-7",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-wand-magic-sparkles",
+    "korean": "응원봉 예뻐요!",
+    "roman": "Eung-won-bong ye-ppeo-yo!",
+    "meaning": {
+      "en": "The lightstick is pretty!",
+      "es": "¡El lightstick es bonito!"
+    },
+    "grammar": "\"응원봉\" means fan lightstick.",
+    "culture_note_en": "Every group has a unique design.",
+    "culture_note_es": "Cada grupo tiene el suyo."
+  },
+  {
+    "category": "kpop",
+    "id": "kp-8",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-compact-disc",
+    "korean": "앨범 샀어요!",
+    "roman": "Ael-beom sa-sseo-yo!",
+    "meaning": {
+      "en": "I bought the album!",
+      "es": "¡Compré el álbum!"
+    },
+    "grammar": "Past tense of 사다 (to buy).",
+    "culture_note_en": "Great for unboxing talks.",
+    "culture_note_es": "Para hablar de álbumes."
+  },
+  {
+    "category": "kpop",
+    "id": "kp-9",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-heart",
+    "korean": "목소리 너무 좋아요.",
+    "roman": "Mok-so-ri neo-mu jo-a-yo.",
+    "meaning": {
+      "en": "Your voice is so nice.",
+      "es": "Tu voz es muy bonita."
+    },
+    "grammar": "\"목소리\" means voice.",
+    "culture_note_en": "Sweet compliment for vocalists.",
+    "culture_note_es": "Lindo cumplido para cantantes."
+  },
+  {
+    "category": "kpop",
+    "id": "kp-10",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-fire",
+    "korean": "화이팅!",
+    "roman": "Hwa-i-ting!",
+    "meaning": {
+      "en": "Fighting! / You got this!",
+      "es": "¡Ánimo! ¡Tú puedes!"
+    },
+    "grammar": "Korean cheer of encouragement.",
+    "culture_note_en": "Used everywhere from concerts to exams.",
+    "culture_note_es": "Se usa en todo Corea."
+  },
+  {
+    "category": "kpop",
+    "id": "kp-11",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-hands-clapping",
+    "korean": "앙코르!",
+    "roman": "Ang-ko-reu!",
+    "meaning": {
+      "en": "Encore!",
+      "es": "¡Otra!"
+    },
+    "grammar": "Chanted after the final song.",
+    "culture_note_en": "Classic concert atmosphere.",
+    "culture_note_es": "Ambiente clásico de concierto."
+  },
+  {
+    "category": "kpop",
+    "id": "kp-12",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-globe",
+    "korean": "한국어 공부하고 있어요!",
+    "roman": "Han-gu-geo gong-bu-ha-go i-sseo-yo!",
+    "meaning": {
+      "en": "I am studying Korean!",
+      "es": "¡Estoy estudiando coreano!"
+    },
+    "grammar": "\"-고 있다\" means present progressive.",
+    "culture_note_en": "Awesome message for fan signs.",
+    "culture_note_es": "Gran mensaje para fan signs."
+  },
+  {
+    "category": "culture",
+    "id": "cu-1",
+    "level": 1,
+    "tone": "명사",
+    "icon": "fa-landmark",
+    "korean": "한복",
+    "roman": "Han-bok",
+    "meaning": {
+      "en": "Traditional Korean clothing",
+      "es": "Ropa tradicional coreana"
+    },
+    "grammar": "Compound noun: 한(Korean) + 복(clothing).",
+    "culture_note_en": "Worn during Seollal and Chuseok.",
+    "culture_note_es": "Se usa en Seollal y Chuseok."
+  },
+  {
+    "category": "culture",
+    "id": "cu-2",
+    "level": 2,
+    "tone": "명사",
+    "icon": "fa-house",
+    "korean": "온돌",
+    "roman": "On-dol",
+    "meaning": {
+      "en": "Underfloor heating system",
+      "es": "Calefacción por suelo radiante"
+    },
+    "grammar": "Traditional heated stone floor system.",
+    "culture_note_en": "Still inspires modern Korean apartments.",
+    "culture_note_es": "Aún inspira los hogares modernos."
+  },
+  {
+    "category": "culture",
+    "id": "cu-3",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-sun",
+    "korean": "새해 복 많이 받으세요!",
+    "roman": "Sae-hae bok ma-ni ba-deu-se-yo!",
+    "meaning": {
+      "en": "Happy New Year!",
+      "es": "¡Feliz Año Nuevo!"
+    },
+    "grammar": "Literally: \"Receive lots of New Year luck.\"",
+    "culture_note_en": "Said during Seollal and Jan 1.",
+    "culture_note_es": "Se dice en Seollal y Año Nuevo."
+  },
+  {
+    "category": "culture",
+    "id": "cu-4",
+    "level": 1,
+    "tone": "명사",
+    "icon": "fa-moon",
+    "korean": "추석",
+    "roman": "Chu-seok",
+    "meaning": {
+      "en": "Korean Thanksgiving",
+      "es": "Acción de Gracias coreano"
+    },
+    "grammar": "Major autumn harvest holiday.",
+    "culture_note_en": "Families gather and share songpyeon.",
+    "culture_note_es": "Las familias se reúnen."
+  },
+  {
+    "category": "culture",
+    "id": "cu-5",
+    "level": 1,
+    "tone": "명사",
+    "icon": "fa-calendar",
+    "korean": "설날",
+    "roman": "Seol-lal",
+    "meaning": {
+      "en": "Lunar New Year",
+      "es": "Año Nuevo Lunar"
+    },
+    "grammar": "Major winter family holiday.",
+    "culture_note_en": "People eat tteokguk (rice cake soup).",
+    "culture_note_es": "Se come sopa de pastel de arroz."
+  },
+  {
+    "category": "culture",
+    "id": "cu-6",
+    "level": 2,
+    "tone": "명사",
+    "icon": "fa-house-chimney",
+    "korean": "한옥",
+    "roman": "Ha-nok",
+    "meaning": {
+      "en": "Traditional Korean house",
+      "es": "Casa tradicional coreana"
+    },
+    "grammar": "Famous in Bukchon and Jeonju.",
+    "culture_note_en": "Built with wood, clay, and curved tile roofs.",
+    "culture_note_es": "Famosas en Bukchon y Jeonju."
+  },
+  {
+    "category": "culture",
+    "id": "cu-7",
+    "level": 2,
+    "tone": "명사",
+    "icon": "fa-bowl-food",
+    "korean": "떡국",
+    "roman": "Tteok-guk",
+    "meaning": {
+      "en": "Sliced rice cake soup",
+      "es": "Sopa de pastel de arroz"
+    },
+    "grammar": "Eaten on New Year’s morning.",
+    "culture_note_en": "Symbolizes growing one year older.",
+    "culture_note_es": "Simboliza un año más."
+  },
+  {
+    "category": "culture",
+    "id": "cu-8",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-moon",
+    "korean": "즐거운 추석 보내세요!",
+    "roman": "Jeul-geo-un chu-seok bo-nae-se-yo!",
+    "meaning": {
+      "en": "Have a happy Chuseok!",
+      "es": "¡Feliz Chuseok!"
+    },
+    "grammar": "\"보내다\" means to spend (time/holiday).",
+    "culture_note_en": "Warm holiday greeting.",
+    "culture_note_es": "Saludo cálido festivo."
+  },
+  {
+    "category": "culture",
+    "id": "cu-9",
+    "level": 2,
+    "tone": "명사",
+    "icon": "fa-book",
+    "korean": "한글",
+    "roman": "Han-geul",
+    "meaning": {
+      "en": "Korean alphabet",
+      "es": "Alfabeto coreano"
+    },
+    "grammar": "Created by King Sejong in 1443.",
+    "culture_note_en": "Hangeul Day is October 9.",
+    "culture_note_es": "Creado por el Rey Sejong."
+  },
+  {
+    "category": "culture",
+    "id": "cu-10",
+    "level": 2,
+    "tone": "명사",
+    "icon": "fa-chess-board",
+    "korean": "윷놀이",
+    "roman": "Yut-no-ri",
+    "meaning": {
+      "en": "Traditional board game",
+      "es": "Juego tradicional"
+    },
+    "grammar": "Played with 4 wooden sticks.",
+    "culture_note_en": "Fun family game during holidays.",
+    "culture_note_es": "Juego familiar festivo."
+  },
+  {
+    "category": "culture",
+    "id": "cu-11",
+    "level": 2,
+    "tone": "명사",
+    "icon": "fa-mug-hot",
+    "korean": "다도",
+    "roman": "Da-do",
+    "meaning": {
+      "en": "Traditional tea ceremony",
+      "es": "Ceremonia tradicional del té"
+    },
+    "grammar": "Focuses on calm mind and respect.",
+    "culture_note_en": "Enjoyed in Insadong tea houses.",
+    "culture_note_es": "Típico en casas de té."
+  },
+  {
+    "category": "culture",
+    "id": "cu-12",
+    "level": 2,
+    "tone": "명사",
+    "icon": "fa-landmark",
+    "korean": "경복궁",
+    "roman": "Gyeong-bok-gung",
+    "meaning": {
+      "en": "Gyeongbokgung Palace",
+      "es": "Palacio Gyeongbokgung"
+    },
+    "grammar": "Largest royal palace of Joseon.",
+    "culture_note_en": "Free entry if wearing Hanbok!",
+    "culture_note_es": "Entrada gratis con Hanbok."
+  },
+  {
+    "category": "culture2",
+    "id": "cu2-1",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-bell",
+    "korean": "잘 먹겠습니다!",
+    "roman": "Jal meok-get-seum-ni-da!",
+    "meaning": {
+      "en": "Thank you for the food!",
+      "es": "¡Gracias por la comida!"
+    },
+    "grammar": "Said right before your first bite.",
+    "culture_note_en": "Shows gratitude to whoever cooked or paid.",
+    "culture_note_es": "Muestra gratitud antes de comer."
+  },
+  {
+    "category": "culture2",
+    "id": "cu2-2",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-people-group",
+    "korean": "수고하셨습니다",
+    "roman": "Su-go-ha-syeot-seum-ni-da",
+    "meaning": {
+      "en": "Thank you for your hard work",
+      "es": "Gracias por tu esfuerzo"
+    },
+    "grammar": "Warm polite closing after shared effort.",
+    "culture_note_en": "Common after class, meetings, or shifts.",
+    "culture_note_es": "Común al terminar clases o trabajo."
+  },
+  {
+    "category": "culture2",
+    "id": "cu2-3",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-door-open",
+    "korean": "실례합니다",
+    "roman": "Sil-lye-ham-ni-da",
+    "meaning": {
+      "en": "Excuse me (polite)",
+      "es": "Disculpe (formal)"
+    },
+    "grammar": "Used when entering a room or passing by.",
+    "culture_note_en": "Polite etiquette in shared spaces.",
+    "culture_note_es": "Etiqueta cortés en espacios compartidos."
+  },
+  {
+    "category": "culture2",
+    "id": "cu2-4",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-hand",
+    "korean": "먼저 들어가 보겠습니다.",
+    "roman": "Meon-jeo deu-reo-ga bo-get-seum-ni-da.",
+    "meaning": {
+      "en": "I'm heading out first.",
+      "es": "Me voy primero."
+    },
+    "grammar": "Polite phrase when leaving work/school.",
+    "culture_note_en": "Shows respect to colleagues staying behind.",
+    "culture_note_es": "Cortés al despedirse del trabajo."
+  },
+  {
+    "category": "culture2",
+    "id": "cu2-5",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-house",
+    "korean": "다녀왔습니다!",
+    "roman": "Da-nyeo-wat-seum-ni-da!",
+    "meaning": {
+      "en": "I'm home!",
+      "es": "¡Ya llegué a casa!"
+    },
+    "grammar": "Said when returning home.",
+    "culture_note_en": "Paired with 다녀오겠습니다 when leaving.",
+    "culture_note_es": "Se dice al volver a casa."
+  },
+  {
+    "category": "culture2",
+    "id": "cu2-6",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-door-open",
+    "korean": "다녀오겠습니다!",
+    "roman": "Da-nyeo-o-get-seum-ni-da!",
+    "meaning": {
+      "en": "I'm heading out!",
+      "es": "¡Me voy, hasta luego!"
+    },
+    "grammar": "Said when leaving home.",
+    "culture_note_en": "Classic family greeting.",
+    "culture_note_es": "Saludo familiar clásico."
+  },
+  {
+    "category": "culture2",
+    "id": "cu2-7",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-glass-cheers",
+    "korean": "건배!",
+    "roman": "Geon-bae!",
+    "meaning": {
+      "en": "Cheers!",
+      "es": "¡Salud!"
+    },
+    "grammar": "Literally: \"Empty the glass.\"",
+    "culture_note_en": "Hold your glass slightly lower for elders.",
+    "culture_note_es": "Brindis común en Corea."
+  },
+  {
+    "category": "culture2",
+    "id": "cu2-8",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-gift",
+    "korean": "감사히 받겠습니다.",
+    "roman": "Gam-sa-hi bat-get-seum-ni-da.",
+    "meaning": {
+      "en": "I will gratefully accept this.",
+      "es": "Lo acepto con gratitud."
+    },
+    "grammar": "Receive gifts with two hands.",
+    "culture_note_en": "Polite gift etiquette.",
+    "culture_note_es": "Etiqueta al recibir regalos."
+  },
+  {
+    "category": "culture2",
+    "id": "cu2-9",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-phone",
+    "korean": "여보세요?",
+    "roman": "Yeo-bo-se-yo?",
+    "meaning": {
+      "en": "Hello? (on the phone)",
+      "es": "¿Hola? (por teléfono)"
+    },
+    "grammar": "Only used when answering phone calls.",
+    "culture_note_en": "Never used face-to-face as a greeting.",
+    "culture_note_es": "Solo para llamadas telefónicas."
+  },
+  {
+    "category": "culture2",
+    "id": "cu2-10",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-clock",
+    "korean": "늦어서 죄송합니다.",
+    "roman": "Neu-jeo-seo joe-song-ham-ni-da.",
+    "meaning": {
+      "en": "I'm sorry for being late.",
+      "es": "Siento llegar tarde."
+    },
+    "grammar": "\"늦어서\" means \"because I am late\".",
+    "culture_note_en": "Essential polite apology.",
+    "culture_note_es": "Disculpa muy útil."
+  },
+  {
+    "category": "culture2",
+    "id": "cu2-11",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-sun",
+    "korean": "오늘도 좋은 하루 되세요!",
+    "roman": "O-neul-do jo-eun ha-ru doe-se-yo!",
+    "meaning": {
+      "en": "Have a great day today!",
+      "es": "¡Que tengas un buen día!"
+    },
+    "grammar": "\"오늘도\" means \"today too\".",
+    "culture_note_en": "Popular message in KakaoTalk and cafes.",
+    "culture_note_es": "Muy común en mensajes."
+  },
+  {
+    "category": "culture2",
+    "id": "cu2-12",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-heart",
+    "korean": "건강 잘 챙기세요.",
+    "roman": "Geon-gang jal chaeng-gi-se-yo.",
+    "meaning": {
+      "en": "Please take good care of your health.",
+      "es": "Cuida bien tu salud."
+    },
+    "grammar": "\"건강\" means health.",
+    "culture_note_en": "Warm greeting during seasonal changes.",
+    "culture_note_es": "Saludo cálido en cambios de estación."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe_s1",
+    "level": 1,
+    "tone": "roleplay",
+    "icon": "fa-comments",
+    "korean": "어서 오세요! 주문하시겠어요?",
+    "roman": "",
+    "meaning": {
+      "en": "Welcome! Ready to order?",
+      "es": "¡Bienvenido! ¿Listo para pedir?"
+    },
+    "grammar": "Seoul Cafe Roleplay | Roleplay · Café en Seúl",
+    "culture_note_en": "",
+    "culture_note_es": ""
+  },
+  {
+    "category": "cafe",
+    "id": "cafe_here_or_togo",
+    "level": 1,
+    "tone": "roleplay",
+    "icon": "fa-comments",
+    "korean": "드시고 가세요?",
+    "roman": "",
+    "meaning": {
+      "en": "For here or to go?",
+      "es": "¿Para tomar aquí o llevar?"
+    },
+    "grammar": "Seoul Cafe Roleplay | Roleplay · Café en Seúl",
+    "culture_note_en": "",
+    "culture_note_es": ""
+  },
+  {
+    "category": "cafe",
+    "id": "cafe_togo_confirm",
+    "level": 1,
+    "tone": "roleplay",
+    "icon": "fa-comments",
+    "korean": "네, 테이크아웃 컵에 준비해 드릴게요!",
+    "roman": "",
+    "meaning": {
+      "en": "Sure, I'll prepare it in a takeout cup!",
+      "es": "¡Claro, se lo preparo para llevar!"
+    },
+    "grammar": "Seoul Cafe Roleplay | Roleplay · Café en Seúl",
+    "culture_note_en": "",
+    "culture_note_es": ""
+  },
+  {
+    "category": "cafe",
+    "id": "cafe_end",
+    "level": 1,
+    "tone": "roleplay",
+    "icon": "fa-comments",
+    "korean": "감사합니다! 맛있게 드세요.",
+    "roman": "",
+    "meaning": {
+      "en": "Thank you! Enjoy your drink.",
+      "es": "¡Gracias! Que lo disfrute."
+    },
+    "grammar": "Seoul Cafe Roleplay | Roleplay · Café en Seúl",
+    "culture_note_en": "",
+    "culture_note_es": ""
+  },
+  {
+    "category": "shopping",
+    "id": "shopping_s1",
+    "level": 1,
+    "tone": "roleplay",
+    "icon": "fa-comments",
+    "korean": "찾으시는 상품 있으세요?",
+    "roman": "",
+    "meaning": {
+      "en": "Are you looking for anything?",
+      "es": "¿Busca algún producto?"
+    },
+    "grammar": "Myeongdong Shopping Roleplay | Roleplay · Compras",
+    "culture_note_en": "",
+    "culture_note_es": ""
+  },
+  {
+    "category": "shopping",
+    "id": "shopping_tryon",
+    "level": 1,
+    "tone": "roleplay",
+    "icon": "fa-comments",
+    "korean": "네, 여기 있습니다! 입어 보실래요?",
+    "roman": "",
+    "meaning": {
+      "en": "Yes, here it is! Want to try it on?",
+      "es": "¡Sí, aquí está! ¿Se lo prueba?"
+    },
+    "grammar": "Myeongdong Shopping Roleplay | Roleplay · Compras",
+    "culture_note_en": "",
+    "culture_note_es": ""
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-13",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-mug-hot",
+    "korean": "덜 달게 해 주세요.",
+    "roman": "Deol dal-ge hae ju-se-yo.",
+    "meaning": {
+      "en": "Please make it less sweet.",
+      "es": "Menos dulce, por favor."
+    },
+    "grammar": "\"덜\" means \"less\".",
+    "culture_note_en": "Great for vanilla lattes and smoothies.",
+    "culture_note_es": "Ideal para bebidas dulces."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-14",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-droplet",
+    "korean": "휘핑크림 빼 주세요.",
+    "roman": "Hwi-ping-keu-rim ppae ju-se-yo.",
+    "meaning": {
+      "en": "No whipped cream, please.",
+      "es": "Sin crema batida, por favor."
+    },
+    "grammar": "\"빼 주세요\" asks to leave an item out.",
+    "culture_note_en": "Useful for frappes and mochas.",
+    "culture_note_es": "Útil para cafés con crema."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-15",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-bottle-water",
+    "korean": "텀블러에 담아 주세요.",
+    "roman": "Teom-beul-leo-e da-ma ju-se-yo.",
+    "meaning": {
+      "en": "Please put it in my tumbler.",
+      "es": "Póngalo en mi vaso térmico, por favor."
+    },
+    "grammar": "\"담다\" means to put inside a container.",
+    "culture_note_en": "Many Korean cafes give a small discount for tumblers.",
+    "culture_note_es": "Muchos cafés dan descuento con vaso propio."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-16",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-clock",
+    "korean": "음료 나오는 데 얼마나 걸려요?",
+    "roman": "Eum-nyo na-o-neun de eol-ma-na geol-lyeo-yo?",
+    "meaning": {
+      "en": "How long until the drink is ready?",
+      "es": "¿Cuánto tarda en salir la bebida?"
+    },
+    "grammar": "\"-는 데\" sets the context for time/effort.",
+    "culture_note_en": "Polite during busy lunch hours.",
+    "culture_note_es": "Útil en horas pico."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-17",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-mug-hot",
+    "korean": "조금 덜 뜨겁게 만들어 주실 수 있나요?",
+    "roman": "Jo-geum deol tteu-geop-ge man-deu-reo ju-sil su in-na-yo?",
+    "meaning": {
+      "en": "Could you make it a little less hot?",
+      "es": "¿Podría hacerlo un poco menos caliente?"
+    },
+    "grammar": "\"-(으)ㄹ 수 있나요?\" is a very polite request.",
+    "culture_note_en": "Useful for drinking coffee right away.",
+    "culture_note_es": "Útil para tomar el café al instante."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-18",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-mug-hot",
+    "korean": "아이스 바닐라 라떼 하나 주세요.",
+    "roman": "A-i-seu ba-nil-la ra-tte ha-na ju-se-yo.",
+    "meaning": {
+      "en": "One iced vanilla latte, please.",
+      "es": "Un latte de vainilla helado, por favor."
+    },
+    "grammar": "\"하나 주세요\" is the standard way to order one item.",
+    "culture_note_en": "Top sweet coffee choice in Korea.",
+    "culture_note_es": "Muy popular en Corea."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-19",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-glass-water",
+    "korean": "물 한 잔만 주실 수 있어요?",
+    "roman": "Mul han jan-man ju-sil su i-sseo-yo?",
+    "meaning": {
+      "en": "Could I have a glass of water?",
+      "es": "¿Me da un vaso de agua?"
+    },
+    "grammar": "\"-만\" softens the request politely.",
+    "culture_note_en": "Water is free at Korean cafes.",
+    "culture_note_es": "El agua es gratis."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-20",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-bag-shopping",
+    "korean": "캐리어에 담아 주세요.",
+    "roman": "Kae-ri-eo-e da-ma ju-se-yo.",
+    "meaning": {
+      "en": "Please put it in a cup carrier.",
+      "es": "Póngalo en un portavasos, por favor."
+    },
+    "grammar": "\"담다\" means to place inside.",
+    "culture_note_en": "Handy when ordering 2+ drinks.",
+    "culture_note_es": "Útil para varias bebidas."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-21",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-receipt",
+    "korean": "현금 영수증 해 주세요.",
+    "roman": "Hyeon-geum yeong-su-jeung hae ju-se-yo.",
+    "meaning": {
+      "en": "Cash receipt, please.",
+      "es": "Recibo de efectivo, por favor."
+    },
+    "grammar": "Used when paying with cash.",
+    "culture_note_en": "Common everyday phrase at counters.",
+    "culture_note_es": "Común al pagar en efectivo."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-22",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-clock",
+    "korean": "몇 시에 마감해요?",
+    "roman": "Myeot si-e ma-gam-hae-yo?",
+    "meaning": {
+      "en": "What time do you close?",
+      "es": "¿A qué hora cierran?"
+    },
+    "grammar": "\"마감하다\" means to close shop.",
+    "culture_note_en": "Many Seoul cafes stay open until 10 PM.",
+    "culture_note_es": "Muchos cafés cierran tarde."
+  },
+  {
+    "category": "cafe",
+    "id": "cafe-23",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-plug",
+    "korean": "자리 옮겨도 될까요?",
+    "roman": "Ja-ri om-gyeo-do doel-kka-yo?",
+    "meaning": {
+      "en": "May I move to another seat?",
+      "es": "¿Puedo cambiar de asiento?"
+    },
+    "grammar": "\"옮기다\" means to move.",
+    "culture_note_en": "Polite when switching tables.",
+    "culture_note_es": "Cortés al cambiar de mesa."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_13",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-triangle-exclamation",
+    "korean": "땅콩 알레르기가 있어서 빼 주실 수 있나요?",
+    "roman": "Ttang-kong al-le-reu-gi-ga i-sseo-seo ppae ju-sil su in-na-yo?",
+    "meaning": {
+      "en": "I have a peanut allergy, could you leave it out?",
+      "es": "Tengo alergia al cacahuete, ¿podría quitarlo?"
+    },
+    "grammar": "\"-아/어서\" states the reason politely.",
+    "culture_note_en": "Important phrase for safe dining in Korea.",
+    "culture_note_es": "Frase importante para alergias."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_14",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-utensils",
+    "korean": "메뉴판 좀 주세요.",
+    "roman": "Me-nyu-pan jom ju-se-yo.",
+    "meaning": {
+      "en": "Menu, please.",
+      "es": "El menú, por favor."
+    },
+    "grammar": "\"좀\" makes requests polite.",
+    "culture_note_en": "Often on the wall or tablet too.",
+    "culture_note_es": "A veces está en la pared."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_15",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-bowl-food",
+    "korean": "물티슈 하나 주세요.",
+    "roman": "Mul-ti-syu ha-na ju-se-yo.",
+    "meaning": {
+      "en": "One wet wipe, please.",
+      "es": "Una toallita húmeda, por favor."
+    },
+    "grammar": "Very common at street food stalls.",
+    "culture_note_en": "Great before eating spicy food.",
+    "culture_note_es": "Útil antes de comer."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_16",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-pepper-hot",
+    "korean": "고추 빼 주세요.",
+    "roman": "Go-chu ppae ju-se-yo.",
+    "meaning": {
+      "en": "No chili peppers, please.",
+      "es": "Sin chile, por favor."
+    },
+    "grammar": "\"빼 주세요\" asks to omit.",
+    "culture_note_en": "Helpful for mild dishes.",
+    "culture_note_es": "Útil para platos suaves."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_17",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-fire",
+    "korean": "고기 조금 더 구워 주세요.",
+    "roman": "Go-gi jo-geum deo gu-wo ju-se-yo.",
+    "meaning": {
+      "en": "Please grill the meat a bit more.",
+      "es": "Ase un poco más la carne, por favor."
+    },
+    "grammar": "\"굽다\" means to grill.",
+    "culture_note_en": "Useful at Korean BBQ places.",
+    "culture_note_es": "Útil en barbacoa coreana."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_18",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-plus",
+    "korean": "공기밥 하나 추가요.",
+    "roman": "Gong-gi-bap ha-na chu-ga-yo.",
+    "meaning": {
+      "en": "One extra bowl of rice, please.",
+      "es": "Un bol extra de arroz, por favor."
+    },
+    "grammar": "\"공기밥\" is a single bowl of steamed rice.",
+    "culture_note_en": "Short natural restaurant callout.",
+    "culture_note_es": "Frase natural en restaurantes."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_19",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-receipt",
+    "korean": "남은 음식 포장될까요?",
+    "roman": "Na-meun eum-sik po-jang-doel-kka-yo?",
+    "meaning": {
+      "en": "Can I pack the leftovers to go?",
+      "es": "¿Puedo llevarme las sobras?"
+    },
+    "grammar": "\"남은 음식\" means leftover food.",
+    "culture_note_en": "Polite way to ask for a doggy bag.",
+    "culture_note_es": "Forma cortés de pedir para llevar."
+  },
+  {
+    "category": "streetfood",
+    "id": "u1_exp_20",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-star",
+    "korean": "여기서 제일 잘 나가는 메뉴가 뭐예요?",
+    "roman": "Yeo-gi-seo je-il jal na-ga-neun me-nyu-ga mwo-ye-yo?",
+    "meaning": {
+      "en": "What is the best-selling dish here?",
+      "es": "¿Cuál es el plato más popular aquí?"
+    },
+    "grammar": "\"잘 나가다\" means to sell well.",
+    "culture_note_en": "Locals use this phrase all the time.",
+    "culture_note_es": "Muy usada por los locales."
+  },
+  {
+    "category": "travel",
+    "id": "tr-13",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-route",
+    "korean": "이 열차가 시청역에 정차하나요?",
+    "roman": "I yeol-cha-ga Si-cheong-yeo-ge jeong-cha-ha-na-yo?",
+    "meaning": {
+      "en": "Does this train stop at City Hall Station?",
+      "es": "¿Este tren para en la estación City Hall?"
+    },
+    "grammar": "\"정차하다\" means to stop (for trains/buses).",
+    "culture_note_en": "Helpful on express (급행) subway lines.",
+    "culture_note_es": "Útil en líneas expresas del metro."
+  },
+  {
+    "category": "travel",
+    "id": "tr-14",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-train-subway",
+    "korean": "이 열차 강남 가요?",
+    "roman": "I yeol-cha Gang-nam ga-yo?",
+    "meaning": {
+      "en": "Does this train go to Gangnam?",
+      "es": "¿Este tren va a Gangnam?"
+    },
+    "grammar": "Ask quickly on the platform.",
+    "culture_note_en": "Check Line 2 green signs.",
+    "culture_note_es": "Revisa la línea 2."
+  },
+  {
+    "category": "travel",
+    "id": "tr-15",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-location-dot",
+    "korean": "가장 가까운 출구가 어디예요?",
+    "roman": "Ga-jang ga-kka-un chul-gu-ga eo-di-ye-yo?",
+    "meaning": {
+      "en": "Where is the nearest exit?",
+      "es": "¿Dónde está la salida más cercana?"
+    },
+    "grammar": "\"가장\" means most.",
+    "culture_note_en": "Saves lots of walking underground.",
+    "culture_note_es": "Ahorra tiempo en el metro."
+  },
+  {
+    "category": "travel",
+    "id": "tr-16",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-bus",
+    "korean": "내릴 때 카드 찍어요?",
+    "roman": "Nae-ril ttae ka-deu jji-geo-yo?",
+    "meaning": {
+      "en": "Do I tap the card when getting off?",
+      "es": "¿Paso la tarjeta al bajar?"
+    },
+    "grammar": "\"-(으)ㄹ 때\" means when.",
+    "culture_note_en": "Always tap off for free transfers!",
+    "culture_note_es": "Toca al bajar para transbordos."
+  },
+  {
+    "category": "travel",
+    "id": "tr-17",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-taxi",
+    "korean": "미리 내려도 될까요?",
+    "roman": "Mi-ri nae-ryeo-do doel-kka-yo?",
+    "meaning": {
+      "en": "Can I get off a bit earlier?",
+      "es": "¿Puedo bajar un poco antes?"
+    },
+    "grammar": "\"미리\" means early / in advance.",
+    "culture_note_en": "Helpful in heavy Seoul traffic.",
+    "culture_note_es": "Útil cuando hay tráfico."
+  },
+  {
+    "category": "travel",
+    "id": "tr-18",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-suitcase",
+    "korean": "물품보관함 어디 있어요?",
+    "roman": "Mul-pum-bo-gwan-ham eo-di i-sseo-yo?",
+    "meaning": {
+      "en": "Where are the storage lockers?",
+      "es": "¿Dónde están las taquillas?"
+    },
+    "grammar": "Available in major stations.",
+    "culture_note_en": "Great before hotel check-in.",
+    "culture_note_es": "Útil antes del check-in."
+  },
+  {
+    "category": "travel",
+    "id": "tr-19",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-clock",
+    "korean": "출퇴근 시간이라 많이 막혀요.",
+    "roman": "Chul-toe-geun si-ga-ni-ra ma-ni ma-kyeo-yo.",
+    "meaning": {
+      "en": "Traffic is heavy due to rush hour.",
+      "es": "Hay tráfico por la hora pico."
+    },
+    "grammar": "\"막히다\" means to be jammed.",
+    "culture_note_en": "Subway is faster 8–9 AM & 6–7 PM.",
+    "culture_note_es": "El metro es más rápido en hora pico."
+  },
+  {
+    "category": "travel",
+    "id": "tr-20",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-route",
+    "korean": "길 좀 여쭤봐도 될까요?",
+    "roman": "Gil jom yeo-jjwo-bwa-do doel-kka-yo?",
+    "meaning": {
+      "en": "May I ask for directions?",
+      "es": "¿Puedo preguntar una dirección?"
+    },
+    "grammar": "\"여쭤보다\" is humble for 묻다 (to ask).",
+    "culture_note_en": "Very polite way to stop passersby.",
+    "culture_note_es": "Muy cortés para pedir ayuda."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-13",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-receipt",
+    "korean": "카드 영수증이랑 현금 영수증 따로 되나요?",
+    "roman": "Ka-deu yeong-su-jeu-ngi-rang hyeon-geum yeong-su-jeung tta-ro doe-na-yo?",
+    "meaning": {
+      "en": "Can I get card and cash receipts separately?",
+      "es": "¿Puedo tener recibos separados?"
+    },
+    "grammar": "\"-(이)랑\" connects two nouns casually/politely.",
+    "culture_note_en": "Handy when splitting payment methods.",
+    "culture_note_es": "Útil al dividir métodos de pago."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-14",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-tag",
+    "korean": "이거 세일 중이에요?",
+    "roman": "I-geo se-il jung-i-e-yo?",
+    "meaning": {
+      "en": "Is this on sale?",
+      "es": "¿Está en oferta?"
+    },
+    "grammar": "\"-중이다\" means \"in the middle of\".",
+    "culture_note_en": "Look for red sale tags.",
+    "culture_note_es": "Busca las etiquetas rojas."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-15",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-shirt",
+    "korean": "피팅룸 어디예요?",
+    "roman": "Pi-ting-rum eo-di-ye-yo?",
+    "meaning": {
+      "en": "Where is the fitting room?",
+      "es": "¿Dónde está el probador?"
+    },
+    "grammar": "Take off shoes if there is a mat.",
+    "culture_note_en": "Ask staff for item count limit.",
+    "culture_note_es": "Consulta el límite de prendas."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-16",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-box-open",
+    "korean": "재고 확인해 주실 수 있어요?",
+    "roman": "Jae-go hwa-gin-hae ju-sil su i-sseo-yo?",
+    "meaning": {
+      "en": "Could you check the stock?",
+      "es": "¿Puede comprobar el stock?"
+    },
+    "grammar": "\"재고\" means inventory/stock.",
+    "culture_note_en": "Useful for popular sizes.",
+    "culture_note_es": "Útil para tallas populares."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-17",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-credit-card",
+    "korean": "일시불로 해 주세요.",
+    "roman": "Il-si-bul-lo hae ju-se-yo.",
+    "meaning": {
+      "en": "One-time payment, please.",
+      "es": "Pago único, por favor."
+    },
+    "grammar": "\"일시불\" means lump sum.",
+    "culture_note_en": "Cashiers ask this for cards over 50k KRW.",
+    "culture_note_es": "Se pregunta al pagar con tarjeta."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-18",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-percent",
+    "korean": "멤버십 적립 돼요?",
+    "roman": "Mem-beo-sip jeok-nip dwae-yo?",
+    "meaning": {
+      "en": "Can I earn membership points?",
+      "es": "¿Puedo acumular puntos?"
+    },
+    "grammar": "\"적립\" means accumulating points.",
+    "culture_note_en": "Common at Olive Young & cafes.",
+    "culture_note_es": "Común en Olive Young y cafés."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-19",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-bag-shopping",
+    "korean": "면세 서류 작성해 주세요.",
+    "roman": "Myeon-se seo-ryu jak-seong-hae ju-se-yo.",
+    "meaning": {
+      "en": "Please prepare the tax-free form.",
+      "es": "Prepare el formulario tax-free, por favor."
+    },
+    "grammar": "\"면세\" means duty/tax-free.",
+    "culture_note_en": "Show your passport at checkout.",
+    "culture_note_es": "Muestra tu pasaporte al pagar."
+  },
+  {
+    "category": "shopping",
+    "id": "sh-20",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-rotate-left",
+    "korean": "단순 변심으로 환불 가능해요?",
+    "roman": "Dan-sun byeon-si-meu-ro hwan-bul ga-neung-hae-yo?",
+    "meaning": {
+      "en": "Can I refund if I change my mind?",
+      "es": "¿Se puede devolver si cambio de opinión?"
+    },
+    "grammar": "\"단순 변심\" means change of mind.",
+    "culture_note_en": "Usually within 7–14 days with tags.",
+    "culture_note_es": "Suele ser en 7–14 días."
+  },
+  {
+    "category": "friends",
+    "id": "fr-13",
+    "level": 3,
+    "tone": "존댓말",
+    "icon": "fa-calendar",
+    "korean": "일정 괜찮으시면 다음 주에 뵐 수 있을까요?",
+    "roman": "Il-jeong gwaen-cha-neu-si-myeon da-eum ju-e boel su i-sseul-kka-yo?",
+    "meaning": {
+      "en": "If your schedule allows, could we meet next week?",
+      "es": "Si su agenda lo permite, ¿podemos vernos la próxima semana?"
+    },
+    "grammar": "\"뵙다\" is the humble form of 만나다 (to meet).",
+    "culture_note_en": "Polite for new acquaintances or seniors.",
+    "culture_note_es": "Muy cortés para nuevas amistades."
+  },
+  {
+    "category": "friends",
+    "id": "fr-14",
+    "level": 1,
+    "tone": "존댓말",
+    "icon": "fa-camera",
+    "korean": "같이 사진 찍을래요?",
+    "roman": "Ga-chi sa-jin jji-geul-lae-yo?",
+    "meaning": {
+      "en": "Shall we take a photo together?",
+      "es": "¿Nos hacemos una foto juntos?"
+    },
+    "grammar": "\"-(으)ㄹ래요?\" gently suggests.",
+    "culture_note_en": "Photo booths (인생네컷) are everywhere!",
+    "culture_note_es": "Los fotomatones son muy populares."
+  },
+  {
+    "category": "friends",
+    "id": "fr-15",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-music",
+    "korean": "어떤 음악 좋아하세요?",
+    "roman": "Eo-tteon eu-mak jo-a-ha-se-yo?",
+    "meaning": {
+      "en": "What kind of music do you like?",
+      "es": "¿Qué tipo de música te gusta?"
+    },
+    "grammar": "\"어떤\" means what kind of.",
+    "culture_note_en": "Great way to bond over K-Pop or indie.",
+    "culture_note_es": "Buen tema para conversar."
+  },
+  {
+    "category": "friends",
+    "id": "fr-16",
+    "level": 2,
+    "tone": "반말",
+    "icon": "fa-face-smile",
+    "korean": "언제든 연락해!",
+    "roman": "Eon-je-deun yeol-la-kae!",
+    "meaning": {
+      "en": "Text me anytime!",
+      "es": "¡Escríbeme cuando quieras!"
+    },
+    "grammar": "\"언제든\" means anytime.",
+    "culture_note_en": "Friendly casual reassurance.",
+    "culture_note_es": "Expresión cálida entre amigos."
+  },
+  {
+    "category": "friends",
+    "id": "fr-17",
+    "level": 2,
+    "tone": "존댓말",
+    "icon": "fa-heart",
+    "korean": "덕분에 정말 즐거웠어요.",
+    "roman": "Deok-bu-ne jeong-mal jeul-geo-wo-sseo-yo.",
+    "meaning": {
+      "en": "I had a great time thanks to you.",
+      "es": "La pasé genial gracias a ti."
+    },
+    "grammar": "\"덕분에\" means thanks to.",
+    "culture_note_en": "Polite warm thank-you message.",
+    "culture_note_es": "Agradecimiento muy educado."
+  },
+  {
+    "category": "friends",
+    "id": "fr-18",
+    "level": 2,
+    "tone": "반말",
+    "icon": "fa-bolt",
+    "korean": "나중에 한강 갈래?",
+    "roman": "Na-jung-e Han-gang gal-lae?",
+    "meaning": {
+      "en": "Wanna go to Han River later?",
+      "es": "¿Vamos al río Han más tarde?"
+    },
+    "grammar": "Classic Seoul hangout invite.",
+    "culture_note_en": "Ramen & chicken by the river!",
+    "culture_note_es": "Famoso plan en Seúl."
+  }
+]

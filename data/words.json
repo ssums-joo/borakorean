@@ -1,0 +1,4002 @@
+[
+  {
+    "word_id": "w_001",
+    "ko": "안녕하세요",
+    "roman": "annyeonghaseyo",
+    "en": "Hello (polite)",
+    "es": "Hola (formal)",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_002",
+    "ko": "감사합니다",
+    "roman": "gamsahamnida",
+    "en": "Thank you",
+    "es": "Gracias",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_003",
+    "ko": "죄송합니다",
+    "roman": "joesonghamnida",
+    "en": "I am sorry",
+    "es": "Lo siento",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_004",
+    "ko": "네",
+    "roman": "ne",
+    "en": "Yes",
+    "es": "Sí",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_005",
+    "ko": "아니요",
+    "roman": "aniyo",
+    "en": "No",
+    "es": "No",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_006",
+    "ko": "괜찮아요",
+    "roman": "gwaenchanayo",
+    "en": "It's okay",
+    "es": "Está bien",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_007",
+    "ko": "주세요",
+    "roman": "juseyo",
+    "en": "Please give me",
+    "es": "Deme por favor",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_008",
+    "ko": "잠시만요",
+    "roman": "jamsimanyo",
+    "en": "Excuse me / Just a moment",
+    "es": "Un momento",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_009",
+    "ko": "이름",
+    "roman": "ireum",
+    "en": "Name",
+    "es": "Nombre",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_010",
+    "ko": "친구",
+    "roman": "chingu",
+    "en": "Friend",
+    "es": "Amigo",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_011",
+    "ko": "물",
+    "roman": "mul",
+    "en": "Water",
+    "es": "Agua",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_012",
+    "ko": "밥",
+    "roman": "bap",
+    "en": "Rice / Meal",
+    "es": "Arroz / Comida",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_013",
+    "ko": "김치",
+    "roman": "kimchi",
+    "en": "Kimchi",
+    "es": "Kimchi",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_014",
+    "ko": "커피",
+    "roman": "keopi",
+    "en": "Coffee",
+    "es": "Café",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_015",
+    "ko": "차",
+    "roman": "cha",
+    "en": "Tea",
+    "es": "Té",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_016",
+    "ko": "빵",
+    "roman": "ppang",
+    "en": "Bread",
+    "es": "Pan",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_017",
+    "ko": "우유",
+    "roman": "uyu",
+    "en": "Milk",
+    "es": "Leche",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_018",
+    "ko": "얼음",
+    "roman": "eoreum",
+    "en": "Ice",
+    "es": "Hielo",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_019",
+    "ko": "맛있어요",
+    "roman": "masisseoyo",
+    "en": "Delicious",
+    "es": "Delicioso",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_020",
+    "ko": "매워요",
+    "roman": "maewoyo",
+    "en": "Spicy",
+    "es": "Picante",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_021",
+    "ko": "달아요",
+    "roman": "darayo",
+    "en": "Sweet",
+    "es": "Dulce",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_022",
+    "ko": "고기",
+    "roman": "gogi",
+    "en": "Meat",
+    "es": "Carne",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_023",
+    "ko": "치킨",
+    "roman": "chikin",
+    "en": "Fried chicken",
+    "es": "Pollo frito",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_024",
+    "ko": "라면",
+    "roman": "ramyeon",
+    "en": "Instant noodles",
+    "es": "Ramen",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_025",
+    "ko": "떡볶이",
+    "roman": "tteokbokki",
+    "en": "Spicy rice cakes",
+    "es": "Tteokbokki",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_026",
+    "ko": "메뉴",
+    "roman": "menyu",
+    "en": "Menu",
+    "es": "Menú",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_027",
+    "ko": "포장 주문",
+    "roman": "pojang jumun",
+    "en": "Takeout order",
+    "es": "Pedido para llevar",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_028",
+    "ko": "계산",
+    "roman": "gyesan",
+    "en": "Bill / Payment",
+    "es": "Cuenta",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_029",
+    "ko": "숟가락",
+    "roman": "sutgarak",
+    "en": "Spoon",
+    "es": "Cuchara",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_030",
+    "ko": "젓가락",
+    "roman": "jeotgarak",
+    "en": "Chopsticks",
+    "es": "Palillos",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_031",
+    "ko": "지하철",
+    "roman": "jihacheol",
+    "en": "Subway",
+    "es": "Metro",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_032",
+    "ko": "버스",
+    "roman": "beoseu",
+    "en": "Bus",
+    "es": "Autobús",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_033",
+    "ko": "택시",
+    "roman": "taeksi",
+    "en": "Taxi",
+    "es": "Taxi",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_034",
+    "ko": "공항",
+    "roman": "gonghang",
+    "en": "Airport",
+    "es": "Aeropuerto",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_035",
+    "ko": "호텔",
+    "roman": "hotel",
+    "en": "Hotel",
+    "es": "Hotel",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_036",
+    "ko": "지도",
+    "roman": "jido",
+    "en": "Map",
+    "es": "Mapa",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_037",
+    "ko": "화장실",
+    "roman": "hwajangsil",
+    "en": "Restroom",
+    "es": "Baño",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_038",
+    "ko": "출구",
+    "roman": "chulgu",
+    "en": "Exit",
+    "es": "Salida",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_039",
+    "ko": "입구",
+    "roman": "ipgu",
+    "en": "Entrance",
+    "es": "Entrada",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_040",
+    "ko": "왼쪽",
+    "roman": "oenjjok",
+    "en": "Left",
+    "es": "Izquierda",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_041",
+    "ko": "오른쪽",
+    "roman": "oreunjjok",
+    "en": "Right",
+    "es": "Derecha",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_042",
+    "ko": "직진",
+    "roman": "jikjin",
+    "en": "Straight",
+    "es": "Recto",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_043",
+    "ko": "여기",
+    "roman": "yeogi",
+    "en": "Here",
+    "es": "Aquí",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_044",
+    "ko": "거기",
+    "roman": "geogi",
+    "en": "There",
+    "es": "Allí",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_045",
+    "ko": "어디",
+    "roman": "eodi",
+    "en": "Where",
+    "es": "Dónde",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_046",
+    "ko": "가게",
+    "roman": "gage",
+    "en": "Store / Shop",
+    "es": "Tienda",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_047",
+    "ko": "얼마",
+    "roman": "eolma",
+    "en": "How much",
+    "es": "Cuánto",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_048",
+    "ko": "돈",
+    "roman": "don",
+    "en": "Money",
+    "es": "Dinero",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_049",
+    "ko": "카드",
+    "roman": "kadeu",
+    "en": "Card",
+    "es": "Tarjeta",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_050",
+    "ko": "현금",
+    "roman": "hyeongeum",
+    "en": "Cash",
+    "es": "Efectivo",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_051",
+    "ko": "영수증",
+    "roman": "yeongsujeung",
+    "en": "Receipt",
+    "es": "Recibo",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_052",
+    "ko": "사이즈",
+    "roman": "saijeu",
+    "en": "Size",
+    "es": "Talla",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_053",
+    "ko": "색깔",
+    "roman": "saekkkal",
+    "en": "Color",
+    "es": "Color",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_054",
+    "ko": "옷",
+    "roman": "ot",
+    "en": "Clothes",
+    "es": "Ropa",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_055",
+    "ko": "신발",
+    "roman": "sinbal",
+    "en": "Shoes",
+    "es": "Zapatos",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_056",
+    "ko": "가방",
+    "roman": "gabang",
+    "en": "Bag",
+    "es": "Bolso",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_057",
+    "ko": "비싸요",
+    "roman": "bissayo",
+    "en": "Expensive",
+    "es": "Caro",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_058",
+    "ko": "싸요",
+    "roman": "ssayo",
+    "en": "Cheap",
+    "es": "Barato",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_059",
+    "ko": "오늘",
+    "roman": "oneul",
+    "en": "Today",
+    "es": "Hoy",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_060",
+    "ko": "내일",
+    "roman": "naeil",
+    "en": "Tomorrow",
+    "es": "Mañana",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_061",
+    "ko": "어제",
+    "roman": "eoje",
+    "en": "Yesterday",
+    "es": "Ayer",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_062",
+    "ko": "지금",
+    "roman": "jigeum",
+    "en": "Now",
+    "es": "Ahora",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_063",
+    "ko": "아침",
+    "roman": "achim",
+    "en": "Morning",
+    "es": "Mañana",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_064",
+    "ko": "점심",
+    "roman": "jeomsim",
+    "en": "Lunch / Noon",
+    "es": "Almuerzo",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_065",
+    "ko": "저녁",
+    "roman": "jeonyeok",
+    "en": "Dinner / Evening",
+    "es": "Cena / Tarde",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_066",
+    "ko": "밤",
+    "roman": "bam",
+    "en": "Night",
+    "es": "Noche",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_067",
+    "ko": "시간",
+    "roman": "sigan",
+    "en": "Time / Hour",
+    "es": "Tiempo / Hora",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_068",
+    "ko": "주말",
+    "roman": "jumal",
+    "en": "Weekend",
+    "es": "Fin de semana",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_069",
+    "ko": "집",
+    "roman": "jip",
+    "en": "House / Home",
+    "es": "Casa",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_070",
+    "ko": "학교",
+    "roman": "hakgyo",
+    "en": "School",
+    "es": "Escuela",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_071",
+    "ko": "회사",
+    "roman": "hoesa",
+    "en": "Company / Office",
+    "es": "Oficina",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_072",
+    "ko": "병원",
+    "roman": "byeongwon",
+    "en": "Hospital",
+    "es": "Hospital",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_073",
+    "ko": "약국",
+    "roman": "yakguk",
+    "en": "Pharmacy",
+    "es": "Farmacia",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_074",
+    "ko": "휴대폰",
+    "roman": "hyudaepon",
+    "en": "Cell phone",
+    "es": "Teléfono",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_075",
+    "ko": "사진",
+    "roman": "sajin",
+    "en": "Photo",
+    "es": "Foto",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_076",
+    "ko": "날씨",
+    "roman": "nalssi",
+    "en": "Weather",
+    "es": "Clima",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_077",
+    "ko": "비",
+    "roman": "bi",
+    "en": "Rain",
+    "es": "Lluvia",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_078",
+    "ko": "눈",
+    "roman": "nun",
+    "en": "Snow / Eye",
+    "es": "Nieve / Ojo",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_079",
+    "ko": "사랑",
+    "roman": "sarang",
+    "en": "Love",
+    "es": "Amor",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_080",
+    "ko": "행복",
+    "roman": "haengbok",
+    "en": "Happiness",
+    "es": "Felicidad",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_081",
+    "ko": "좋아요",
+    "roman": "joayo",
+    "en": "Good / I like it",
+    "es": "Me gusta",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_082",
+    "ko": "싫어요",
+    "roman": "sireoyo",
+    "en": "I don't like it",
+    "es": "No me gusta",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_083",
+    "ko": "기뻐요",
+    "roman": "gippeoyo",
+    "en": "Happy / Glad",
+    "es": "Contento",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_084",
+    "ko": "슬퍼요",
+    "roman": "seulpeoyo",
+    "en": "Sad",
+    "es": "Triste",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_085",
+    "ko": "피곤해요",
+    "roman": "pigonhaeyo",
+    "en": "Tired",
+    "es": "Cansado",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_086",
+    "ko": "재미있어요",
+    "roman": "jaemiisseoyo",
+    "en": "Fun / Interesting",
+    "es": "Divertido",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_087",
+    "ko": "예뻐요",
+    "roman": "yeppeoyo",
+    "en": "Pretty",
+    "es": "Bonito",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_088",
+    "ko": "멋있어요",
+    "roman": "meosisseoyo",
+    "en": "Cool / Stylish",
+    "es": "Genial",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_089",
+    "ko": "진짜",
+    "roman": "jinjja",
+    "en": "Really",
+    "es": "En serio",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_090",
+    "ko": "대박",
+    "roman": "daebak",
+    "en": "Awesome!",
+    "es": "¡Increíble!",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_091",
+    "ko": "화이팅",
+    "roman": "hwaiting",
+    "en": "Good luck! / Fighting!",
+    "es": "¡Ánimo!",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_092",
+    "ko": "최애",
+    "roman": "choeae",
+    "en": "Ultimate bias",
+    "es": "Favorito",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_093",
+    "ko": "노래",
+    "roman": "norae",
+    "en": "Song",
+    "es": "Canción",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_094",
+    "ko": "영화",
+    "roman": "yeonghwa",
+    "en": "Movie",
+    "es": "Película",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_095",
+    "ko": "드라마",
+    "roman": "deurama",
+    "en": "Drama",
+    "es": "Drama",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_096",
+    "ko": "공연",
+    "roman": "gongyeon",
+    "en": "Concert / Show",
+    "es": "Concierto",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_097",
+    "ko": "한복",
+    "roman": "hanbok",
+    "en": "Hanbok",
+    "es": "Hanbok",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_098",
+    "ko": "서울",
+    "roman": "seoul",
+    "en": "Seoul",
+    "es": "Seúl",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_099",
+    "ko": "한국",
+    "roman": "hanguk",
+    "en": "Korea",
+    "es": "Corea",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_100",
+    "ko": "한국어",
+    "roman": "hangugeo",
+    "en": "Korean language",
+    "es": "Idioma coreano",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_101",
+    "ko": "반찬",
+    "roman": "banchan",
+    "en": "Side dishes",
+    "es": "Guarniciones",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_102",
+    "ko": "김밥",
+    "roman": "gimbap",
+    "en": "Seaweed rice roll",
+    "es": "Gimbap",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_103",
+    "ko": "비빔밥",
+    "roman": "bibimbap",
+    "en": "Mixed rice bowl",
+    "es": "Bibimbap",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_104",
+    "ko": "불고기",
+    "roman": "bulgogi",
+    "en": "Marinated beef",
+    "es": "Bulgogi",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_105",
+    "ko": "삼겹살",
+    "roman": "samgyeopsal",
+    "en": "Pork belly BBQ",
+    "es": "Panceta BBQ",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_106",
+    "ko": "순두부",
+    "roman": "sundubu",
+    "en": "Soft tofu stew",
+    "es": "Estofado de tofu",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_107",
+    "ko": "냉면",
+    "roman": "naengmyeon",
+    "en": "Cold noodles",
+    "es": "Fideos fríos",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_108",
+    "ko": "설렁탕",
+    "roman": "seolleongtang",
+    "en": "Ox bone soup",
+    "es": "Sopa de hueso",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_109",
+    "ko": "국물",
+    "roman": "gungmul",
+    "en": "Broth / Soup",
+    "es": "Caldo",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_110",
+    "ko": "마늘",
+    "roman": "maneul",
+    "en": "Garlic",
+    "es": "Ajo",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_111",
+    "ko": "양파",
+    "roman": "yangpa",
+    "en": "Onion",
+    "es": "Cebolla",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_112",
+    "ko": "계란",
+    "roman": "gyeran",
+    "en": "Egg",
+    "es": "Huevo",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_113",
+    "ko": "생선",
+    "roman": "saengseon",
+    "en": "Fish",
+    "es": "Pescado",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_114",
+    "ko": "야채",
+    "roman": "yachae",
+    "en": "Vegetables",
+    "es": "Verduras",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_115",
+    "ko": "과일",
+    "roman": "gwail",
+    "en": "Fruit",
+    "es": "Fruta",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_116",
+    "ko": "딸기",
+    "roman": "ttalgi",
+    "en": "Strawberry",
+    "es": "Fresa",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_117",
+    "ko": "사과",
+    "roman": "sagwa",
+    "en": "Apple",
+    "es": "Manzana",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_118",
+    "ko": "포도",
+    "roman": "podo",
+    "en": "Grape",
+    "es": "Uva",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_119",
+    "ko": "바나나",
+    "roman": "banana",
+    "en": "Banana",
+    "es": "Plátano",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_120",
+    "ko": "오렌지",
+    "roman": "orenji",
+    "en": "Orange",
+    "es": "Naranja",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_121",
+    "ko": "아이스크림",
+    "roman": "aiseukeurim",
+    "en": "Ice cream",
+    "es": "Helado",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_122",
+    "ko": "케이크",
+    "roman": "keikeu",
+    "en": "Cake",
+    "es": "Pastel",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_123",
+    "ko": "쿠키",
+    "roman": "kuki",
+    "en": "Cookie",
+    "es": "Galleta",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_124",
+    "ko": "소금빵",
+    "roman": "sogeumppang",
+    "en": "Salt bread",
+    "es": "Pan de sal",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_125",
+    "ko": "녹차",
+    "roman": "nokcha",
+    "en": "Green tea",
+    "es": "Té verde",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_126",
+    "ko": "주스",
+    "roman": "juseu",
+    "en": "Juice",
+    "es": "Zumo",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_127",
+    "ko": "탄산수",
+    "roman": "tansansu",
+    "en": "Sparkling water",
+    "es": "Agua con gas",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_128",
+    "ko": "시럽",
+    "roman": "sireop",
+    "en": "Syrup",
+    "es": "Jarabe",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_129",
+    "ko": "디카페인",
+    "roman": "dikapein",
+    "en": "Decaf",
+    "es": "Descafeinado",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_130",
+    "ko": "빨대",
+    "roman": "ppaldae",
+    "en": "Straw",
+    "es": "Pajita",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_131",
+    "ko": "컵홀더",
+    "roman": "keopoldeo",
+    "en": "Cup sleeve",
+    "es": "Funda de vaso",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_132",
+    "ko": "진동벨",
+    "roman": "jindongbel",
+    "en": "Buzzer pager",
+    "es": "Avisador",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_133",
+    "ko": "환승",
+    "roman": "hwanseung",
+    "en": "Transfer",
+    "es": "Transbordo",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_134",
+    "ko": "노선도",
+    "roman": "noseondo",
+    "en": "Subway map",
+    "es": "Mapa del metro",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_135",
+    "ko": "정류장",
+    "roman": "jeongnyujang",
+    "en": "Bus stop",
+    "es": "Parada de bus",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_136",
+    "ko": "막차",
+    "roman": "makcha",
+    "en": "Last train",
+    "es": "Último tren",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_137",
+    "ko": "첫차",
+    "roman": "cheotcha",
+    "en": "First train",
+    "es": "Primer tren",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_138",
+    "ko": "기사님",
+    "roman": "gisanim",
+    "en": "Driver",
+    "es": "Conductor",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_139",
+    "ko": "트렁크",
+    "roman": "teureongkeu",
+    "en": "Trunk",
+    "es": "Maletero",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_140",
+    "ko": "여권",
+    "roman": "yeogwon",
+    "en": "Passport",
+    "es": "Pasaporte",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_141",
+    "ko": "비자",
+    "roman": "bija",
+    "en": "Visa",
+    "es": "Visado",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_142",
+    "ko": "짐",
+    "roman": "jim",
+    "en": "Luggage",
+    "es": "Equipaje",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_143",
+    "ko": "숙소",
+    "roman": "sukso",
+    "en": "Accommodation",
+    "es": "Alojamiento",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_144",
+    "ko": "예약",
+    "roman": "yeyak",
+    "en": "Reservation",
+    "es": "Reserva",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_145",
+    "ko": "체크인",
+    "roman": "chekeuin",
+    "en": "Check-in",
+    "es": "Check-in",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_146",
+    "ko": "체크아웃",
+    "roman": "chekeuaut",
+    "en": "Check-out",
+    "es": "Check-out",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_147",
+    "ko": "열쇠",
+    "roman": "yeolsoe",
+    "en": "Key",
+    "es": "Llave",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_148",
+    "ko": "할인",
+    "roman": "harin",
+    "en": "Discount",
+    "es": "Descuento",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_149",
+    "ko": "교환",
+    "roman": "gyohwan",
+    "en": "Exchange",
+    "es": "Cambio",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_150",
+    "ko": "환불",
+    "roman": "hwanbul",
+    "en": "Refund",
+    "es": "Reembolso",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_151",
+    "ko": "봉투",
+    "roman": "bongtu",
+    "en": "Shopping bag",
+    "es": "Bolsa",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_152",
+    "ko": "택스프리",
+    "roman": "taekseupeuri",
+    "en": "Tax-free",
+    "es": "Tax-free",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_153",
+    "ko": "피팅룸",
+    "roman": "pitingrum",
+    "en": "Fitting room",
+    "es": "Probador",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_154",
+    "ko": "거울",
+    "roman": "geoul",
+    "en": "Mirror",
+    "es": "Espejo",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_155",
+    "ko": "향수",
+    "roman": "hyangsu",
+    "en": "Perfume",
+    "es": "Perfume",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_156",
+    "ko": "화장품",
+    "roman": "hwajangpum",
+    "en": "Cosmetics",
+    "es": "Cosméticos",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_157",
+    "ko": "선물",
+    "roman": "seonmul",
+    "en": "Gift",
+    "es": "Regalo",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_158",
+    "ko": "취미",
+    "roman": "chwimi",
+    "en": "Hobby",
+    "es": "Pasatiempo",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_159",
+    "ko": "운동",
+    "roman": "undong",
+    "en": "Exercise",
+    "es": "Ejercicio",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_160",
+    "ko": "독서",
+    "roman": "dokseo",
+    "en": "Reading",
+    "es": "Lectura",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_161",
+    "ko": "산책",
+    "roman": "sanchaek",
+    "en": "Walk / Stroll",
+    "es": "Paseo",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_162",
+    "ko": "여행",
+    "roman": "yeohaeng",
+    "en": "Travel / Trip",
+    "es": "Viaje",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_163",
+    "ko": "공부",
+    "roman": "gongbu",
+    "en": "Study",
+    "es": "Estudio",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_164",
+    "ko": "일",
+    "roman": "il",
+    "en": "Work / Job",
+    "es": "Trabajo",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_165",
+    "ko": "약속",
+    "roman": "yaksok",
+    "en": "Promise / Plan",
+    "es": "Cita / Plan",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_166",
+    "ko": "생일",
+    "roman": "saengil",
+    "en": "Birthday",
+    "es": "Cumpleaños",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_167",
+    "ko": "휴일",
+    "roman": "hyuil",
+    "en": "Holiday",
+    "es": "Día festivo",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_168",
+    "ko": "월요일",
+    "roman": "woryoil",
+    "en": "Monday",
+    "es": "Lunes",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_169",
+    "ko": "화요일",
+    "roman": "hwayoil",
+    "en": "Tuesday",
+    "es": "Martes",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_170",
+    "ko": "수요일",
+    "roman": "suyoil",
+    "en": "Wednesday",
+    "es": "Miércoles",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_171",
+    "ko": "목요일",
+    "roman": "mogyoil",
+    "en": "Thursday",
+    "es": "Jueves",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_172",
+    "ko": "금요일",
+    "roman": "geumyoil",
+    "en": "Friday",
+    "es": "Viernes",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_173",
+    "ko": "토요일",
+    "roman": "toyoil",
+    "en": "Saturday",
+    "es": "Sábado",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_174",
+    "ko": "일요일",
+    "roman": "iryoil",
+    "en": "Sunday",
+    "es": "Domingo",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_175",
+    "ko": "봄",
+    "roman": "bom",
+    "en": "Spring",
+    "es": "Primavera",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_176",
+    "ko": "여름",
+    "roman": "yeoreum",
+    "en": "Summer",
+    "es": "Verano",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_177",
+    "ko": "가을",
+    "roman": "gaeul",
+    "en": "Autumn",
+    "es": "Otoño",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_178",
+    "ko": "겨울",
+    "roman": "gyeoul",
+    "en": "Winter",
+    "es": "Invierno",
+    "cat": "Time"
+  },
+  {
+    "word_id": "w_179",
+    "ko": "바람",
+    "roman": "baram",
+    "en": "Wind",
+    "es": "Viento",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_180",
+    "ko": "구름",
+    "roman": "gureum",
+    "en": "Cloud",
+    "es": "Nube",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_181",
+    "ko": "해",
+    "roman": "hae",
+    "en": "Sun",
+    "es": "Sol",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_182",
+    "ko": "달",
+    "roman": "dal",
+    "en": "Moon",
+    "es": "Luna",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_183",
+    "ko": "별",
+    "roman": "byeol",
+    "en": "Star",
+    "es": "Estrella",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_184",
+    "ko": "바다",
+    "roman": "bada",
+    "en": "Sea / Ocean",
+    "es": "Mar",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_185",
+    "ko": "산",
+    "roman": "san",
+    "en": "Mountain",
+    "es": "Montaña",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_186",
+    "ko": "강",
+    "roman": "gang",
+    "en": "River",
+    "es": "Río",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_187",
+    "ko": "공원",
+    "roman": "gongwon",
+    "en": "Park",
+    "es": "Parque",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_188",
+    "ko": "시장",
+    "roman": "sijang",
+    "en": "Market",
+    "es": "Mercado",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_189",
+    "ko": "편의점",
+    "roman": "pyeonuijeom",
+    "en": "Convenience store",
+    "es": "Tienda 24h",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_190",
+    "ko": "카페",
+    "roman": "kape",
+    "en": "Cafe",
+    "es": "Café",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_191",
+    "ko": "식당",
+    "roman": "sikdang",
+    "en": "Restaurant",
+    "es": "Restaurante",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_192",
+    "ko": "은행",
+    "roman": "eunhaeng",
+    "en": "Bank",
+    "es": "Banco",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_193",
+    "ko": "우체국",
+    "roman": "ucheguk",
+    "en": "Post office",
+    "es": "Correos",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_194",
+    "ko": "경찰서",
+    "roman": "gyeongchalseo",
+    "en": "Police station",
+    "es": "Comisaría",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_195",
+    "ko": "도서관",
+    "roman": "doseogwan",
+    "en": "Library",
+    "es": "Biblioteca",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_196",
+    "ko": "영화관",
+    "roman": "yeonghwagwan",
+    "en": "Cinema",
+    "es": "Cine",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_197",
+    "ko": "박물관",
+    "roman": "bangmulgwan",
+    "en": "Museum",
+    "es": "Museo",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_198",
+    "ko": "한옥",
+    "roman": "hanok",
+    "en": "Hanok house",
+    "es": "Casa hanok",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_199",
+    "ko": "온돌",
+    "roman": "ondol",
+    "en": "Underfloor heating",
+    "es": "Calefacción suelo",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_200",
+    "ko": "추석",
+    "roman": "chuseok",
+    "en": "Chuseok",
+    "es": "Chuseok",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_201",
+    "ko": "설날",
+    "roman": "seollal",
+    "en": "Lunar New Year",
+    "es": "Año Nuevo Lunar",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_202",
+    "ko": "떡국",
+    "roman": "tteokguk",
+    "en": "Rice cake soup",
+    "es": "Sopa de pastel de arroz",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_203",
+    "ko": "한글",
+    "roman": "hangeul",
+    "en": "Korean alphabet",
+    "es": "Alfabeto coreano",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_204",
+    "ko": "경복궁",
+    "roman": "gyeongbokgung",
+    "en": "Gyeongbokgung Palace",
+    "es": "Palacio Gyeongbokgung",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_205",
+    "ko": "응원봉",
+    "roman": "eungwonbong",
+    "en": "Lightstick",
+    "es": "Lightstick",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_206",
+    "ko": "콘서트",
+    "roman": "konseoteu",
+    "en": "Concert",
+    "es": "Concierto",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_207",
+    "ko": "티켓",
+    "roman": "tiket",
+    "en": "Ticket",
+    "es": "Entrada",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_208",
+    "ko": "앨범",
+    "roman": "aelbeom",
+    "en": "Album",
+    "es": "Álbum",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_209",
+    "ko": "무대",
+    "roman": "mudae",
+    "en": "Stage",
+    "es": "Escenario",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_210",
+    "ko": "목소리",
+    "roman": "moksori",
+    "en": "Voice",
+    "es": "Voz",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_211",
+    "ko": "가수",
+    "roman": "gasu",
+    "en": "Singer",
+    "es": "Cantante",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_212",
+    "ko": "배우",
+    "roman": "baeu",
+    "en": "Actor / Actress",
+    "es": "Actor / Actriz",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_213",
+    "ko": "감독",
+    "roman": "gamdok",
+    "en": "Director",
+    "es": "Director",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_214",
+    "ko": "예능",
+    "roman": "yeneung",
+    "en": "Variety show",
+    "es": "Programa de variedades",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_215",
+    "ko": "웹툰",
+    "roman": "webtun",
+    "en": "Webtoon",
+    "es": "Webtoon",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_216",
+    "ko": "가족",
+    "roman": "gajok",
+    "en": "Family",
+    "es": "Familia",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_217",
+    "ko": "어머니",
+    "roman": "eomeoni",
+    "en": "Mother",
+    "es": "Madre",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_218",
+    "ko": "아버지",
+    "roman": "abeoji",
+    "en": "Father",
+    "es": "Padre",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_219",
+    "ko": "부모님",
+    "roman": "bumonim",
+    "en": "Parents",
+    "es": "Padres",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_220",
+    "ko": "동생",
+    "roman": "dongsaeng",
+    "en": "Younger sibling",
+    "es": "Hermano menor",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_221",
+    "ko": "언니",
+    "roman": "eonni",
+    "en": "Older sister (for females)",
+    "es": "Hermana mayor (mujer)",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_222",
+    "ko": "오빠",
+    "roman": "oppa",
+    "en": "Older brother (for females)",
+    "es": "Hermano mayor (mujer)",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_223",
+    "ko": "누나",
+    "roman": "nuna",
+    "en": "Older sister (for males)",
+    "es": "Hermana mayor (hombre)",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_224",
+    "ko": "형",
+    "roman": "hyeong",
+    "en": "Older brother (for males)",
+    "es": "Hermano mayor (hombre)",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_225",
+    "ko": "선생님",
+    "roman": "seonsaengnim",
+    "en": "Teacher",
+    "es": "Profesor",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_226",
+    "ko": "학생",
+    "roman": "haksaeng",
+    "en": "Student",
+    "es": "Estudiante",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_227",
+    "ko": "의사",
+    "roman": "uisa",
+    "en": "Doctor",
+    "es": "Médico",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_228",
+    "ko": "간호사",
+    "roman": "ganhosa",
+    "en": "Nurse",
+    "es": "Enfermero",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_229",
+    "ko": "요리사",
+    "roman": "yorisa",
+    "en": "Chef",
+    "es": "Chef",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_230",
+    "ko": "개발자",
+    "roman": "gaebalja",
+    "en": "Developer",
+    "es": "Desarrollador",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_231",
+    "ko": "머리",
+    "roman": "meori",
+    "en": "Head / Hair",
+    "es": "Cabeza / Pelo",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_232",
+    "ko": "코",
+    "roman": "ko",
+    "en": "Nose",
+    "es": "Nariz",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_233",
+    "ko": "입",
+    "roman": "ip",
+    "en": "Mouth",
+    "es": "Boca",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_234",
+    "ko": "귀",
+    "roman": "gwi",
+    "en": "Ear",
+    "es": "Oreja",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_235",
+    "ko": "손",
+    "roman": "son",
+    "en": "Hand",
+    "es": "Mano",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_236",
+    "ko": "발",
+    "roman": "bal",
+    "en": "Foot",
+    "es": "Pie",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_237",
+    "ko": "다리",
+    "roman": "dari",
+    "en": "Leg",
+    "es": "Pierna",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_238",
+    "ko": "팔",
+    "roman": "pal",
+    "en": "Arm",
+    "es": "Brazo",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_239",
+    "ko": "어깨",
+    "roman": "eokkae",
+    "en": "Shoulder",
+    "es": "Hombro",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_240",
+    "ko": "허리",
+    "roman": "heori",
+    "en": "Waist / Lower back",
+    "es": "Cintura / Espalda",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_241",
+    "ko": "건강",
+    "roman": "geongang",
+    "en": "Health",
+    "es": "Salud",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_242",
+    "ko": "감기",
+    "roman": "gamgi",
+    "en": "Cold (illness)",
+    "es": "Resfriado",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_243",
+    "ko": "열",
+    "roman": "yeol",
+    "en": "Fever",
+    "es": "Fiebre",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_244",
+    "ko": "약",
+    "roman": "yak",
+    "en": "Medicine",
+    "es": "Medicina",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_245",
+    "ko": "휴식",
+    "roman": "hyusik",
+    "en": "Rest / Break",
+    "es": "Descanso",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_246",
+    "ko": "잠",
+    "roman": "jam",
+    "en": "Sleep",
+    "es": "Sueño",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_247",
+    "ko": "꿈",
+    "roman": "kkum",
+    "en": "Dream",
+    "es": "Sueño / Meta",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_248",
+    "ko": "아침밥",
+    "roman": "achimbap",
+    "en": "Breakfast",
+    "es": "Desayuno",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_249",
+    "ko": "저녁밥",
+    "roman": "jeonyeokbap",
+    "en": "Dinner meal",
+    "es": "Cena",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_250",
+    "ko": "간식",
+    "roman": "gansik",
+    "en": "Snack",
+    "es": "Merienda",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_251",
+    "ko": "후식",
+    "roman": "husik",
+    "en": "Dessert",
+    "es": "Postre",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_252",
+    "ko": "된장찌개",
+    "roman": "doenjang jjigae",
+    "en": "Soybean paste stew",
+    "es": "Estofado de soja",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_253",
+    "ko": "김치찌개",
+    "roman": "kimchi jjigae",
+    "en": "Kimchi stew",
+    "es": "Estofado de kimchi",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_254",
+    "ko": "갈비",
+    "roman": "galbi",
+    "en": "Grilled ribs",
+    "es": "Costillas a la parrilla",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_255",
+    "ko": "파전",
+    "roman": "pajeon",
+    "en": "Green onion pancake",
+    "es": "Tortilla de cebolleta",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_256",
+    "ko": "만두",
+    "roman": "mandu",
+    "en": "Dumplings",
+    "es": "Empanadillas",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_257",
+    "ko": "국수",
+    "roman": "guksu",
+    "en": "Noodles",
+    "es": "Fideos",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_258",
+    "ko": "죽",
+    "roman": "juk",
+    "en": "Porridge",
+    "es": "Gachas",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_259",
+    "ko": "소금",
+    "roman": "sogeum",
+    "en": "Salt",
+    "es": "Sal",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_260",
+    "ko": "설탕",
+    "roman": "seoltang",
+    "en": "Sugar",
+    "es": "Azúcar",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_261",
+    "ko": "후추",
+    "roman": "huchu",
+    "en": "Pepper",
+    "es": "Pimienta",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_262",
+    "ko": "간장",
+    "roman": "ganjang",
+    "en": "Soy sauce",
+    "es": "Salsa de soja",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_263",
+    "ko": "고추장",
+    "roman": "gochujang",
+    "en": "Red chili paste",
+    "es": "Pasta de chile",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_264",
+    "ko": "참기름",
+    "roman": "chamgireum",
+    "en": "Sesame oil",
+    "es": "Aceite de sésamo",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_265",
+    "ko": "치즈",
+    "roman": "chijeu",
+    "en": "Cheese",
+    "es": "Queso",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_266",
+    "ko": "버터",
+    "roman": "beoteo",
+    "en": "Butter",
+    "es": "Mantequilla",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_267",
+    "ko": "컵",
+    "roman": "keop",
+    "en": "Cup",
+    "es": "Taza / Vaso",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_268",
+    "ko": "접시",
+    "roman": "jeopsi",
+    "en": "Plate",
+    "es": "Plato",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_269",
+    "ko": "그릇",
+    "roman": "geureut",
+    "en": "Bowl",
+    "es": "Cuenco",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_270",
+    "ko": "냄비",
+    "roman": "naembi",
+    "en": "Pot",
+    "es": "Olla",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_271",
+    "ko": "앞치마",
+    "roman": "apchima",
+    "en": "Apron",
+    "es": "Delantal",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_272",
+    "ko": "휴지",
+    "roman": "hyuji",
+    "en": "Tissue / Napkin",
+    "es": "Servilleta",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_273",
+    "ko": "물티슈",
+    "roman": "multisyu",
+    "en": "Wet wipe",
+    "es": "Toallita húmeda",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_274",
+    "ko": "가방끈",
+    "roman": "gabangkkeun",
+    "en": "Bag strap",
+    "es": "Correa de bolso",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_275",
+    "ko": "지갑",
+    "roman": "jigap",
+    "en": "Wallet",
+    "es": "Cartera",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_276",
+    "ko": "우산",
+    "roman": "usan",
+    "en": "Umbrella",
+    "es": "Paraguas",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_277",
+    "ko": "안경",
+    "roman": "angyeong",
+    "en": "Glasses",
+    "es": "Gafas",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_278",
+    "ko": "모자",
+    "roman": "moja",
+    "en": "Hat / Cap",
+    "es": "Gorra / Sombrero",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_279",
+    "ko": "양말",
+    "roman": "yangmal",
+    "en": "Socks",
+    "es": "Calcetines",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_280",
+    "ko": "바지",
+    "roman": "baji",
+    "en": "Pants",
+    "es": "Pantalones",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_281",
+    "ko": "치마",
+    "roman": "chima",
+    "en": "Skirt",
+    "es": "Falda",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_282",
+    "ko": "셔츠",
+    "roman": "syeocheu",
+    "en": "Shirt",
+    "es": "Camisa",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_283",
+    "ko": "코트",
+    "roman": "koteu",
+    "en": "Coat",
+    "es": "Abrigo",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_284",
+    "ko": "목도리",
+    "roman": "mokdori",
+    "en": "Scarf",
+    "es": "Bufanda",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_285",
+    "ko": "장갑",
+    "roman": "janggap",
+    "en": "Gloves",
+    "es": "Guantes",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_286",
+    "ko": "반지",
+    "roman": "banji",
+    "en": "Ring",
+    "es": "Anillo",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_287",
+    "ko": "목걸이",
+    "roman": "mokgeori",
+    "en": "Necklace",
+    "es": "Collar",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_288",
+    "ko": "귀걸이",
+    "roman": "gwigeori",
+    "en": "Earring",
+    "es": "Pendiente",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_289",
+    "ko": "빨간색",
+    "roman": "ppalgansaek",
+    "en": "Red",
+    "es": "Rojo",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_290",
+    "ko": "파란색",
+    "roman": "paransaek",
+    "en": "Blue",
+    "es": "Azul",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_291",
+    "ko": "노란색",
+    "roman": "noransaek",
+    "en": "Yellow",
+    "es": "Amarillo",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_292",
+    "ko": "초록색",
+    "roman": "choroksaek",
+    "en": "Green",
+    "es": "Verde",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_293",
+    "ko": "검은색",
+    "roman": "geomeunsaek",
+    "en": "Black",
+    "es": "Negro",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_294",
+    "ko": "흰색",
+    "roman": "huinsaek",
+    "en": "White",
+    "es": "Blanco",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_295",
+    "ko": "보라색",
+    "roman": "borasaek",
+    "en": "Purple",
+    "es": "Morado",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_296",
+    "ko": "분홍색",
+    "roman": "bunhongsaek",
+    "en": "Pink",
+    "es": "Rosa",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_297",
+    "ko": "회색",
+    "roman": "hoesaek",
+    "en": "Gray",
+    "es": "Gris",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_298",
+    "ko": "갈색",
+    "roman": "galsaek",
+    "en": "Brown",
+    "es": "Marrón",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_299",
+    "ko": "하나",
+    "roman": "hana",
+    "en": "One",
+    "es": "Uno",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_300",
+    "ko": "둘",
+    "roman": "dul",
+    "en": "Two",
+    "es": "Dos",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_301",
+    "ko": "셋",
+    "roman": "set",
+    "en": "Three",
+    "es": "Tres",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_302",
+    "ko": "넷",
+    "roman": "net",
+    "en": "Four",
+    "es": "Cuatro",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_303",
+    "ko": "다섯",
+    "roman": "daseot",
+    "en": "Five",
+    "es": "Cinco",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_304",
+    "ko": "여섯",
+    "roman": "yeoseot",
+    "en": "Six",
+    "es": "Seis",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_305",
+    "ko": "일곱",
+    "roman": "ilgop",
+    "en": "Seven",
+    "es": "Siete",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_306",
+    "ko": "여덟",
+    "roman": "yeodeol",
+    "en": "Eight",
+    "es": "Ocho",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_307",
+    "ko": "아홉",
+    "roman": "ahop",
+    "en": "Nine",
+    "es": "Nueve",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_308",
+    "ko": "열",
+    "roman": "yeol",
+    "en": "Ten",
+    "es": "Diez",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_309",
+    "ko": "백",
+    "roman": "baek",
+    "en": "Hundred",
+    "es": "Cien",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_310",
+    "ko": "천",
+    "roman": "cheon",
+    "en": "Thousand",
+    "es": "Mil",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_311",
+    "ko": "만",
+    "roman": "man",
+    "en": "Ten thousand",
+    "es": "Diez mil",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_312",
+    "ko": "크다",
+    "roman": "keuda",
+    "en": "Big",
+    "es": "Grande",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_313",
+    "ko": "작다",
+    "roman": "jakda",
+    "en": "Small",
+    "es": "Pequeño",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_314",
+    "ko": "많다",
+    "roman": "manta",
+    "en": "Many / A lot",
+    "es": "Mucho",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_315",
+    "ko": "적다",
+    "roman": "jeokda",
+    "en": "Few / Little",
+    "es": "Poco",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_316",
+    "ko": "길다",
+    "roman": "gilda",
+    "en": "Long",
+    "es": "Largo",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_317",
+    "ko": "짧다",
+    "roman": "jjalda",
+    "en": "Short",
+    "es": "Corto",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_318",
+    "ko": "빠르다",
+    "roman": "ppareuda",
+    "en": "Fast",
+    "es": "Rápido",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_319",
+    "ko": "느리다",
+    "roman": "neurida",
+    "en": "Slow",
+    "es": "Lento",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_320",
+    "ko": "높다",
+    "roman": "nopda",
+    "en": "High / Tall",
+    "es": "Alto",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_321",
+    "ko": "낮다",
+    "roman": "natda",
+    "en": "Low",
+    "es": "Bajo",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_322",
+    "ko": "새롭다",
+    "roman": "saeropda",
+    "en": "New",
+    "es": "Nuevo",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_323",
+    "ko": "오래되다",
+    "roman": "oraedoeda",
+    "en": "Old (thing)",
+    "es": "Viejo / Antiguo",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_324",
+    "ko": "가다",
+    "roman": "gada",
+    "en": "To go",
+    "es": "Ir",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_325",
+    "ko": "오다",
+    "roman": "oda",
+    "en": "To come",
+    "es": "Venir",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_326",
+    "ko": "먹다",
+    "roman": "meokda",
+    "en": "To eat",
+    "es": "Comer",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_327",
+    "ko": "마시다",
+    "roman": "masida",
+    "en": "To drink",
+    "es": "Beber",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_328",
+    "ko": "보다",
+    "roman": "boda",
+    "en": "To see / watch",
+    "es": "Ver",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_329",
+    "ko": "듣다",
+    "roman": "deutda",
+    "en": "To listen / hear",
+    "es": "Escuchar",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_330",
+    "ko": "말하다",
+    "roman": "malhada",
+    "en": "To speak",
+    "es": "Hablar",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_331",
+    "ko": "읽다",
+    "roman": "ikda",
+    "en": "To read",
+    "es": "Leer",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_332",
+    "ko": "쓰다",
+    "roman": "sseuda",
+    "en": "To write / use",
+    "es": "Escribir / Usar",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_333",
+    "ko": "사다",
+    "roman": "sada",
+    "en": "To buy",
+    "es": "Comprar",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_334",
+    "ko": "팔다",
+    "roman": "palda",
+    "en": "To sell",
+    "es": "Vender",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_335",
+    "ko": "주다",
+    "roman": "juda",
+    "en": "To give",
+    "es": "Dar",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_336",
+    "ko": "받다",
+    "roman": "batda",
+    "en": "To receive",
+    "es": "Recibir",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_337",
+    "ko": "만나다",
+    "roman": "mannada",
+    "en": "To meet",
+    "es": "Conocer / Quedar",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_338",
+    "ko": "기다리다",
+    "roman": "gidarida",
+    "en": "To wait",
+    "es": "Esperar",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_339",
+    "ko": "웃다",
+    "roman": "utda",
+    "en": "To laugh / smile",
+    "es": "Reír / Sonreír",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_340",
+    "ko": "울다",
+    "roman": "ulda",
+    "en": "To cry",
+    "es": "Llorar",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_341",
+    "ko": "시작하다",
+    "roman": "sijakada",
+    "en": "To start",
+    "es": "Empezar",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_342",
+    "ko": "끝나다",
+    "roman": "kkeunnada",
+    "en": "To finish",
+    "es": "Terminar",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_343",
+    "ko": "도착하다",
+    "roman": "dochakada",
+    "en": "To arrive",
+    "es": "Llegar",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_344",
+    "ko": "출발하다",
+    "roman": "chulbalhada",
+    "en": "To depart",
+    "es": "Salir / Partir",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_345",
+    "ko": "찾다",
+    "roman": "chatda",
+    "en": "To find / look for",
+    "es": "Buscar / Encontrar",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_346",
+    "ko": "배우다",
+    "roman": "baeuda",
+    "en": "To learn",
+    "es": "Aprender",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_347",
+    "ko": "가르치다",
+    "roman": "gareuchida",
+    "en": "To teach",
+    "es": "Enseñar",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_348",
+    "ko": "도와주다",
+    "roman": "dowajuda",
+    "en": "To help",
+    "es": "Ayudar",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_349",
+    "ko": "사랑하다",
+    "roman": "saranghada",
+    "en": "To love",
+    "es": "Amar",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_350",
+    "ko": "고맙다",
+    "roman": "gomapda",
+    "en": "To be thankful",
+    "es": "Estar agradecido",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_351",
+    "ko": "비밀번호",
+    "roman": "bimilbeonho",
+    "en": "Password",
+    "es": "Contraseña",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_352",
+    "ko": "콘센트",
+    "roman": "konsenteu",
+    "en": "Power outlet",
+    "es": "Enchufe",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_353",
+    "ko": "텀블러",
+    "roman": "teombeulleo",
+    "en": "Tumbler",
+    "es": "Vaso térmico",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_354",
+    "ko": "예약석",
+    "roman": "yeyakseok",
+    "en": "Reserved seat",
+    "es": "Asiento reservado",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_355",
+    "ko": "와이파이",
+    "roman": "waipai",
+    "en": "Wi-Fi",
+    "es": "Wi-Fi",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_356",
+    "ko": "포장지",
+    "roman": "pojangji",
+    "en": "Wrapping paper",
+    "es": "Papel de regalo",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_357",
+    "ko": "교환권",
+    "roman": "gyohwangwon",
+    "en": "Exchange voucher",
+    "es": "Cupón de cambio",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_358",
+    "ko": "포인트",
+    "roman": "pointeu",
+    "en": "Reward points",
+    "es": "Puntos",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_359",
+    "ko": "신상",
+    "roman": "sinsang",
+    "en": "New arrival",
+    "es": "Novedad",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_360",
+    "ko": "품절",
+    "roman": "pumjeol",
+    "en": "Sold out",
+    "es": "Agotado",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_361",
+    "ko": "유심",
+    "roman": "yusim",
+    "en": "SIM card",
+    "es": "Tarjeta SIM",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_362",
+    "ko": "환전",
+    "roman": "hwanjeon",
+    "en": "Currency exchange",
+    "es": "Cambio de divisa",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_363",
+    "ko": "연착",
+    "roman": "yeonchak",
+    "en": "Delay (flight/train)",
+    "es": "Retraso",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_364",
+    "ko": "정차",
+    "roman": "jeongcha",
+    "en": "Stop (station)",
+    "es": "Parada",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_365",
+    "ko": "급행",
+    "roman": "geupaeng",
+    "en": "Express train",
+    "es": "Tren expreso",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_366",
+    "ko": "출발지",
+    "roman": "chulbalji",
+    "en": "Departure point",
+    "es": "Punto de salida",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_367",
+    "ko": "도착지",
+    "roman": "dochakji",
+    "en": "Destination",
+    "es": "Destino",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_368",
+    "ko": "안내데스크",
+    "roman": "annaedeseukeu",
+    "en": "Information desk",
+    "es": "Mostrador de información",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_369",
+    "ko": "물품보관함",
+    "roman": "mulpumbogwanham",
+    "en": "Storage locker",
+    "es": "Taquilla",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_370",
+    "ko": "충전기",
+    "roman": "chungjeongi",
+    "en": "Charger",
+    "es": "Cargador",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_371",
+    "ko": "보조배터리",
+    "roman": "bojobaeteori",
+    "en": "Power bank",
+    "es": "Batería portátil",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_372",
+    "ko": "알레르기",
+    "roman": "allereugi",
+    "en": "Allergy",
+    "es": "Alergia",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_373",
+    "ko": "채식주의자",
+    "roman": "chaesikjuuija",
+    "en": "Vegetarian",
+    "es": "Vegetariano",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_374",
+    "ko": "원산지",
+    "roman": "wonsanji",
+    "en": "Country of origin",
+    "es": "País de origen",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_375",
+    "ko": "셀프바",
+    "roman": "selpeuba",
+    "en": "Self-serve bar",
+    "es": "Barra libre",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_376",
+    "ko": "물수건",
+    "roman": "mulsugeon",
+    "en": "Wet towel",
+    "es": "Toalla húmeda",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_377",
+    "ko": "앞접시",
+    "roman": "apjeopsi",
+    "en": "Small sharing plate",
+    "es": "Plato pequeño",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_378",
+    "ko": "리필",
+    "roman": "ripil",
+    "en": "Refill",
+    "es": "Relleno",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_379",
+    "ko": "더치페이",
+    "roman": "deochipei",
+    "en": "Splitting the bill",
+    "es": "Dividir la cuenta",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_380",
+    "ko": "단골",
+    "roman": "dangol",
+    "en": "Regular customer",
+    "es": "Cliente habitual",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_381",
+    "ko": "분위기",
+    "roman": "bunwigi",
+    "en": "Atmosphere / Vibe",
+    "es": "Ambiente",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_382",
+    "ko": "인기메뉴",
+    "roman": "ingimenyu",
+    "en": "Popular menu",
+    "es": "Menú popular",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_383",
+    "ko": "시그니처",
+    "roman": "sigeunicheo",
+    "en": "Signature item",
+    "es": "Especialidad",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_384",
+    "ko": "테라스",
+    "roman": "teraseu",
+    "en": "Terrace",
+    "es": "Terraza",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_385",
+    "ko": "대기번호",
+    "roman": "daegibeonho",
+    "en": "Waiting number",
+    "es": "Número de espera",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_386",
+    "ko": "알림",
+    "roman": "allim",
+    "en": "Notification",
+    "es": "Notificación",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_387",
+    "ko": "일정",
+    "roman": "iljeong",
+    "en": "Schedule",
+    "es": "Horario / Agenda",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_388",
+    "ko": "추천",
+    "roman": "chucheon",
+    "en": "Recommendation",
+    "es": "Recomendación",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_389",
+    "ko": "후기",
+    "roman": "hugi",
+    "en": "Review",
+    "es": "Reseña",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_390",
+    "ko": "할인권",
+    "roman": "haringwon",
+    "en": "Discount coupon",
+    "es": "Cupón de descuento",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_391",
+    "ko": "팬미팅",
+    "roman": "paenmiting",
+    "en": "Fan meeting",
+    "es": "Reunión de fans",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_392",
+    "ko": "앵콜",
+    "roman": "aengkol",
+    "en": "Encore",
+    "es": "Bis / Otra",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_393",
+    "ko": "직캠",
+    "roman": "jikkaem",
+    "en": "Fancam",
+    "es": "Fancam",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_394",
+    "ko": "컴백",
+    "roman": "keombaek",
+    "en": "Comeback",
+    "es": "Regreso musical",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_395",
+    "ko": "음원",
+    "roman": "eumwon",
+    "en": "Digital track",
+    "es": "Pista digital",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_396",
+    "ko": "티켓팅",
+    "roman": "tiketing",
+    "en": "Ticket booking",
+    "es": "Compra de entradas",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_397",
+    "ko": "스포일러",
+    "roman": "seupoilleo",
+    "en": "Spoiler",
+    "es": "Spoiler",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_398",
+    "ko": "명장면",
+    "roman": "myeongjangmyeon",
+    "en": "Iconic scene",
+    "es": "Escena icónica",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_399",
+    "ko": "인생곡",
+    "roman": "insaenggok",
+    "en": "Favorite song of all time",
+    "es": "Canción favorita",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_400",
+    "ko": "행복하세요",
+    "roman": "haengbokaseyo",
+    "en": "Be happy",
+    "es": "Sé feliz",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_401",
+    "ko": "남대문",
+    "roman": "namdaemun",
+    "en": "Namdaemun Gate",
+    "es": "Puerta Namdaemun",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_402",
+    "ko": "동대문",
+    "roman": "dongdaemun",
+    "en": "Dongdaemun Gate",
+    "es": "Puerta Dongdaemun",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_403",
+    "ko": "남산타워",
+    "roman": "namsantawo",
+    "en": "Namsan Seoul Tower",
+    "es": "Torre N de Seúl",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_404",
+    "ko": "한강",
+    "roman": "hangang",
+    "en": "Han River",
+    "es": "Río Han",
+    "cat": "K-Culture"
+  },
+  {
+    "word_id": "w_405",
+    "ko": "명동",
+    "roman": "myeongdong",
+    "en": "Myeongdong",
+    "es": "Myeongdong",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_406",
+    "ko": "홍대",
+    "roman": "hongdae",
+    "en": "Hongdae",
+    "es": "Hongdae",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_407",
+    "ko": "성수동",
+    "roman": "seongsudong",
+    "en": "Seongsu-dong",
+    "es": "Seongsu-dong",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_408",
+    "ko": "이태원",
+    "roman": "itaewon",
+    "en": "Itaewon",
+    "es": "Itaewon",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_409",
+    "ko": "강남",
+    "roman": "gangnam",
+    "en": "Gangnam",
+    "es": "Gangnam",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_410",
+    "ko": "부산",
+    "roman": "busan",
+    "en": "Busan",
+    "es": "Busan",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_411",
+    "ko": "제주도",
+    "roman": "jejudo",
+    "en": "Jeju Island",
+    "es": "Isla Jeju",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_412",
+    "ko": "경주",
+    "roman": "gyeongju",
+    "en": "Gyeongju",
+    "es": "Gyeongju",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_413",
+    "ko": "전주",
+    "roman": "jeonju",
+    "en": "Jeonju",
+    "es": "Jeonju",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_414",
+    "ko": "인천",
+    "roman": "incheon",
+    "en": "Incheon",
+    "es": "Incheon",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_415",
+    "ko": "여수",
+    "roman": "yeosu",
+    "en": "Yeosu",
+    "es": "Yeosu",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_416",
+    "ko": "속초",
+    "roman": "sokcho",
+    "en": "Sokcho",
+    "es": "Sokcho",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_417",
+    "ko": "지하철역",
+    "roman": "jihacheolyeok",
+    "en": "Subway station",
+    "es": "Estación de metro",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_418",
+    "ko": "버스정류장",
+    "roman": "beoseujeongnyujang",
+    "en": "Bus stop",
+    "es": "Parada de autobús",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_419",
+    "ko": "택시승강장",
+    "roman": "taeksiseunggangjang",
+    "en": "Taxi stand",
+    "es": "Parada de taxis",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_420",
+    "ko": "횡단보도",
+    "roman": "hoengdanbodo",
+    "en": "Crosswalk",
+    "es": "Paso de peatones",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_421",
+    "ko": "신호등",
+    "roman": "sinhodeung",
+    "en": "Traffic light",
+    "es": "Semáforo",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_422",
+    "ko": "엘리베이터",
+    "roman": "ellibeiteo",
+    "en": "Elevator",
+    "es": "Ascensor",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_423",
+    "ko": "에스컬레이터",
+    "roman": "eseukeolleiteo",
+    "en": "Escalator",
+    "es": "Escalera mecánica",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_424",
+    "ko": "계단",
+    "roman": "gyedan",
+    "en": "Stairs",
+    "es": "Escaleras",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_425",
+    "ko": "입장권",
+    "roman": "ipjanggwon",
+    "en": "Admission ticket",
+    "es": "Entrada",
+    "cat": "Travel"
+  },
+  {
+    "word_id": "w_426",
+    "ko": "할인카드",
+    "roman": "harinkadeu",
+    "en": "Discount card",
+    "es": "Tarjeta de descuento",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_427",
+    "ko": "장바구니",
+    "roman": "jangbaguni",
+    "en": "Shopping basket",
+    "es": "Cesta de compra",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_428",
+    "ko": "계산대",
+    "roman": "gyesandae",
+    "en": "Checkout counter",
+    "es": "Caja registradora",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_429",
+    "ko": "무인결제",
+    "roman": "muingyeolje",
+    "en": "Self-checkout",
+    "es": "Pago automático",
+    "cat": "Shopping"
+  },
+  {
+    "word_id": "w_430",
+    "ko": "키오스크",
+    "roman": "kioseukeu",
+    "en": "Kiosk",
+    "es": "Kiosco",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_431",
+    "ko": "포장마차",
+    "roman": "pojangmacha",
+    "en": "Street food tent",
+    "es": "Puesto callejero",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_432",
+    "ko": "호떡",
+    "roman": "hotteok",
+    "en": "Sweet Korean pancake",
+    "es": "Hotteok",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_433",
+    "ko": "붕어빵",
+    "roman": "bungeoppang",
+    "en": "Fish-shaped pastry",
+    "es": "Bungeoppang",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_434",
+    "ko": "어묵",
+    "roman": "eomuk",
+    "en": "Fish cake",
+    "es": "Pastel de pescado",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_435",
+    "ko": "순대",
+    "roman": "sundae",
+    "en": "Korean blood sausage",
+    "es": "Sundae",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_436",
+    "ko": "튀김",
+    "roman": "twigim",
+    "en": "Fried snacks",
+    "es": "Frituras",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_437",
+    "ko": "칼국수",
+    "roman": "kalguksu",
+    "en": "Knife-cut noodle soup",
+    "es": "Fideos kalguksu",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_438",
+    "ko": "수제비",
+    "roman": "sujebi",
+    "en": "Hand-torn dough soup",
+    "es": "Sopa sujebi",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_439",
+    "ko": "삼계탕",
+    "roman": "samgyetang",
+    "en": "Ginseng chicken soup",
+    "es": "Sopa de pollo con ginseng",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_440",
+    "ko": "감자탕",
+    "roman": "gamjatang",
+    "en": "Pork bone stew",
+    "es": "Estofado de cerdo",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_441",
+    "ko": "닭갈비",
+    "roman": "dakgalbi",
+    "en": "Spicy stir-fried chicken",
+    "es": "Pollo picante salteado",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_442",
+    "ko": "보쌈",
+    "roman": "bossam",
+    "en": "Boiled pork wraps",
+    "es": "Cerdo hervido bossam",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_443",
+    "ko": "족발",
+    "roman": "jokbal",
+    "en": "Braised pork trotters",
+    "es": "Manitas de cerdo",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_444",
+    "ko": "회",
+    "roman": "hoe",
+    "en": "Raw fish / Sashimi",
+    "es": "Pescado crudo",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_445",
+    "ko": "초밥",
+    "roman": "chobap",
+    "en": "Sushi",
+    "es": "Sushi",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_446",
+    "ko": "미역국",
+    "roman": "miyeokguk",
+    "en": "Seaweed soup",
+    "es": "Sopa de algas",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_447",
+    "ko": "된장",
+    "roman": "doenjang",
+    "en": "Soybean paste",
+    "es": "Pasta de soja",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_448",
+    "ko": "쌈장",
+    "roman": "ssamjang",
+    "en": "Spicy dipping paste",
+    "es": "Salsa ssamjang",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_449",
+    "ko": "김",
+    "roman": "gim",
+    "en": "Dried seaweed",
+    "es": "Alga seca",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_450",
+    "ko": "두부",
+    "roman": "dubu",
+    "en": "Tofu",
+    "es": "Tofu",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_451",
+    "ko": "콩나물",
+    "roman": "kongnamul",
+    "en": "Bean sprouts",
+    "es": "Brotes de soja",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_452",
+    "ko": "시금치",
+    "roman": "sigeumchi",
+    "en": "Spinach",
+    "es": "Espinaca",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_453",
+    "ko": "감자",
+    "roman": "gamja",
+    "en": "Potato",
+    "es": "Patata",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_454",
+    "ko": "고구마",
+    "roman": "goguma",
+    "en": "Sweet potato",
+    "es": "Batata",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_455",
+    "ko": "오이",
+    "roman": "oi",
+    "en": "Cucumber",
+    "es": "Pepino",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_456",
+    "ko": "당근",
+    "roman": "danggeun",
+    "en": "Carrot",
+    "es": "Zanahoria",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_457",
+    "ko": "버섯",
+    "roman": "beoseot",
+    "en": "Mushroom",
+    "es": "Seta / Champiñón",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_458",
+    "ko": "배추",
+    "roman": "baechu",
+    "en": "Napa cabbage",
+    "es": "Col china",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_459",
+    "ko": "무",
+    "roman": "mu",
+    "en": "Radish",
+    "es": "Rábano",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_460",
+    "ko": "파",
+    "roman": "pa",
+    "en": "Green onion",
+    "es": "Cebolleta",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_461",
+    "ko": "고추",
+    "roman": "gochu",
+    "en": "Chili pepper",
+    "es": "Chile",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_462",
+    "ko": "생강",
+    "roman": "saenggang",
+    "en": "Ginger",
+    "es": "Jengibre",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_463",
+    "ko": "꿀",
+    "roman": "kkul",
+    "en": "Honey",
+    "es": "Miel",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_464",
+    "ko": "식초",
+    "roman": "sikcho",
+    "en": "Vinegar",
+    "es": "Vinagre",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_465",
+    "ko": "밀가루",
+    "roman": "milgaru",
+    "en": "Flour",
+    "es": "Harina",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_466",
+    "ko": "아이스라떼",
+    "roman": "aiseratte",
+    "en": "Iced latte",
+    "es": "Latte helado",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_467",
+    "ko": "콜드브루",
+    "roman": "koldeubeuru",
+    "en": "Cold brew",
+    "es": "Cold brew",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_468",
+    "ko": "에스프레소",
+    "roman": "eseupeureso",
+    "en": "Espresso",
+    "es": "Espresso",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_469",
+    "ko": "카푸치노",
+    "roman": "kapuchino",
+    "en": "Cappuccino",
+    "es": "Capuchino",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_470",
+    "ko": "유자차",
+    "roman": "yujacha",
+    "en": "Citron tea",
+    "es": "Té de yuzu",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_471",
+    "ko": "생강차",
+    "roman": "saenggangcha",
+    "en": "Ginger tea",
+    "es": "Té de jengibre",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_472",
+    "ko": "오미자차",
+    "roman": "omijacha",
+    "en": "Omija berry tea",
+    "es": "Té de omija",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_473",
+    "ko": "식혜",
+    "roman": "sikhye",
+    "en": "Sweet rice punch",
+    "es": "Bebida dulce de arroz",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_474",
+    "ko": "수정과",
+    "roman": "sujeonggwa",
+    "en": "Cinnamon punch",
+    "es": "Ponche de canela",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_475",
+    "ko": "팥빙수",
+    "roman": "patbingsu",
+    "en": "Shaved ice dessert",
+    "es": "Postre de hielo raspado",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_476",
+    "ko": "마카롱",
+    "roman": "makarong",
+    "en": "Macaron",
+    "es": "Macaron",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_477",
+    "ko": "크루아상",
+    "roman": "keuruasang",
+    "en": "Croissant",
+    "es": "Cruasán",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_478",
+    "ko": "도넛",
+    "roman": "doneot",
+    "en": "Donut",
+    "es": "Dónut",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_479",
+    "ko": "샌드위치",
+    "roman": "saendeuwichi",
+    "en": "Sandwich",
+    "es": "Sándwich",
+    "cat": "Cafe"
+  },
+  {
+    "word_id": "w_480",
+    "ko": "샐러드",
+    "roman": "saelleodeu",
+    "en": "Salad",
+    "es": "Ensalada",
+    "cat": "Food"
+  },
+  {
+    "word_id": "w_481",
+    "ko": "기분",
+    "roman": "gibun",
+    "en": "Mood / Feeling",
+    "es": "Estado de ánimo",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_482",
+    "ko": "설레다",
+    "roman": "seolleda",
+    "en": "To feel excited / flutter",
+    "es": "Emocionarse",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_483",
+    "ko": "부끄럽다",
+    "roman": "bukkeureopda",
+    "en": "To feel shy",
+    "es": "Tener vergüenza",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_484",
+    "ko": "긴장되다",
+    "roman": "ginjangdoeda",
+    "en": "To feel nervous",
+    "es": "Estar nervioso",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_485",
+    "ko": "편하다",
+    "roman": "pyeonhada",
+    "en": "To be comfortable",
+    "es": "Estar cómodo",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_486",
+    "ko": "불편하다",
+    "roman": "bulpyeonhada",
+    "en": "To be uncomfortable",
+    "es": "Estar incómodo",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_487",
+    "ko": "궁금하다",
+    "roman": "gunggeumhada",
+    "en": "To be curious",
+    "es": "Tener curiosidad",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_488",
+    "ko": "신기하다",
+    "roman": "singihada",
+    "en": "To be fascinating",
+    "es": "Ser fascinante",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_489",
+    "ko": "귀엽다",
+    "roman": "gwiyeopda",
+    "en": "To be cute",
+    "es": "Ser lindo",
+    "cat": "Emotion"
+  },
+  {
+    "word_id": "w_490",
+    "ko": "따뜻하다",
+    "roman": "ttatteuthada",
+    "en": "To be warm",
+    "es": "Ser cálido",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_491",
+    "ko": "시원하다",
+    "roman": "siwonhada",
+    "en": "To be cool / refreshing",
+    "es": "Ser fresco",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_492",
+    "ko": "차갑다",
+    "roman": "chagapda",
+    "en": "To be cold (touch)",
+    "es": "Estar frío",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_493",
+    "ko": "뜨겁다",
+    "roman": "tteugeopda",
+    "en": "To be hot (touch)",
+    "es": "Estar caliente",
+    "cat": "Basics"
+  },
+  {
+    "word_id": "w_494",
+    "ko": "조용하다",
+    "roman": "joyonghada",
+    "en": "To be quiet",
+    "es": "Ser tranquilo",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_495",
+    "ko": "시끄럽다",
+    "roman": "sikkeureopda",
+    "en": "To be noisy",
+    "es": "Ser ruidoso",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_496",
+    "ko": "깨끗하다",
+    "roman": "kkaekkeuthada",
+    "en": "To be clean",
+    "es": "Estar limpio",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_497",
+    "ko": "복잡하다",
+    "roman": "bokjaphada",
+    "en": "To be crowded / complex",
+    "es": "Estar lleno / complejo",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_498",
+    "ko": "유명하다",
+    "roman": "yumyeonghada",
+    "en": "To be famous",
+    "es": "Ser famoso",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_499",
+    "ko": "특별하다",
+    "roman": "teukbyeolhada",
+    "en": "To be special",
+    "es": "Ser especial",
+    "cat": "Daily"
+  },
+  {
+    "word_id": "w_500",
+    "ko": "소중하다",
+    "roman": "sojunghada",
+    "en": "To be precious",
+    "es": "Ser valioso",
+    "cat": "Emotion"
+  }
+]
