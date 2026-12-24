@@ -73,7 +73,6 @@
           </p>
         </div>
 
-        <!-- 언어, 로마자, 글자 크기, 효과음 토글 -->
         <!-- 언어, 로마자, 글자 크기 토글 -->
         <div class="flex items-center gap-1.5">
           <button onclick="setLanguage('en')" id="pc-lang-en" class="flex-1 py-2 rounded-xl text-xs font-bold border border-bora-200 bg-bora-600 text-white transition-all">English</button>
@@ -696,8 +695,8 @@
   </div>
 
   <script>
-    const GOOGLE_SHEET_LESSONS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR-lsqxVoULYBBM2Ek54DbUpTm6MTeGjUa8ZgojpPEqyhPFiug1P12gF8aXtd-48qoqLcG59OY-2FOu/pub?gid=414384265&single=true&output=csv';
-    const GOOGLE_SHEET_WORDS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR-lsqxVoULYBBM2Ek54DbUpTm6MTeGjUa8ZgojpPEqyhPFiug1P12gF8aXtd-48qoqLcG59OY-2FOu/pub?gid=1146356227&single=true&output=csv';
+    const GOOGLE_SHEET_LESSONS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTsI6E6FzjRY8owAIQxkIiM7xXwbx5h1TRFL_QhZKy9VqOrevRq9j-Ozqh00KaE0cbbL1toXH98e0Px/pub?gid=414384265&single=true&output=csv';
+    const GOOGLE_SHEET_WORDS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTsI6E6FzjRY8owAIQxkIiM7xXwbx5h1TRFL_QhZKy9VqOrevRq9j-Ozqh00KaE0cbbL1toXH98e0Px/pub?gid=1146356227&single=true&output=csv';
     const STORAGE_KEY = 'borakorean_state_v4';
     const SRS_INTERVALS = [0, 1, 3, 7];
     const MAX_FREEZE = 3;
@@ -794,7 +793,6 @@
       culture2: { en: '✨ Modern Life & Etiquette', es: '✨ Vida Moderna y Etiqueta' }
     };
 
-    // 압축된 13개 트랙 레슨 데이터 [id, lv, tone, icon, ko, rom, en, es, gram, noteEn, noteEs, casual?, casualRom?]
     const RAW_TRACKS = {
       cafe: {
         badge: ['Real-Life · Cafe', 'Real · Café'], title: ['Cafe Ordering', 'Pedir en Café'],
@@ -987,7 +985,6 @@
       };
     });
 
-    // 압축된 핵심 단어장 (카테고리 필터 지원)
     const RAW_WORDS = [
       ['안녕하세요','annyeonghaseyo','Hello (polite)','Hola (formal)','Basics'],
       ['감사합니다','gamsahamnida','Thank you','Gracias','Basics'],
@@ -1105,7 +1102,6 @@
       return TRACK_LANDMARKS[state.category] || TRACK_LANDMARKS.basic;
     }
 
-    // 2. 이전 버전 저장 데이터 마이그레이션 (completed -> completedLessons, streakFreeze -> freezes)
     function defaultState() {
       return {
         lang: 'en', showRoman: true, largeText: false, soundOn: true,
@@ -1223,7 +1219,6 @@
       }
     }
 
-    // 4. 날짜 경과 및 스트릭 보호권 체크 (로드, 화면 복귀, 포커스, XP 획득 시)
     function checkDateAndStreak(silent = false) {
       const today = getTodayStr();
       let changed = false;
@@ -1623,7 +1618,6 @@
       }).join('');
     }
 
-    // 퀴즈 (진행률 바, Next Step, Build 풀 고정 & 중복 클릭 방지, 오답 차감)
     function prepareBuildPool(korean) {
       const tokens = korean.replace(/[.!?]/g, '').trim().split(/\s+/).filter(Boolean);
       buildTokenPool = [...tokens].sort(() => 0.5 - Math.random());
@@ -1845,8 +1839,8 @@
 
     function checkBuildAnswer() {
       if (!activeQuizLesson) return;
-      const target = activeQuizLesson.korean.replace(/[.!?]/g, '').trim();
-      const attempt = selectedBuildIndices.map(i => buildTokenPool[i]).join(' ').trim();
+      const target = activeQuizLesson.korean.replace(/[.!?]/g, '').replace(/\s+/g, ' ').trim();
+      const attempt = selectedBuildIndices.map(i => buildTokenPool[i]).join(' ').replace(/\s+/g, ' ').trim();
       handleQuizResult(target === attempt, 'build');
     }
 
@@ -1872,7 +1866,6 @@
           state.quizPassed[l.id].push(mode);
           awardXp(mode === 'tone' ? 5 : 10);
         }
-        // 정답 시 오늘의 복습 오답 카운트 차감
         if (state.mistakes[l.id] && state.mistakes[l.id] > 0) {
           state.mistakes[l.id] -= 1;
           if (state.mistakes[l.id] <= 0) delete state.mistakes[l.id];
@@ -1948,7 +1941,6 @@
       if (el) el.textContent = state.wordbook.length;
     }
 
-    // 공유 카드 + PNG 자동 줄바꿈
     function openShareCardCurrent() {
       if (!activeQuizLesson) return;
       const lm = getLandmarkForLesson(activeQuizLesson);
@@ -2057,7 +2049,6 @@
       }
     }
 
-    // 롤플레이 (NPC 다시 듣기, 로마자, EN/ES 지원)
     const ROLEPLAYS = {
       cafe: {
         title: { en: '☕ Seoul Cafe Roleplay', es: '☕ Roleplay Café de Seúl' },
@@ -2187,7 +2178,6 @@
       });
     }
 
-    // 한글 조합기 & 쓰기 패드
     const CONSONANTS = [['ㄱ','g'],['ㄴ','n'],['ㄷ','d'],['ㄹ','r'],['ㅁ','m'],['ㅂ','b'],['ㅅ','s'],['ㅇ',''],['ㅈ','j'],['ㅊ','ch'],['ㅋ','k'],['ㅌ','t'],['ㅍ','p'],['ㅎ','h']];
     const VOWELS = [['ㅏ','a'],['ㅑ','ya'],['ㅓ','eo'],['ㅕ','yeo'],['ㅗ','o'],['ㅛ','yo'],['ㅜ','u'],['ㅠ','yu'],['ㅡ','eu'],['ㅣ','i']];
     let choIdx = 0, jungIdx = 0;
@@ -2247,12 +2237,24 @@
     }
     function resizeCanvas() {
       if (!hCanvas || !hCanvas.parentElement) return;
-      hCanvas.width = hCanvas.parentElement.clientWidth || 340;
-      hCanvas.height = hCanvas.parentElement.clientHeight || 176;
+      const w = hCanvas.parentElement.clientWidth || 340;
+      const h = hCanvas.parentElement.clientHeight || 176;
+      const dpr = window.devicePixelRatio || 1;
+      hCanvas.width = w * dpr;
+      hCanvas.height = h * dpr;
+      if (hCtx) {
+        hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
     }
-    function clearCanvas() { if (hCtx && hCanvas) hCtx.clearRect(0, 0, hCanvas.width, hCanvas.height); }
+    function clearCanvas() {
+      if (hCtx && hCanvas) {
+        hCtx.save();
+        hCtx.setTransform(1, 0, 0, 1, 0, 0);
+        hCtx.clearRect(0, 0, hCanvas.width, hCanvas.height);
+        hCtx.restore();
+      }
+    }
 
-    // 단어장 (카테고리 필터 + 터치 스와이프 + SRS)
     function getFilteredWords() {
       if (wordCatFilter === 'All') return CORE_WORDS;
       const list = CORE_WORDS.filter(w => w.cat === wordCatFilter);
@@ -2399,7 +2401,6 @@
       renderWordbook();
     }
 
-    // 스피킹 스튜디오 (SpeechRecognition 일치율 검사 + onend 기반 Play All)
     function setStudioMode(mode) {
       stopSpeechMatch();
       studioMode = mode;
@@ -2545,7 +2546,6 @@
       `).join('');
     }
 
-    // 배지
     function renderBadges() {
       const grid = document.getElementById('badges-grid');
       if (!grid) return;
@@ -2565,7 +2565,6 @@
       `).join('');
     }
 
-    // 백업 / 검증 / 초기화
     function verifySavedData() {
       const msg = document.getElementById('save-verify-msg');
       msg.textContent = `✓ Saved locally · XP: ${state.xp} · Lessons: ${state.completedLessons.length} · SRS: ${state.wordbook.length}`;
@@ -2628,7 +2627,6 @@
       showToast('Local data cleared.');
     }
 
-    // 1. Google Sheets 실제 CSV 파싱 및 동기화 (active=FALSE 제외/삭제)
     function parseCsvText(csvText) {
       const rows = [];
       let row = [], val = '', inQuotes = false;
@@ -2761,10 +2759,10 @@
         saveState();
         updateSidebarCounts();
         updateSheetLessonCount();
-        renderLessons();
+        switchLessonCategory(state.category);
         renderWordCatChips();
         renderWordCard();
-        renderSpeakingList();
+        renderWordbook();
 
         const summary = `✓ Synced! Lessons (+${addedLessons} / -${removedLessons}), Words (+${addedWords} / -${removedWords})`;
         if (st) st.textContent = summary;
@@ -2777,7 +2775,6 @@
       }
     }
 
-    // 5. 법적 안내 보강 (음성인식, 외부 서비스, 문의 이메일 포함)
     const LEGAL_CONTENT = {
       about: {
         title: 'About BoraKorean',
@@ -2820,7 +2817,6 @@
     }
     function closeLegalModal() { document.getElementById('legal-modal').classList.add('hidden'); }
 
-    // PC ESC 키로 모달 닫기
     window.addEventListener('keydown', e => {
       if (e.key !== 'Escape') return;
       ['word-lookup-modal', 'legal-modal', 'reset-modal', 'confirm-modal', 'share-modal', 'roleplay-modal', 'quiz-modal'].forEach(id => {
@@ -2837,20 +2833,17 @@
       });
     });
 
-    // 화면 복귀/포커스 시 날짜 & 스트릭 보호권 재확인
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) checkDateAndStreak(false);
     });
     window.addEventListener('focus', () => checkDateAndStreak(false));
 
-    // 3. PWA 서비스 워커 등록 복구
     window.addEventListener('load', () => {
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
     });
 
-    // GitHub Actions로 생성된 data/lessons.json 및 data/words.json 자동 로딩
     async function loadExternalJsonData() {
       let updated = false;
       try {
@@ -2859,7 +2852,6 @@
           fetch('./data/words.json', { cache: 'no-cache' })
         ]);
 
-        // 1) 레슨 JSON 반영
         if (lesResult.status === 'fulfilled' && lesResult.value.ok) {
           const list = await lesResult.value.json();
           if (Array.isArray(list) && list.length > 0) {
@@ -2887,7 +2879,6 @@
               });
             });
 
-            // JSON에 데이터가 존재하는 트랙만 안전하게 교체
             Object.entries(grouped).forEach(([cat, items]) => {
               if (items.length > 0) {
                 lessonsData[cat].lessons = items;
@@ -2897,7 +2888,6 @@
           }
         }
 
-        // 2) 단어 JSON 반영
         if (wordResult.status === 'fulfilled' && wordResult.value.ok) {
           const wList = await wordResult.value.json();
           if (Array.isArray(wList) && wList.length > 0) {
@@ -2915,20 +2905,18 @@
           }
         }
 
-        // 외부 데이터 반영 시 화면 및 카운트 갱신
         if (updated) {
           updateSidebarCounts();
           updateSheetLessonCount();
           renderPotd();
           renderContinueCard();
           renderTodayReview();
-          renderLessons();
+          switchLessonCategory(state.category);
           renderWordCatChips();
           renderWordCard();
-          renderSpeakingList();
+          renderWordbook();
         }
       } catch (err) {
-        // 오프라인이거나 아직 data/*.json 파일이 없을 때는 내장 기본 데이터로 정상 실행
         console.warn('External JSON load skipped, using built-in dataset:', err);
       }
     }
