@@ -471,13 +471,13 @@
               <div id="badges-grid" class="grid grid-cols-3 gap-2"></div>
             </div>
 
-            <!-- Google Sheets 콘텐츠 동기화 -->
+            <!-- 커리큘럼 데이터 및 CSV 내보내기 -->
             <div class="bg-white rounded-2xl p-4 border border-bora-100 shadow-sm space-y-2.5">
               <div class="flex items-center justify-between">
-                <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider" data-i18n="sheetSyncTitle">Sheet Content Sync</h3>
+                <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider" data-i18n="sheetSyncTitle">Curriculum Data</h3>
                 <span id="sheet-lesson-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-bora-50 text-bora-700">0 lessons · 0 words</span>
               </div>
-              <p class="text-[11px] text-slate-500" data-i18n="sheetSyncDesc">Export lessons &amp; words as CSV, or sync live updates from Google Sheets (active=FALSE rows excluded).</p>
+              <p class="text-[11px] text-slate-500" data-i18n="sheetSyncDesc">Curriculum updates automatically. You can also export lessons &amp; words as CSV.</p>
               <div class="grid grid-cols-2 gap-2">
                 <button onclick="exportLessonsCsv()" class="py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold border border-emerald-200">
                   <i class="fa-solid fa-file-csv mr-1"></i><span data-i18n="btnExportCsv">Lessons CSV</span>
@@ -486,10 +486,6 @@
                   <i class="fa-solid fa-file-csv mr-1"></i>Words CSV
                 </button>
               </div>
-              <button onclick="syncAllSheets()" id="sync-sheets-btn" class="w-full py-2 rounded-xl bg-bora-50 hover:bg-bora-100 text-bora-700 text-xs font-bold border border-bora-200">
-                <i class="fa-solid fa-rotate mr-1"></i><span data-i18n="btnSyncNow">Sync Now (Google Drive Sheet)</span>
-              </button>
-              <p id="sheet-sync-status" class="hidden text-[10px] font-semibold text-bora-700 bg-bora-50 rounded-xl px-3 py-2 border border-bora-100"></p>
             </div>
 
             <!-- 정보 및 법적 고지 -->
@@ -507,25 +503,33 @@
 
         <!-- 하단 내비게이션 바 -->
         <nav class="pb-safe bg-white border-t border-bora-100 grid grid-cols-5 px-2 py-2 shrink-0 z-20">
-          <button onclick="switchTab('learn')" data-tab="learn" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-bora-600">
-            <i class="fa-solid fa-house text-base"></i>
-            <span class="text-[10px] font-bold" data-i18n="navLearn">Learn</span>
+          <button onclick="switchTab('learn')" data-tab="learn" class="nav-btn flex flex-col items-center justify-center gap-1 py-1 text-bora-600">
+            <span class="w-6 h-5 flex items-center justify-center">
+              <i class="fa-solid fa-house text-[17px] leading-none"></i>
+            </span>
+            <span class="text-[10px] font-bold leading-none" data-i18n="navLearn">Learn</span>
           </button>
-          <button onclick="switchTab('hangul')" data-tab="hangul" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-400">
-            <i class="fa-solid fa-font text-base"></i>
-            <span class="text-[10px] font-bold" data-i18n="navHangul">Hangul</span>
+          <button onclick="switchTab('hangul')" data-tab="hangul" class="nav-btn flex flex-col items-center justify-center gap-1 py-1 text-slate-400">
+            <span class="w-6 h-5 flex items-center justify-center text-[17px] font-black leading-none">가</span>
+            <span class="text-[10px] font-bold leading-none" data-i18n="navHangul">Hangul</span>
           </button>
-          <button onclick="switchTab('wordbook')" data-tab="wordbook" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-400">
-            <i class="fa-solid fa-book-open text-base"></i>
-            <span class="text-[10px] font-bold" data-i18n="navWords">Words</span>
+          <button onclick="switchTab('wordbook')" data-tab="wordbook" class="nav-btn flex flex-col items-center justify-center gap-1 py-1 text-slate-400">
+            <span class="w-6 h-5 flex items-center justify-center">
+              <i class="fa-solid fa-book-open text-[17px] leading-none"></i>
+            </span>
+            <span class="text-[10px] font-bold leading-none" data-i18n="navWords">Words</span>
           </button>
-          <button onclick="switchTab('speak')" data-tab="speak" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-400">
-            <i class="fa-solid fa-microphone text-base"></i>
-            <span class="text-[10px] font-bold" data-i18n="navSpeak">Speak</span>
+          <button onclick="switchTab('speak')" data-tab="speak" class="nav-btn flex flex-col items-center justify-center gap-1 py-1 text-slate-400">
+            <span class="w-6 h-5 flex items-center justify-center">
+              <i class="fa-solid fa-microphone text-[17px] leading-none"></i>
+            </span>
+            <span class="text-[10px] font-bold leading-none" data-i18n="navSpeak">Speak</span>
           </button>
-          <button onclick="switchTab('profile')" data-tab="profile" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-400">
-            <i class="fa-solid fa-user text-base"></i>
-            <span class="text-[10px] font-bold" data-i18n="navProfile">Profile</span>
+          <button onclick="switchTab('profile')" data-tab="profile" class="nav-btn flex flex-col items-center justify-center gap-1 py-1 text-slate-400">
+            <span class="w-6 h-5 flex items-center justify-center">
+              <i class="fa-solid fa-user text-[17px] leading-none"></i>
+            </span>
+            <span class="text-[10px] font-bold leading-none" data-i18n="navProfile">Profile</span>
           </button>
         </nav>
 
@@ -695,8 +699,6 @@
   </div>
 
   <script>
-    const GOOGLE_SHEET_LESSONS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTsI6E6FzjRY8owAIQxkIiM7xXwbx5h1TRFL_QhZKy9VqOrevRq9j-Ozqh00KaE0cbbL1toXH98e0Px/pub?gid=414384265&single=true&output=csv';
-    const GOOGLE_SHEET_WORDS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTsI6E6FzjRY8owAIQxkIiM7xXwbx5h1TRFL_QhZKy9VqOrevRq9j-Ozqh00KaE0cbbL1toXH98e0Px/pub?gid=1146356227&single=true&output=csv';
     const STORAGE_KEY = 'borakorean_state_v4';
     const SRS_INTERVALS = [0, 1, 3, 7];
     const MAX_FREEZE = 3;
@@ -739,9 +741,9 @@
         speakTitle: 'Speaking & Listening Studio', speakDesc: 'Listen normally or slowly (🐢 0.65x), then check Speech Recognition Match.',
         speakNotice: 'ℹ️ Score shows recognized text match, not true phonetic grading.',
         profileTitle: 'My Progress', btnVerifySave: 'Verify', btnExport: 'Export', btnImport: 'Import', btnReset: 'Reset',
-        badgesTitle: 'Badges & Milestones', sheetSyncTitle: 'Sheet Content Sync',
-        sheetSyncDesc: 'Export lessons &amp; words as CSV, or sync live updates from Google Sheets (active=FALSE rows excluded).',
-        btnExportCsv: 'Lessons CSV', btnSyncNow: 'Sync Now (Google Drive Sheet)',
+        badgesTitle: 'Badges & Milestones', sheetSyncTitle: 'Curriculum Data',
+        sheetSyncDesc: 'Curriculum updates automatically. You can also export lessons &amp; words as CSV.',
+        btnExportCsv: 'Lessons CSV',
         legalSectionTitle: 'About & Legal', btnAbout: 'About', btnPrivacy: 'Privacy Policy', btnTerms: 'Terms of Use', btnContact: 'Contact', btnClose: 'Close',
         filterAll: 'All', filterDue: 'Due Today', wordbookTitle: 'SRS Wordbook & Review', wordbookDesc: 'Missed phrases return today, +1d, +3d, and +7d.',
         noLessons: 'No lessons at this level.', btnPlayAll: 'Play All', btnStop: 'Stop', btnShowAnswer: 'Show Answer', btnCheckMatch: 'Check Match',
@@ -765,9 +767,9 @@
         speakTitle: 'Estudio de Voz y Escucha', speakDesc: 'Escucha normal o lento (🐢 0.65x) y comprueba la coincidencia de texto.',
         speakNotice: 'ℹ️ La puntuación muestra coincidencia de texto reconocido, no evaluación fonética real.',
         profileTitle: 'Mi Progreso', btnVerifySave: 'Verificar', btnExport: 'Exportar', btnImport: 'Importar', btnReset: 'Reiniciar',
-        badgesTitle: 'Insignias y Logros', sheetSyncTitle: 'Sincronización con Sheets',
-        sheetSyncDesc: 'Exporta lecciones y palabras en CSV o sincroniza desde Google Sheets (excluye active=FALSE).',
-        btnExportCsv: 'CSV Lecciones', btnSyncNow: 'Sincronizar (Google Sheet)',
+        badgesTitle: 'Insignias y Logros', sheetSyncTitle: 'Datos del Currículo',
+        sheetSyncDesc: 'El contenido se actualiza automáticamente. También puedes exportar lecciones y palabras en CSV.',
+        btnExportCsv: 'CSV Lecciones',
         legalSectionTitle: 'Información y Legal', btnAbout: 'Acerca de', btnPrivacy: 'Privacidad', btnTerms: 'Términos', btnContact: 'Contacto', btnClose: 'Cerrar',
         filterAll: 'Todos', filterDue: 'Hoy', wordbookTitle: 'Vocabulario SRS y Repaso', wordbookDesc: 'Repasa hoy, +1d, +3d y +7d.',
         noLessons: 'No hay lecciones en este nivel.', btnPlayAll: 'Reproducir todo', btnStop: 'Detener', btnShowAnswer: 'Ver respuesta', btnCheckMatch: 'Comprobar',
@@ -1109,8 +1111,7 @@
         xp: 0, dailyXp: 0, streak: 0, lastActiveDate: null, freezes: 1,
         weeklyLog: {}, potdClaimDate: null, lastLessonId: 'cafe-1',
         completedLessons: [], quizPassed: {}, mistakes: {}, wordbook: [],
-        roleplayDone: {}, wordCardIdx: 0, wordTodayDate: getTodayStr(), wordTodaySeen: [],
-        sheetSyncedAt: null
+        roleplayDone: {}, wordCardIdx: 0, wordTodayDate: getTodayStr(), wordTodaySeen: []
       };
     }
 
@@ -1156,6 +1157,8 @@
     let studioMode = 'speak';
     let studioListenRate = 1;
     let isPlayingAll = false;
+    let playAllTimer = null;
+    let buildByChar = false;
     let traceModeOn = true;
     let activeLookupWord = null;
     let currentTab = 'learn';
@@ -1165,6 +1168,7 @@
     }
 
     function playSfx(type) {
+      if (state && state.soundOn === false) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -1187,14 +1191,47 @@
           gain.gain.setValueAtTime(0.07, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
           osc.start(now); osc.stop(now + 0.24);
+        } else if (type === 'nav') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(580, now + 0.08);
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.start(now); osc.stop(now + 0.11);
         } else {
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(440, now);
-          gain.gain.setValueAtTime(0.04, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-          osc.start(now); osc.stop(now + 0.1);
+          osc.frequency.setValueAtTime(560, now);
+          osc.frequency.exponentialRampToValueAtTime(400, now + 0.045);
+          gain.gain.setValueAtTime(0.035, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now); osc.stop(now + 0.06);
         }
       } catch (e) {}
+    }
+
+    function initGlobalSfx() {
+      try {
+        document.addEventListener('click', e => {
+          const target = e.target.closest('button, [onclick]');
+          if (!target || target.disabled) return;
+          const onClickAttr = target.getAttribute('onclick') || '';
+          // 음성 재생 버튼이나 자체 효과음(정답/오답/토큰)이 있는 퀴즈·롤플레이 보기는 중복 재생 방지
+          if (/speak|claimPotdBonus|addBuildToken|answerQuizChoice|answerToneQuiz|checkBuildAnswer|pickRoleplayOption/.test(onClickAttr)) {
+            return;
+          }
+          if (target.classList.contains('nav-btn') || target.classList.contains('pc-cat-btn') || /openQuiz|openRoleplay|openLegalModal|goHome/.test(onClickAttr)) {
+            playSfx('nav');
+          } else {
+            playSfx('tap');
+          }
+        });
+        const mobCat = document.getElementById('mobile-cat-select');
+        if (mobCat) {
+          mobCat.addEventListener('change', () => playSfx('nav'));
+        }
+      } catch (e) {
+        console.warn('Global SFX init skipped:', e);
+      }
     }
 
     function showToast(msg) {
@@ -1283,21 +1320,33 @@
         if (onEndCb) onEndCb();
         return;
       }
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ko-KR';
-      u.rate = rate;
-      if (onEndCb) {
-        u.onend = () => onEndCb();
-        u.onerror = () => onEndCb();
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ko-KR';
+        u.rate = rate;
+        if (onEndCb) {
+          u.onend = () => onEndCb();
+          u.onerror = () => onEndCb();
+        }
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        if (onEndCb) onEndCb();
       }
-      window.speechSynthesis.speak(u);
     }
 
     function goHome() {
       stopPlayAll();
       stopSpeechMatch();
+      ['word-lookup-modal', 'legal-modal', 'reset-modal', 'confirm-modal', 'share-modal', 'roleplay-modal', 'quiz-modal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      activeQuizLesson = null;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       switchTab('learn');
+      const scrollBox = document.querySelector('#mobile-frame > div.overflow-y-auto');
+      if (scrollBox) scrollBox.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function switchTab(tabName) {
@@ -1505,7 +1554,9 @@
       if (!card || !list || !count) return;
       const entries = Object.entries(state.mistakes || {})
         .filter(([, n]) => n > 0)
-        .sort((a, b) => b[1] - a[1])
+        .map(([id, n]) => ({ id, n, found: findLessonById(id) }))
+        .filter(item => item.found)
+        .sort((a, b) => b.n - a.n)
         .slice(0, 5);
       if (!entries.length) {
         card.classList.add('hidden');
@@ -1513,9 +1564,7 @@
       }
       card.classList.remove('hidden');
       count.textContent = entries.length;
-      list.innerHTML = entries.map(([id, n]) => {
-        const found = findLessonById(id);
-        if (!found) return '';
+      list.innerHTML = entries.map(({ id, n, found }) => {
         return `<button onclick="openQuiz('${escapeJsStr(id)}')" class="px-2.5 py-1.5 rounded-xl bg-white border border-rose-200 text-rose-800 text-[11px] font-bold hover:bg-rose-100 transition-all truncate max-w-full">${escapeHtml(found.lesson.korean)} <span class="text-rose-500">×${n}</span></button>`;
       }).join('');
     }
@@ -1619,7 +1668,14 @@
     }
 
     function prepareBuildPool(korean) {
-      const tokens = korean.replace(/[.!?]/g, '').trim().split(/\s+/).filter(Boolean);
+      const cleaned = korean.replace(/[.!?]/g, '').trim();
+      let tokens = cleaned.split(/\s+/).filter(Boolean);
+      if (tokens.length === 1 && tokens[0].length > 1) {
+        buildByChar = true;
+        tokens = tokens[0].split('');
+      } else {
+        buildByChar = false;
+      }
       buildTokenPool = [...tokens].sort(() => 0.5 - Math.random());
       selectedBuildIndices = [];
     }
@@ -1839,8 +1895,8 @@
 
     function checkBuildAnswer() {
       if (!activeQuizLesson) return;
-      const target = activeQuizLesson.korean.replace(/[.!?]/g, '').replace(/\s+/g, ' ').trim();
-      const attempt = selectedBuildIndices.map(i => buildTokenPool[i]).join(' ').replace(/\s+/g, ' ').trim();
+      const target = activeQuizLesson.korean.replace(/[.!?]/g, '').trim();
+      const attempt = selectedBuildIndices.map(i => buildTokenPool[i]).join(buildByChar ? '' : ' ').trim();
       handleQuizResult(target === attempt, 'build');
     }
 
@@ -1860,6 +1916,13 @@
       const l = activeQuizLesson;
       if (isCorrect) {
         playSfx('ok');
+        if (mode === 'listen') {
+          listenHintRevealed = true;
+          const koEl = document.getElementById('quiz-korean');
+          const romEl = document.getElementById('quiz-roman');
+          if (koEl) koEl.textContent = l.korean;
+          if (romEl) romEl.textContent = state.showRoman ? l.roman : '';
+        }
         if (!state.quizPassed[l.id]) state.quizPassed[l.id] = [];
         const firstPass = !state.quizPassed[l.id].includes(mode);
         if (firstPass) {
@@ -1982,7 +2045,8 @@
     }
 
     function drawWrappedText(ctx, text, cx, startY, maxWidth, lineHeight) {
-      const words = text.split(' ');
+      const safeText = String(text || '');
+      const words = safeText.split(' ');
       const lines = [];
       let line = '';
       words.forEach(w => {
@@ -1990,6 +2054,18 @@
         if (ctx.measureText(test).width > maxWidth && line) {
           lines.push(line);
           line = w;
+        } else if (ctx.measureText(test).width > maxWidth) {
+          let chunk = '';
+          for (const ch of w) {
+            const cTest = chunk + ch;
+            if (ctx.measureText(cTest).width > maxWidth && chunk) {
+              lines.push(chunk);
+              chunk = ch;
+            } else {
+              chunk = cTest;
+            }
+          }
+          line = chunk;
         } else {
           line = test;
         }
@@ -2172,9 +2248,20 @@
     }
 
     function renderRoleplayStatuses() {
+      const defaults = {
+        cafe: { en: 'Order drink', es: 'Pedir bebida' },
+        restaurant: { en: 'Spicy & bill', es: 'Picante y cuenta' },
+        transport: { en: 'Subway & taxi', es: 'Metro y taxi' },
+        shopping: { en: 'Size & card', es: 'Talla y tarjeta' }
+      };
       ['cafe', 'restaurant', 'transport', 'shopping'].forEach(k => {
         const el = document.getElementById(`rp-status-${k}`);
-        if (el && state.roleplayDone[k]) el.textContent = '✓ Completed';
+        if (!el) return;
+        if (state.roleplayDone[k]) {
+          el.textContent = state.lang === 'es' ? '✓ Completado' : '✓ Completed';
+        } else {
+          el.textContent = defaults[k][state.lang] || defaults[k].en;
+        }
       });
     }
 
@@ -2219,10 +2306,16 @@
         const pt = e.touches ? e.touches[0] : e;
         return { x: pt.clientX - rect.left, y: pt.clientY - rect.top };
       };
-      const start = e => { isDrawing = true; const p = getPos(e); hCtx.beginPath(); hCtx.moveTo(p.x, p.y); };
+      const start = e => {
+        if (e.cancelable) e.preventDefault();
+        isDrawing = true;
+        const p = getPos(e);
+        hCtx.beginPath();
+        hCtx.moveTo(p.x, p.y);
+      };
       const move = e => {
         if (!isDrawing) return;
-        e.preventDefault();
+        if (e.cancelable) e.preventDefault();
         const p = getPos(e);
         hCtx.lineTo(p.x, p.y);
         hCtx.strokeStyle = '#7c3aed'; hCtx.lineWidth = 6; hCtx.lineCap = 'round'; hCtx.stroke();
@@ -2237,23 +2330,10 @@
     }
     function resizeCanvas() {
       if (!hCanvas || !hCanvas.parentElement) return;
-      const w = hCanvas.parentElement.clientWidth || 340;
-      const h = hCanvas.parentElement.clientHeight || 176;
-      const dpr = window.devicePixelRatio || 1;
-      hCanvas.width = w * dpr;
-      hCanvas.height = h * dpr;
-      if (hCtx) {
-        hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
+      hCanvas.width = hCanvas.parentElement.clientWidth || 340;
+      hCanvas.height = hCanvas.parentElement.clientHeight || 176;
     }
-    function clearCanvas() {
-      if (hCtx && hCanvas) {
-        hCtx.save();
-        hCtx.setTransform(1, 0, 0, 1, 0, 0);
-        hCtx.clearRect(0, 0, hCanvas.width, hCanvas.height);
-        hCtx.restore();
-      }
-    }
+    function clearCanvas() { if (hCtx && hCanvas) hCtx.clearRect(0, 0, hCanvas.width, hCanvas.height); }
 
     function getFilteredWords() {
       if (wordCatFilter === 'All') return CORE_WORDS;
@@ -2433,7 +2513,7 @@
         const phrase = lessons[idx].korean;
         idx += 1;
         speakText(phrase, studioListenRate, () => {
-          if (isPlayingAll) setTimeout(playNext, 550);
+          if (isPlayingAll) playAllTimer = setTimeout(playNext, 550);
         });
       };
       playNext();
@@ -2441,6 +2521,8 @@
 
     function stopPlayAll() {
       isPlayingAll = false;
+      clearTimeout(playAllTimer);
+      playAllTimer = null;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       const btn = document.getElementById('play-all-btn');
       if (btn) btn.innerHTML = `<i class="fa-solid fa-play text-[10px]"></i><span>${i18n[state.lang].btnPlayAll}</span>`;
@@ -2487,40 +2569,47 @@
       const lessons = lessonsData[state.category]?.lessons || [];
       const lesson = lessons[idx];
       if (!lesson) return;
-      const rec = new SR();
-      rec.lang = 'ko-KR';
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
-      activeRecognition = rec;
-      activeListeningIdx = idx;
-      if (resEl) {
-        resEl.classList.remove('hidden');
-        resEl.className = 'text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-bora-50 text-bora-700';
-        resEl.textContent = '🎙️ Listening... speak now';
+      try {
+        const rec = new SR();
+        rec.lang = 'ko-KR';
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        activeRecognition = rec;
+        activeListeningIdx = idx;
+        if (resEl) {
+          resEl.classList.remove('hidden');
+          resEl.className = 'text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-bora-50 text-bora-700';
+          resEl.textContent = '🎙️ Listening... speak now';
+        }
+        rec.onresult = e => {
+          const heard = e.results[0][0].transcript || '';
+          const score = calcKoreanMatchScore(lesson.korean, heard);
+          if (resEl) {
+            resEl.className = score >= 75
+              ? 'text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200'
+              : 'text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200';
+            resEl.textContent = `Heard: "${heard}" · Match: ${score}%`;
+          }
+          if (score >= 75) { playSfx('ok'); awardXp(5); }
+          else playSfx('err');
+        };
+        rec.onerror = () => {
+          if (resEl) {
+            resEl.className = 'text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700';
+            resEl.textContent = 'Could not hear clearly. Please try again.';
+          }
+        };
+        rec.onend = () => {
+          activeRecognition = null;
+          activeListeningIdx = -1;
+        };
+        rec.start();
+      } catch (err) {
+        if (resEl) {
+          resEl.classList.remove('hidden');
+          resEl.textContent = '⚠️ Microphone access is unavailable.';
+        }
       }
-      rec.onresult = e => {
-        const heard = e.results[0][0].transcript || '';
-        const score = calcKoreanMatchScore(lesson.korean, heard);
-        if (resEl) {
-          resEl.className = score >= 75
-            ? 'text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200'
-            : 'text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200';
-          resEl.textContent = `Heard: "${heard}" · Match: ${score}%`;
-        }
-        if (score >= 75) { playSfx('ok'); awardXp(5); }
-        else playSfx('err');
-      };
-      rec.onerror = () => {
-        if (resEl) {
-          resEl.className = 'text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700';
-          resEl.textContent = 'Could not hear clearly. Please try again.';
-        }
-      };
-      rec.onend = () => {
-        activeRecognition = null;
-        activeListeningIdx = -1;
-      };
-      rec.start();
     }
 
     function renderSpeakingList() {
@@ -2584,6 +2673,7 @@
 
     function handleImportFile(e) {
       const file = e.target.files[0];
+      e.target.value = '';
       if (!file) return;
       const reader = new FileReader();
       reader.onload = ev => {
@@ -2607,6 +2697,8 @@
         state = migrateLegacyState(pendingImportData);
         saveState();
         applyLanguage();
+        setLevelFilter(state.levelFilter || 'all');
+        switchLessonCategory(state.category || 'cafe');
         renderStats();
         renderWeeklyStamps();
         showToast('Backup restored!');
@@ -2618,44 +2710,15 @@
     function closeResetConfirm() { document.getElementById('reset-modal').classList.add('hidden'); }
 
     function confirmResetLocalData() {
-      localStorage.removeItem(STORAGE_KEY);
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       state = defaultState();
       closeResetConfirm();
       applyLanguage();
+      setLevelFilter('all');
+      switchLessonCategory('cafe');
       renderStats();
       renderWeeklyStamps();
       showToast('Local data cleared.');
-    }
-
-    function parseCsvText(csvText) {
-      const rows = [];
-      let row = [], val = '', inQuotes = false;
-      for (let i = 0; i < csvText.length; i++) {
-        const ch = csvText[i], next = csvText[i + 1];
-        if (inQuotes) {
-          if (ch === '"' && next === '"') { val += '"'; i++; }
-          else if (ch === '"') inQuotes = false;
-          else val += ch;
-        } else {
-          if (ch === '"') inQuotes = true;
-          else if (ch === ',') { row.push(val.trim()); val = ''; }
-          else if (ch === '\n') { row.push(val.trim()); if (row.some(Boolean)) rows.push(row); row = []; val = ''; }
-          else if (ch !== '\r') val += ch;
-        }
-      }
-      if (val.length || row.length) { row.push(val.trim()); if (row.some(Boolean)) rows.push(row); }
-      if (!rows.length) return [];
-      const headers = rows[0].map(h => h.replace(/^\uFEFF/, '').trim().toLowerCase());
-      return rows.slice(1).map(r => {
-        const obj = {};
-        headers.forEach((h, idx) => { obj[h] = (r[idx] ?? '').trim(); });
-        return obj;
-      });
-    }
-
-    function isRowInactive(row) {
-      const v = String(row.active ?? '').trim().toLowerCase();
-      return v === 'false' || v === '0' || v === 'no' || v === 'off';
     }
 
     function updateSheetLessonCount() {
@@ -2687,94 +2750,6 @@
       showToast('Words CSV exported!');
     }
 
-    async function syncAllSheets() {
-      const st = document.getElementById('sheet-sync-status');
-      const btn = document.getElementById('sync-sheets-btn');
-      if (st) { st.textContent = 'Syncing from Google Sheets...'; st.classList.remove('hidden'); }
-      if (btn) btn.disabled = true;
-      let addedLessons = 0, removedLessons = 0, addedWords = 0, removedWords = 0;
-
-      try {
-        const [lesRes, wordRes] = await Promise.all([
-          fetch(GOOGLE_SHEET_LESSONS_CSV_URL, { cache: 'no-store' }),
-          fetch(GOOGLE_SHEET_WORDS_CSV_URL, { cache: 'no-store' })
-        ]);
-
-        if (lesRes.ok) {
-          const rows = parseCsvText(await lesRes.text());
-          rows.forEach(r => {
-            const cat = (r.category || r.track || '').toLowerCase();
-            const id = r.id || r.lesson_id;
-            if (!cat || !id || !lessonsData[cat]) return;
-            const list = lessonsData[cat].lessons;
-            const existIdx = list.findIndex(x => x.id === id);
-            if (isRowInactive(r)) {
-              if (existIdx >= 0) { list.splice(existIdx, 1); removedLessons++; }
-              return;
-            }
-            if (!r.korean) return;
-            const item = {
-              id,
-              level: Number(r.level) || 1,
-              tone: r.tone || '존댓말',
-              icon: r.icon || 'fa-comment',
-              korean: r.korean,
-              roman: r.roman || '',
-              meaning: { en: r.en || r.meaning_en || '', es: r.es || r.meaning_es || r.en || '' },
-              grammar: r.grammar || '',
-              culture_note_en: r.culture_note_en || r.culture || '',
-              culture_note_es: r.culture_note_es || r.culture_note_en || ''
-            };
-            if (existIdx >= 0) list[existIdx] = { ...list[existIdx], ...item };
-            else { list.push(item); addedLessons++; }
-          });
-        }
-
-        if (wordRes.ok) {
-          const wRows = parseCsvText(await wordRes.text());
-          wRows.forEach(r => {
-            const wid = r.word_id || r.id;
-            const ko = r.ko || r.korean;
-            if (!wid && !ko) return;
-            const existIdx = CORE_WORDS.findIndex(x => (wid && x.word_id === wid) || (ko && x.ko === ko));
-            if (isRowInactive(r)) {
-              if (existIdx >= 0) { CORE_WORDS.splice(existIdx, 1); removedWords++; }
-              return;
-            }
-            if (!ko) return;
-            const wObj = {
-              word_id: wid || ('w_s_' + Date.now()),
-              ko,
-              roman: r.roman || '',
-              en: r.en || '',
-              es: r.es || r.en || '',
-              cat: r.cat || r.category || 'Daily'
-            };
-            if (existIdx >= 0) CORE_WORDS[existIdx] = wObj;
-            else { CORE_WORDS.push(wObj); addedWords++; }
-          });
-        }
-
-        state.sheetSyncedAt = new Date().toISOString();
-        saveState();
-        updateSidebarCounts();
-        updateSheetLessonCount();
-        switchLessonCategory(state.category);
-        renderWordCatChips();
-        renderWordCard();
-        renderWordbook();
-
-        const summary = `✓ Synced! Lessons (+${addedLessons} / -${removedLessons}), Words (+${addedWords} / -${removedWords})`;
-        if (st) st.textContent = summary;
-        showToast('Google Sheets synced!');
-      } catch (err) {
-        if (st) st.textContent = '⚠️ Sync failed (offline or CORS blocked). Using built-in dataset.';
-        showToast('Sheet sync failed.');
-      } finally {
-        if (btn) btn.disabled = false;
-      }
-    }
-
     const LEGAL_CONTENT = {
       about: {
         title: 'About BoraKorean',
@@ -2788,7 +2763,7 @@
         body: `
           <p><strong>1. Local-First Storage:</strong> All learning data (XP, streak, streak freezes, completed lessons, and SRS wordbook) is stored strictly on your device via browser <code>localStorage</code>. We do not maintain user accounts or collect personal profiles.</p>
           <p><strong>2. Voice &amp; Speech Recognition:</strong> Text-to-Speech (TTS) and Speech Recognition use your browser's built-in Web Speech API. Depending on your browser/OS (e.g., Chrome, Safari), voice audio for speech-to-text matching may be processed by your browser vendor's speech service. BoraKorean does not record, store, or transmit your audio to our own servers.</p>
-          <p><strong>3. Third-Party Services:</strong> This app loads fonts/icons/styles from Google Fonts, Tailwind CDN, and Font Awesome CDN, landmark photos from Unsplash, and optional curriculum updates from published Google Sheets CSV endpoints.</p>
+          <p><strong>3. Third-Party Services:</strong> This app loads fonts/icons/styles from Google Fonts, Tailwind CDN, and Font Awesome CDN, and landmark photos from Unsplash.</p>
         `
       },
       terms: {
@@ -2839,12 +2814,13 @@
     window.addEventListener('focus', () => checkDateAndStreak(false));
 
     window.addEventListener('load', () => {
-      if ('serviceWorker' in navigator) {
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
     });
 
     async function loadExternalJsonData() {
+      if (!location.protocol.startsWith('http')) return;
       let updated = false;
       try {
         const [lesResult, wordResult] = await Promise.allSettled([
@@ -2860,6 +2836,8 @@
               const cat = String(item.category || '').toLowerCase();
               if (!cat || !lessonsData[cat] || !item.id || !item.korean) return;
               if (!grouped[cat]) grouped[cat] = [];
+              const enVal = item.meaning?.en ?? item.en ?? item.meaning_en ?? '';
+              const esVal = item.meaning?.es ?? item.es ?? item.meaning_es ?? enVal;
               grouped[cat].push({
                 id: item.id,
                 level: Number(item.level) || 1,
@@ -2867,10 +2845,7 @@
                 icon: item.icon || 'fa-comment',
                 korean: item.korean,
                 roman: item.roman || '',
-                meaning: {
-                  en: item.meaning?.en ?? item.en ?? '',
-                  es: item.meaning?.es ?? item.es ?? item.meaning?.en ?? item.en ?? ''
-                },
+                meaning: { en: enVal, es: esVal },
                 grammar: item.grammar || '',
                 culture_note_en: item.culture_note_en || '',
                 culture_note_es: item.culture_note_es || item.culture_note_en || '',
@@ -2897,8 +2872,8 @@
                 word_id: w.word_id || w.id || ('w_' + String(idx + 1).padStart(3, '0')),
                 ko: w.ko || w.korean,
                 roman: w.roman || '',
-                en: w.en || '',
-                es: w.es || w.en || '',
+                en: w.en || w.meaning_en || '',
+                es: w.es || w.meaning_es || w.en || w.meaning_en || '',
                 cat: w.cat || w.category || 'Daily'
               }));
             updated = true;
@@ -2911,10 +2886,10 @@
           renderPotd();
           renderContinueCard();
           renderTodayReview();
-          switchLessonCategory(state.category);
+          renderLessons();
           renderWordCatChips();
           renderWordCard();
-          renderWordbook();
+          renderSpeakingList();
         }
       } catch (err) {
         console.warn('External JSON load skipped, using built-in dataset:', err);
@@ -2930,6 +2905,7 @@
       buildHangulUI();
       initCanvas();
       initWordSwipe();
+      initGlobalSfx();
       applyLanguage();
       renderStats();
       renderWeeklyStamps();
