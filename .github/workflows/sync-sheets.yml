@@ -1,152 +1,164 @@
 name: Sync Google Sheets to JSON
 
 on:
-  schedule:
-    - cron: '0 18 * * *' # 매일 03:00 KST
-  workflow_dispatch:
+schedule:
+- cron: '0 18 * * *' # 매일 03:00 KST
+workflow_dispatch:
 
 permissions:
-  contents: write
+contents: write
 
 concurrency:
-  group: sync-sheets
-  cancel-in-progress: false
+group: sync-sheets
+cancel-in-progress: false
 
 jobs:
-  sync:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
+sync:
+runs-on: ubuntu-latest
+steps:
+- name: Checkout repository
+uses: actions/checkout@v5
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: '24'
+  - name: Setup Node.js
+    uses: actions/setup-node@v5
+    with:
+      node-version: '24'
 
-      - name: Fetch Google Sheets CSV and build JSON
-        run: |
-          node <<'EOF'
-          const fs = require("fs");
+  - name: Fetch Google Sheets CSV and build JSON
+    run: |
+      node <<'EOF'
+      const fs = require("fs");
 
-          const LESSONS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTsI6E6FzjRY8owAIQxkIiM7xXwbx5h1TRFL_QhZKy9VqOrevRq9j-Ozqh00KaE0cbbL1toXH98e0Px/pub?gid=0&single=true&output=csv";
-          const WORDS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTsI6E6FzjRY8owAIQxkIiM7xXwbx5h1TRFL_QhZKy9VqOrevRq9j-Ozqh00KaE0cbbL1toXH98e0Px/pub?gid=37795351&single=true&output=csv";
+      const LESSONS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTsI6E6FzjRY8owAIQxkIiM7xXwbx5h1TRFL_QhZKy9VqOrevRq9j-Ozqh00KaE0cbbL1toXH98e0Px/pub?gid=0&single=true&output=csv";
+      const WORDS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTsI6E6FzjRY8owAIQxkIiM7xXwbx5h1TRFL_QhZKy9VqOrevRq9j-Ozqh00KaE0cbbL1toXH98e0Px/pub?gid=37795351&single=true&output=csv";
 
-          function parseCsv(text) {
-            const rows = [];
-            let row = [], val = "", inQuotes = false;
-            for (let i = 0; i < text.length; i++) {
-              const ch = text[i], next = text[i + 1];
-              if (inQuotes) {
-                if (ch === '"' && next === '"') { val += '"'; i++; }
-                else if (ch === '"') inQuotes = false;
-                else val += ch;
-              } else if (ch === '"') inQuotes = true;
-              else if (ch === ",") { row.push(val.trim()); val = ""; }
-              else if (ch === "\n") { row.push(val.trim()); if (row.some(Boolean)) rows.push(row); row = []; val = ""; }
-              else if (ch !== "\r") val += ch;
+      function parseCsv(text) {
+        const rows = [];
+        let row = [], val = "", inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i], next = text[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') { val += '"'; i++; }
+            else if (ch === '"') inQuotes = false;
+            else val += ch;
+          } else if (ch === '"') inQuotes = true;
+          else if (ch === ",") { row.push(val.trim()); val = ""; }
+          else if (ch === "\n") { row.push(val.trim()); if (row.some(Boolean)) rows.push(row); row = []; val = ""; }
+          else if (ch !== "\r") val += ch;
+        }
+        if (val.length || row.length) { row.push(val.trim()); if (row.some(Boolean)) rows.push(row); }
+        if (!rows.length) return [];
+        const headers = rows[0].map(h => h.replace(/^\uFEFF/, "").trim().toLowerCase());
+        return rows.slice(1).map(r => Object.fromEntries(headers.map((h, i) => [h, (r[i] ?? "").trim()])));
+      }
+
+      const isActive = r => !["false", "0", "no", "off"].includes(String(r.active ?? "").trim().toLowerCase());
+
+      async function fetchRows(url, name) {
+        const res = await fetch(url, { signal: AbortSignal.timeout(30000) });
+        if (!res.ok) throw new Error(`${name} CSV 요청 실패: HTTP ${res.status}`);
+        const text = await res.text();
+        if (text.trimStart().startsWith("<")) throw new Error(`${name}: CSV가 아닌 HTML이 왔습니다. 웹 게시 설정을 확인하세요.`);
+        return parseCsv(text);
+      }
+
+      // 결과가 비었거나, 중복 ID가 있거나, 30% 넘게 줄면 덮어쓰지 않고 실패
+      // (단, 기존 JSON 파일 자체가 깨져 있는 경우에는 새 정상 데이터로 덮어쓰도록 허용)
+      function check(file, items, key) {
+        if (!items.length) throw new Error(`${file}: 결과가 0개입니다. 열 이름을 확인하세요.`);
+        const ids = items.map(x => x[key]);
+        const dup = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+        if (dup.length) throw new Error(`${file}: 중복 ID ${dup.slice(0, 5).join(", ")}`);
+        if (fs.existsSync(file)) {
+          try {
+            const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
+            const before = Array.isArray(parsed) ? parsed.length : 0;
+            if (before > 0 && items.length < before * 0.7) {
+              throw new Error(`${file}: ${before}개에서 ${items.length}개로 급감했습니다.`);
             }
-            if (val.length || row.length) { row.push(val.trim()); if (row.some(Boolean)) rows.push(row); }
-            if (!rows.length) return [];
-            const headers = rows[0].map(h => h.replace(/^\uFEFF/, "").trim().toLowerCase());
-            return rows.slice(1).map(r => Object.fromEntries(headers.map((h, i) => [h, (r[i] ?? "").trim()])));
-          }
-
-          const isActive = r => !["false", "0", "no", "off"].includes(String(r.active ?? "").trim().toLowerCase());
-
-          async function fetchRows(url, name) {
-            const res = await fetch(url, { signal: AbortSignal.timeout(30000) });
-            if (!res.ok) throw new Error(`${name} CSV 요청 실패: HTTP ${res.status}`);
-            const text = await res.text();
-            if (text.trimStart().startsWith("<")) throw new Error(`${name}: CSV가 아닌 HTML이 왔습니다. 웹 게시 설정을 확인하세요.`);
-            return parseCsv(text);
-          }
-
-          // 결과가 비었거나, 중복 ID가 있거나, 30% 넘게 줄면 덮어쓰지 않고 실패
-          function check(file, items, key) {
-            if (!items.length) throw new Error(`${file}: 결과가 0개입니다. 열 이름을 확인하세요.`);
-            const ids = items.map(x => x[key]);
-            const dup = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
-            if (dup.length) throw new Error(`${file}: 중복 ID ${dup.slice(0, 5).join(", ")}`);
-            if (fs.existsSync(file)) {
-              const before = JSON.parse(fs.readFileSync(file, "utf8")).length;
-              if (items.length < before * 0.7) throw new Error(`${file}: ${before}개에서 ${items.length}개로 급감했습니다.`);
+          } catch (err) {
+            if (err instanceof SyntaxError) {
+              console.log(`::warning::기존 ${file} 파일의 JSON 형식이 깨져 있어 새 데이터로 덮어씁니다.`);
+            } else {
+              throw err;
             }
           }
+        }
+      }
 
-          // 첫 번째로 값이 있는 열을 사용
-          const pick = (r, ...keys) => keys.map(k => r[k]).find(Boolean) || "";
+      // 첫 번째로 값이 있는 열을 사용
+      const pick = (r, ...keys) => keys.map(k => r[k]).find(Boolean) || "";
 
-          async function main() {
-            const lessonRows = await fetchRows(LESSONS_URL, "lessons");
-            console.log("Lessons headers:", Object.keys(lessonRows[0] || {}).join(", "));
-            let skipped = 0;
-            const lessons = lessonRows
-              .filter(isActive)
-              .map(r => {
-                const korean = pick(r, "korean", "ko", "phrase", "sentence", "kr");
-                const category = pick(r, "category", "track", "unit", "section").toLowerCase();
-                const id = pick(r, "id", "lesson_id");
-                if (!korean || !category || !id) { skipped++; return null; }
-                const en = pick(r, "en", "meaning_en", "english");
-                const casualRoman = pick(r, "casual_roman", "casualroman");
-                return {
-                  category, id,
-                  level: Number(r.level) || 1,
-                  tone: r.tone || "존댓말",
-                  icon: r.icon || "fa-comment",
-                  korean,
-                  roman: pick(r, "roman", "romanization"),
-                  meaning: { en, es: pick(r, "es", "meaning_es", "spanish") || en },
-                  en, es: pick(r, "es", "meaning_es", "spanish") || en,
-                  grammar: r.grammar || "",
-                  culture_note_en: pick(r, "culture_note_en", "culture"),
-                  culture_note_es: pick(r, "culture_note_es", "culture_note_en", "culture"),
-                  ...(r.casual ? { casual: r.casual, casualRoman } : {}),
-                  ...(r.image_url ? { image_url: r.image_url, location: r.location || "Korea" } : {})
-                };
-              })
-              .filter(Boolean);
-            if (skipped) console.log(`::warning::id, category, korean 중 빈 값이 있어 제외한 행: ${skipped}`);
+      async function main() {
+        const lessonRows = await fetchRows(LESSONS_URL, "lessons");
+        console.log("Lessons headers:", Object.keys(lessonRows[0] || {}).join(", "));
+        let skipped = 0;
+        const lessons = lessonRows
+          .filter(isActive)
+          .map(r => {
+            const korean = pick(r, "korean", "ko", "phrase", "sentence", "kr");
+            const category = pick(r, "category", "track", "unit", "section").toLowerCase();
+            const id = pick(r, "id", "lesson_id");
+            if (!korean || !category || !id) { skipped++; return null; }
+            const en = pick(r, "en", "meaning_en", "english");
+            const casualRoman = pick(r, "casual_roman", "casualroman");
+            return {
+              category, id,
+              level: Number(r.level) || 1,
+              tone: r.tone || "존댓말",
+              icon: r.icon || "fa-comment",
+              korean,
+              roman: pick(r, "roman", "romanization"),
+              meaning: { en, es: pick(r, "es", "meaning_es", "spanish") || en },
+              en, es: pick(r, "es", "meaning_es", "spanish") || en,
+              grammar: r.grammar || "",
+              culture_note_en: pick(r, "culture_note_en", "culture"),
+              culture_note_es: pick(r, "culture_note_es", "culture_note_en", "culture"),
+              ...(r.casual ? { casual: r.casual, casualRoman } : {}),
+              ...(r.image_url ? { image_url: r.image_url, location: r.location || "Korea" } : {})
+            };
+          })
+          .filter(Boolean);
+        if (skipped) console.log(`::warning::id, category, korean 중 빈 값이 있어 제외한 행: ${skipped}`);
 
-            const wordRows = await fetchRows(WORDS_URL, "words");
-            console.log("Words headers:", Object.keys(wordRows[0] || {}).join(", "));
-            const words = wordRows
-              .map((r, i) => ({ r, fallbackId: "w_" + String(i + 1).padStart(3, "0") }))
-              .filter(({ r }) => isActive(r) && pick(r, "ko", "korean", "word", "kr"))
-              .map(({ r, fallbackId }) => {
-                const en = pick(r, "en", "meaning_en", "english");
-                return {
-                  word_id: pick(r, "word_id", "id") || fallbackId,
-                  ko: pick(r, "ko", "korean", "word", "kr"),
-                  roman: pick(r, "roman", "romanization"),
-                  en,
-                  es: pick(r, "es", "meaning_es", "spanish") || en,
-                  cat: pick(r, "cat", "category", "topic") || "Daily"
-                };
-              });
+        const wordRows = await fetchRows(WORDS_URL, "words");
+        console.log("Words headers:", Object.keys(wordRows[0] || {}).join(", "));
+        const words = wordRows
+          .map((r, i) => ({ r, fallbackId: "w_" + String(i + 1).padStart(3, "0") }))
+          .filter(({ r }) => isActive(r) && pick(r, "ko", "korean", "word", "kr"))
+          .map(({ r, fallbackId }) => {
+            const en = pick(r, "en", "meaning_en", "english");
+            return {
+              word_id: pick(r, "word_id", "id") || fallbackId,
+              ko: pick(r, "ko", "korean", "word", "kr"),
+              roman: pick(r, "roman", "romanization"),
+              en,
+              es: pick(r, "es", "meaning_es", "spanish") || en,
+              cat: pick(r, "cat", "category", "topic") || "Daily"
+            };
+          });
 
-            // 둘 다 검사를 통과한 뒤에 저장
-            check("data/lessons.json", lessons, "id");
-            check("data/words.json", words, "word_id");
-            fs.mkdirSync("data", { recursive: true });
-            fs.writeFileSync("data/lessons.json", JSON.stringify(lessons, null, 2) + "\n");
-            fs.writeFileSync("data/words.json", JSON.stringify(words, null, 2) + "\n");
-            console.log(`Synced ${lessons.length} lessons and ${words.length} words.`);
-          }
+        // 둘 다 검사를 통과한 뒤에 저장
+        check("data/lessons.json", lessons, "id");
+        check("data/words.json", words, "word_id");
+        fs.mkdirSync("data", { recursive: true });
+        fs.writeFileSync("data/lessons.json", JSON.stringify(lessons, null, 2) + "\n");
+        fs.writeFileSync("data/words.json", JSON.stringify(words, null, 2) + "\n");
+        console.log(`Synced ${lessons.length} lessons and ${words.length} words.`);
+      }
 
-          main().catch(err => { console.error(err); process.exit(1); });
-          EOF
+      main().catch(err => { console.error(err); process.exit(1); });
+      EOF
 
-      - name: Commit and push if changed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/lessons.json data/words.json
-          if git diff --staged --quiet; then
-            echo "No changes."
-          else
-            git commit -m "chore: auto-sync lessons & words from Google Sheets"
-            git pull --rebase
-            git push
-          fi
+  - name: Commit and push if changed
+    run: |
+      git config user.name "github-actions[bot]"
+      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      git add data/lessons.json data/words.json
+      if git diff --staged --quiet; then
+        echo "No changes."
+      else
+        git commit -m "chore: auto-sync lessons & words from Google Sheets"
+        git pull --rebase
+        git push
+      fi
