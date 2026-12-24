@@ -1,14 +1,8 @@
 name: Sync Google Sheets to JSON
 
 on:
-
-1) 매일 한국시간(KST) 새벽 4시(UTC 19:00) 자동 동기화
-
 schedule:
 - cron: '0 19 * * *'
-
-2) 깃허브 Actions 탭에서 원할 때 즉시 실행 가능
-
 workflow_dispatch:
 
 permissions:
@@ -69,7 +63,6 @@ uses: actions/checkout@v4
       async function main() {
         fs.mkdirSync("data", { recursive: true });
 
-        // 1. 레슨 변환
         const lesRes = await fetch(LESSONS_URL);
         if (!lesRes.ok) throw new Error("Failed to fetch lessons CSV");
         const lesRows = parseCsv(await lesRes.text());
@@ -93,7 +86,6 @@ uses: actions/checkout@v4
             ...(r.casual ? { casual: r.casual, casualRoman: r.casual_roman || "" } : {})
           }));
 
-        // 2. 단어 변환
         const wordRes = await fetch(WORDS_URL);
         if (!wordRes.ok) throw new Error("Failed to fetch words CSV");
         const wordRows = parseCsv(await wordRes.text());
