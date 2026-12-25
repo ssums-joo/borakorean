@@ -247,12 +247,77 @@ function initGlobalSfx() {
       const target = e.target.closest('button, [onclick]');
       if (!target || target.disabled) return;
       const onClickAttr = target.getAttribute('onclick') || '';
-      if (/speak|playLessonById|playAudioOrTts|togglePlayAllTrack|startSpeechMatch|applyHangulPreset|claimPotdBonus|addBuildToken|answerQuizChoice|answerToneQuiz|checkBuildAnswer|pickRoleplayOption|gradeSrsItem|selectHotspotPin|answerHotspotQuiz/.test(onClickAttr)) return;
+      if (/speak|playLessonById|playAudioOrTts|togglePlayAllTrack|startSpeechMatch|completeSpeakingSelfCheck|applyHangulPreset|claimPotdBonus|addBuildToken|answerQuizChoice|answerToneQuiz|checkBuildAnswer|pickRoleplayOption|gradeSrsItem|selectHotspotPin|answerHotspotQuiz/.test(onClickAttr)) return;
       if (target.classList.contains('nav-btn') || target.classList.contains('pc-cat-btn') || /openQuiz|openRoleplay|openLegalModal|goHome/.test(onClickAttr)) playSfx('nav');
       else playSfx('tap');
     });
     document.getElementById('mobile-cat-select')?.addEventListener('change', () => playSfx('nav'));
   } catch (e) {}
+}
+
+/* ============================================================
+ * 접근성(A11y): ESC 키로 최상단 모달 닫기 + Tab 포커스 트랩
+ * ============================================================ */
+const MODAL_STACK_CONFIG = [
+  { id: 'lang-modal', close: () => closeLanguageModal() },
+  { id: 'word-lookup-modal', close: () => typeof closeWordLookup === 'function' && closeWordLookup() },
+  { id: 'culture-story-modal', close: () => typeof closeCultureStory === 'function' && closeCultureStory() },
+  { id: 'legal-modal', close: () => typeof closeLegalModal === 'function' && closeLegalModal() },
+  { id: 'reset-modal', close: () => typeof closeResetConfirm === 'function' && closeResetConfirm() },
+  { id: 'confirm-modal', close: () => typeof cancelImportBackup === 'function' && cancelImportBackup() },
+  { id: 'share-modal', close: () => typeof closeShareCard === 'function' && closeShareCard() },
+  { id: 'hotspot-modal', close: () => typeof closeHotspotModal === 'function' && closeHotspotModal() },
+  { id: 'roleplay-modal', close: () => typeof closeRoleplay === 'function' && closeRoleplay() },
+  { id: 'quiz-modal', close: () => typeof closeQuiz === 'function' && closeQuiz() },
+  { id: 'onboarding-modal', close: () => skipOnboarding() }
+];
+
+function getTopOpenModal() {
+  for (const item of MODAL_STACK_CONFIG) {
+    const el = document.getElementById(item.id);
+    if (el && !el.classList.contains('hidden')) return { el, close: item.close };
+  }
+  return null;
+}
+
+function initModalAccessibility() {
+  MODAL_STACK_CONFIG.forEach(({ id }) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (!el.hasAttribute('role')) el.setAttribute('role', 'dialog');
+    if (!el.hasAttribute('aria-modal')) el.setAttribute('aria-modal', 'true');
+  });
+
+  document.addEventListener('keydown', e => {
+    const top = getTopOpenModal();
+    if (!top) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      top.close();
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const focusables = Array.from(
+        top.el.querySelectorAll('button:not([disabled]):not(.hidden), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter(node => node.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || !top.el.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last || !top.el.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+  });
 }
 
 function showToast(msg) {
@@ -726,6 +791,7 @@ async function loadAllExternalData() {
 
 async function initApp() {
   initGlobalSfx();
+  initModalAccessibility();
   initBestKoreanVoice();
   await loadAllExternalData();
   checkDateAndStreak(true);

@@ -397,8 +397,43 @@ function renderWordbook() {
 }
 
 /* ============================================================
- * 스피킹 & 리스닝 스튜디오
+ * 스피킹 & 리스닝 스튜디오 (STT 미지원·거부 시 자가 체크 대체 UI 포함)
  * ============================================================ */
+const SPEAK_FALLBACK_I18N = {
+  en: {
+    btn: 'I said it out loud ✓',
+    done: '✓ Practiced out loud!',
+    hint: 'No mic or browser unsupported? Listen & say it aloud, then check:',
+    toastNew: '🗣️ Great speaking practice! +5 XP',
+    toastAgain: '🗣️ Practiced out loud! (XP already earned today)'
+  },
+  es: {
+    btn: '¡Lo repetí en voz alta! ✓',
+    done: '✓ ¡Practicado en voz alta!',
+    hint: '¿Sin micrófono? Escucha, repítelo en voz alta y marca:',
+    toastNew: '🗣️ ¡Buena práctica oral! +5 XP',
+    toastAgain: '🗣️ ¡Practicado! (XP de hoy ya obtenido)'
+  },
+  vi: {
+    btn: 'Tôi đã đọc to theo! ✓',
+    done: '✓ Đã luyện đọc to!',
+    hint: 'Không có mic? Hãy nghe, đọc to theo rồi bấm xác nhận:',
+    toastNew: '🗣️ Luyện nói tuyệt vời! +5 XP',
+    toastAgain: '🗣️ Đã luyện đọc to! (Đã nhận XP hôm nay)'
+  },
+  id: {
+    btn: 'Sudah saya ucapkan! ✓',
+    done: '✓ Sudah berlatih bicara!',
+    hint: 'Mikrofon tidak tersedia? Dengarkan, ucapkan keras-keras, lalu centang:',
+    toastNew: '🗣️ Latihan bicara bagus! +5 XP',
+    toastAgain: '🗣️ Sudah berlatih! (XP hari ini sudah didapat)'
+  }
+};
+
+function getSpeakFallbackCopy() {
+  return SPEAK_FALLBACK_I18N[state.lang] || SPEAK_FALLBACK_I18N.en;
+}
+
 function setStudioMode(mode) {
   studioMode = mode;
   stopPlayAll();
@@ -474,13 +509,41 @@ function toggleListenReveal(idx) {
   document.getElementById(`lr-mean-${idx}`)?.classList.remove('hidden');
 }
 
+function completeSpeakingSelfCheck(idx, lessonId, target) {
+  playSfx('ok');
+  const copy = getSpeakFallbackCopy();
+  const key = lessonId || target;
+  const resEl = document.getElementById(`sp-res-${idx}`);
+  if (resEl) {
+    resEl.className = 'text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl px-3 py-2';
+    resEl.textContent = copy.done;
+    resEl.classList.remove('hidden');
+  }
+  if (!state.speakingXpIds.includes(key)) {
+    state.speakingXpIds.push(key);
+    awardXp(5);
+    showToast(copy.toastNew);
+  } else {
+    showToast(copy.toastAgain);
+  }
+  const fbBtn = document.getElementById(`self-chk-btn-${idx}`);
+  if (fbBtn) {
+    fbBtn.className = 'flex-1 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-extrabold transition-all';
+    fbBtn.textContent = copy.done;
+  }
+}
+
 function renderSpeakingList() {
   const cat = lessonsData[state.category] || lessonsData.cafe;
   const box = document.getElementById('speaking-list');
   if (!cat || !box) return;
   const dict = getDict();
+  const hasSpeechRec = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  const fbCopy = getSpeakFallbackCopy();
+
   box.innerHTML = cat.lessons.map((l, i) => {
     const safeId = escapeJsStr(l.id), safeKo = escapeJsStr(l.korean);
+    const doneToday = state.speakingXpIds.includes(l.id);
     if (studioMode === 'listen') {
       return `
         <div id="studio-card-${i}" class="studio-card bg-white rounded-2xl p-3.5 border border-purple-100 shadow-sm space-y-2.5 transition-all">
@@ -510,9 +573,11 @@ function renderSpeakingList() {
           <button onclick="playLessonById('${safeId}', 1)" class="px-3 py-1.5 rounded-xl bg-bora-50 text-bora-700 text-[11px] font-extrabold">1.0x</button>
           <button onclick="playLessonById('${safeId}', 0.85)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-extrabold">0.85x</button>
           <button onclick="playLessonById('${safeId}', 0.65)" class="px-2.5 py-1.5 rounded-xl bg-purple-100 text-purple-700 text-[11px] font-extrabold">🐢 0.65x</button>
-          <button id="mic-btn-${i}" onclick="startSpeechMatch(${i}, '${safeKo}', '${safeId}')" class="mic-check-btn flex-1 py-1.5 rounded-xl bg-bora-600 text-white text-[11px] font-extrabold"><i class="fa-solid fa-microphone mr-1"></i>${escapeHtml(dict.btnCheckMatch || 'Check Match')}</button>
+          ${hasSpeechRec
+            ? `<button id="mic-btn-${i}" onclick="startSpeechMatch(${i}, '${safeKo}', '${safeId}')" class="mic-check-btn flex-1 py-1.5 rounded-xl bg-bora-600 text-white text-[11px] font-extrabold"><i class="fa-solid fa-microphone mr-1"></i>${escapeHtml(dict.btnCheckMatch || 'Check Match')}</button>`
+            : `<button id="self-chk-btn-${i}" onclick="completeSpeakingSelfCheck(${i}, '${safeId}', '${safeKo}')" class="flex-1 py-1.5 rounded-xl ${doneToday ? 'bg-emerald-600' : 'bg-bora-600'} text-white text-[11px] font-extrabold transition-all">${escapeHtml(doneToday ? fbCopy.done : fbCopy.btn)}</button>`}
         </div>
-        <p id="sp-res-${i}" class="hidden text-[11px] font-semibold bg-slate-50 rounded-xl px-3 py-2"></p>
+        <div id="sp-res-${i}" class="hidden text-[11px] font-semibold bg-slate-50 rounded-xl px-3 py-2 space-y-1.5"></div>
       </div>`;
   }).join('');
 }
@@ -532,12 +597,26 @@ function stopSpeechMatch() {
   }
 }
 
+function showSpeakingFallbackBox(idx, lessonId, target) {
+  const resEl = document.getElementById(`sp-res-${idx}`);
+  if (!resEl) return;
+  const copy = getSpeakFallbackCopy();
+  const safeId = escapeJsStr(lessonId || '');
+  const safeKo = escapeJsStr(target || '');
+  resEl.className = 'text-[11px] font-semibold bg-amber-50/90 border border-amber-200 text-amber-900 rounded-xl px-3 py-2.5 space-y-2';
+  resEl.innerHTML = `
+    <p class="leading-snug">${escapeHtml(copy.hint)}</p>
+    <button type="button" id="self-chk-btn-${idx}" onclick="completeSpeakingSelfCheck(${idx}, '${safeId}', '${safeKo}')" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold shadow-sm transition-all">
+      ${escapeHtml(copy.btn)}
+    </button>`;
+  resEl.classList.remove('hidden');
+}
+
 function startSpeechMatch(idx, target, lessonId = '') {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const resEl = document.getElementById(`sp-res-${idx}`);
   if (!SR) {
-    resEl.classList.remove('hidden');
-    resEl.textContent = 'Speech recognition requires Chrome/Edge/Safari.';
+    showSpeakingFallbackBox(idx, lessonId, target);
     return;
   }
   if (activeListeningIdx === idx) { stopSpeechMatch(); return; }
@@ -553,6 +632,7 @@ function startSpeechMatch(idx, target, lessonId = '') {
   activeRecognition = rec;
   rec.lang = 'ko-KR';
   rec.interimResults = false;
+  resEl.className = 'text-[11px] font-semibold bg-slate-50 text-slate-700 rounded-xl px-3 py-2';
   resEl.classList.remove('hidden');
   resEl.textContent = '🎤 Listening...';
   rec.onresult = e => {
@@ -577,9 +657,12 @@ function startSpeechMatch(idx, target, lessonId = '') {
       playSfx('err');
     }
   };
-  rec.onerror = () => { resEl.textContent = 'Mic error or permission denied.'; stopSpeechMatch(); };
+  rec.onerror = () => {
+    stopSpeechMatch();
+    showSpeakingFallbackBox(idx, lessonId, target);
+  };
   rec.onend = () => stopSpeechMatch();
-  try { rec.start(); } catch (e) { stopSpeechMatch(); }
+  try { rec.start(); } catch (e) { stopSpeechMatch(); showSpeakingFallbackBox(idx, lessonId, target); }
 }
 
 /* ============================================================

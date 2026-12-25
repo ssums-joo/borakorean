@@ -1,5 +1,5 @@
-// BoraKorean 오프라인 PWA 서비스 워커 (v6)
-const CACHE_NAME = 'borakorean-cache-v6';
+// BoraKorean 오프라인 PWA 서비스 워커 (v7)
+const CACHE_NAME = 'borakorean-cache-v7';
 
 // 오프라인에서도 반드시 열려야 하는 핵심 앱 파일 및 분리된 데이터 목록
 const CORE_ASSETS = [
@@ -22,13 +22,27 @@ const CORE_ASSETS = [
   './data/photos.json'
 ];
 
-// 1) 설치 단계: 핵심 파일들을 브라우저 내부 저장소(Cache)에 안전하게 저장
+// 오프라인에서도 디자인·아이콘·폰트가 유지되도록 사전 캐싱할 핵심 외부 CDN 자원
+const EXTERNAL_CORE_ASSETS = [
+  'https://cdn.tailwindcss.com',
+  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css',
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap'
+];
+
+// 1) 설치 단계: 내부 핵심 파일 + 외부 CSS/폰트를 브라우저 저장소(Cache)에 저장
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async cache => {
       await Promise.allSettled(
         CORE_ASSETS.map(url =>
           cache.add(url).catch(err => console.warn('[SW] 캐시 건너뜀:', url, err))
+        )
+      );
+      await Promise.allSettled(
+        EXTERNAL_CORE_ASSETS.map(url =>
+          fetch(url, { mode: 'no-cors' })
+            .then(res => cache.put(url, res))
+            .catch(err => console.warn('[SW] 외부 캐시 건너뜀:', url, err))
         )
       );
     })
