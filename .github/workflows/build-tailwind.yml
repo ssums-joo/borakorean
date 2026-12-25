@@ -1,0 +1,70 @@
+name: Build Tailwind CSS for BoraKorean
+
+on:
+push:
+branches: [main]
+paths:
+- "index.html"
+- "js//*.js"
+- "tailwind.config.js"
+- "src/input.css"
+- ".github/workflows/build-tailwind.yml"
+workflow_dispatch:
+
+permissions:
+contents: write
+
+jobs:
+build-css:
+runs-on: ubuntu-latest
+steps:
+- name: Checkout repository
+uses: actions/checkout@v4
+
+  - name: Setup Node.js
+    uses: actions/setup-node@v4
+    with:
+      node-version: "20"
+
+  - name: Ensure Tailwind config and input CSS exist
+    run: |
+      mkdir -p src dist
+      if [ ! -f tailwind.config.js ]; then
+        cat <<'EOF' > tailwind.config.js
+      /** @type {import('tailwindcss').Config} */
+      module.exports = {
+        content: ["./index.html", "./js/**/*.js"],
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Inter", "Noto Sans KR", "sans-serif"] },
+            colors: {
+              bora: {
+                50: "#f5f3ff", 100: "#ede9fe", 200: "#ddd6fe", 300: "#c4b5fd",
+                400: "#a78bfa", 500: "#8b5cf6", 600: "#7c3aed", 700: "#6d28d9",
+                800: "#5b21b6", 900: "#4c1d95"
+              }
+            }
+          }
+        },
+        plugins: []
+      };
+      EOF
+      fi
+      if [ ! -f src/input.css ]; then
+        printf "@tailwind base;\n@tailwind components;\n@tailwind utilities;\n" > src/input.css
+      fi
+
+  - name: Compile minified Tailwind CSS (./dist/output.css)
+    run: npx tailwindcss@3 -i ./src/input.css -o ./dist/output.css --minify
+
+  - name: Commit compiled dist/output.css if changed
+    run: |
+      git config user.name "github-actions[bot]"
+      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      git add dist/output.css tailwind.config.js src/input.css
+      if ! git diff --cached --quiet; then
+        git commit -m "chore: build production Tailwind CSS (dist/output.css)"
+        git push
+      else
+        echo "No CSS changes to commit."
+      fi
