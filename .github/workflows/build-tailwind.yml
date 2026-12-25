@@ -1,44 +1,48 @@
 name: Build Tailwind CSS for BoraKorean
 
 on:
-push:
-branches: [main]
-paths:
-- "index.html"
-- "js//*.js"
-- "tailwind.config.js"
-- "src/input.css"
-- ".github/workflows/build-tailwind.yml"
-workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "js/**/*.js"
+      - "tailwind.config.js"
+      - "src/input.css"
+      - ".github/workflows/build-tailwind.yml"
+  workflow_dispatch:
 
 permissions:
-contents: write
+  contents: write
 
 jobs:
-build-css:
-runs-on: ubuntu-latest
-steps:
-- name: Checkout repository
-uses: actions/checkout@v4
+  build-css:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  - name: Setup Node.js
-    uses: actions/setup-node@v4
-    with:
-      node-version: "20"
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
 
-  - name: Compile minified Tailwind CSS
-    run: |
-      mkdir -p dist
-      npx tailwindcss@3 -i ./src/input.css -o ./dist/output.css --minify
+      - name: Compile minified Tailwind CSS
+        run: |
+          mkdir -p src dist
+          if [ ! -f src/input.css ]; then
+            printf "@tailwind base;\n@tailwind components;\n@tailwind utilities;\n" > src/input.css
+          fi
+          npx -y tailwindcss@3 -i ./src/input.css -o ./dist/output.css --minify
 
-  - name: Commit compiled dist/output.css if changed
-    run: |
-      git config user.name "github-actions[bot]"
-      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      git add dist/output.css
-      if ! git diff --cached --quiet; then
-        git commit -m "chore: build production Tailwind CSS"
-        git push
-      else
-        echo "No CSS changes to commit."
-      fi
+      - name: Commit compiled dist/output.css if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f dist/output.css
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: build production Tailwind CSS"
+            git push
+          else
+            echo "No CSS changes to commit."
+          fi
