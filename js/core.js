@@ -512,6 +512,12 @@ function pickCol(row, keys) {
   return '';
 }
 
+function isSheetRowActive(row) {
+  const raw = pickCol(row, ['active', 'enabled', '활성', '사용']).toLowerCase();
+  if (!raw) return true;
+  return !['false', '0', 'no', 'n', 'off', '비활성', '숨김'].includes(raw);
+}
+
 function mergeLessonsFromCsv(csvText) {
   const rows = parseCsvText(csvText);
   let count = 0;
@@ -520,8 +526,15 @@ function mergeLessonsFromCsv(csvText) {
     if (!korean) return;
     const cat = pickCol(r, ['category', 'track', '카테고리', '트랙']) || 'cafe';
     const id = pickCol(r, ['id', 'lesson_id', '레슨id']) || `sheet_${cat}_${idx + 1}`;
+    if (!isSheetRowActive(r)) {
+      if (lessonsData[cat] && Array.isArray(lessonsData[cat].lessons)) {
+        lessonsData[cat].lessons = lessonsData[cat].lessons.filter(l => l.id !== id);
+      }
+      return;
+    }
     const level = Math.max(1, Math.min(3, Number(pickCol(r, ['level', 'lv', '레벨'])) || 1));
     const tone = pickCol(r, ['tone', '말투']) || '존댓말';
+    const emotion = pickCol(r, ['emotion', '감정']);
     const icon = pickCol(r, ['icon', '아이콘']) || 'fa-star';
     const roman = pickCol(r, ['roman', 'romanization', '발음']);
     const en = pickCol(r, ['meaning_en', 'en', '영어', '뜻_영어']);
@@ -542,6 +555,7 @@ function mergeLessonsFromCsv(csvText) {
     const videoId = pickCol(r, ['video_id', '유튜브']);
     const startSec = Number(pickCol(r, ['start_sec'])) || 0;
     const endSec = Number(pickCol(r, ['end_sec'])) || 0;
+    const imageUrl = pickCol(r, ['image_url', 'image', '이미지', '이미지url']);
     const cardsRaw = pickCol(r, ['culture_cards_json']);
     let parsedCards = null;
     if (cardsRaw) {
@@ -559,31 +573,52 @@ function mergeLessonsFromCsv(csvText) {
 
     const existing = lessonsData[cat].lessons.find(l => l.id === id);
     if (existing) {
+      const koreanChanged = existing.korean !== korean;
       existing.level = level;
       existing.tone = tone;
+      if (emotion) existing.emotion = emotion;
       if (icon) existing.icon = icon;
       existing.korean = korean;
       if (roman) existing.roman = roman;
+      else if (koreanChanged) existing.roman = '';
       if (en) existing.meaning.en = en;
       if (es) existing.meaning.es = es;
       if (vi) existing.meaning.vi = vi;
+      else if (koreanChanged) delete existing.meaning.vi;
       if (idMean) existing.meaning.id = idMean;
+      else if (koreanChanged) delete existing.meaning.id;
       if (grammar) existing.grammar = grammar;
+      else if (koreanChanged) existing.grammar = '';
       if (grammarVi) existing.grammar_vi = grammarVi;
+      else if (koreanChanged) delete existing.grammar_vi;
       if (grammarId) existing.grammar_id = grammarId;
+      else if (koreanChanged) delete existing.grammar_id;
       if (noteEn) existing.culture_note_en = noteEn;
+      else if (koreanChanged) existing.culture_note_en = '';
       if (noteEs) existing.culture_note_es = noteEs;
+      else if (koreanChanged) existing.culture_note_es = '';
       if (noteVi) existing.culture_note_vi = noteVi;
+      else if (koreanChanged) delete existing.culture_note_vi;
       if (noteId) existing.culture_note_id = noteId;
+      else if (koreanChanged) delete existing.culture_note_id;
       if (casual) existing.casual = casual;
+      else if (koreanChanged) delete existing.casual;
       if (casualRoman) existing.casualRoman = casualRoman;
+      else if (koreanChanged) delete existing.casualRoman;
       if (audioUrl) existing.audio_url = audioUrl;
+      else if (koreanChanged) existing.audio_url = '';
       if (casualAudioUrl) existing.casual_audio_url = casualAudioUrl;
+      else if (koreanChanged) existing.casual_audio_url = '';
       if (videoId) { existing.video_id = videoId; existing.start_sec = startSec; existing.end_sec = endSec; }
+      else if (koreanChanged) { existing.video_id = ''; existing.start_sec = 0; existing.end_sec = 0; }
+      if (imageUrl) existing.image_url = imageUrl;
+      else if (koreanChanged) delete existing.image_url;
       if (parsedCards) existing.culture_cards = parsedCards;
+      else if (koreanChanged) existing.culture_cards = [];
     } else {
       lessonsData[cat].lessons.push({
         id, level, tone, icon, korean, roman,
+        ...(emotion ? { emotion } : {}),
         meaning: { en: en || korean, es: es || en || korean, ...(vi ? { vi } : {}), ...(idMean ? { id: idMean } : {}) },
         grammar,
         ...(grammarVi ? { grammar_vi: grammarVi } : {}),
@@ -597,6 +632,7 @@ function mergeLessonsFromCsv(csvText) {
         video_id: videoId,
         start_sec: startSec,
         end_sec: endSec,
+        ...(imageUrl ? { image_url: imageUrl } : {}),
         culture_cards: parsedCards || DEFAULT_CULTURE_CARDS[id] || [],
         ...(casual ? { casual, casualRoman } : {})
       });
@@ -612,7 +648,7 @@ function mergeWordsFromCsv(csvText) {
   rows.forEach((r, idx) => {
     const ko = pickCol(r, ['korean', 'ko', '한국어', '단어']);
     if (!ko) return;
-    const wordId = pickCol(r, ['word_id', 'id', '단어id']) || `sw_${idx + 1}`;
+    const rawWordId = pickCol(r, ['word_id', 'id', '단어id']) || `sw_${idx + 1}`;
     const roman = pickCol(r, ['roman', 'romanization', '발음']);
     const en = pickCol(r, ['meaning_en', 'en', '영어', '뜻_영어']);
     const es = pickCol(r, ['meaning_es', 'es', '스페인어', '뜻_스페인어']);
@@ -621,7 +657,24 @@ function mergeWordsFromCsv(csvText) {
     const cat = pickCol(r, ['category', 'cat', '카테고리']) || 'Basics';
     const audioUrl = pickCol(r, ['audio_url', '오디오']);
 
-    const existing = CORE_WORDS.find(w => w.word_id === wordId || w.ko === ko);
+    //Match safely by (word_id + korean) first, then (korean + meaning_en) to protect homonyms and avoid ID collisions
+    let existing = CORE_WORDS.find(w => w.word_id === rawWordId && w.ko === ko);
+    if (!existing) {
+      const sameKo = CORE_WORDS.filter(w => w.ko === ko);
+      if (sameKo.length === 1 && (!en || !sameKo[0].en || sameKo[0].en.toLowerCase() === en.toLowerCase())) {
+        existing = sameKo[0];
+      } else if (sameKo.length > 1 && en) {
+        existing = sameKo.find(w => String(w.en || '').toLowerCase() === en.toLowerCase()) || null;
+      }
+    }
+
+    if (!isSheetRowActive(r)) {
+      if (existing) {
+        CORE_WORDS = CORE_WORDS.filter(w => w !== existing);
+      }
+      return;
+    }
+
     if (existing) {
       if (roman) existing.roman = roman;
       if (en) existing.en = en;
@@ -631,8 +684,9 @@ function mergeWordsFromCsv(csvText) {
       if (cat) existing.cat = cat;
       if (audioUrl) existing.audio_url = audioUrl;
     } else {
+      const safeWordId = CORE_WORDS.some(w => w.word_id === rawWordId) ? `${rawWordId}_${idx + 1}` : rawWordId;
       CORE_WORDS.push({
-        word_id: wordId, ko, roman,
+        word_id: safeWordId, ko, roman,
         en: en || ko, es: es || en || ko,
         vi: vi || '', id: idMean || '',
         cat, audio_url: audioUrl

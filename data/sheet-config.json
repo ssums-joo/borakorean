@@ -1,5 +1,5 @@
 {
   "enabled": true,
-  "lessonsCsvUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTsI6E6FzjRY8owAIQxkIiM7xXwbx5h1TRFL_QhZKy9VqOrevRq9j-Ozqh00KaE0cbbL1toXH98e0Px/pub?gid=0&single=true&output=csv",
-  "wordsCsvUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTsI6E6FzjRY8owAIQxkIiM7xXwbx5h1TRFL_QhZKy9VqOrevRq9j-Ozqh00KaE0cbbL1toXH98e0Px/pub?gid=37795351&single=true&output=csv"
+  "lessonsCsvUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTgfHnpry0oea4jaK6N0QA1mJpuia-vpNwHMrDkE9kYEeKMQ-u-ObySrZ_cSryGQ_2FZQQFw2ifWNBY/pub?gid=0&single=true&output=csv",
+  "wordsCsvUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTgfHnpry0oea4jaK6N0QA1mJpuia-vpNwHMrDkE9kYEeKMQ-u-ObySrZ_cSryGQ_2FZQQFw2ifWNBY/pub?gid=37795351&single=true&output=csv"
 }

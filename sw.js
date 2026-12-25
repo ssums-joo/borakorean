@@ -1,5 +1,5 @@
-// BoraKorean 오프라인 PWA 서비스 워커 (v8)
-const CACHE_NAME = 'borakorean-cache-v8';
+// BoraKorean 오프라인 PWA 서비스 워커 (v9)
+const CACHE_NAME = 'borakorean-cache-v9';
 
 // 오프라인에서도 반드시 열려야 하는 핵심 앱 파일 및 분리된 데이터 목록
 const CORE_ASSETS = [

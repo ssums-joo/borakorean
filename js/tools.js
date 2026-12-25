@@ -772,16 +772,19 @@ function escapeCsv(val) {
 }
 
 function exportLessonsCsv() {
-  const header = ['category','id','level','tone','icon','korean','roman','meaning_en','meaning_es','grammar','culture_note_en','culture_note_es','casual','casual_roman','audio_url','casual_audio_url','video_id','start_sec','end_sec','culture_cards_json'];
+  const header = ['id','category','level','tone','emotion','icon','korean','roman','meaning_en','meaning_es','meaning_vi','meaning_id','grammar','grammar_vi','grammar_id','culture_note_en','culture_note_es','culture_note_vi','culture_note_id','casual','casual_roman','audio_url','casual_audio_url','video_id','start_sec','end_sec','culture_cards_json','image_url','active'];
   const rows = [header.join(',')];
   Object.entries(lessonsData).forEach(([cat, data]) => {
     (data.lessons || []).forEach(l => {
       rows.push([
-        cat, l.id, l.level, l.tone, l.icon, l.korean, l.roman,
-        l.meaning.en, l.meaning.es, l.grammar, l.culture_note_en, l.culture_note_es,
+        l.id, cat, l.level, l.tone, l.emotion || 'Warm', l.icon, l.korean, l.roman,
+        l.meaning?.en || '', l.meaning?.es || '', l.meaning?.vi || '', l.meaning?.id || '',
+        l.grammar || '', l.grammar_vi || '', l.grammar_id || '',
+        l.culture_note_en || '', l.culture_note_es || '', l.culture_note_vi || '', l.culture_note_id || '',
         l.casual || '', l.casualRoman || '', l.audio_url || '', l.casual_audio_url || '',
         l.video_id || '', l.start_sec || 0, l.end_sec || 0,
-        Array.isArray(l.culture_cards) && l.culture_cards.length ? JSON.stringify(l.culture_cards) : ''
+        Array.isArray(l.culture_cards) && l.culture_cards.length ? JSON.stringify(l.culture_cards) : '',
+        l.image_url || '', 'TRUE'
       ].map(escapeCsv).join(','));
     });
   });
@@ -795,9 +798,9 @@ function exportLessonsCsv() {
 }
 
 function exportWordsCsv() {
-  const header = ['word_id','korean','roman','meaning_en','meaning_es','category','audio_url'];
+  const header = ['word_id','category','korean','roman','meaning_en','meaning_es','meaning_vi','meaning_id','audio_url','active'];
   const rows = [header.join(',')];
-  CORE_WORDS.forEach(w => rows.push([w.word_id, w.ko, w.roman, w.en, w.es, w.cat, w.audio_url || ''].map(escapeCsv).join(',')));
+  CORE_WORDS.forEach(w => rows.push([w.word_id, w.cat, w.ko, w.roman, w.en, w.es, w.vi || '', w.id || '', w.audio_url || '', 'TRUE'].map(escapeCsv).join(',')));
   const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
