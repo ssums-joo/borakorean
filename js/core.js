@@ -765,12 +765,12 @@ function toggleLearningFlowAccordion() {
 }
 
 function openOnboardingModal() {
-  const palacePool = getPhotosForTheme('palace');
-  const gbg = palacePool.find(p => /경복궁|Gyeongbokgung/i.test(p.title || '')) || palacePool[0];
+  const streetPool = getPhotosForTheme('street');
+  const cheonggye = streetPool.find(p => /청계천|Cheonggyecheon/i.test(p.title || '')) || getPhotosForTheme('palace')[0];
   const imgEl = document.getElementById('onb-palace-img');
   const locEl = document.getElementById('onb-palace-loc');
-  if (imgEl && gbg?.url) { imgEl.src = gbg.url; imgEl.classList.remove('hidden'); }
-  if (locEl && gbg?.title) locEl.innerHTML = `<i class="fa-solid fa-location-dot text-bora-200"></i>${escapeHtml(gbg.title)}`;
+  if (imgEl && cheonggye?.url) { imgEl.src = cheonggye.url; imgEl.alt = cheonggye.title || 'Cheonggyecheon Stream, Seoul'; imgEl.classList.remove('hidden'); }
+  if (locEl && cheonggye?.title) locEl.innerHTML = `<i class="fa-solid fa-location-dot text-bora-200"></i>${escapeHtml(cheonggye.title)}`;
   document.getElementById('onboarding-modal')?.classList.remove('hidden');
 }
 
