@@ -5,31 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#7c3aed" />
   <meta name="description" content="Learn Korean in 5 minutes a day with real cafe, restaurant, travel, and K-culture phrases. 100% free PWA with built-in voice and SRS review." />
+  <link rel="canonical" href="https://borakorean.com/" />
   <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- Favicon & Apple PWA Icons (배포 시 /icons/ 경로에 해당 이미지 배치) -->
+  <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="BoraKorean" />
+
+  <!-- Open Graph / SNS 공유 미리보기 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BoraKorean" />
+  <meta property="og:title" content="BoraKorean — Learn Korean with K-Culture" />
+  <meta property="og:description" content="Learn Korean in 5 minutes a day with real Seoul cafe, travel, and K-culture phrases. 100% free PWA with built-in voice &amp; SRS." />
+  <meta property="og:url" content="https://borakorean.com/" />
+  <meta property="og:image" content="https://borakorean.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="BoraKorean — Learn real Korean phrases with K-Culture" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter / X Card 미리보기 -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BoraKorean — Learn Korean with K-Culture" />
+  <meta name="twitter:description" content="5-minute daily Korean lessons with real cafe, travel, and K-culture phrases. 100% free offline-ready PWA." />
+  <meta name="twitter:image" content="https://borakorean.com/og-image.png" />
+
   <title>BoraKorean — Learn Korean with K-Culture</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 프로덕션 빌드 Tailwind CSS (./dist/output.css 우선 로드, 미존재 시 개발용 CDN 자동 폴백) -->
+  <script>
+    window.__applyTailwindConfig = function () {
+      if (typeof tailwind !== 'undefined') {
+        tailwind.config = {
+          theme: {
+            extend: {
+              fontFamily: { sans: ['Inter', 'Noto Sans KR', 'sans-serif'] },
+              colors: {
+                bora: {
+                  50: '#f5f3ff', 100: '#ede9fe', 200: '#ddd6fe', 300: '#c4b5fd',
+                  400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9',
+                  800: '#5b21b6', 900: '#4c1d95'
+                }
+              }
+            }
+          }
+        };
+      }
+    };
+    window.__loadTailwindFallback = function () {
+      if (document.getElementById('tw-dev-fallback')) return;
+      var s = document.createElement('script');
+      s.id = 'tw-dev-fallback';
+      s.src = 'https://cdn.tailwindcss.com';
+      s.onload = window.__applyTailwindConfig;
+      document.head.appendChild(s);
+    };
+  </script>
+  <link id="tw-prod-css" rel="stylesheet" href="./dist/output.css" onerror="window.__loadTailwindFallback()" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <script>
-    if (typeof tailwind !== 'undefined') {
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: { sans: ['Inter', 'Noto Sans KR', 'sans-serif'] },
-            colors: {
-              bora: {
-                50: '#f5f3ff', 100: '#ede9fe', 200: '#ddd6fe', 300: '#c4b5fd',
-                400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9',
-                800: '#5b21b6', 900: '#4c1d95'
-              }
-            }
-          }
-        }
-      };
-    }
-  </script>
   <style>
     :root {
       --bora-primary: #7c3aed;
@@ -45,6 +86,13 @@
     .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
     .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
     html.large-text { font-size: 112.5%; }
+    /* 고정 px 소형 글자 가독성 바닥선 확보 + A± 글자 크기 확대 대응 */
+    .text-\[9px\]  { font-size: 11px !important; }
+    .text-\[10px\] { font-size: 11px !important; }
+    .text-\[11px\] { font-size: 11.5px !important; }
+    html.large-text .text-\[9px\]  { font-size: 12.5px !important; }
+    html.large-text .text-\[10px\] { font-size: 13px !important; }
+    html.large-text .text-\[11px\] { font-size: 14px !important; }
     .hidden { display: none; }
     #mobile-frame { background: var(--bora-surface); display: flex; flex-direction: column; overflow: hidden; }
     button { cursor: pointer; font-family: inherit; }
@@ -56,99 +104,162 @@
       position: fixed; top: -20px; width: 10px; height: 10px; border-radius: 2px;
       animation: confettiFall 2.4s linear forwards; z-index: 9999; pointer-events: none;
     }
+    @keyframes bizFadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .biz-fade { animation: bizFadeIn 0.25s ease-out forwards; }
   </style>
 </head>
 <body class="bg-gradient-to-br from-bora-50 via-white to-purple-50 text-slate-800 min-h-[100dvh] sm:min-h-screen antialiased">
 
   <!-- PC 2분할 중앙 정렬 레이아웃 -->
-  <div class="max-w-7xl mx-auto flex flex-col lg:flex-row min-h-[100dvh] sm:min-h-screen lg:items-start lg:justify-center lg:px-10 xl:px-16 lg:gap-14 xl:gap-20">
+  <div class="max-w-7xl mx-auto flex flex-col lg:flex-row min-h-[100dvh] sm:min-h-screen lg:items-start lg:justify-center lg:px-10 xl:px-16 lg:gap-12 xl:gap-16">
 
-    <!-- 좌측 패널 (PC 전용) -->
-    <aside class="hidden lg:flex flex-col w-[420px] xl:w-[440px] shrink-0 sticky top-0 h-screen py-8 gap-5 overflow-y-auto no-scrollbar">
-      <div class="space-y-4 shrink-0">
-        <button onclick="goHome()" class="flex items-center gap-3 text-left group" aria-label="Go to Home">
-          <div class="w-12 h-12 flex items-center justify-center group-hover:scale-105 transition-transform">
-            <i class="fa-solid fa-earth-asia text-[44px] leading-none bg-gradient-to-br from-bora-400 via-bora-600 to-purple-800 bg-clip-text text-transparent drop-shadow-md"></i>
-          </div>
-          <div>
-            <h1 class="text-2xl font-black tracking-tight text-slate-900">BoraKorean</h1>
-            <p class="text-xs font-semibold text-bora-600">borakorean.com</p>
-          </div>
-        </button>
+    <!-- ================================================================== -->
+    <!-- 좌측 패널 (PC / 대형 태블릿 전용) — A안: 하이브리드 수익화 허브 적용 -->
+    <!-- ================================================================== -->
+    <aside class="hidden lg:flex flex-col w-[420px] xl:w-[440px] shrink-0 sticky top-0 h-screen py-5 gap-3.5 overflow-y-auto no-scrollbar">
 
-        <div class="space-y-1.5">
-          <h2 class="text-2xl font-black leading-snug text-slate-900">
-            <span data-i18n="heroTitle1">Learn Korean,</span><br />
-            <span class="text-bora-600" data-i18n="heroTitle2">feel the culture.</span>
-          </h2>
-          <p class="text-xs text-slate-500 leading-relaxed" data-i18n="heroDesc">
-            5-minute daily habits with real travel, cafe, and K-culture phrases. 100% free with built-in voice.
-          </p>
+      <!-- 1. 컴팩트 브랜드 + 설정 토글 + 미니 통계 + 접이식 13개 트랙 허브 -->
+      <div class="bg-white/95 backdrop-blur rounded-3xl p-4 border border-bora-100 shadow-sm space-y-3 shrink-0">
+        <!-- 로고 & 미니 통계 알약 (기존 pc-streak / pc-xp / pc-daily ID 100% 유지) -->
+        <div class="flex items-center justify-between gap-2">
+          <button onclick="goHome()" class="flex items-center gap-2.5 text-left group min-w-0" aria-label="Go to Home">
+            <div class="w-10 h-10 rounded-2xl bg-bora-50 border border-bora-100 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <i class="fa-solid fa-earth-asia text-[30px] leading-none bg-gradient-to-br from-bora-400 via-bora-600 to-purple-800 bg-clip-text text-transparent"></i>
+            </div>
+            <div class="min-w-0">
+              <h1 class="text-lg font-black tracking-tight text-slate-900 leading-none truncate">BoraKorean</h1>
+              <p class="text-[11px] font-semibold text-bora-600 mt-0.5 truncate" data-i18n="heroTitle2">feel the culture.</p>
+            </div>
+          </button>
+
+          <!-- 통계 3종 (기존 JS 업데이트 완벽 호환) -->
+          <div class="flex items-center gap-1 shrink-0">
+            <div class="px-2 py-1 rounded-xl bg-orange-50 border border-orange-100 text-[11px] font-black text-orange-600" title="Streak">
+              🔥 <span id="pc-streak">0</span>d
+            </div>
+            <div class="px-2 py-1 rounded-xl bg-bora-50 border border-bora-100 text-[11px] font-black text-bora-700" title="Total XP">
+              ⚡ <span id="pc-xp">0</span>
+            </div>
+            <div class="px-2 py-1 rounded-xl bg-emerald-50 border border-emerald-100 text-[11px] font-black text-emerald-700" title="Today XP">
+              🎯 <span id="pc-daily">0</span>/50
+            </div>
+          </div>
         </div>
 
-        <!-- 언어, 로마자, 글자 크기 토글 -->
+        <!-- 언어, 로마자, 글자 크기 토글 (기존 ID 100% 유지) -->
         <div class="flex items-center gap-1.5">
-          <button onclick="openLanguageModal()" id="pc-lang-btn" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold border border-bora-200 bg-bora-600 text-white flex items-center justify-between transition-all hover:bg-bora-700">
+          <button onclick="openLanguageModal()" id="pc-lang-btn" class="flex-1 py-1.5 px-3 rounded-xl text-xs font-bold border border-bora-200 bg-bora-600 text-white flex items-center justify-between transition-all hover:bg-bora-700">
             <span id="pc-lang-label">🇺🇸 English</span>
             <i class="fa-solid fa-chevron-down text-[10px] opacity-80"></i>
           </button>
-          <button onclick="toggleRomanization()" id="pc-roman-btn" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-bora-200 bg-white text-bora-700">ABC: ON</button>
-          <button onclick="toggleTextSize()" id="pc-textsize-btn" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-bora-200 bg-white text-slate-700" title="Toggle text size">A±</button>
+          <button onclick="toggleRomanization()" id="pc-roman-btn" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-bora-200 bg-white hover:bg-bora-50 text-bora-700 transition-colors">ABC: ON</button>
+          <button onclick="toggleTextSize()" id="pc-textsize-btn" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-bora-200 bg-white hover:bg-bora-50 text-slate-700 transition-colors" title="Toggle text size">A±</button>
         </div>
 
-        <!-- 통계 카드 -->
-        <div class="grid grid-cols-3 gap-2">
-          <div class="bg-white rounded-2xl p-2.5 border border-bora-100 shadow-sm text-center">
-            <p class="text-[10px] font-bold text-orange-500 uppercase" data-i18n="statStreak">Streak</p>
-            <p class="text-lg font-black text-slate-900"><span id="pc-streak">0</span>d</p>
+        <!-- 컴팩트 13개 트랙 스위처 (기본 접힘 → 첫 화면에 수익 카드 모두 노출) -->
+        <div class="pt-2 border-t border-bora-50">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider flex items-center gap-1">
+              <i class="fa-solid fa-compass text-bora-500"></i>
+              <span id="biz-quick-track-label">Quick Tracks</span>
+            </span>
+            <button onclick="BoraBizEngine.toggleTrackDrawer()" id="biz-track-drawer-btn" class="text-[10px] font-extrabold text-bora-600 hover:text-bora-800 flex items-center gap-1 px-2 py-0.5 rounded-lg bg-bora-50 hover:bg-bora-100 transition-colors">
+              <span id="biz-track-drawer-text">All 13 Tracks</span>
+              <i id="biz-track-drawer-icon" class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200"></i>
+            </button>
           </div>
-          <div class="bg-white rounded-2xl p-2.5 border border-bora-100 shadow-sm text-center">
-            <p class="text-[10px] font-bold text-bora-600 uppercase" data-i18n="statXp">Total XP</p>
-            <p class="text-lg font-black text-slate-900"><span id="pc-xp">0</span></p>
-          </div>
-          <div class="bg-white rounded-2xl p-2.5 border border-bora-100 shadow-sm text-center">
-            <p class="text-[10px] font-bold text-emerald-600 uppercase" data-i18n="statDaily">Today</p>
-            <p class="text-lg font-black text-slate-900"><span id="pc-daily">0</span>/50</p>
-          </div>
-        </div>
 
-        <!-- PC 트랙 메뉴 (13개 트랙) -->
-        <div class="bg-white/90 backdrop-blur rounded-3xl p-4 border border-bora-100 shadow-sm space-y-3">
-          <div>
-            <p class="text-[10px] font-extrabold text-amber-600 uppercase tracking-wider mb-1.5" data-i18n="catGroupReal">Real-Life Essentials</p>
-            <div class="space-y-1">
-              <button onclick="switchLessonCategory('cafe', true)" data-cat="cafe" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all"><span data-cat-label="cafe">☕ Cafe Ordering</span><span data-cat-count="cafe" class="text-[10px] opacity-60">0</span></button>
-              <button onclick="switchLessonCategory('streetfood', true)" data-cat="streetfood" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all"><span data-cat-label="streetfood">🍢 Restaurant &amp; Dining</span><span data-cat-count="streetfood" class="text-[10px] opacity-60">0</span></button>
-              <button onclick="switchLessonCategory('travel', true)" data-cat="travel" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all"><span data-cat-label="travel">🚇 Transport &amp; Subway</span><span data-cat-count="travel" class="text-[10px] opacity-60">0</span></button>
-              <button onclick="switchLessonCategory('shopping', true)" data-cat="shopping" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all"><span data-cat-label="shopping">🛍️ Shopping &amp; Payment</span><span data-cat-count="shopping" class="text-[10px] opacity-60">0</span></button>
-              <button onclick="switchLessonCategory('friends', true)" data-cat="friends" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all"><span data-cat-label="friends">🤝 Making Korean Friends</span><span data-cat-count="friends" class="text-[10px] opacity-60">0</span></button>
+          <!-- 빠른 인기 트랙 4개 알약 -->
+          <div class="grid grid-cols-4 gap-1.5">
+            <button onclick="switchLessonCategory('cafe', true)" data-quick-cat="cafe" class="biz-quick-pill py-1.5 px-1 rounded-xl text-[11px] font-extrabold bg-bora-600 text-white shadow-sm transition-all truncate">☕ Cafe</button>
+            <button onclick="switchLessonCategory('airport', true)" data-quick-cat="airport" class="biz-quick-pill py-1.5 px-1 rounded-xl text-[11px] font-extrabold bg-slate-100 hover:bg-bora-50 text-slate-600 transition-all truncate">✈️ Airport</button>
+            <button onclick="switchLessonCategory('kpop', true)" data-quick-cat="kpop" class="biz-quick-pill py-1.5 px-1 rounded-xl text-[11px] font-extrabold bg-slate-100 hover:bg-bora-50 text-slate-600 transition-all truncate">🎤 K-Pop</button>
+            <button onclick="switchLessonCategory('shopping', true)" data-quick-cat="shopping" class="biz-quick-pill py-1.5 px-1 rounded-xl text-[11px] font-extrabold bg-slate-100 hover:bg-bora-50 text-slate-600 transition-all truncate">🛍️ Shop</button>
+          </div>
+
+          <!-- 접이식 전체 13개 트랙 메뉴 (기존 .pc-cat-btn / data-cat / data-cat-label / data-cat-count 100% 보존) -->
+          <div id="pc-all-tracks-drawer" class="hidden mt-3 pt-2.5 border-t border-dashed border-bora-100 space-y-2.5">
+            <div class="flex gap-1 bg-slate-100 p-1 rounded-xl">
+              <button onclick="BoraBizEngine.setTrackGroupTab('real')" id="pc-grp-tab-real" class="flex-1 py-1 rounded-lg text-[10px] font-extrabold bg-white text-bora-700 shadow-sm transition-all" data-i18n="catGroupReal">Real-Life</button>
+              <button onclick="BoraBizEngine.setTrackGroupTab('daily')" id="pc-grp-tab-daily" class="flex-1 py-1 rounded-lg text-[10px] font-extrabold text-slate-500 transition-all" data-i18n="catGroupDaily">Daily</button>
+              <button onclick="BoraBizEngine.setTrackGroupTab('culture')" id="pc-grp-tab-culture" class="flex-1 py-1 rounded-lg text-[10px] font-extrabold text-slate-500 transition-all" data-i18n="catGroupCulture">Culture</button>
             </div>
-          </div>
 
-          <div>
-            <p class="text-[10px] font-extrabold text-bora-600 uppercase tracking-wider mb-1.5" data-i18n="catGroupDaily">Beginner &amp; Daily</p>
-            <div class="space-y-1">
-              <button onclick="switchLessonCategory('basic', true)" data-cat="basic" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all"><span data-cat-label="basic">👋 Greetings &amp; Basics</span><span data-cat-count="basic" class="text-[10px] opacity-60">0</span></button>
-              <button onclick="switchLessonCategory('airport', true)" data-cat="airport" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all"><span data-cat-label="airport">✈️ Airport Arrival</span><span data-cat-count="airport" class="text-[10px] opacity-60">0</span></button>
-              <button onclick="switchLessonCategory('unit2_meal', true)" data-cat="unit2_meal" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all"><span data-cat-label="unit2_meal">🍚 Have You Eaten?</span><span data-cat-count="unit2_meal" class="text-[10px] opacity-60">0</span></button>
-              <button onclick="switchLessonCategory('unit3_seongsu', true)" data-cat="unit3_seongsu" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all"><span data-cat-label="unit3_seongsu">🥐 Seongsu Cafe</span><span data-cat-count="unit3_seongsu" class="text-[10px] opacity-60">0</span></button>
+            <div id="pc-grp-panel-real" class="space-y-1">
+              <button onclick="switchLessonCategory('cafe', true)" data-cat="cafe" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all hover:bg-bora-50"><span data-cat-label="cafe">☕ Cafe Ordering</span><span data-cat-count="cafe" class="text-[10px] opacity-60">3</span></button>
+              <button onclick="switchLessonCategory('streetfood', true)" data-cat="streetfood" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all hover:bg-bora-50"><span data-cat-label="streetfood">🍢 Restaurant &amp; Dining</span><span data-cat-count="streetfood" class="text-[10px] opacity-60">2</span></button>
+              <button onclick="switchLessonCategory('travel', true)" data-cat="travel" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all hover:bg-bora-50"><span data-cat-label="travel">🚇 Transport &amp; Subway</span><span data-cat-count="travel" class="text-[10px] opacity-60">2</span></button>
+              <button onclick="switchLessonCategory('shopping', true)" data-cat="shopping" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all hover:bg-bora-50"><span data-cat-label="shopping">🛍️ Shopping &amp; Payment</span><span data-cat-count="shopping" class="text-[10px] opacity-60">2</span></button>
+              <button onclick="switchLessonCategory('friends', true)" data-cat="friends" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all hover:bg-bora-50"><span data-cat-label="friends">🤝 Making Korean Friends</span><span data-cat-count="friends" class="text-[10px] opacity-60">2</span></button>
             </div>
-          </div>
 
-          <div>
-            <p class="text-[10px] font-extrabold text-purple-600 uppercase tracking-wider mb-1.5" data-i18n="catGroupCulture">Culture Track</p>
-            <div class="space-y-1">
-              <button onclick="switchLessonCategory('drama', true)" data-cat="drama" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all"><span data-cat-label="drama">🎬 K-Drama Expressions</span><span data-cat-count="drama" class="text-[10px] opacity-60">0</span></button>
-              <button onclick="switchLessonCategory('kpop', true)" data-cat="kpop" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all"><span data-cat-label="kpop">🎤 K-Pop &amp; Fandom</span><span data-cat-count="kpop" class="text-[10px] opacity-60">0</span></button>
-              <button onclick="switchLessonCategory('culture', true)" data-cat="culture" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all"><span data-cat-label="culture">🏯 Korean Traditions</span><span data-cat-count="culture" class="text-[10px] opacity-60">0</span></button>
-              <button onclick="switchLessonCategory('culture2', true)" data-cat="culture2" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all"><span data-cat-label="culture2">✨ Modern Life &amp; Etiquette</span><span data-cat-count="culture2" class="text-[10px] opacity-60">0</span></button>
+            <div id="pc-grp-panel-daily" class="hidden space-y-1">
+              <button onclick="switchLessonCategory('basic', true)" data-cat="basic" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all hover:bg-bora-50"><span data-cat-label="basic">👋 Greetings &amp; Basics</span><span data-cat-count="basic" class="text-[10px] opacity-60">2</span></button>
+              <button onclick="switchLessonCategory('airport', true)" data-cat="airport" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all hover:bg-bora-50"><span data-cat-label="airport">✈️ Airport Arrival</span><span data-cat-count="airport" class="text-[10px] opacity-60">2</span></button>
+              <button onclick="switchLessonCategory('unit2_meal', true)" data-cat="unit2_meal" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all hover:bg-bora-50"><span data-cat-label="unit2_meal">🍚 Have You Eaten?</span><span data-cat-count="unit2_meal" class="text-[10px] opacity-60">2</span></button>
+              <button onclick="switchLessonCategory('unit3_seongsu', true)" data-cat="unit3_seongsu" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all hover:bg-bora-50"><span data-cat-label="unit3_seongsu">🥐 Seongsu Cafe</span><span data-cat-count="unit3_seongsu" class="text-[10px] opacity-60">2</span></button>
+            </div>
+
+            <div id="pc-grp-panel-culture" class="hidden space-y-1">
+              <button onclick="switchLessonCategory('drama', true)" data-cat="drama" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all hover:bg-bora-50"><span data-cat-label="drama">🎬 K-Drama Expressions</span><span data-cat-count="drama" class="text-[10px] opacity-60">2</span></button>
+              <button onclick="switchLessonCategory('kpop', true)" data-cat="kpop" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all hover:bg-bora-50"><span data-cat-label="kpop">🎤 K-Pop &amp; Fandom</span><span data-cat-count="kpop" class="text-[10px] opacity-60">2</span></button>
+              <button onclick="switchLessonCategory('culture', true)" data-cat="culture" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all hover:bg-bora-50"><span data-cat-label="culture">🏯 Korean Traditions</span><span data-cat-count="culture" class="text-[10px] opacity-60">2</span></button>
+              <button onclick="switchLessonCategory('culture2', true)" data-cat="culture2" class="pc-cat-btn w-full text-left px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all hover:bg-bora-50"><span data-cat-label="culture2">✨ Modern Life &amp; Etiquette</span><span data-cat-count="culture2" class="text-[10px] opacity-60">2</span></button>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="mt-auto shrink-0 space-y-1.5">
-        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-semibold text-slate-500">
+      <!-- 2. [A안 모듈 1] 문맥 연동형 제휴 커머스 카드 (13개 트랙 × 4개 언어 실시간 자동 반응) -->
+      <div id="biz-affiliate-card" class="shrink-0"></div>
+
+      <!-- 3. [A안 모듈 2] 자체 고마진 디지털 상품 카드 (PDF 워크북 + 미리보기 모달 연동) -->
+      <div id="biz-digital-card" class="shrink-0"></div>
+
+      <!-- 4. [A안 모듈 3] 1:1 원어민 튜터 CPA + 무료 주간 K-표현 뉴스레터 리드 마그넷 -->
+      <div id="biz-growth-cards" class="grid grid-cols-2 gap-2.5 shrink-0"></div>
+
+      <!-- 5. [A안 모듈 4] 모바일 PWA QR 브릿지 + 원클릭 앱 설치 + Buy Me a Coffee 후원 -->
+      <div class="bg-white/90 backdrop-blur rounded-2xl p-3 border border-bora-100 shadow-sm flex items-center justify-between gap-2.5 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 p-1 shrink-0 flex items-center justify-center overflow-hidden">
+            <img id="biz-qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=2&data=https%3A%2F%2Fborakorean.com" alt="Scan to open BoraKorean on mobile" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); document.getElementById('biz-qr-fallback').classList.remove('hidden');" />
+            <svg id="biz-qr-fallback" viewBox="0 0 36 36" class="hidden w-full h-full fill-slate-900">
+              <rect x="2" y="2" width="10" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              <rect x="5" y="5" width="4" height="4"/>
+              <rect x="24" y="2" width="10" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              <rect x="27" y="5" width="4" height="4"/>
+              <rect x="2" y="24" width="10" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              <rect x="5" y="27" width="4" height="4"/>
+              <rect x="15" y="5" width="3" height="3"/><rect x="15" y="14" width="4" height="4"/>
+              <rect x="22" y="15" width="3" height="3"/><rect x="27" y="25" width="5" height="5"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p id="biz-qr-title" class="text-xs font-black text-slate-800 truncate">📱 Take BoraKorean to Seoul</p>
+            <p id="biz-qr-desc" class="text-[10px] text-slate-500 font-medium leading-snug">Scan QR for free offline mobile PWA.</p>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1 shrink-0">
+          <button id="pwa-install-btn" onclick="BoraBizEngine.triggerPwaInstall()" class="hidden px-2.5 py-1 rounded-lg bg-bora-600 hover:bg-bora-700 text-white text-[10px] font-extrabold transition-all">
+            <i class="fa-solid fa-download mr-1"></i>Install
+          </button>
+          <button onclick="BoraBizEngine.openSupportLink()" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[10px] font-extrabold transition-all whitespace-nowrap">
+            ☕ Support
+          </button>
+        </div>
+      </div>
+
+      <!-- 하단 푸터 + B2B 스폰서십 문의 + 관리자 콘솔 진입점(저작권 3회 클릭) -->
+      <div class="mt-auto shrink-0 space-y-1.5 pt-1">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold text-slate-500">
+          <button onclick="BoraBizEngine.openPartnerModal()" class="text-bora-600 font-extrabold hover:underline transition-colors">
+            <i class="fa-solid fa-handshake mr-1"></i><span id="biz-partner-link">Partner with us</span>
+          </button>
+          <span>·</span>
           <button onclick="openLegalModal('about')" class="hover:text-bora-600 transition-colors" data-i18n="btnAbout">About</button>
           <span>·</span>
           <button onclick="openLegalModal('privacy')" class="hover:text-bora-600 transition-colors" data-i18n="btnPrivacy">Privacy</button>
@@ -157,11 +268,15 @@
           <span>·</span>
           <button onclick="openLegalModal('contact')" class="hover:text-bora-600 transition-colors" data-i18n="btnContact">Contact</button>
         </div>
-        <p class="text-[11px] text-slate-400 font-medium">© 2026 BoraKorean · Zero-Cost PWA</p>
+        <div class="flex items-center justify-between text-[11px] text-slate-400 font-medium">
+          <button onclick="BoraBizEngine.handleAdminTap()" class="text-left hover:text-slate-600 transition-colors" title="Triple-click or press Ctrl+Shift+D for Owner Console">© 2026 BoraKorean · Zero-Cost PWA</button>
+        </div>
       </div>
     </aside>
 
-    <!-- 우측 모바일 웹앱 프레임 -->
+    <!-- ================================================================== -->
+    <!-- 우측 모바일 웹앱 프레임 (기존 index.html 기능 100% 보존 + UX 고도화) -->
+    <!-- ================================================================== -->
     <main class="flex-1 flex sm:items-center justify-center sm:py-6">
       <div id="mobile-frame" class="fixed inset-0 sm:relative sm:inset-auto w-full sm:w-[420px] md:w-[440px] lg:w-[420px] xl:w-[440px] h-[100dvh] sm:h-[calc(100vh-3rem)] sm:min-h-[760px] sm:max-h-[920px] bg-white sm:rounded-[40px] sm:border-[8px] sm:border-slate-900 sm:shadow-2xl flex flex-col overflow-hidden transition-all">
 
@@ -277,36 +392,9 @@
               <div id="lesson-track" class="space-y-2.5"></div>
             </div>
 
-            <!-- 서브 패널 B: 롤플레이 & 오늘의 활동 -->
+            <!-- 서브 패널 B: 롤플레이 & 오늘의 활동 (복습 최상단 + 갤러리 별도 화면 분리) -->
             <div id="learn-panel-practice" class="hidden space-y-3.5 pb-4">
-              <div class="bg-white rounded-2xl p-3.5 border border-bora-200/80 shadow-sm space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <div>
-                    <p class="text-xs font-black text-slate-900" data-i18n="photoKoTitle">📷 Real Korea: Tap Signs &amp; Menus</p>
-                    <p class="text-[10px] text-slate-500 font-semibold" data-i18n="photoKoDesc">Tap Korean text on real photos → Listen → Quiz (+15 XP)</p>
-                  </div>
-                  <span id="photo-ko-progress" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-bora-100 text-bora-700 shrink-0">0/10</span>
-                </div>
-                <div id="photo-hotspot-strip" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1 touch-pan-x snap-x snap-mandatory select-none cursor-grab active:cursor-grabbing" style="-webkit-overflow-scrolling: touch;"></div>
-              </div>
-
-              <div class="relative overflow-hidden bg-gradient-to-br from-bora-700 via-bora-600 to-indigo-700 text-white rounded-2xl p-3.5 shadow-md shadow-bora-200/50 space-y-2 border border-white/10">
-                <div class="flex items-center justify-between">
-                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-bora-100" data-i18n="potdLabel">✨ Phrase of the Day</span>
-                  <span id="potd-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20 text-white">+5 XP</span>
-                </div>
-                <div class="flex items-center justify-between gap-2.5">
-                  <img id="potd-thumb" src="" alt="Korean landmark" loading="lazy" onerror="this.classList.add('hidden')" class="w-12 h-12 rounded-xl object-cover ring-2 ring-white/30 shrink-0 shadow-sm bg-white/10" />
-                  <div class="min-w-0 flex-1">
-                    <p id="potd-ko" class="text-base font-black truncate tracking-tight">안녕하세요</p>
-                    <p id="potd-meaning" class="text-[11px] text-bora-100 truncate">Hello (polite)</p>
-                  </div>
-                  <button onclick="claimPotdBonus()" id="potd-btn" class="px-3 py-1.5 rounded-xl bg-white text-bora-700 hover:bg-bora-50 text-[11px] font-extrabold shrink-0 shadow-sm transition-colors">
-                    <i class="fa-solid fa-volume-high mr-1"></i><span data-i18n="btnListen">Listen</span>
-                  </button>
-                </div>
-              </div>
-
+              <!-- 1) 오늘의 복습 (최상단 우선 배치) -->
               <div id="today-review-card" class="hidden bg-rose-50/90 rounded-2xl p-3.5 border border-rose-200 shadow-sm space-y-2">
                 <div class="flex items-center justify-between">
                   <p class="text-[11px] font-black text-rose-800"><i class="fa-solid fa-rotate-right mr-1"></i><span data-i18n="todayReviewTitle">Today's Review</span></p>
@@ -315,6 +403,7 @@
                 <div id="today-review-list" class="flex flex-wrap gap-1.5"></div>
               </div>
 
+              <!-- 2) 미니 롤플레이 -->
               <div class="bg-white rounded-2xl p-3.5 border border-bora-100 shadow-sm space-y-2.5">
                 <div class="flex items-center justify-between">
                   <p class="text-xs font-black text-slate-800" data-i18n="rpSectionTitle">Interactive Mini Roleplays</p>
@@ -340,6 +429,47 @@
                 </div>
               </div>
 
+              <!-- 3) 오늘의 표현 -->
+              <div class="relative overflow-hidden bg-gradient-to-br from-bora-700 via-bora-600 to-indigo-700 text-white rounded-2xl p-3.5 shadow-md shadow-bora-200/50 space-y-2 border border-white/10">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-bora-100" data-i18n="potdLabel">✨ Phrase of the Day</span>
+                  <span id="potd-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20 text-white">+5 XP</span>
+                </div>
+                <div class="flex items-center justify-between gap-2.5">
+                  <img id="potd-thumb" src="https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=200&q=70" alt="Korean landmark" loading="lazy" onerror="this.classList.add('hidden')" class="w-12 h-12 rounded-xl object-cover ring-2 ring-white/30 shrink-0 shadow-sm bg-white/10" />
+                  <div class="min-w-0 flex-1">
+                    <p id="potd-ko" class="text-base font-black truncate tracking-tight">안녕하세요</p>
+                    <p id="potd-meaning" class="text-[11px] text-bora-100 truncate">Hello (polite)</p>
+                  </div>
+                  <button onclick="claimPotdBonus()" id="potd-btn" class="px-3 py-1.5 rounded-xl bg-white text-bora-700 hover:bg-bora-50 text-[11px] font-extrabold shrink-0 shadow-sm transition-colors">
+                    <i class="fa-solid fa-volume-high mr-1"></i><span data-i18n="btnListen">Listen</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 4) 사진 속 한국어 간판/메뉴 퀴즈 -->
+              <div class="bg-white rounded-2xl p-3.5 border border-bora-200/80 shadow-sm space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-black text-slate-900" data-i18n="photoKoTitle">📷 Real Korea: Tap Signs &amp; Menus</p>
+                    <p class="text-[10px] text-slate-500 font-semibold" data-i18n="photoKoDesc">Tap Korean text on real photos → Listen → Quiz (+15 XP)</p>
+                  </div>
+                  <span id="photo-ko-progress" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-bora-100 text-bora-700 shrink-0">0/10</span>
+                </div>
+                <div id="photo-hotspot-strip" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1 touch-pan-x snap-x snap-mandatory select-none cursor-grab active:cursor-grabbing" style="-webkit-overflow-scrolling: touch;"></div>
+              </div>
+
+              <!-- 5) 하단 보조 리소스 (갤러리 별도 모달 분리 + 6단계 학습법 아코디언) -->
+              <button onclick="BoraBizEngine.openDiscoverGallery()" class="w-full bg-white hover:bg-bora-50/70 rounded-2xl px-3.5 py-3 border border-bora-100 shadow-sm flex items-center justify-between gap-3 text-left transition-colors">
+                <div class="min-w-0">
+                  <p class="text-xs font-black text-slate-800 truncate" data-i18n="discoverKoreaTitle">📸 Discover Korea Gallery</p>
+                  <p class="text-[10px] text-slate-400 font-semibold truncate" data-i18n="discoverKoreaDesc">Swipe ← → · Tap to create a Share Card</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-xl bg-bora-50 text-bora-700 text-[10px] font-extrabold shrink-0">
+                  <span data-i18n="btnOpenGallery">Open</span> <i class="fa-solid fa-chevron-right text-[9px] ml-0.5"></i>
+                </span>
+              </button>
+
               <div class="bg-white rounded-2xl border border-bora-100 shadow-sm overflow-hidden">
                 <button onclick="toggleLearningFlowAccordion()" id="learning-flow-toggle" class="w-full px-3.5 py-3 flex items-center justify-between text-left hover:bg-bora-50/50 transition-colors">
                   <span class="text-xs font-extrabold text-slate-700" data-i18n="flowAccordionTitle">🧭 6-Step Learning Method</span>
@@ -356,26 +486,6 @@
                   </div>
                   <p class="text-[11px] text-slate-500 leading-relaxed" data-i18n="flowAccordionDesc">Start with real phrases, break down sounds in Hangul Lab, practice speaking slowly, and lock them in with SRS review.</p>
                 </div>
-              </div>
-
-              <div class="bg-white rounded-2xl p-3.5 border border-bora-100 shadow-sm space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <div>
-                    <p class="text-xs font-black text-slate-800" data-i18n="discoverKoreaTitle">📸 Discover Korea Gallery</p>
-                    <p class="text-[10px] text-slate-400 font-semibold" data-i18n="discoverKoreaDesc">Swipe ← → · Tap to create a Share Card</p>
-                  </div>
-                  <div class="flex items-center gap-1 shrink-0">
-                    <span id="gallery-source-badge" class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-bora-50 text-bora-700 border border-bora-100">Curated</span>
-                    <button type="button" onclick="scrollDiscoverGallery(-1)" class="w-6 h-6 rounded-lg bg-bora-50 hover:bg-bora-100 text-bora-700 flex items-center justify-center transition-colors" aria-label="Scroll gallery left">
-                      <i class="fa-solid fa-chevron-left text-[10px]"></i>
-                    </button>
-                    <button type="button" onclick="scrollDiscoverGallery(1)" class="w-6 h-6 rounded-lg bg-bora-50 hover:bg-bora-100 text-bora-700 flex items-center justify-center transition-colors" aria-label="Scroll gallery right">
-                      <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </button>
-                  </div>
-                </div>
-                <div id="discover-photo-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 touch-pan-x select-none cursor-grab active:cursor-grabbing" style="-webkit-overflow-scrolling: touch;"></div>
-                <div id="discover-photo-strip" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1 touch-pan-x snap-x snap-mandatory select-none cursor-grab active:cursor-grabbing" style="-webkit-overflow-scrolling: touch;"></div>
               </div>
             </div>
           </section>
@@ -462,7 +572,7 @@
 
               <div class="flex items-center justify-between text-xs font-bold text-slate-500 px-1">
                 <span id="wc-category" class="px-2 py-0.5 rounded-full bg-bora-100 text-bora-700 text-[10px] font-extrabold">Basics</span>
-                <span>Today: <span id="wc-today-seen" class="text-bora-600">0</span>/20 · <span id="wc-index">1</span> / <span id="wc-total">0</span></span>
+                <span><span data-i18n="labelToday">Today</span>: <span id="wc-today-seen" class="text-bora-600">0</span>/20 · <span id="wc-index">1</span> / <span id="wc-total">0</span></span>
               </div>
 
               <div id="word-swipe-card" onclick="flipWordCard()" class="select-none cursor-pointer bg-white rounded-3xl border-2 border-bora-200 shadow-md p-6 min-h-[230px] flex flex-col items-center justify-center text-center gap-3 active:scale-[0.98] transition-all">
@@ -514,8 +624,8 @@
                 <p class="text-[10px] text-amber-700 bg-amber-50 rounded-lg px-2 py-1" data-i18n="speakNotice">ℹ️ Score shows recognized text match, not true phonetic grading.</p>
               </div>
               <div class="flex gap-1 bg-slate-100 p-1 rounded-xl">
-                <button onclick="setStudioMode('speak')" id="studio-mode-speak" class="flex-1 py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-bora-700 shadow-sm transition-all">🎙️ Speak (Shadowing)</button>
-                <button onclick="setStudioMode('listen')" id="studio-mode-listen" class="flex-1 py-1.5 rounded-lg text-[11px] font-extrabold text-slate-500 transition-all">🎧 Listen (Quiz)</button>
+                <button onclick="setStudioMode('speak')" id="studio-mode-speak" class="flex-1 py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-bora-700 shadow-sm transition-all" data-i18n="studioModeSpeak">🎙️ Speak (Shadowing)</button>
+                <button onclick="setStudioMode('listen')" id="studio-mode-listen" class="flex-1 py-1.5 rounded-lg text-[11px] font-extrabold text-slate-500 transition-all" data-i18n="studioModeListen">🎧 Listen (Quiz)</button>
               </div>
               <div class="flex items-center justify-between gap-2 pt-1 border-t border-bora-50">
                 <div class="flex items-center gap-1 bg-bora-50 p-1 rounded-xl">
@@ -568,32 +678,18 @@
               <p id="save-verify-msg" class="hidden text-[11px] font-semibold text-emerald-700 bg-emerald-50 rounded-xl px-3 py-2"></p>
             </div>
 
-            <div class="bg-white rounded-2xl p-4 border border-bora-100 shadow-sm space-y-2.5">
-              <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider" data-i18n="badgesTitle">Badges &amp; Milestones</h3>
-              <div id="badges-grid" class="grid grid-cols-3 gap-2"></div>
+            <!-- 모바일/태블릿 전용 수익·리소스 허브 (PC에서는 좌측 패널 노출로 lg:hidden) -->
+            <div id="mobile-biz-hub" class="lg:hidden bg-gradient-to-br from-bora-50 to-purple-50 rounded-2xl p-4 border border-bora-200/80 shadow-sm space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-black text-bora-900 uppercase tracking-wider" data-i18n="mobileBizTitle">🎁 Study Packs &amp; Korea Deals</h3>
+                <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-white text-bora-700 border border-bora-200" data-i18n="badgeCurated">Curated</span>
+              </div>
+              <div id="mobile-biz-slot" class="space-y-2"></div>
             </div>
 
             <div class="bg-white rounded-2xl p-4 border border-bora-100 shadow-sm space-y-2.5">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider" data-i18n="sheetSyncTitle">Curriculum Data</h3>
-                <span id="sheet-lesson-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-bora-50 text-bora-700">0 lessons · 0 words</span>
-              </div>
-              <p class="text-[11px] text-slate-500" data-i18n="sheetSyncDesc">Curriculum updates automatically. You can also export lessons &amp; words as CSV.</p>
-              <div id="audio-engine-status" class="text-[10px] font-semibold text-slate-600 bg-slate-50 border border-slate-100 rounded-xl px-2.5 py-2 flex items-center justify-between gap-2">
-                <span id="audio-voice-name" class="truncate">🎙️ Voice: Auto (ko-KR)</span>
-                <span id="audio-hd-count" class="px-1.5 py-0.5 rounded bg-bora-100 text-bora-700 font-extrabold shrink-0">HD: 0 · 🎬 0 · 🃏 0</span>
-              </div>
-              <div class="grid grid-cols-3 gap-1.5">
-                <button onclick="exportLessonsCsv()" class="py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold border border-emerald-200">
-                  <i class="fa-solid fa-file-csv mr-1"></i><span data-i18n="btnExportCsv">Lessons</span>
-                </button>
-                <button onclick="exportWordsCsv()" class="py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 text-[11px] font-bold border border-teal-200">
-                  <i class="fa-solid fa-file-csv mr-1"></i>Words
-                </button>
-                <button onclick="exportSchemaSampleJson()" class="py-2 rounded-xl bg-bora-50 hover:bg-bora-100 text-bora-700 text-[11px] font-bold border border-bora-200" title="Download extended JSON schema template">
-                  <i class="fa-solid fa-code mr-1"></i>Schema
-                </button>
-              </div>
+              <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider" data-i18n="badgesTitle">Badges &amp; Milestones</h3>
+              <div id="badges-grid" class="grid grid-cols-3 gap-2"></div>
             </div>
 
             <div class="bg-white rounded-2xl p-4 border border-bora-100 shadow-sm space-y-2">
@@ -604,6 +700,13 @@
                 <button onclick="openLegalModal('terms')" class="py-2 rounded-xl bg-slate-50 hover:bg-bora-50 text-slate-700 text-xs font-bold" data-i18n="btnTerms">Terms of Use</button>
                 <button onclick="openLegalModal('contact')" class="py-2 rounded-xl bg-slate-50 hover:bg-bora-50 text-slate-700 text-xs font-bold" data-i18n="btnContact">Contact</button>
               </div>
+              <button onclick="BoraBizEngine.openPartnerModal()" class="w-full py-2 rounded-xl bg-bora-50 hover:bg-bora-100 text-bora-700 text-xs font-extrabold border border-bora-200 transition-colors">
+                <i class="fa-solid fa-handshake mr-1"></i><span data-i18n="btnPartnerInquiry">Partner &amp; Sponsorship Inquiry</span>
+              </button>
+              <!-- 모바일 관리자 콘솔 진입점 (3회 연속 탭) -->
+              <button onclick="BoraBizEngine.handleAdminTap()" class="w-full pt-1 text-center text-[10px] font-medium text-slate-400">
+                BoraKorean PWA · v2.6
+              </button>
             </div>
           </section>
         </div>
@@ -702,21 +805,21 @@
 
           <div class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-4">
             <div class="flex gap-1 bg-slate-100 p-1 rounded-xl">
-              <button onclick="setQuizMode('meaning')" id="qm-meaning" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-white text-bora-700 shadow-sm">Meaning</button>
-              <button onclick="setQuizMode('listen')" id="qm-listen" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold text-slate-500">Listen</button>
-              <button onclick="setQuizMode('build')" id="qm-build" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold text-slate-500">Build</button>
-              <button onclick="setQuizMode('tone')" id="qm-tone" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold text-slate-500">Tone</button>
+              <button onclick="setQuizMode('meaning')" id="qm-meaning" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-white text-bora-700 shadow-sm" data-i18n="quizModeMeaning">Meaning</button>
+              <button onclick="setQuizMode('listen')" id="qm-listen" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold text-slate-500" data-i18n="quizModeListen">Listen</button>
+              <button onclick="setQuizMode('build')" id="qm-build" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold text-slate-500" data-i18n="quizModeBuild">Build</button>
+              <button onclick="setQuizMode('tone')" id="qm-tone" class="flex-1 py-1.5 rounded-lg text-[11px] font-bold text-slate-500" data-i18n="quizModeTone">Tone</button>
             </div>
             <p id="quiz-req-label" class="text-[10px] text-center font-semibold text-slate-400" data-i18n="quizReqLabel">Pass Meaning, Listen &amp; Build to complete this lesson. (Tone is bonus +5 XP)</p>
 
             <div class="bg-bora-50/70 rounded-3xl p-5 text-center space-y-2 border border-bora-100">
               <div class="flex items-center justify-center gap-1.5">
-                <p id="quiz-prompt" class="text-[11px] font-bold text-bora-600 uppercase">Choose the correct meaning</p>
+                <p id="quiz-prompt" class="text-[11px] font-bold text-bora-600 uppercase" data-i18n="quizPromptMeaning">Choose the correct meaning</p>
                 <span id="quiz-audio-badge" class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-slate-200/80 text-slate-600">TTS</span>
               </div>
               <div id="quiz-speech-toggle" class="hidden flex items-center justify-center gap-1 pt-0.5">
-                <button onclick="setQuizSpeechStyle('polite')" id="qst-polite" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-bora-600 text-white transition-all">Polite (존댓말)</button>
-                <button onclick="setQuizSpeechStyle('casual')" id="qst-casual" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-white border border-bora-200 text-slate-600 transition-all">Casual (반말)</button>
+                <button onclick="setQuizSpeechStyle('polite')" id="qst-polite" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-bora-600 text-white transition-all" data-i18n="speechPolite">Polite (존댓말)</button>
+                <button onclick="setQuizSpeechStyle('casual')" id="qst-casual" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-white border border-bora-200 text-slate-600 transition-all" data-i18n="speechCasual">Casual (반말)</button>
               </div>
               <p id="quiz-korean" class="text-2xl font-black text-slate-900 leading-relaxed">아아 한 잔 주세요.</p>
               <p id="quiz-roman" class="text-xs font-semibold text-slate-500">A-a han jan ju-se-yo.</p>
@@ -724,18 +827,18 @@
                 <button onclick="speakCurrentQuiz(1)" class="px-3 py-1.5 rounded-xl bg-bora-600 text-white text-[11px] font-extrabold"><i class="fa-solid fa-play mr-1"></i>1.0x</button>
                 <button onclick="speakCurrentQuiz(0.85)" class="px-2.5 py-1.5 rounded-xl bg-white border border-bora-200 text-bora-700 text-[11px] font-extrabold">0.85x</button>
                 <button onclick="speakCurrentQuiz(0.65)" class="px-2.5 py-1.5 rounded-xl bg-purple-100 text-purple-700 text-[11px] font-extrabold">🐢 0.65x</button>
-                <button onclick="revealListenHint()" id="listen-hint-btn" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-800 text-[11px] font-extrabold">Hint</button>
+                <button onclick="revealListenHint()" id="listen-hint-btn" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-800 text-[11px] font-extrabold" data-i18n="btnHint">Hint</button>
               </div>
-              <p id="listen-replay-badge" class="hidden text-[10px] font-bold text-bora-600">Replays: <span id="listen-replay-count">0</span></p>
+              <p id="listen-replay-badge" class="hidden text-[10px] font-bold text-bora-600"><span data-i18n="listenReplays">Replays</span>: <span id="listen-replay-count">0</span></p>
             </div>
 
             <div id="quiz-options" class="space-y-2"></div>
             <div id="quiz-feedback" class="hidden rounded-2xl p-3.5 text-xs font-semibold"></div>
-            <button id="quiz-next-btn" onclick="goNextQuizStep()" class="hidden w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-md transition-all">Next Step →</button>
+            <button id="quiz-next-btn" onclick="goNextQuizStep()" class="hidden w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-md transition-all" data-i18n="btnNextStep">Next Step →</button>
 
             <div class="bg-white rounded-2xl p-3.5 border border-bora-100 shadow-sm space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <p class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">Grammar &amp; Culture Note</p>
+                <p class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider" data-i18n="grammarCultureNote">Grammar &amp; Culture Note</p>
                 <span id="quiz-photo-loc" class="hidden text-[10px] font-bold text-bora-700 bg-bora-50 border border-bora-100 px-2 py-0.5 rounded-full"></span>
               </div>
               <img id="quiz-culture-img" src="" alt="Korean culture photo" loading="lazy" onerror="this.classList.add('hidden')" class="hidden w-full h-36 object-cover rounded-xl border border-slate-100 shadow-sm" />
@@ -744,10 +847,10 @@
               <div id="quiz-video-wrap" class="hidden pt-2 border-t border-bora-50 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-[10px] font-extrabold text-rose-600 uppercase tracking-wider flex items-center gap-1">
-                    <i class="fa-brands fa-youtube text-xs"></i>Real Clip <span id="quiz-video-range" class="text-slate-400 font-bold"></span>
+                    <i class="fa-brands fa-youtube text-xs"></i><span data-i18n="realClipLabel">Real Clip</span> <span id="quiz-video-range" class="text-slate-400 font-bold"></span>
                   </span>
                   <button onclick="replayQuizVideo()" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-extrabold">
-                    <i class="fa-solid fa-rotate-right mr-1"></i>Replay
+                    <i class="fa-solid fa-rotate-right mr-1"></i><span data-i18n="btnReplay">Replay</span>
                   </button>
                 </div>
                 <div class="relative w-full pt-[56.25%] rounded-xl overflow-hidden bg-slate-900 border border-slate-200">
@@ -757,7 +860,7 @@
 
               <div id="quiz-culture-cards-wrap" class="hidden pt-2 border-t border-bora-50 space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="text-[10px] font-extrabold text-purple-700 uppercase tracking-wider">🃏 K-Culture Story Cards</span>
+                  <span class="text-[10px] font-extrabold text-purple-700 uppercase tracking-wider" data-i18n="cultureStoryCards">🃏 K-Culture Story Cards</span>
                   <span id="quiz-culture-cards-count" class="text-[10px] font-bold text-slate-400">0 cards</span>
                 </div>
                 <div id="quiz-culture-cards-list" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
@@ -799,10 +902,10 @@
                   <span class="text-[11px] font-extrabold tracking-wide text-white drop-shadow-sm">borakorean.com</span>
                   <div class="flex items-center gap-1.5">
                     <button onclick="cycleSharePhoto()" class="px-2.5 h-8 rounded-full bg-white/15 border border-white/15 backdrop-blur-md text-[10px] font-bold flex items-center gap-1 hover:bg-white/25 transition-colors" title="Next Korea photo">
-                      <i class="fa-solid fa-shuffle text-[10px]"></i>Next
+                      <i class="fa-solid fa-shuffle text-[10px]"></i><span data-i18n="btnNext">Next</span>
                     </button>
                     <button onclick="toggleSharePhotoBg()" id="share-bg-toggle" class="px-2.5 h-8 rounded-full bg-white/15 border border-white/15 backdrop-blur-md text-[10px] font-bold flex items-center gap-1.5 hover:bg-white/25 transition-colors">
-                      <i class="fa-solid fa-image text-[10px]"></i>Photo
+                      <i class="fa-solid fa-image text-[10px]"></i><span data-i18n="btnPhoto">Photo</span>
                     </button>
                     <button onclick="closeShareCard()" class="w-8 h-8 rounded-full bg-white/15 border border-white/15 backdrop-blur-md flex items-center justify-center hover:bg-white/25 transition-colors" aria-label="Close share card">
                       <i class="fa-solid fa-xmark text-xs"></i>
@@ -822,10 +925,10 @@
               </div>
               <div class="flex items-center gap-2 pt-2">
                 <button onclick="copyShareText()" class="flex-1 py-2.5 rounded-2xl bg-white/15 border border-white/20 backdrop-blur-md text-white text-xs font-bold hover:bg-white/25 active:scale-[0.98] transition-all">
-                  <i class="fa-regular fa-copy mr-1.5"></i>Copy Text
+                  <i class="fa-regular fa-copy mr-1.5"></i><span data-i18n="btnCopyText">Copy Text</span>
                 </button>
                 <button onclick="downloadSharePng()" class="flex-1 py-2.5 rounded-2xl bg-white text-bora-700 hover:bg-bora-50 text-xs font-extrabold shadow-lg shadow-black/20 active:scale-[0.98] transition-all">
-                  <i class="fa-solid fa-download mr-1.5"></i>Save PNG
+                  <i class="fa-solid fa-download mr-1.5"></i><span data-i18n="btnSavePng">Save PNG</span>
                 </button>
               </div>
             </div>
@@ -879,8 +982,8 @@
             <p id="wl-roman" class="text-xs font-semibold text-bora-600"></p>
             <p id="wl-meaning" class="text-sm font-bold text-slate-700"></p>
             <div class="flex gap-2 pt-2">
-              <button onclick="speakLookupWord()" class="flex-1 py-2.5 rounded-xl bg-bora-50 text-bora-700 text-xs font-extrabold border border-bora-200"><i class="fa-solid fa-volume-high mr-1"></i>Listen</button>
-              <button onclick="saveLookupWordToSrs()" class="flex-1 py-2.5 rounded-xl bg-bora-600 text-white text-xs font-extrabold"><i class="fa-regular fa-bookmark mr-1"></i>Save SRS</button>
+              <button onclick="speakLookupWord()" class="flex-1 py-2.5 rounded-xl bg-bora-50 text-bora-700 text-xs font-extrabold border border-bora-200"><i class="fa-solid fa-volume-high mr-1"></i><span data-i18n="btnListen">Listen</span></button>
+              <button onclick="saveLookupWordToSrs()" class="flex-1 py-2.5 rounded-xl bg-bora-600 text-white text-xs font-extrabold"><i class="fa-regular fa-bookmark mr-1"></i><span data-i18n="btnSaveSrs">Save SRS</span></button>
             </div>
           </div>
         </div>
@@ -903,8 +1006,8 @@
               <h4 id="cs-title" class="text-lg font-black leading-snug drop-shadow-sm"></h4>
               <p id="cs-body" class="text-xs text-white/90 leading-relaxed drop-shadow-sm"></p>
               <div class="flex items-center gap-2 pt-1">
-                <button onclick="prevCultureStory()" class="flex-1 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md text-xs font-extrabold">← Prev</button>
-                <button onclick="nextCultureStory()" class="flex-1 py-2.5 rounded-xl bg-bora-600 hover:bg-bora-500 text-xs font-extrabold">Next →</button>
+                <button onclick="prevCultureStory()" class="flex-1 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md text-xs font-extrabold" data-i18n="btnPrevArrow">← Prev</button>
+                <button onclick="nextCultureStory()" class="flex-1 py-2.5 rounded-xl bg-bora-600 hover:bg-bora-500 text-xs font-extrabold" data-i18n="btnNextArrow">Next →</button>
               </div>
             </div>
           </div>
@@ -964,12 +1067,42 @@
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-transparent flex flex-col items-center justify-end p-4 text-center text-white">
                 <p class="text-[10px] font-extrabold uppercase tracking-wider text-bora-200" data-i18n="hsQuizPrompt">What does this sign/menu say?</p>
                 <p id="hs-quiz-ko" class="text-2xl font-black mt-0.5 drop-shadow-sm"></p>
-                <button onclick="speakHotspotQuizQuestion()" class="mt-2 px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-[10px] font-extrabold"><i class="fa-solid fa-volume-high mr-1"></i>Listen</button>
+                <button onclick="speakHotspotQuizQuestion()" class="mt-2 px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-[10px] font-extrabold"><i class="fa-solid fa-volume-high mr-1"></i><span data-i18n="btnListen">Listen</span></button>
               </div>
             </div>
             <div id="hs-quiz-options" class="space-y-2"></div>
             <div id="hs-quiz-feedback" class="hidden rounded-2xl p-3 text-xs font-bold"></div>
-            <button id="hs-quiz-next-btn" onclick="nextHotspotQuizStep()" class="hidden w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-md transition-all">Next →</button>
+            <button id="hs-quiz-next-btn" onclick="nextHotspotQuizStep()" class="hidden w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-md transition-all" data-i18n="btnNextArrow">Next →</button>
+          </div>
+        </div>
+
+        <!-- 별도 화면 모달: Discover Korea Gallery (홈 화면 경량화를 위해 분리, 기존 ID 100% 유지) -->
+        <div id="discover-gallery-modal" class="hidden absolute inset-0 bg-white z-40 flex flex-col">
+          <div class="pt-safe px-4 py-3 border-b border-bora-100 flex items-center justify-between gap-2 shrink-0">
+            <div class="min-w-0">
+              <h3 class="text-sm font-black text-slate-900 truncate" data-i18n="discoverKoreaTitle">📸 Discover Korea Gallery</h3>
+              <p class="text-[10px] text-slate-400 font-semibold truncate" data-i18n="discoverKoreaDesc">Swipe ← → · Tap to create a Share Card</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span id="gallery-source-badge" class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-bora-50 text-bora-700 border border-bora-100" data-i18n="badgeCurated">Curated</span>
+              <button onclick="BoraBizEngine.closeDiscoverGallery()" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center" aria-label="Close gallery">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+          <div class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3 bg-bora-50/40">
+            <div class="flex items-center justify-between gap-2">
+              <div id="discover-photo-chips" class="flex-1 flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 touch-pan-x select-none cursor-grab active:cursor-grabbing" style="-webkit-overflow-scrolling: touch;"></div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="scrollDiscoverGallery(-1)" class="w-7 h-7 rounded-lg bg-white border border-bora-100 hover:bg-bora-50 text-bora-700 flex items-center justify-center transition-colors" aria-label="Scroll gallery left">
+                  <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                </button>
+                <button type="button" onclick="scrollDiscoverGallery(1)" class="w-7 h-7 rounded-lg bg-white border border-bora-100 hover:bg-bora-50 text-bora-700 flex items-center justify-center transition-colors" aria-label="Scroll gallery right">
+                  <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+            <div id="discover-photo-strip" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-2 touch-pan-x snap-x snap-mandatory select-none cursor-grab active:cursor-grabbing" style="-webkit-overflow-scrolling: touch;"></div>
           </div>
         </div>
 
@@ -1002,14 +1135,1547 @@
         </div>
 
         <!-- 토스트 알림 -->
-        <div id="toast" class="hidden absolute bottom-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg z-50 whitespace-nowrap"></div>
+        <div id="toast" class="hidden absolute bottom-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg z-50 whitespace-nowrap max-w-[90%] truncate"></div>
       </div>
     </main>
   </div>
 
-  <!-- 분리된 JS 모듈 3개 순서대로 연결 (빌드 도구 없이 즉시 동작) -->
+  <!-- ================================================================== -->
+  <!-- 전역 비즈니스 모달 4종 (PC 좌측 패널 & 모바일 프로필에서 공용 사용) -->
+  <!-- ================================================================== -->
+
+  <!-- 모달 1: 디지털 PDF 워크북 샘플 미리보기 모달 -->
+  <div id="biz-pdf-modal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-[100] flex items-center justify-center p-4" onclick="if(event.target===this) BoraBizEngine.closeModal('biz-pdf-modal')">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-bora-100 overflow-hidden biz-fade">
+      <div class="bg-gradient-to-r from-bora-700 via-purple-700 to-indigo-700 text-white p-5 flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20">Digital Bundle Preview</span>
+          <h3 id="pdf-modal-title" class="text-lg font-black mt-1.5 leading-snug">Seoul Survival Korean PDF + Anki</h3>
+          <p id="pdf-modal-sub" class="text-xs text-bora-100 mt-0.5">Instant download · Lifetime free updates</p>
+        </div>
+        <button onclick="BoraBizEngine.closeModal('biz-pdf-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark text-xs"></i></button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="bg-bora-50/70 rounded-2xl p-4 border border-bora-100 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-black text-bora-700 uppercase">Sample Page 01 / 48</span>
+            <span class="text-[10px] font-bold text-slate-400">Print-ready A4 &amp; iPad PDF</span>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-bora-100 space-y-2 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
+              <span class="font-black text-slate-900">☕ 아아 한 잔 주세요</span>
+              <span class="text-[10px] font-bold text-bora-600">a-a han jan ju-se-yo</span>
+            </div>
+            <p class="text-[11px] text-slate-600"><strong>Breakdown:</strong> 아아 (Iced Americano) + 한 잔 (1 cup) + 주세요 (please give me)</p>
+            <p class="text-[11px] text-emerald-700 bg-emerald-50 rounded-lg px-2 py-1"><strong>Local Tip:</strong> Saying "덜 달게 해주세요" (less sweet) sounds 100% native in Seongsu!</p>
+          </div>
+        </div>
+        <ul class="space-y-1.5 text-xs text-slate-600 font-medium">
+          <li><i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i>250+ Real Travel, Cafe &amp; K-Culture Cheat Cards (PDF)</li>
+          <li><i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i>Printable Hangul Stroke &amp; Batchim Practice Sheets</li>
+          <li><i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i>Ready-to-import Anki SRS Deck + Native Audio</li>
+        </ul>
+        <div class="flex items-center justify-between gap-3 pt-1">
+          <div>
+            <span class="text-[11px] text-slate-400 line-through font-bold">$14.99</span>
+            <p class="text-xl font-black text-bora-700 leading-none">$6.99 <span class="text-[10px] font-bold text-slate-400">one-time</span></p>
+          </div>
+          <button onclick="BoraBizEngine.openDigitalCheckout()" class="flex-1 py-3 rounded-2xl bg-bora-600 hover:bg-bora-700 text-white text-xs font-black shadow-md transition-all">
+            <i class="fa-solid fa-bolt mr-1.5"></i>Get Instant Download →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달 2: 무료 주간 K-표현 뉴스레터 & 무료 한글 PDF 리드 마그넷 모달 -->
+  <div id="biz-newsletter-modal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-[100] flex items-center justify-center p-4" onclick="if(event.target===this) BoraBizEngine.closeModal('biz-newsletter-modal')">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-5 shadow-2xl border border-bora-100 space-y-4 biz-fade">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-bora-100 text-bora-700 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-envelope-open-text"></i>
+          </div>
+          <div>
+            <span class="text-[10px] font-black uppercase text-bora-600">100% Free Gift</span>
+            <h3 class="text-base font-black text-slate-900 leading-tight">Weekly K-Phrases + Free PDF</h3>
+          </div>
+        </div>
+        <button onclick="BoraBizEngine.closeModal('biz-newsletter-modal')" class="w-7 h-7 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark text-xs"></i></button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Get our <strong>1-Page Hangul Cheat Sheet PDF</strong> instantly, plus 3 real K-Drama &amp; Seoul travel expressions every Friday. Unsubscribe anytime.
+      </p>
+      <form onsubmit="BoraBizEngine.submitNewsletter(event)" class="space-y-2.5">
+        <div>
+          <label class="block text-[10px] font-extrabold text-slate-500 uppercase mb-1">Your Email</label>
+          <input id="biz-nl-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-bora-200 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-bora-500" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-extrabold text-slate-500 uppercase mb-1">Main Goal</label>
+          <select id="biz-nl-goal" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-bora-200 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-bora-500">
+            <option value="travel">✈️ Korea Travel &amp; Cafes</option>
+            <option value="kpop">🎤 K-Pop &amp; K-Drama</option>
+            <option value="topik">🎓 TOPIK / Study in Korea</option>
+            <option value="daily">🌱 Daily Korean Basics</option>
+          </select>
+        </div>
+        <button type="submit" id="biz-nl-submit" class="w-full py-3 rounded-2xl bg-bora-600 hover:bg-bora-700 text-white text-xs font-black shadow-md transition-all">
+          🎁 Send Me the Free Hangul PDF
+        </button>
+      </form>
+      <p id="biz-nl-status" class="hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center"></p>
+    </div>
+  </div>
+
+  <!-- 모달 3: B2B 제휴 및 브랜드 스폰서십 미디어 킷 모달 -->
+  <div id="biz-partner-modal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-[100] flex items-center justify-center p-4" onclick="if(event.target===this) BoraBizEngine.closeModal('biz-partner-modal')">
+    <div class="w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl border border-bora-100 space-y-4 biz-fade">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="text-[10px] font-black uppercase text-bora-600">B2B Media Kit</span>
+          <h3 class="text-base font-black text-slate-900">Partner with BoraKorean</h3>
+        </div>
+        <button onclick="BoraBizEngine.closeModal('biz-partner-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark text-xs"></i></button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Reach highly engaged global Korean learners planning trips to Seoul, shopping K-Beauty/K-Pop, and preparing for TOPIK across <strong>EN · ES · VI · ID</strong> markets.
+      </p>
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="p-2.5 rounded-2xl bg-bora-50 border border-bora-100">
+          <p class="text-sm font-black text-bora-700">4 Langs</p>
+          <p class="text-[10px] font-bold text-slate-500">EN·ES·VI·ID</p>
+        </div>
+        <div class="p-2.5 rounded-2xl bg-emerald-50 border border-emerald-100">
+          <p class="text-sm font-black text-emerald-700">13 Tracks</p>
+          <p class="text-[10px] font-bold text-slate-500">Context Match</p>
+        </div>
+        <div class="p-2.5 rounded-2xl bg-amber-50 border border-amber-100">
+          <p class="text-sm font-black text-amber-700">Native</p>
+          <p class="text-[10px] font-bold text-slate-500">Zero Banner Ads</p>
+        </div>
+      </div>
+      <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-1.5 text-xs text-slate-700">
+        <p class="font-black text-slate-900">Available Collaboration Slots</p>
+        <p>• <strong>Context Card Slot:</strong> Exclusive placement by lesson track (Cafe, Airport, K-Pop, Shopping)</p>
+        <p>• <strong>Weekly Newsletter:</strong> Featured K-Brand mention to global subscribers</p>
+        <p>• <strong>Affiliate &amp; Coupon:</strong> Custom trackable promo codes (e.g. <code>BORA10</code>)</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="BoraBizEngine.copySponsorEmail()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition-colors">
+          <i class="fa-regular fa-copy mr-1"></i>Copy Email
+        </button>
+        <a id="biz-sponsor-mailto" href="mailto:partner@borakorean.com?subject=BoraKorean%20Partnership%20Inquiry" class="flex-1 py-2.5 rounded-xl bg-bora-600 hover:bg-bora-700 text-white text-xs font-extrabold text-center transition-colors">
+          <i class="fa-solid fa-paper-plane mr-1"></i>Send Inquiry
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달 4: 운영자 및 개발자 전용 콘솔 (클릭 성과 + 숨겨진 커리큘럼 CSV/Schema/HD 오디오 도구 통합) -->
+  <div id="biz-analytics-modal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-[100] flex items-center justify-center p-4" onclick="if(event.target===this) BoraBizEngine.closeModal('biz-analytics-modal')">
+    <div class="w-full max-w-md max-h-[85vh] bg-white rounded-3xl p-5 shadow-2xl border border-bora-100 flex flex-col gap-3.5 biz-fade">
+      <div class="flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[10px] font-black uppercase text-emerald-600">Admin &amp; Developer Mode</span>
+          <h3 class="text-base font-black text-slate-900">Owner Console</h3>
+        </div>
+        <button onclick="BoraBizEngine.closeModal('biz-analytics-modal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark text-xs"></i></button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto no-scrollbar space-y-4 pr-0.5">
+        <!-- 개발자용 커리큘럼/오디오 진단 및 CSV/Schema 내보내기 (프로필에서 이동, 기존 ID 100% 보존) -->
+        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider" data-i18n="sheetSyncTitle">Curriculum &amp; Dev Tools</h4>
+            <span id="sheet-lesson-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-bora-100 text-bora-700">0 lessons · 0 words</span>
+          </div>
+          <div id="audio-engine-status" class="text-[10px] font-semibold text-slate-600 bg-white border border-slate-200 rounded-xl px-2.5 py-2 flex items-center justify-between gap-2">
+            <span id="audio-voice-name" class="truncate">🎙️ Voice: Auto (ko-KR)</span>
+            <span id="audio-hd-count" class="px-1.5 py-0.5 rounded bg-bora-100 text-bora-700 font-extrabold shrink-0">HD: 0 · 🎬 0 · 🃏 0</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="typeof exportLessonsCsv === 'function' && exportLessonsCsv()" class="py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold border border-emerald-200">
+              <i class="fa-solid fa-file-csv mr-1"></i>Lessons
+            </button>
+            <button onclick="typeof exportWordsCsv === 'function' && exportWordsCsv()" class="py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 text-[11px] font-bold border border-teal-200">
+              <i class="fa-solid fa-file-csv mr-1"></i>Words
+            </button>
+            <button onclick="typeof exportSchemaSampleJson === 'function' && exportSchemaSampleJson()" class="py-2 rounded-xl bg-bora-50 hover:bg-bora-100 text-bora-700 text-[11px] font-bold border border-bora-200">
+              <i class="fa-solid fa-code mr-1"></i>Schema
+            </button>
+          </div>
+        </div>
+
+        <!-- 로컬 비즈니스 클릭 성과 -->
+        <div class="space-y-2">
+          <p class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">Left Panel Biz Analytics (Local)</p>
+          <p class="text-[11px] text-slate-500">Shortcut: Triple-click footer or press <code>Ctrl+Shift+D</code> (or <code>?admin=1</code>).</p>
+          <div id="biz-analytics-body" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <div class="flex gap-2 shrink-0">
+        <button onclick="BoraBizEngine.resetAnalytics()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold">Reset Stats</button>
+        <button onclick="BoraBizEngine.closeModal('biz-analytics-modal')" class="flex-1 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- 기존 분리된 JS 모듈 3개 (실서버 운영 시 자동 로드) -->
+  <!-- ================================================================== -->
   <script src="./js/core.js"></script>
   <script src="./js/learn.js"></script>
   <script src="./js/tools.js"></script>
+
+  <!-- ================================================================== -->
+  <!-- A안 비즈니스 허브 엔진 + 실서버 자동 연동 + 완전한 단독 프리뷰 폴백 -->
+  <!-- ================================================================== -->
+  <script>
+    /**
+     * 1. BORA_BIZ_CONFIG — 실제 운영 시 아래 링크만 대표님 제휴 URL로 교체하세요.
+     */
+    const BORA_BIZ_CONFIG = {
+      siteUrl: 'https://borakorean.com',
+      sponsorEmail: 'partner@borakorean.com',
+      supportUrl: 'https://buymeacoffee.com/borakorean',
+      newsletterEndpoint: '',
+      affiliates: {
+        cafe:     'https://www.creatrip.com/en/spot?ref=borakorean',
+        airport:  'https://www.klook.com/activity/esim-south-korea/?aid=borakorean',
+        kpop:     'https://www.ktown4u.com/?ref=borakorean',
+        shopping: 'https://global.oliveyoung.com/?ref=borakorean',
+        dining:   'https://www.klook.com/experiences/seoul-food-tour/?aid=borakorean',
+        culture:  'https://www.klook.com/activity/gyeongbokgung-hanbok/?aid=borakorean',
+        tutor:    'https://www.italki.com/en/teachers/korean?ref=borakorean',
+        topikSea: 'https://www.italki.com/en/teachers/korean?tag=topik&ref=borakorean'
+      },
+      digitalProducts: {
+        globalPdf: 'https://borakorean.gumroad.com/l/seoul-survival-korean-pdf',
+        seaTopikPdf: 'https://borakorean.gumroad.com/l/topik-hangul-master-pdf'
+      }
+    };
+
+    /**
+     * 2. BoraBizEngine — 좌측 패널(PC) + 프로필(모바일) 통합 수익화·다국어 보완 엔진
+     */
+    const BoraBizEngine = (() => {
+      let currentTrack = 'cafe';
+      let currentLang = 'en';
+      let drawerOpen = false;
+      let deferredPwaPrompt = null;
+      let adminTapCount = 0;
+      let adminTapTimer = null;
+      const STORAGE_KEY = 'borakorean_biz_stats_v1';
+      const NL_KEY = 'borakorean_newsletter_leads_v1';
+
+      const TRACK_TO_BUCKET = {
+        cafe: 'cafe', unit3_seongsu: 'cafe',
+        airport: 'airport', travel: 'airport', basic: 'airport',
+        kpop: 'kpop', drama: 'kpop',
+        shopping: 'shopping',
+        streetfood: 'dining', unit2_meal: 'dining',
+        culture: 'culture', culture2: 'culture', friends: 'culture'
+      };
+
+      const TRACK_TO_GROUP = {
+        cafe: 'real', streetfood: 'real', travel: 'real', shopping: 'real', friends: 'real',
+        basic: 'daily', airport: 'daily', unit2_meal: 'daily', unit3_seongsu: 'daily',
+        drama: 'culture', kpop: 'culture', culture: 'culture', culture2: 'culture'
+      };
+
+      const OFFERS = {
+        cafe: {
+          icon: 'fa-mug-hot',
+          gradient: 'from-amber-500 via-orange-500 to-rose-500',
+          urlKey: 'cafe',
+          en: { tag: 'Seongsu Cafe Pass · Partner', title: 'Skip the line at Top 10 Seoul Cafes', desc: 'Instant mobile voucher + 15% off Seongsu & Ikseon-dong cafe tour.', cta: 'View Cafe Pass (15% OFF)' },
+          es: { tag: 'Pase Cafés Seúl · Partner', title: 'Top 10 Cafeterías en Seongsu sin fila', desc: 'Cupón móvil al instante + 15% dto. en tour de cafés en Seúl.', cta: 'Ver Pase Café (15% DTO)' },
+          vi: { tag: 'Seoul Cafe & Travel · Partner', title: 'Khám phá Cafe Seongsu & Ưu đãi Du lịch', desc: 'Giảm 15% vé tour Seongsu + tặng mã giảm giá eSIM 5G Hàn Quốc.', cta: 'Nhận ưu đãi 15% ngay' },
+          id: { tag: 'Tur Kafe Seoul · Partner', title: 'Kafe Hits Seongsu & Promo Wisata Korea', desc: 'Voucher instan + diskon 15% tur kafe populer Seoul & eSIM 5G.', cta: 'Ambil Diskon 15%' }
+        },
+        airport: {
+          icon: 'fa-sim-card',
+          gradient: 'from-sky-600 via-blue-600 to-indigo-700',
+          urlKey: 'airport',
+          en: { tag: 'Korea Travel Essential · eSIM', title: 'Land at Incheon with 5G Ready (KT)', desc: 'Instant QR eSIM + AREX Express Train bundle. Save 20% before flying.', cta: 'Get Korea eSIM ($3.5/day)' },
+          es: { tag: 'Esencial Corea · eSIM 5G', title: 'Llega a Incheon con 5G ilimitado', desc: 'eSIM QR instantánea + tren expreso AREX. Ahorra 20% hoy.', cta: 'Obtener eSIM Corea' },
+          vi: { tag: 'Chuẩn bị sang Hàn · eSIM 5G', title: 'eSIM 5G Hàn Quốc + Vé Tàu Sân Bay AREX', desc: 'Kết nối ngay khi hạ cánh tại Incheon. Giảm 20% cho người Việt.', cta: 'Đặt eSIM & Vé AREX' },
+          id: { tag: 'Wajib ke Korea · eSIM 5G', title: 'eSIM Korea Unlimited + Kereta AREX', desc: 'Aktif otomatis saat mendarat di Incheon. Hemat 20% hari ini.', cta: 'Pesan eSIM Sekarang' }
+        },
+        kpop: {
+          icon: 'fa-compact-disc',
+          gradient: 'from-fuchsia-600 via-purple-600 to-indigo-700',
+          urlKey: 'kpop',
+          en: { tag: 'K-Pop & Drama · Partner', title: 'Official K-Pop Albums & Drama Tours', desc: 'Hanteo-counted global shipping & iconic Seoul filming location passes.', cta: 'Explore K-Culture Deals' },
+          es: { tag: 'K-Pop & K-Drama · Partner', title: 'Álbumes Oficiales K-Pop y Tours', desc: 'Envío global contado en Hanteo + tours de locaciones de K-Dramas.', cta: 'Ver Ofertas K-Pop' },
+          vi: { tag: 'K-Pop Fandom · Partner', title: 'Đặt Album Chính Hãng & Tour K-Drama', desc: 'Tính điểm Hanteo Chart + ưu đãi vé tham quan phim trường Seoul.', cta: 'Xem ưu đãi Fandom' },
+          id: { tag: 'K-Pop Resmi · Partner', title: 'Pre-Order Album & Tur Lokasi K-Drama', desc: 'Terhitung di Hanteo Chart + diskon tur K-Drama populer di Seoul.', cta: 'Cek Promo K-Pop' }
+        },
+        shopping: {
+          icon: 'fa-bag-shopping',
+          gradient: 'from-rose-500 via-pink-600 to-purple-600',
+          urlKey: 'shopping',
+          en: { tag: 'K-Beauty Curated · Partner', title: 'Olive Young Global Top 10 Skincare', desc: 'Worldwide shipping + use code BORA10 for extra 10% off Korean beauty.', cta: 'Shop K-Beauty (10% OFF)' },
+          es: { tag: 'K-Beauty Oficial · Partner', title: 'Top 10 Skincare Olive Young Global', desc: 'Envío internacional + código BORA10 para 10% de descuento extra.', cta: 'Comprar K-Beauty' },
+          vi: { tag: 'K-Beauty Chính Hãng · Partner', title: 'Top 10 Mỹ Phẩm Olive Young Best Seller', desc: 'Nhập mã BORA10 giảm thêm 10% mỹ phẩm Hàn Quốc chính hãng.', cta: 'Mua K-Beauty chính hãng' },
+          id: { tag: 'K-Beauty Viral · Partner', title: 'Top 10 Skincare Olive Young Best Seller', desc: 'Pakai kode BORA10 untuk ekstra diskon 10% skincare Korea asli.', cta: 'Belanja K-Beauty' }
+        },
+        dining: {
+          icon: 'fa-utensils',
+          gradient: 'from-orange-500 via-red-500 to-rose-600',
+          urlKey: 'dining',
+          en: { tag: 'Seoul Food Guide · Partner', title: 'Gwangjang Market & K-BBQ Food Tour', desc: 'Taste 8+ authentic street foods with a local guide. Instant booking.', cta: 'See Seoul Food Tours' },
+          es: { tag: 'Gastronomía Seúl · Partner', title: 'Tour Gastronómico Mercado Gwangjang', desc: 'Prueba 8+ platillos callejeros coreanos con guía local en Seúl.', cta: 'Ver Tours de Comida' },
+          vi: { tag: 'Ẩm thực Seoul · Partner', title: 'Food Tour Chợ Gwangjang & K-BBQ', desc: 'Thưởng thức 8+ món ăn đường phố chuẩn vị Hàn cùng hướng dẫn viên.', cta: 'Xem Food Tour Seoul' },
+          id: { tag: 'Kuliner Seoul · Partner', title: 'Tur Kuliner Pasar Gwangjang & K-BBQ', desc: 'Cicipi 8+ jajanan khas Korea bersama pemandu lokal Seoul.', cta: 'Lihat Tur Kuliner' }
+        },
+        culture: {
+          icon: 'fa-landmark',
+          gradient: 'from-bora-600 via-indigo-600 to-slate-800',
+          urlKey: 'culture',
+          en: { tag: 'Seoul Heritage · Partner', title: 'Gyeongbokgung Hanbok Rental & Snap', desc: 'Free royal palace entry included. Reserve premium Hanbok online.', cta: 'Book Hanbok (20% OFF)' },
+          es: { tag: 'Cultura Seúl · Partner', title: 'Alquiler de Hanbok en Gyeongbokgung', desc: 'Entrada gratis al palacio incluida. Reserva tu Hanbok con 20% dto.', cta: 'Reservar Hanbok' },
+          vi: { tag: 'Văn hóa Hàn Quốc · Partner', title: 'Thuê Hanbok Cung Gyeongbokgung', desc: 'Miễn phí vé vào cung điện + chụp ảnh kỷ niệm tại Seoul.', cta: 'Đặt Hanbok (-20%)' },
+          id: { tag: 'Budaya Korea · Partner', title: 'Sewa Hanbok Istana Gyeongbokgung', desc: 'Gratis tiket masuk istana + diskon 20% pemesanan online.', cta: 'Pesan Hanbok' }
+        }
+      };
+
+      const UI_COPY = {
+        en: {
+          quickTracks: 'Quick Tracks', allTracks: 'All 13 Tracks', hideTracks: 'Hide Tracks',
+          pdfBadge: 'Digital Pack', pdfTitle: 'Seoul Survival Korean PDF + Anki',
+          pdfDesc: 'Printable Hangul workbook, 250 travel cards & audio pack.',
+          pdfBuy: 'Get PDF Bundle', pdfPreview: 'Preview',
+          tutorTag: '$10 OFF', tutorTitle: '1:1 Native Tutor', tutorDesc: 'Practice today\'s phrases live in 15 min.',
+          nlTag: 'FREE', nlTitle: 'Weekly K-Phrases', nlDesc: 'Free Hangul PDF + 3 K-Drama lines/wk.',
+          qrTitle: '📱 Take BoraKorean to Seoul', qrDesc: 'Scan QR for free offline mobile PWA.', partner: 'Partner with us'
+        },
+        es: {
+          quickTracks: 'Temas Rápidos', allTracks: 'Ver los 13 Temas', hideTracks: 'Ocultar',
+          pdfBadge: 'Pack Digital', pdfTitle: 'Guía PDF Supervivencia en Seúl',
+          pdfDesc: 'Cuaderno Hangul imprimible + 250 tarjetas de viaje y Anki.',
+          pdfBuy: 'Obtener Pack PDF', pdfPreview: 'Muestra',
+          tutorTag: '$10 DTO', tutorTitle: 'Tutor Nativo 1:1', tutorDesc: 'Practica en vivo con un profesor coreano.',
+          nlTag: 'GRATIS', nlTitle: 'Frases Semanales', nlDesc: 'PDF Hangul gratis + 3 frases K-Drama.',
+          qrTitle: '📱 Lleva BoraKorean a Seúl', qrDesc: 'Escanea el QR para la app PWA gratis.', partner: 'Colabora con nosotros'
+        },
+        vi: {
+          quickTracks: 'Chủ đề nhanh', allTracks: 'Xem 13 chủ đề', hideTracks: 'Thu gọn',
+          pdfBadge: 'Tài liệu PDF', pdfTitle: 'Combo PDF Giao tiếp & TOPIK I',
+          pdfDesc: '300 mẫu câu thực chiến + Tập viết Hangul & bộ thẻ Anki.',
+          pdfBuy: 'Tải bộ PDF', pdfPreview: 'Xem thử',
+          tutorTag: 'ƯU ĐÃI', tutorTitle: 'Gia sư Hàn 1:1', tutorDesc: 'Luyện nói & ôn thi TOPIK cùng người bản xứ.',
+          nlTag: 'MIỄN PHÍ', nlTitle: 'Bản tin tiếng Hàn', nlDesc: 'Tặng PDF Hangul + 3 câu K-Drama mỗi tuần.',
+          qrTitle: '📱 Học ngoại tuyến trên di động', qrDesc: 'Quét QR để cài đặt PWA miễn phí.', partner: 'Hợp tác quảng cáo'
+        },
+        id: {
+          quickTracks: 'Topik Cepat', allTracks: 'Lihat 13 Topik', hideTracks: 'Tutup',
+          pdfBadge: 'Paket PDF', pdfTitle: 'Bundle PDF Korea & TOPIK I',
+          pdfDesc: '300 frasa praktis + Buku latihan Hangul & kartu Anki.',
+          pdfBuy: 'Unduh Paket PDF', pdfPreview: 'Pratinjau',
+          tutorTag: 'DISKON', tutorTitle: 'Tutor Korea 1:1', tutorDesc: 'Latihan bicara & persiapan TOPIK langsung.',
+          nlTag: 'GRATIS', nlTitle: 'Frasa Mingguan', nlDesc: 'Gratis PDF Hangul + 3 dialog K-Drama.',
+          qrTitle: '📱 Bawa BoraKorean ke Korea', qrDesc: 'Scan QR untuk pasang PWA gratis.', partner: 'Kerja Sama'
+        }
+      };
+
+      // 번역 빈틈 보완 사전 (EN / ES / VI / ID)
+      const GAP_I18N = {
+        en: {
+          quizModeMeaning: 'Meaning', quizModeListen: 'Listen', quizModeBuild: 'Build', quizModeTone: 'Tone',
+          quizPromptMeaning: 'Choose the correct meaning', speechPolite: 'Polite (존댓말)', speechCasual: 'Casual (반말)',
+          btnHint: 'Hint', listenReplays: 'Replays', btnNextStep: 'Next Step →',
+          grammarCultureNote: 'Grammar & Culture Note', realClipLabel: 'Real Clip', btnReplay: 'Replay',
+          cultureStoryCards: '🃏 K-Culture Story Cards', btnPhoto: 'Photo', btnCopyText: 'Copy Text', btnSavePng: 'Save PNG',
+          btnSaveSrs: 'Save SRS', btnPrevArrow: '← Prev', btnNextArrow: 'Next →',
+          studioModeSpeak: '🎙️ Speak (Shadowing)', studioModeListen: '🎧 Listen (Quiz)',
+          labelToday: 'Today', mobileBizTitle: '🎁 Study Packs & Korea Deals', badgeCurated: 'Curated',
+          btnPartnerInquiry: 'Partner & Sponsorship Inquiry', btnOpenGallery: 'Open',
+          subTabLessons: '📚 Lessons', subTabPractice: '🎭 Roleplay & Daily'
+        },
+        es: {
+          quizModeMeaning: 'Significado', quizModeListen: 'Escuchar', quizModeBuild: 'Armar', quizModeTone: 'Tono',
+          quizPromptMeaning: 'Elige el significado correcto', speechPolite: 'Formal (존댓말)', speechCasual: 'Informal (반말)',
+          btnHint: 'Pista', listenReplays: 'Repeticiones', btnNextStep: 'Siguiente paso →',
+          grammarCultureNote: 'Gramática y Cultura', realClipLabel: 'Clip Real', btnReplay: 'Repetir',
+          cultureStoryCards: '🃏 Tarjetas K-Cultura', btnPhoto: 'Foto', btnCopyText: 'Copiar texto', btnSavePng: 'Guardar PNG',
+          btnSaveSrs: 'Guardar SRS', btnPrevArrow: '← Anterior', btnNextArrow: 'Siguiente →',
+          studioModeSpeak: '🎙️ Hablar (Shadowing)', studioModeListen: '🎧 Escuchar (Quiz)',
+          labelToday: 'Hoy', mobileBizTitle: '🎁 Guías y Ofertas Corea', badgeCurated: 'Selección',
+          btnPartnerInquiry: 'Alianzas y Patrocinios', btnOpenGallery: 'Abrir',
+          subTabLessons: '📚 Lecciones', subTabPractice: '🎭 Práctica diaria'
+        },
+        vi: {
+          quizModeMeaning: 'Ý nghĩa', quizModeListen: 'Nghe', quizModeBuild: 'Ghép câu', quizModeTone: 'Ngữ điệu',
+          quizPromptMeaning: 'Chọn nghĩa đúng', speechPolite: 'Kính ngữ (존댓말)', speechCasual: 'Thân mật (반말)',
+          btnHint: 'Gợi ý', listenReplays: 'Số lần nghe', btnNextStep: 'Bước tiếp theo →',
+          grammarCultureNote: 'Ghi chú Ngữ pháp & Văn hóa', realClipLabel: 'Video thực tế', btnReplay: 'Xem lại',
+          cultureStoryCards: '🃏 Thẻ văn hóa K-Culture', btnPhoto: 'Ảnh', btnCopyText: 'Sao chép chữ', btnSavePng: 'Lưu ảnh PNG',
+          btnSaveSrs: 'Lưu vào SRS', btnPrevArrow: '← Trước', btnNextArrow: 'Tiếp →',
+          studioModeSpeak: '🎙️ Luyện nói (Shadowing)', studioModeListen: '🎧 Luyện nghe (Quiz)',
+          labelToday: 'Hôm nay', mobileBizTitle: '🎁 Tài liệu & Ưu đãi Hàn Quốc', badgeCurated: 'Tuyển chọn',
+          btnPartnerInquiry: 'Hợp tác & Tài trợ', btnOpenGallery: 'Mở',
+          subTabLessons: '📚 Bài học', subTabPractice: '🎭 Hội thoại & Hàng ngày'
+        },
+        id: {
+          quizModeMeaning: 'Arti', quizModeListen: 'Dengar', quizModeBuild: 'Susun', quizModeTone: 'Nada',
+          quizPromptMeaning: 'Pilih arti yang tepat', speechPolite: 'Sopan (존댓말)', speechCasual: 'Santai (반말)',
+          btnHint: 'Petunjuk', listenReplays: 'Putar ulang', btnNextStep: 'Langkah Berikutnya →',
+          grammarCultureNote: 'Catatan Tata Bahasa & Budaya', realClipLabel: 'Klip Asli', btnReplay: 'Putar Ulang',
+          cultureStoryCards: '🃏 Kartu Cerita K-Culture', btnPhoto: 'Foto', btnCopyText: 'Salin Teks', btnSavePng: 'Simpan PNG',
+          btnSaveSrs: 'Simpan SRS', btnPrevArrow: '← Sebelumnya', btnNextArrow: 'Lanjut →',
+          studioModeSpeak: '🎙️ Bicara (Shadowing)', studioModeListen: '🎧 Dengar (Kuis)',
+          labelToday: 'Hari ini', mobileBizTitle: '🎁 Paket Belajar & Promo Korea', badgeCurated: 'Pilihan',
+          btnPartnerInquiry: 'Kerja Sama & Sponsor', btnOpenGallery: 'Buka',
+          subTabLessons: '📚 Pelajaran', subTabPractice: '🎭 Roleplay & Harian'
+        }
+      };
+
+      function applyGapTranslations(lang) {
+        const dict = GAP_I18N[lang] || GAP_I18N.en;
+        Object.keys(dict).forEach((key) => {
+          document.querySelectorAll(`[data-i18n="${key}"]`).forEach((el) => {
+            el.textContent = dict[key];
+          });
+        });
+      }
+
+      function buildUtmUrl(baseUrl, slot) {
+        try {
+          const sep = baseUrl.includes('?') ? '&' : '?';
+          return `${baseUrl}${sep}utm_source=borakorean&utm_medium=left_panel&utm_campaign=${encodeURIComponent(currentTrack)}&utm_content=${encodeURIComponent(slot + '_' + currentLang)}`;
+        } catch (e) {
+          return baseUrl;
+        }
+      }
+
+      function trackEvent(slot, detail = '') {
+        try {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'biz_click', {
+              biz_slot: slot,
+              track: currentTrack,
+              lang: currentLang,
+              detail: detail
+            });
+          }
+          const stats = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          const key = `${slot} (${currentTrack} · ${currentLang.toUpperCase()})`;
+          stats[key] = (stats[key] || 0) + 1;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+        } catch (e) {}
+      }
+
+      function showSafeToast(msg) {
+        if (typeof window.showToast === 'function') {
+          window.showToast(msg);
+          return;
+        }
+        const t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(window.__bizToastTimer);
+        window.__bizToastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+      }
+
+      function render() {
+        const lang = UI_COPY[currentLang] ? currentLang : 'en';
+        const copy = UI_COPY[lang];
+        const bucket = TRACK_TO_BUCKET[currentTrack] || 'cafe';
+        const offerBucket = OFFERS[bucket];
+        const offer = offerBucket[lang] || offerBucket.en;
+
+        const qLabel = document.getElementById('biz-quick-track-label');
+        if (qLabel) qLabel.textContent = copy.quickTracks;
+        const dText = document.getElementById('biz-track-drawer-text');
+        if (dText) dText.textContent = drawerOpen ? copy.hideTracks : copy.allTracks;
+        const qrT = document.getElementById('biz-qr-title');
+        if (qrT) qrT.textContent = copy.qrTitle;
+        const qrD = document.getElementById('biz-qr-desc');
+        if (qrD) qrD.textContent = copy.qrDesc;
+        const pLink = document.getElementById('biz-partner-link');
+        if (pLink) pLink.textContent = copy.partner;
+        applyGapTranslations(lang);
+
+        document.querySelectorAll('.biz-quick-pill').forEach((btn) => {
+          const active = btn.dataset.quickCat === currentTrack;
+          btn.className = active
+            ? 'biz-quick-pill py-1.5 px-1 rounded-xl text-[11px] font-extrabold bg-bora-600 text-white shadow-sm transition-all truncate'
+            : 'biz-quick-pill py-1.5 px-1 rounded-xl text-[11px] font-extrabold bg-slate-100 hover:bg-bora-50 text-slate-600 transition-all truncate';
+        });
+
+        const affEl = document.getElementById('biz-affiliate-card');
+        if (affEl) {
+          affEl.innerHTML = `
+            <div class="biz-fade relative overflow-hidden rounded-3xl bg-gradient-to-br ${offerBucket.gradient} text-white p-4 shadow-md">
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1 min-w-0">
+                  <span class="inline-block text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm">${offer.tag}</span>
+                  <h3 class="text-[15px] font-black leading-snug">${offer.title}</h3>
+                  <p class="text-[11px] text-white/90 leading-relaxed">${offer.desc}</p>
+                </div>
+                <div class="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
+                  <i class="fa-solid ${offerBucket.icon} text-lg"></i>
+                </div>
+              </div>
+              <button onclick="BoraBizEngine.openAffiliateOffer('${offerBucket.urlKey}')" class="mt-3 w-full py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-50 text-xs font-black shadow-sm flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all">
+                <span>${offer.cta}</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </button>
+            </div>
+          `;
+        }
+
+        const digEl = document.getElementById('biz-digital-card');
+        if (digEl) {
+          digEl.innerHTML = `
+            <div class="bg-white rounded-3xl p-4 border border-bora-200/80 shadow-sm space-y-2.5">
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1 min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md bg-bora-100 text-bora-700 text-[9px] font-black uppercase">${copy.pdfBadge}</span>
+                    <span class="text-[10px] font-extrabold text-emerald-600">★ 4.9</span>
+                  </div>
+                  <h3 class="text-sm font-black text-slate-900 leading-snug">${copy.pdfTitle}</h3>
+                  <p class="text-[11px] text-slate-500 leading-snug">${copy.pdfDesc}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="text-[10px] text-slate-400 line-through font-bold">$14.99</p>
+                  <p class="text-base font-black text-bora-700">$6.99</p>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="BoraBizEngine.openDigitalCheckout()" class="flex-1 py-2 rounded-xl bg-bora-600 hover:bg-bora-700 text-white text-xs font-extrabold shadow-sm transition-all">
+                  <i class="fa-solid fa-file-pdf mr-1.5"></i>${copy.pdfBuy}
+                </button>
+                <button onclick="BoraBizEngine.openPdfPreview()" class="px-3.5 py-2 rounded-xl bg-bora-50 hover:bg-bora-100 text-bora-700 text-xs font-extrabold transition-all">
+                  ${copy.pdfPreview}
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        const grwEl = document.getElementById('biz-growth-cards');
+        if (grwEl) {
+          grwEl.innerHTML = `
+            <button onclick="BoraBizEngine.openTutorOffer()" class="bg-white hover:bg-emerald-50/60 rounded-2xl p-3 border border-emerald-200/80 shadow-sm text-left space-y-1.5 transition-all">
+              <div class="flex items-center justify-between">
+                <span class="w-7 h-7 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs"><i class="fa-solid fa-chalkboard-user"></i></span>
+                <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">${copy.tutorTag}</span>
+              </div>
+              <p class="text-xs font-black text-slate-900 leading-tight">${copy.tutorTitle}</p>
+              <p class="text-[10px] text-slate-500 leading-snug">${copy.tutorDesc}</p>
+            </button>
+
+            <button onclick="BoraBizEngine.openNewsletterModal()" class="bg-white hover:bg-bora-50/70 rounded-2xl p-3 border border-bora-200/80 shadow-sm text-left space-y-1.5 transition-all">
+              <div class="flex items-center justify-between">
+                <span class="w-7 h-7 rounded-xl bg-bora-100 text-bora-700 flex items-center justify-center text-xs"><i class="fa-solid fa-envelope-open-text"></i></span>
+                <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-bora-100 text-bora-700">${copy.nlTag}</span>
+              </div>
+              <p class="text-xs font-black text-slate-900 leading-tight">${copy.nlTitle}</p>
+              <p class="text-[10px] text-slate-500 leading-snug">${copy.nlDesc}</p>
+            </button>
+          `;
+        }
+
+        const mobSlot = document.getElementById('mobile-biz-slot');
+        if (mobSlot) {
+          mobSlot.innerHTML = `
+            <button onclick="BoraBizEngine.openAffiliateOffer('${offerBucket.urlKey}')" class="w-full p-3 rounded-xl bg-white hover:bg-bora-50 border border-bora-200/70 flex items-center justify-between gap-2 text-left transition-all">
+              <div class="min-w-0">
+                <p class="text-[10px] font-extrabold text-bora-600 uppercase">${offer.tag}</p>
+                <p class="text-xs font-black text-slate-900 truncate">${offer.title}</p>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs text-bora-500 shrink-0"></i>
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="BoraBizEngine.openPdfPreview()" class="p-2.5 rounded-xl bg-white border border-bora-200/70 text-left">
+                <p class="text-[11px] font-black text-slate-900">📄 ${copy.pdfBuy}</p>
+                <p class="text-[10px] font-bold text-bora-600">$6.99 · ${copy.pdfPreview}</p>
+              </button>
+              <button onclick="BoraBizEngine.openNewsletterModal()" class="p-2.5 rounded-xl bg-white border border-bora-200/70 text-left">
+                <p class="text-[11px] font-black text-slate-900">🎁 ${copy.nlTitle}</p>
+                <p class="text-[10px] font-bold text-emerald-600">Free Hangul PDF</p>
+              </button>
+            </div>
+          `;
+        }
+      }
+
+      return {
+        init() {
+          window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPwaPrompt = e;
+            const btn = document.getElementById('pwa-install-btn');
+            if (btn) btn.classList.remove('hidden');
+          });
+
+          // 실서버 core.js / learn.js 함수 후킹 (트랙·언어 변경 시 좌측 수익 카드 및 번역 자동 동기화)
+          if (typeof window.switchLessonCategory === 'function' && !window.switchLessonCategory.__bizWrapped) {
+            const origSwitchCat = window.switchLessonCategory;
+            window.switchLessonCategory = function (cat, ...args) {
+              const res = origSwitchCat.apply(this, [cat, ...args]);
+              BoraBizEngine.syncTrack(cat);
+              return res;
+            };
+            window.switchLessonCategory.__bizWrapped = true;
+          }
+
+          if (typeof window.setLanguage === 'function' && !window.setLanguage.__bizWrapped) {
+            const origSetLang = window.setLanguage;
+            window.setLanguage = function (lang, ...args) {
+              const res = origSetLang.apply(this, [lang, ...args]);
+              BoraBizEngine.syncLang(lang);
+              return res;
+            };
+            window.setLanguage.__bizWrapped = true;
+          }
+
+          // ESC 키 닫기 + 관리자 단축키(Ctrl+Shift+D)
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              ['biz-pdf-modal', 'biz-newsletter-modal', 'biz-partner-modal', 'biz-analytics-modal', 'discover-gallery-modal'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+              });
+            }
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'd') {
+              e.preventDefault();
+              this.openAnalyticsModal();
+            }
+          });
+
+          // URL 파라미터 ?admin=1 지원
+          try {
+            if (new URLSearchParams(window.location.search).get('admin') === '1') {
+              this.openAnalyticsModal();
+            }
+          } catch (e) {}
+
+          // Tailwind 프로덕션 CSS가 미적용되었을 경우 개발용 CDN 안전 폴백
+          setTimeout(() => {
+            const probe = document.querySelector('.text-bora-600');
+            if (probe && window.getComputedStyle(probe).color !== 'rgb(124, 58, 237)' && typeof window.__loadTailwindFallback === 'function') {
+              window.__loadTailwindFallback();
+            }
+          }, 120);
+
+          const headerSub = document.getElementById('header-track-label');
+          if (headerSub) headerSub.textContent = 'borakorean.com';
+
+          render();
+        },
+
+        syncTrack(track) {
+          if (!track) return;
+          currentTrack = track;
+          const grp = TRACK_TO_GROUP[track];
+          if (grp) this.setTrackGroupTab(grp);
+          const headerSub = document.getElementById('header-track-label');
+          if (headerSub) headerSub.textContent = 'borakorean.com';
+          render();
+        },
+
+        syncLang(lang) {
+          if (!lang) return;
+          currentLang = lang;
+          render();
+        },
+
+        toggleTrackDrawer() {
+          drawerOpen = !drawerOpen;
+          const drawer = document.getElementById('pc-all-tracks-drawer');
+          const icon = document.getElementById('biz-track-drawer-icon');
+          if (drawer) drawer.classList.toggle('hidden', !drawerOpen);
+          if (icon) icon.style.transform = drawerOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+          render();
+        },
+
+        setTrackGroupTab(grp) {
+          ['real', 'daily', 'culture'].forEach((g) => {
+            const tab = document.getElementById('pc-grp-tab-' + g);
+            const panel = document.getElementById('pc-grp-panel-' + g);
+            const active = g === grp;
+            if (tab) {
+              tab.className = active
+                ? 'flex-1 py-1 rounded-lg text-[10px] font-extrabold bg-white text-bora-700 shadow-sm transition-all'
+                : 'flex-1 py-1 rounded-lg text-[10px] font-extrabold text-slate-500 transition-all';
+            }
+            if (panel) panel.classList.toggle('hidden', !active);
+          });
+        },
+
+        openAffiliateOffer(urlKey) {
+          const base = BORA_BIZ_CONFIG.affiliates[urlKey] || BORA_BIZ_CONFIG.affiliates.cafe;
+          const finalUrl = buildUtmUrl(base, 'affiliate_' + urlKey);
+          trackEvent('affiliate_' + urlKey, finalUrl);
+          window.open(finalUrl, '_blank', 'noopener,noreferrer');
+          showSafeToast('Opening partner deal...');
+        },
+
+        openDigitalCheckout() {
+          const isSea = currentLang === 'vi' || currentLang === 'id';
+          const base = isSea ? BORA_BIZ_CONFIG.digitalProducts.seaTopikPdf : BORA_BIZ_CONFIG.digitalProducts.globalPdf;
+          const finalUrl = buildUtmUrl(base, 'digital_pdf');
+          trackEvent('digital_pdf', finalUrl);
+          window.open(finalUrl, '_blank', 'noopener,noreferrer');
+          showSafeToast('Opening PDF bundle checkout...');
+        },
+
+        openPdfPreview() {
+          trackEvent('pdf_preview');
+          const copy = UI_COPY[currentLang] || UI_COPY.en;
+          const titleEl = document.getElementById('pdf-modal-title');
+          if (titleEl) titleEl.textContent = copy.pdfTitle;
+          const modal = document.getElementById('biz-pdf-modal');
+          if (modal) modal.classList.remove('hidden');
+        },
+
+        openTutorOffer() {
+          const isSea = currentLang === 'vi' || currentLang === 'id';
+          const base = isSea ? BORA_BIZ_CONFIG.affiliates.topikSea : BORA_BIZ_CONFIG.affiliates.tutor;
+          const finalUrl = buildUtmUrl(base, 'tutor_cpa');
+          trackEvent('tutor_cpa', finalUrl);
+          window.open(finalUrl, '_blank', 'noopener,noreferrer');
+          showSafeToast('Opening 1:1 native tutor offer...');
+        },
+
+        openNewsletterModal() {
+          trackEvent('newsletter_open');
+          const modal = document.getElementById('biz-newsletter-modal');
+          const status = document.getElementById('biz-nl-status');
+          if (status) status.classList.add('hidden');
+          if (modal) modal.classList.remove('hidden');
+        },
+
+        async submitNewsletter(event) {
+          if (event) event.preventDefault();
+          const emailInput = document.getElementById('biz-nl-email');
+          const goalSelect = document.getElementById('biz-nl-goal');
+          const statusEl = document.getElementById('biz-nl-status');
+          const submitBtn = document.getElementById('biz-nl-submit');
+          const email = emailInput ? emailInput.value.trim() : '';
+          const goal = goalSelect ? goalSelect.value : 'travel';
+          if (!email) return;
+
+          if (submitBtn) submitBtn.disabled = true;
+          try {
+            const leads = JSON.parse(localStorage.getItem(NL_KEY) || '[]');
+            leads.push({ email, goal, lang: currentLang, track: currentTrack, at: new Date().toISOString() });
+            localStorage.setItem(NL_KEY, JSON.stringify(leads));
+            trackEvent('newsletter_submit', goal);
+
+            if (BORA_BIZ_CONFIG.newsletterEndpoint) {
+              await fetch(BORA_BIZ_CONFIG.newsletterEndpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, goal, lang: currentLang, track: currentTrack })
+              });
+            }
+          } catch (e) {}
+          if (submitBtn) submitBtn.disabled = false;
+          if (emailInput) emailInput.value = '';
+          if (statusEl) {
+            statusEl.textContent = '🎉 Subscribed! Your Free Hangul Cheat Sheet PDF is on the way.';
+            statusEl.classList.remove('hidden');
+          }
+          showSafeToast('🎁 Free Hangul PDF unlocked!');
+        },
+
+        async triggerPwaInstall() {
+          if (!deferredPwaPrompt) {
+            showSafeToast('Use browser menu → "Add to Home Screen"');
+            return;
+          }
+          trackEvent('pwa_install_click');
+          deferredPwaPrompt.prompt();
+          try {
+            await deferredPwaPrompt.userChoice;
+          } catch (e) {}
+          deferredPwaPrompt = null;
+          const btn = document.getElementById('pwa-install-btn');
+          if (btn) btn.classList.add('hidden');
+        },
+
+        openSupportLink() {
+          trackEvent('support_coffee');
+          window.open(BORA_BIZ_CONFIG.supportUrl, '_blank', 'noopener,noreferrer');
+          showSafeToast('☕ Thank you for supporting BoraKorean!');
+        },
+
+        openPartnerModal() {
+          trackEvent('partner_modal_open');
+          const mailto = document.getElementById('biz-sponsor-mailto');
+          if (mailto) mailto.href = `mailto:${BORA_BIZ_CONFIG.sponsorEmail}?subject=BoraKorean%20Partnership%20Inquiry`;
+          const modal = document.getElementById('biz-partner-modal');
+          if (modal) modal.classList.remove('hidden');
+        },
+
+        copySponsorEmail() {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = BORA_BIZ_CONFIG.sponsorEmail;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            trackEvent('partner_email_copy');
+            showSafeToast(`📋 Copied: ${BORA_BIZ_CONFIG.sponsorEmail}`);
+          } catch (e) {
+            showSafeToast(BORA_BIZ_CONFIG.sponsorEmail);
+          }
+        },
+
+        handleAdminTap() {
+          adminTapCount += 1;
+          clearTimeout(adminTapTimer);
+          adminTapTimer = setTimeout(() => { adminTapCount = 0; }, 1200);
+          if (adminTapCount >= 3) {
+            adminTapCount = 0;
+            this.openAnalyticsModal();
+          }
+        },
+
+        openAnalyticsModal() {
+          const modal = document.getElementById('biz-analytics-modal');
+          const body = document.getElementById('biz-analytics-body');
+          if (body) {
+            let stats = {};
+            let leads = [];
+            try { stats = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+            try { leads = JSON.parse(localStorage.getItem(NL_KEY) || '[]'); } catch (e) {}
+            const entries = Object.entries(stats).sort((a, b) => b[1] - a[1]);
+            const rowsHtml = entries.length
+              ? entries.map(([k, v]) => `
+                  <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                    <span class="font-bold text-slate-700 truncate pr-2">${k}</span>
+                    <span class="px-2 py-0.5 rounded-lg bg-bora-100 text-bora-700 font-black shrink-0">${v}</span>
+                  </div>
+                `).join('')
+              : '<p class="text-slate-400 text-center py-3">No business clicks recorded yet.</p>';
+            body.innerHTML = `
+              <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
+                <span class="font-extrabold text-emerald-800">Newsletter Leads (Local)</span>
+                <span class="font-black text-emerald-700">${leads.length}</span>
+              </div>
+              ${rowsHtml}
+            `;
+          }
+          if (modal) modal.classList.remove('hidden');
+        },
+
+        resetAnalytics() {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (e) {}
+          this.openAnalyticsModal();
+          showSafeToast('Local analytics stats cleared.');
+        },
+
+        openDiscoverGallery() {
+          const modal = document.getElementById('discover-gallery-modal');
+          if (modal) modal.classList.remove('hidden');
+        },
+
+        closeDiscoverGallery() {
+          const modal = document.getElementById('discover-gallery-modal');
+          if (modal) modal.classList.add('hidden');
+        },
+
+        closeModal(id) {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        }
+      };
+    })();
+
+    /**
+     * 3. 단독 미리보기 폴백 엔진
+     *    - 실서버에 ./js/core.js, learn.js, tools.js 가 존재하면 간섭하지 않습니다.
+     *    - Preview 환경처럼 외부 JS 파일이 없을 때만 모든 탭·퀴즈·롤플레이·한글·단어장을 동작시킵니다.
+     */
+    (function initStandalonePreviewFallback() {
+      if (typeof window.switchLessonCategory === 'function' && typeof window.switchTab === 'function') {
+        window.addEventListener('DOMContentLoaded', () => BoraBizEngine.init());
+        if (document.readyState !== 'loading') BoraBizEngine.init();
+        return;
+      }
+
+      const SAMPLE_TRACKS = {
+        cafe: {
+          badge: 'Real-Life · Cafe', title: 'Cafe Ordering', loc: 'Seongsu-dong, Seoul',
+          goal: 'Order iced coffee, adjust sweetness, and ask for takeout like a local.',
+          img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80',
+          items: [
+            { id: 'c1', lv: 1, ko: '아아 한 잔 주세요.', roman: 'a-a han jan ju-se-yo.', en: 'One Iced Americano, please.', note: '아아 is short for 아이스 아메리카노, Korea\'s #1 cafe drink.' },
+            { id: 'c2', lv: 1, ko: '매장에서 먹고 갈게요.', roman: 'mae-jang-e-seo meok-go gal-ge-yo.', en: 'For here, please.', note: 'Used when dining/drinking inside the cafe.' },
+            { id: 'c3', lv: 2, ko: '덜 달게 해주세요.', roman: 'deol dal-ge hae-ju-se-yo.', en: 'Please make it less sweet.', note: '덜 means "less". Great for lattes and ades.' }
+          ]
+        },
+        airport: {
+          badge: 'Daily · Airport Arrival', title: 'Airport Arrival', loc: 'Incheon Int\'l Airport',
+          goal: 'Navigate SIM cards, AREX express train, and airport limousine buses.',
+          img: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=900&q=80',
+          items: [
+            { id: 'a1', lv: 1, ko: '공항철도 어디서 타요?', roman: 'gong-hang-cheol-do eo-di-seo ta-yo?', en: 'Where do I take the Airport Railroad?', note: '공항철도 (AREX) connects Incheon Airport to Seoul Station.' },
+            { id: 'a2', lv: 2, ko: '유심 여기서 살 수 있어요?', roman: 'yu-sim yeo-gi-seo sal su i-sseo-yo?', en: 'Can I buy a SIM card here?', note: '유심 (USIM) is universally understood in Korea.' }
+          ]
+        },
+        kpop: {
+          badge: 'Culture · K-Pop & Fandom', title: 'K-Pop & Fandom', loc: 'KSPO Dome / Hongdae',
+          goal: 'Talk about biases, comebacks, and concert cheering phrases.',
+          img: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80',
+          items: [
+            { id: 'k1', lv: 1, ko: '최애가 누구예요?', roman: 'choe-ae-ga nu-gu-ye-yo?', en: 'Who is your bias?', note: '최애 means "ultimate favorite" (최고로 애정하는).' },
+            { id: 'k2', lv: 2, ko: '컴백 너무 기대돼요!', roman: 'keom-baek neo-mu gi-dae-dwae-yo!', en: 'I\'m so excited for the comeback!', note: '기대돼요 is used whenever you look forward to something.' }
+          ]
+        },
+        shopping: {
+          badge: 'Real-Life · Shopping', title: 'Shopping & Payment', loc: 'Myeongdong / Olive Young',
+          goal: 'Ask for sizes, pay by card, and request instant tax refunds.',
+          img: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80',
+          items: [
+            { id: 's1', lv: 1, ko: '이거 얼마예요?', roman: 'i-geo eol-ma-ye-yo?', en: 'How much is this?', note: 'Essential survival phrase at markets and boutiques.' },
+            { id: 's2', lv: 2, ko: '텍스 리펀 되나요?', roman: 'tek-seu ri-peon doe-na-yo?', en: 'Is tax refund available?', note: 'Bring your passport for instant tax-free checkout at Olive Young.' }
+          ]
+        }
+      };
+
+      const DEMO_WORDS = [
+        { cat: 'Basics', ko: '안녕하세요', roman: 'an-nyeong-ha-se-yo', meaning: 'Hello (polite)' },
+        { cat: 'Cafe', ko: '아이스 아메리카노', roman: 'a-i-seu a-me-ri-ka-no', meaning: 'Iced Americano' },
+        { cat: 'Travel', ko: '감사합니다', roman: 'gam-sa-ham-ni-da', meaning: 'Thank you (formal)' },
+        { cat: 'K-Pop', ko: '최애', roman: 'choe-ae', meaning: 'Favorite / Bias' },
+        { cat: 'Shopping', ko: '얼마예요?', roman: 'eol-ma-ye-yo?', meaning: 'How much is it?' }
+      ];
+
+      const DEMO_GALLERY = [
+        { loc: 'Gyeongbokgung, Seoul', ko: '정말 아름다워요!', roman: 'jeong-mal a-reum-da-wo-yo!', en: 'It is truly beautiful!', img: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=600&q=80' },
+        { loc: 'Seongsu-dong, Seoul', ko: '분위기 너무 좋아요.', roman: 'bun-wi-gi neo-mu jo-a-yo.', en: 'The vibe is so nice.', img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80' },
+        { loc: 'Cheonggyecheon, Seoul', ko: '산책하기 좋아요.', roman: 'san-chaek-ha-gi jo-a-yo.', en: 'Great for a walk.', img: 'https://images.unsplash.com/photo-1601621915196-2621bfb0cd6e?auto=format&fit=crop&w=600&q=80' }
+      ];
+
+      let demoTrack = 'cafe';
+      let demoLevel = 'all';
+      let demoLang = 'en';
+      let demoRoman = true;
+      let demoXp = 35;
+      let demoStreak = 3;
+      let demoWordIdx = 0;
+      let demoWordFlipped = false;
+      let demoSrs = [DEMO_WORDS[1]];
+      let activeQuizItem = SAMPLE_TRACKS.cafe.items[0];
+      let activeQuizMode = 'meaning';
+      let completedIds = new Set(['c1']);
+
+      // 한글 음절 조합기 상태
+      const CHO_BASIC = ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+      const CHO_DOUBLE = ['ㄲ','ㄸ','ㅃ','ㅆ','ㅉ'];
+      const CHO_ALL = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+      const CHO_ROM = ['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+      const JUNG_BASIC = ['ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ','ㅜ','ㅠ','ㅡ','ㅣ'];
+      const JUNG_COMP = ['ㅐ','ㅒ','ㅔ','ㅖ','ㅘ','ㅙ','ㅚ','ㅝ','ㅞ','ㅟ','ㅢ'];
+      const JUNG_ALL = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+      const JUNG_ROM = ['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+      const JONG_LIST = [
+        { ch: '', idx: 0, rom: '', label: 'None' },
+        { ch: 'ㄱ', idx: 1, rom: 'k', label: 'ㄱ' },
+        { ch: 'ㄴ', idx: 4, rom: 'n', label: 'ㄴ' },
+        { ch: 'ㄹ', idx: 8, rom: 'l', label: 'ㄹ' },
+        { ch: 'ㅁ', idx: 16, rom: 'm', label: 'ㅁ' },
+        { ch: 'ㅂ', idx: 17, rom: 'p', label: 'ㅂ' },
+        { ch: 'ㅅ', idx: 19, rom: 't', label: 'ㅅ' },
+        { ch: 'ㅇ', idx: 21, rom: 'ng', label: 'ㅇ' }
+      ];
+      let hCho = 0, hJung = 0, hJong = 0, hChoGroup = 'basic', hJungGroup = 'basic', traceOn = true;
+
+      window.showToast = function (msg) {
+        const t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(window.__demoToastTimer);
+        window.__demoToastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+      };
+
+      window.speakText = function (text, rate = 1) {
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'ko-KR';
+            u.rate = rate;
+            window.speechSynthesis.speak(u);
+          } else {
+            window.showToast('🔊 ' + text);
+          }
+        } catch (e) {
+          window.showToast('🔊 ' + text);
+        }
+      };
+
+      function syncStatsUi() {
+        ['pc-streak', 'mob-streak', 'prof-streak'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = String(demoStreak);
+        });
+        ['pc-xp', 'mob-xp', 'prof-xp'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = String(demoXp);
+        });
+        const daily = Math.min(50, demoXp);
+        const pcDaily = document.getElementById('pc-daily');
+        if (pcDaily) pcDaily.textContent = String(daily);
+        const dailyTxt = document.getElementById('daily-xp-text');
+        if (dailyTxt) dailyTxt.textContent = String(daily);
+        const dailyBar = document.getElementById('daily-xp-bar');
+        if (dailyBar) dailyBar.style.width = `${Math.round((daily / 50) * 100)}%`;
+
+        const stamps = document.getElementById('weekly-stamps');
+        if (stamps) {
+          const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+          stamps.innerHTML = days.map((d, i) => `
+            <div class="py-1 rounded-lg text-center text-[10px] font-black ${i < 3 ? 'bg-bora-600 text-white' : 'bg-bora-50 text-slate-400'}">${i < 3 ? '✓' : d}</div>
+          `).join('');
+        }
+      }
+
+      function renderDemoTrack() {
+        const data = SAMPLE_TRACKS[demoTrack] || SAMPLE_TRACKS.cafe;
+        const filtered = demoLevel === 'all' ? data.items : data.items.filter((i) => i.lv === Number(demoLevel));
+        const headerSub = document.getElementById('header-track-label');
+        if (headerSub) headerSub.textContent = 'borakorean.com';
+
+        document.getElementById('continue-title').textContent = data.items[0].ko;
+        document.getElementById('continue-sub').textContent = `${data.items[0].en} · ${data.title}`;
+        document.getElementById('track-badge').textContent = data.badge;
+        document.getElementById('track-title').textContent = data.title;
+        document.getElementById('track-goal').textContent = data.goal;
+        document.getElementById('track-location').textContent = data.loc;
+        const bannerImg = document.getElementById('track-banner-img');
+        if (bannerImg) { bannerImg.style.opacity = '1'; bannerImg.src = data.img; }
+        const doneCount = data.items.filter((i) => completedIds.has(i.id)).length;
+        document.getElementById('track-progress').textContent = `${doneCount}/${data.items.length}`;
+
+        const list = document.getElementById('lesson-track');
+        list.innerHTML = filtered.map((item) => `
+          <div onclick="window.__openDemoQuiz('${item.id}')" class="cursor-pointer bg-white hover:bg-bora-50/50 rounded-2xl p-3.5 border border-bora-100 shadow-sm flex items-center justify-between gap-3 transition-all active:scale-[0.99]">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-bora-50 text-bora-700">LV.${item.lv}</span>
+                ${completedIds.has(item.id) ? '<span class="text-[10px] font-extrabold text-emerald-600"><i class="fa-solid fa-circle-check mr-0.5"></i>Done</span>' : ''}
+              </div>
+              <p class="text-sm font-black text-slate-900 truncate">${item.ko}</p>
+              ${demoRoman ? `<p class="text-[11px] font-semibold text-bora-600 truncate">${item.roman}</p>` : ''}
+              <p class="text-xs text-slate-500 truncate">${item.en}</p>
+            </div>
+            <button onclick="event.stopPropagation(); speakText('${item.ko.replace(/'/g, "\\'")}')" class="w-9 h-9 rounded-xl bg-bora-50 hover:bg-bora-100 text-bora-600 flex items-center justify-center shrink-0" aria-label="Listen">
+              <i class="fa-solid fa-volume-high text-xs"></i>
+            </button>
+          </div>
+        `).join('');
+
+        // 말하기 스튜디오 목록 동기화
+        const speakList = document.getElementById('speaking-list');
+        if (speakList) {
+          speakList.innerHTML = data.items.map((item) => `
+            <div class="bg-white rounded-2xl p-3.5 border border-bora-100 shadow-sm space-y-2">
+              <div>
+                <p class="text-sm font-black text-slate-900">${item.ko}</p>
+                ${demoRoman ? `<p class="text-[11px] font-semibold text-bora-600">${item.roman}</p>` : ''}
+                <p class="text-xs text-slate-500">${item.en}</p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="speakText('${item.ko.replace(/'/g, "\\'")}', 1)" class="flex-1 py-2 rounded-xl bg-bora-50 text-bora-700 text-xs font-extrabold"><i class="fa-solid fa-volume-high mr-1"></i>1.0x</button>
+                <button onclick="speakText('${item.ko.replace(/'/g, "\\'")}', 0.65)" class="flex-1 py-2 rounded-xl bg-purple-50 text-purple-700 text-xs font-extrabold">🐢 0.65x</button>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        // 모바일 셀렉트 박스 채우기
+        const sel = document.getElementById('mobile-cat-select');
+        if (sel && !sel.options.length) {
+          Object.keys(SAMPLE_TRACKS).forEach((k) => {
+            const opt = document.createElement('option');
+            opt.value = k;
+            opt.textContent = SAMPLE_TRACKS[k].title;
+            sel.appendChild(opt);
+          });
+        }
+        if (sel && SAMPLE_TRACKS[demoTrack]) sel.value = demoTrack;
+      }
+
+      function renderPracticeExtras() {
+        const revCard = document.getElementById('today-review-card');
+        const revCount = document.getElementById('today-review-count');
+        const revList = document.getElementById('today-review-list');
+        if (revCard && revCount && revList) {
+          revCard.classList.remove('hidden');
+          revCount.textContent = String(demoSrs.length);
+          revList.innerHTML = demoSrs.map((w) => `
+            <button onclick="speakText('${w.ko}')" class="px-2.5 py-1 rounded-xl bg-white border border-rose-200 text-[11px] font-extrabold text-rose-800">${w.ko}</button>
+          `).join('');
+        }
+
+        const photoStrip = document.getElementById('photo-hotspot-strip');
+        if (photoStrip) {
+          photoStrip.innerHTML = DEMO_GALLERY.map((g, idx) => `
+            <button onclick="window.__openDemoHotspot(${idx})" class="w-40 shrink-0 snap-start rounded-2xl overflow-hidden border border-bora-100 bg-white text-left shadow-sm">
+              <img src="${g.img}" alt="${g.loc}" class="w-full h-24 object-cover" />
+              <div class="p-2">
+                <p class="text-[11px] font-black text-slate-900 truncate">${g.ko}</p>
+                <p class="text-[10px] text-slate-500 truncate">${g.loc}</p>
+              </div>
+            </button>
+          `).join('');
+        }
+
+        const discStrip = document.getElementById('discover-photo-strip');
+        if (discStrip) {
+          discStrip.innerHTML = DEMO_GALLERY.map((g, idx) => `
+            <button onclick="window.__openDemoShare(${idx})" class="w-48 shrink-0 snap-start rounded-2xl overflow-hidden border border-bora-100 bg-white text-left shadow-sm">
+              <img src="${g.img}" alt="${g.loc}" class="w-full h-32 object-cover" />
+              <div class="p-2.5">
+                <p class="text-xs font-black text-slate-900 truncate">${g.ko}</p>
+                <p class="text-[10px] text-slate-500 truncate">${g.en}</p>
+              </div>
+            </button>
+          `).join('');
+        }
+      }
+
+      function renderHangul() {
+        const code = 0xAC00 + (hCho * 21 * 28) + (hJung * 28) + hJong;
+        const ch = String.fromCharCode(code);
+        const jongObj = JONG_LIST.find((j) => j.idx === hJong) || JONG_LIST[0];
+        document.getElementById('hangul-result').textContent = ch;
+        document.getElementById('hangul-roman').textContent = `${CHO_ROM[hCho]}${JUNG_ROM[hJung]}${jongObj.rom}`;
+        document.getElementById('hangul-formula').textContent = `${CHO_ALL[hCho]} + ${JUNG_ALL[hJung]}${jongObj.ch ? ' + ' + jongObj.ch : ''}`;
+        const guide = document.getElementById('hangul-trace-guide');
+        if (guide) {
+          guide.textContent = ch;
+          guide.classList.toggle('hidden', !traceOn);
+        }
+
+        const cList = hChoGroup === 'basic' ? CHO_BASIC : CHO_DOUBLE;
+        document.getElementById('hangul-consonants').innerHTML = cList.map((c) => {
+          const idx = CHO_ALL.indexOf(c);
+          return `<button onclick="window.__setCho(${idx})" class="py-1.5 rounded-xl text-xs font-black ${hCho === idx ? 'bg-bora-600 text-white' : 'bg-slate-100 text-slate-700'}">${c}</button>`;
+        }).join('');
+
+        const vList = hJungGroup === 'basic' ? JUNG_BASIC : JUNG_COMP;
+        document.getElementById('hangul-vowels').innerHTML = vList.map((v) => {
+          const idx = JUNG_ALL.indexOf(v);
+          return `<button onclick="window.__setJung(${idx})" class="py-1.5 rounded-xl text-xs font-black ${hJung === idx ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-700'}">${v}</button>`;
+        }).join('');
+
+        document.getElementById('hangul-batchims').innerHTML = JONG_LIST.map((j) => `
+          <button onclick="window.__setJong(${j.idx})" class="py-1.5 rounded-xl text-[11px] font-black ${hJong === j.idx ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'}">${j.label}</button>
+        `).join('');
+      }
+
+      function renderWordCard() {
+        const w = DEMO_WORDS[demoWordIdx % DEMO_WORDS.length];
+        document.getElementById('wc-category').textContent = w.cat;
+        document.getElementById('wc-index').textContent = String((demoWordIdx % DEMO_WORDS.length) + 1);
+        document.getElementById('wc-total').textContent = String(DEMO_WORDS.length);
+        document.getElementById('wc-ko').textContent = w.ko;
+        const rEl = document.getElementById('wc-roman');
+        rEl.textContent = w.roman;
+        rEl.classList.toggle('hidden', !demoRoman);
+        const mEl = document.getElementById('wc-meaning');
+        mEl.textContent = w.meaning;
+        mEl.classList.toggle('hidden', !demoWordFlipped);
+
+        document.getElementById('srs-tab-count').textContent = String(demoSrs.length);
+        document.getElementById('wordbook-count').textContent = String(demoSrs.length);
+        const wbList = document.getElementById('wordbook-list');
+        if (wbList) {
+          wbList.innerHTML = demoSrs.map((item) => `
+            <div class="p-3 rounded-xl bg-bora-50/70 border border-bora-100 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-black text-slate-900">${item.ko}</p>
+                <p class="text-[11px] text-slate-500">${item.meaning}</p>
+              </div>
+              <button onclick="speakText('${item.ko}')" class="w-8 h-8 rounded-lg bg-white text-bora-600 flex items-center justify-center"><i class="fa-solid fa-volume-high text-xs"></i></button>
+            </div>
+          `).join('');
+        }
+      }
+
+      function setupHangulCanvas() {
+        const canvas = document.getElementById('hangul-canvas');
+        if (!canvas || canvas.__inited) return;
+        canvas.__inited = true;
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+        function resize() {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+          }
+        }
+        resize();
+        window.addEventListener('resize', resize);
+        function getPos(e) {
+          const rect = canvas.getBoundingClientRect();
+          const pt = e.touches ? e.touches[0] : e;
+          return { x: pt.clientX - rect.left, y: pt.clientY - rect.top };
+        }
+        function start(e) { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }
+        function move(e) {
+          if (!drawing) return;
+          e.preventDefault();
+          const p = getPos(e);
+          ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.strokeStyle = '#6d28d9';
+          ctx.lineTo(p.x, p.y); ctx.stroke();
+        }
+        function end() { drawing = false; }
+        canvas.addEventListener('mousedown', start);
+        canvas.addEventListener('mousemove', move);
+        window.addEventListener('mouseup', end);
+        canvas.addEventListener('touchstart', start, { passive: false });
+        canvas.addEventListener('touchmove', move, { passive: false });
+        canvas.addEventListener('touchend', end);
+      }
+
+      window.__setCho = (i) => { hCho = i; renderHangul(); };
+      window.__setJung = (i) => { hJung = i; renderHangul(); };
+      window.__setJong = (i) => { hJong = i; renderHangul(); };
+      window.setConsonantGroup = (g) => { hChoGroup = g; renderHangul(); };
+      window.setVowelGroup = (g) => { hJungGroup = g; renderHangul(); };
+      window.toggleTraceMode = () => {
+        traceOn = !traceOn;
+        document.getElementById('trace-mode-btn').textContent = `Trace: ${traceOn ? 'ON' : 'OFF'}`;
+        renderHangul();
+      };
+      window.clearCanvas = () => {
+        const c = document.getElementById('hangul-canvas');
+        if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+      };
+
+      window.switchTab = function (tab) {
+        ['learn', 'hangul', 'wordbook', 'speak', 'profile'].forEach((t) => {
+          const sec = document.getElementById('tab-' + t);
+          if (sec) sec.classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          const active = btn.dataset.tab === tab;
+          btn.classList.toggle('text-bora-600', active);
+          btn.classList.toggle('text-slate-400', !active);
+        });
+        if (tab === 'hangul') { renderHangul(); setTimeout(setupHangulCanvas, 50); }
+        if (tab === 'wordbook') renderWordCard();
+      };
+
+      window.goHome = () => window.switchTab('learn');
+
+      window.switchLessonCategory = function (cat) {
+        demoTrack = SAMPLE_TRACKS[cat] ? cat : 'cafe';
+        renderDemoTrack();
+        BoraBizEngine.syncTrack(cat);
+        window.switchTab('learn');
+      };
+
+      window.switchLearnSubTab = function (sub) {
+        const isLessons = sub === 'lessons';
+        document.getElementById('learn-panel-lessons').classList.toggle('hidden', !isLessons);
+        document.getElementById('learn-panel-practice').classList.toggle('hidden', isLessons);
+        document.getElementById('learn-sub-lessons').className = isLessons
+          ? 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-bora-600 text-white transition-all'
+          : 'flex-1 py-2 rounded-xl text-xs font-extrabold text-slate-500 transition-all';
+        document.getElementById('learn-sub-practice').className = !isLessons
+          ? 'relative flex-1 py-2 rounded-xl text-xs font-extrabold bg-bora-600 text-white transition-all'
+          : 'relative flex-1 py-2 rounded-xl text-xs font-extrabold text-slate-500 transition-all';
+      };
+
+      window.setLevelFilter = function (lv) {
+        demoLevel = lv;
+        document.querySelectorAll('.lv-btn').forEach((b) => {
+          const active = String(b.dataset.lv) === String(lv);
+          b.className = active
+            ? 'lv-btn flex-1 py-1.5 rounded-xl text-[11px] font-extrabold bg-bora-600 text-white transition-all'
+            : 'lv-btn flex-1 py-1.5 rounded-xl text-[11px] font-extrabold bg-white text-slate-600 border border-bora-100 transition-all';
+        });
+        renderDemoTrack();
+      };
+
+      window.openLanguageModal = () => document.getElementById('lang-modal').classList.remove('hidden');
+      window.closeLanguageModal = () => document.getElementById('lang-modal').classList.add('hidden');
+      window.setLanguage = function (lang) {
+        demoLang = lang;
+        const labels = { en: '🇺🇸 English', es: '🇪🇸 Español', vi: '🇻🇳 Tiếng Việt', id: '🇮🇩 Bahasa Indonesia' };
+        const pcLbl = document.getElementById('pc-lang-label');
+        if (pcLbl) pcLbl.textContent = labels[lang] || labels.en;
+        const mobBtn = document.getElementById('mob-lang-btn');
+        if (mobBtn) mobBtn.textContent = lang.toUpperCase();
+        window.closeLanguageModal();
+        BoraBizEngine.syncLang(lang);
+        window.showToast(`Language switched to ${lang.toUpperCase()}`);
+      };
+
+      window.toggleRomanization = function () {
+        demoRoman = !demoRoman;
+        const pcBtn = document.getElementById('pc-roman-btn');
+        if (pcBtn) pcBtn.textContent = `ABC: ${demoRoman ? 'ON' : 'OFF'}`;
+        renderDemoTrack();
+        renderWordCard();
+      };
+
+      window.toggleTextSize = function () {
+        document.documentElement.classList.toggle('large-text');
+        const isLarge = document.documentElement.classList.contains('large-text');
+        window.showToast(isLarge ? 'Large text: ON' : 'Large text: OFF');
+      };
+
+      window.__openDemoQuiz = function (id) {
+        const all = Object.values(SAMPLE_TRACKS).flatMap((t) => t.items);
+        activeQuizItem = all.find((x) => x.id === id) || all[0];
+        activeQuizMode = 'meaning';
+        renderQuizModal();
+        document.getElementById('quiz-modal').classList.remove('hidden');
+      };
+
+      function renderQuizModal() {
+        document.getElementById('quiz-korean').textContent = activeQuizItem.ko;
+        const rEl = document.getElementById('quiz-roman');
+        rEl.textContent = activeQuizItem.roman;
+        rEl.classList.toggle('hidden', !demoRoman);
+        document.getElementById('quiz-grammar-body').textContent = activeQuizItem.note;
+        document.getElementById('quiz-feedback').classList.add('hidden');
+        document.getElementById('quiz-next-btn').classList.add('hidden');
+        const opts = [activeQuizItem.en, 'Where is the subway station?', 'Please give me the menu.'].sort(() => Math.random() - 0.5);
+        document.getElementById('quiz-options').innerHTML = opts.map((opt) => `
+          <button onclick="window.__answerDemoQuiz(${opt === activeQuizItem.en})" class="w-full p-3 rounded-2xl bg-white hover:bg-bora-50 border border-bora-200 text-left text-xs font-extrabold text-slate-800 transition-all">${opt}</button>
+        `).join('');
+      }
+
+      window.__answerDemoQuiz = function (correct) {
+        const fb = document.getElementById('quiz-feedback');
+        fb.classList.remove('hidden');
+        if (correct) {
+          fb.className = 'rounded-2xl p-3.5 text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
+          fb.textContent = '✅ Correct! +10 XP';
+          demoXp += 10;
+          completedIds.add(activeQuizItem.id);
+          syncStatsUi();
+          renderDemoTrack();
+          document.getElementById('quiz-next-btn').classList.remove('hidden');
+        } else {
+          fb.className = 'rounded-2xl p-3.5 text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200';
+          fb.textContent = '❌ Try again! Listen to the phrase once more.';
+        }
+      };
+
+      window.continueLearning = () => window.__openDemoQuiz((SAMPLE_TRACKS[demoTrack] || SAMPLE_TRACKS.cafe).items[0].id);
+      window.closeQuiz = () => document.getElementById('quiz-modal').classList.add('hidden');
+      window.setQuizMode = (m) => { activeQuizMode = m; renderQuizModal(); };
+      window.setQuizSpeechStyle = () => {};
+      window.speakCurrentQuiz = (rate) => window.speakText(activeQuizItem.ko, rate);
+      window.revealListenHint = () => window.showToast(activeQuizItem.en);
+      window.goNextQuizStep = () => window.closeQuiz();
+      window.replayQuizVideo = () => {};
+      window.toggleBookmarkCurrent = () => {
+        demoSrs.push({ cat: 'Lesson', ko: activeQuizItem.ko, roman: activeQuizItem.roman, meaning: activeQuizItem.en });
+        renderWordCard();
+        renderPracticeExtras();
+        window.showToast('Saved to SRS Wordbook!');
+      };
+
+      window.__openDemoShare = function (idx) {
+        const g = DEMO_GALLERY[idx] || DEMO_GALLERY[0];
+        document.getElementById('share-ko').textContent = g.ko;
+        document.getElementById('share-roman').textContent = g.roman;
+        document.getElementById('share-meaning').textContent = g.en;
+        document.getElementById('share-location').textContent = '📍 ' + g.loc;
+        const img = document.getElementById('share-bg-img');
+        img.classList.remove('hidden');
+        img.src = g.img;
+        document.getElementById('share-modal').classList.remove('hidden');
+      };
+      window.openShareCardCurrent = () => {
+        document.getElementById('share-ko').textContent = activeQuizItem.ko;
+        document.getElementById('share-roman').textContent = activeQuizItem.roman;
+        document.getElementById('share-meaning').textContent = activeQuizItem.en;
+        document.getElementById('share-modal').classList.remove('hidden');
+      };
+      window.closeShareCard = () => document.getElementById('share-modal').classList.add('hidden');
+      window.cycleSharePhoto = () => window.__openDemoShare(Math.floor(Math.random() * DEMO_GALLERY.length));
+      window.toggleSharePhotoBg = () => document.getElementById('share-bg-img').classList.toggle('hidden');
+      window.copyShareText = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = `${document.getElementById('share-ko').textContent} — ${document.getElementById('share-meaning').textContent} (borakorean.com)`;
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        } catch (e) {}
+        window.showToast('📋 Share text copied!');
+      };
+      window.downloadSharePng = () => window.showToast('📸 PNG export ready in full build!');
+
+      window.openRoleplay = function (type) {
+        const titles = { cafe: '☕ Seoul Cafe Roleplay', restaurant: '🍢 Restaurant Roleplay', transport: '🚇 Subway & Taxi', shopping: '🛍️ Myeongdong Shopping' };
+        document.getElementById('rp-modal-title').textContent = titles[type] || titles.cafe;
+        document.getElementById('rp-scene-img').src = SAMPLE_TRACKS.cafe.img;
+        document.getElementById('rp-chat-log').innerHTML = `
+          <div class="bg-white rounded-2xl p-3 border border-bora-100 max-w-[85%] shadow-sm">
+            <p class="text-xs font-black text-slate-900">어서 오세요! 무엇을 도와드릴까요?</p>
+            <p class="text-[11px] text-slate-500">Welcome! How can I help you?</p>
+          </div>
+        `;
+        document.getElementById('rp-choices').innerHTML = `
+          <button onclick="window.__rpPick('아아 한 잔 주세요.')" class="w-full py-2.5 px-3 rounded-xl bg-bora-600 text-white text-xs font-extrabold text-left">아아 한 잔 주세요. (One Iced Americano, please.)</button>
+          <button onclick="window.__rpPick('포장해 주세요.')" class="w-full py-2.5 px-3 rounded-xl bg-bora-50 text-bora-700 text-xs font-extrabold text-left">포장해 주세요. (Takeout, please.)</button>
+        `;
+        document.getElementById('roleplay-modal').classList.remove('hidden');
+      };
+      window.__rpPick = function (line) {
+        window.speakText(line);
+        document.getElementById('rp-chat-log').innerHTML += `
+          <div class="ml-auto bg-bora-600 text-white rounded-2xl p-3 max-w-[85%] shadow-sm">
+            <p class="text-xs font-black">${line}</p>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-xs font-bold text-emerald-800">
+            🎉 Great job! Roleplay complete (+15 XP)
+          </div>
+        `;
+        demoXp += 15;
+        syncStatsUi();
+      };
+      window.closeRoleplay = () => document.getElementById('roleplay-modal').classList.add('hidden');
+
+      window.__openDemoHotspot = function (idx) {
+        const g = DEMO_GALLERY[idx] || DEMO_GALLERY[0];
+        document.getElementById('hs-modal-loc').textContent = g.loc;
+        document.getElementById('hs-modal-title').textContent = 'Real Korea Sign';
+        document.getElementById('hs-photo-img').src = g.img;
+        document.getElementById('hs-spot-ko').textContent = g.ko;
+        document.getElementById('hs-spot-roman').textContent = g.roman;
+        document.getElementById('hs-spot-meaning').textContent = g.en;
+        document.getElementById('hs-spot-note').textContent = 'Tap Listen to hear natural Korean pronunciation.';
+        document.getElementById('hotspot-modal').classList.remove('hidden');
+      };
+      window.closeHotspotModal = () => document.getElementById('hotspot-modal').classList.add('hidden');
+      window.speakActiveHotspot = () => window.speakText(document.getElementById('hs-spot-ko').textContent);
+      window.saveActiveHotspotToSrs = () => window.showToast('Saved sign to SRS!');
+      window.startHotspotQuiz = () => window.showToast('Photo Quiz unlocked (+15 XP)!');
+      window.backToHotspotExplore = () => {};
+      window.speakHotspotQuizQuestion = () => {};
+      window.nextHotspotQuizStep = () => {};
+
+      window.claimPotdBonus = () => {
+        window.speakText(document.getElementById('potd-ko').textContent);
+        demoXp += 5;
+        syncStatsUi();
+        window.showToast('✨ +5 XP Phrase of the Day!');
+      };
+      window.toggleLearningFlowAccordion = () => {
+        document.getElementById('learning-flow-body').classList.toggle('hidden');
+      };
+      window.scrollDiscoverGallery = (dir) => {
+        const el = document.getElementById('discover-photo-strip');
+        if (el) el.scrollBy({ left: dir * 200, behavior: 'smooth' });
+      };
+
+      window.switchWordSubTab = (sub) => {
+        const isDeck = sub === 'deck';
+        document.getElementById('word-deck-view').classList.toggle('hidden', !isDeck);
+        document.getElementById('word-srs-view').classList.toggle('hidden', isDeck);
+        document.getElementById('ws-tab-deck').className = isDeck ? 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-bora-600 text-white transition-all' : 'flex-1 py-2 rounded-xl text-xs font-extrabold text-slate-500 transition-all';
+        document.getElementById('ws-tab-srs').className = !isDeck ? 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-bora-600 text-white transition-all' : 'flex-1 py-2 rounded-xl text-xs font-extrabold text-slate-500 transition-all';
+      };
+      window.flipWordCard = () => { demoWordFlipped = !demoWordFlipped; renderWordCard(); };
+      window.nextWordCard = () => { demoWordIdx = (demoWordIdx + 1) % DEMO_WORDS.length; demoWordFlipped = false; renderWordCard(); };
+      window.prevWordCard = () => { demoWordIdx = (demoWordIdx - 1 + DEMO_WORDS.length) % DEMO_WORDS.length; demoWordFlipped = false; renderWordCard(); };
+      window.speakCurrentWord = () => window.speakText(DEMO_WORDS[demoWordIdx % DEMO_WORDS.length].ko);
+      window.addCurrentWordToSrs = () => {
+        demoSrs.push(DEMO_WORDS[demoWordIdx % DEMO_WORDS.length]);
+        renderWordCard();
+        renderPracticeExtras();
+        window.showToast('Added to SRS Review!');
+      };
+      window.setWordbookFilter = () => renderWordCard();
+
+      window.setStudioMode = (m) => {
+        document.getElementById('studio-mode-speak').className = m === 'speak' ? 'flex-1 py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-bora-700 shadow-sm transition-all' : 'flex-1 py-1.5 rounded-lg text-[11px] font-extrabold text-slate-500 transition-all';
+        document.getElementById('studio-mode-listen').className = m === 'listen' ? 'flex-1 py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-bora-700 shadow-sm transition-all' : 'flex-1 py-1.5 rounded-lg text-[11px] font-extrabold text-slate-500 transition-all';
+      };
+      window.setListenRate = (r) => {
+        document.querySelectorAll('.listen-rate-btn').forEach((b) => {
+          const active = Number(b.dataset.rate) === r;
+          b.className = active
+            ? 'listen-rate-btn px-2 py-1 rounded-lg text-[10px] font-extrabold bg-bora-600 text-white shadow-sm transition-all'
+            : 'listen-rate-btn px-2 py-1 rounded-lg text-[10px] font-extrabold text-slate-600 transition-all';
+        });
+      };
+      window.togglePlayAllTrack = () => window.speakText((SAMPLE_TRACKS[demoTrack] || SAMPLE_TRACKS.cafe).items.map((i) => i.ko).join(' '));
+
+      window.openOnboardingModal = () => document.getElementById('onboarding-modal').classList.remove('hidden');
+      window.skipOnboarding = () => document.getElementById('onboarding-modal').classList.add('hidden');
+      window.selectOnboardingGoal = (g) => {
+        const map = { travel: 'cafe', kpop: 'kpop', kdrama: 'kpop', basic: 'airport' };
+        window.skipOnboarding();
+        window.switchLessonCategory(map[g] || 'cafe');
+      };
+
+      window.verifySavedData = () => {
+        const msg = document.getElementById('save-verify-msg');
+        if (msg) { msg.textContent = '✅ Local storage verified and healthy.'; msg.classList.remove('hidden'); }
+      };
+      window.exportBackupJson = () => window.showToast('Backup exported.');
+      window.triggerImportBackup = () => document.getElementById('import-file-input').click();
+      window.handleImportFile = () => document.getElementById('confirm-modal').classList.remove('hidden');
+      window.cancelImportBackup = () => document.getElementById('confirm-modal').classList.add('hidden');
+      window.confirmImportBackup = () => { document.getElementById('confirm-modal').classList.add('hidden'); window.showToast('Backup restored!'); };
+      window.openResetConfirm = () => document.getElementById('reset-modal').classList.remove('hidden');
+      window.closeResetConfirm = () => document.getElementById('reset-modal').classList.add('hidden');
+      window.confirmResetLocalData = () => {
+        demoXp = 0; demoStreak = 0; completedIds.clear();
+        syncStatsUi(); renderDemoTrack();
+        window.closeResetConfirm();
+        window.showToast('Local data reset.');
+      };
+
+      window.openLegalModal = function (type) {
+        const titles = { about: 'About BoraKorean', privacy: 'Privacy Policy', terms: 'Terms of Use', contact: 'Contact Us' };
+        const bodies = {
+          about: 'BoraKorean is a 100% free Korean learning PWA built for global learners with real Seoul phrases, built-in voice, and SRS review.',
+          privacy: 'Your learning progress is stored locally on your device via localStorage. No personal account is required.',
+          terms: 'Free for personal educational use. Partner links on the left panel help keep BoraKorean free.',
+          contact: 'For feedback or partnerships, reach out to partner@borakorean.com.'
+        };
+        document.getElementById('legal-modal-title').textContent = titles[type] || titles.about;
+        document.getElementById('legal-modal-body').innerHTML = `<p>${bodies[type] || bodies.about}</p>`;
+        document.getElementById('legal-modal').classList.remove('hidden');
+      };
+      window.closeLegalModal = () => document.getElementById('legal-modal').classList.add('hidden');
+      window.closeWordLookup = () => document.getElementById('word-lookup-modal').classList.add('hidden');
+      window.speakLookupWord = () => window.speakText(document.getElementById('wl-ko').textContent);
+      window.saveLookupWordToSrs = () => { window.closeWordLookup(); window.showToast('Saved to SRS!'); };
+      window.closeCultureStory = () => document.getElementById('culture-story-modal').classList.add('hidden');
+      window.prevCultureStory = () => {};
+      window.nextCultureStory = () => {};
+
+      function bootPreview() {
+        syncStatsUi();
+        renderDemoTrack();
+        renderPracticeExtras();
+        renderWordCard();
+        BoraBizEngine.init();
+      }
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', bootPreview);
+      } else {
+        bootPreview();
+      }
+    })();
+  </script>
 </body>
 </html>

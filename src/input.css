@@ -1,0 +1,4 @@
+/* Tailwind CSS 기본 레이어 (프로덕션 dist/output.css 빌드용) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
