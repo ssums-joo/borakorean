@@ -1,4 +1,5 @@
 const STORAGE_KEY = 'borakorean_state_v4';
+const SHEET_CACHE_KEY = 'borakorean_sheet_cache_v1';
 const SRS_INTERVALS = [0, 1, 3, 7];
 const MAX_FREEZE = 3;
 
@@ -17,6 +18,8 @@ let isRpTransitioning = false;
 let quizAnswered = false;
 let lastWordSwipeTime = 0;
 let lastGallerySwipeTime = 0;
+let sheetConfig = { enabled: false, lessonsCsvUrl: '', wordsCsvUrl: '' };
+let lastSheetSyncInfo = '';
 
 // 지원 언어 및 메타데이터 (4개 국어 지연 로딩)
 const SUPPORTED_LANGS = ['en', 'es', 'vi', 'id'];
@@ -325,7 +328,7 @@ function showToast(msg) {
   if (!el) return;
   el.textContent = msg; el.classList.remove('hidden');
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.add('hidden'), 2200);
+  showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
 }
 
 function triggerConfetti() {
@@ -403,6 +406,7 @@ function updateAudioEngineStatus() {
     const cardCount = all.filter(l => Array.isArray(l.culture_cards) && l.culture_cards.length > 0).length;
     hdEl.textContent = `HD: ${hdCount} · 🎬 ${vidCount} · 🃏 ${cardCount}`;
   }
+  ensureSheetSyncButton();
 }
 
 function stopAudioPlayback() {
@@ -452,6 +456,252 @@ function playLessonAudio(lesson, rate = 1, onEndCb = null, useCasual = false) {
 function playLessonById(id, rate = 1) {
   const found = findLessonById(id);
   if (found && found.lesson) playLessonAudio(found.lesson, rate);
+}
+
+/* ============================================================
+ * 구글시트 실시간 CSV 파서 & 동기화 엔진
+ * ============================================================ */
+function parseCsvText(csvText) {
+  const text = String(csvText || '').replace(/^\uFEFF/, '');
+  const rows = [];
+  let row = [], cell = '', inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { cell += '"'; i += 1; }
+        else inQuotes = false;
+      } else {
+        cell += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(cell.trim());
+      cell = '';
+    } else if (ch === '\r' || ch === '\n') {
+      if (ch === '\r' && text[i + 1] === '\n') i += 1;
+      row.push(cell.trim());
+      if (row.some(c => c !== '')) rows.push(row);
+      row = [];
+      cell = '';
+    } else {
+      cell += ch;
+    }
+  }
+  row.push(cell.trim());
+  if (row.some(c => c !== '')) rows.push(row);
+  if (rows.length < 2) return [];
+
+  const headers = rows[0].map(h => h.toLowerCase().replace(/\s+/g, '_'));
+  return rows.slice(1).map(cols => {
+    const obj = {};
+    headers.forEach((h, idx) => {
+      if (h) obj[h] = cols[idx] !== undefined ? cols[idx] : '';
+    });
+    return obj;
+  });
+}
+
+function pickCol(row, keys) {
+  for (const k of keys) {
+    if (row[k] !== undefined && String(row[k]).trim() !== '') {
+      return String(row[k]).trim();
+    }
+  }
+  return '';
+}
+
+function mergeLessonsFromCsv(csvText) {
+  const rows = parseCsvText(csvText);
+  let count = 0;
+  rows.forEach((r, idx) => {
+    const korean = pickCol(r, ['korean', 'ko', '한국어', '문장']);
+    if (!korean) return;
+    const cat = pickCol(r, ['category', 'track', '카테고리', '트랙']) || 'cafe';
+    const id = pickCol(r, ['id', 'lesson_id', '레슨id']) || `sheet_${cat}_${idx + 1}`;
+    const level = Math.max(1, Math.min(3, Number(pickCol(r, ['level', 'lv', '레벨'])) || 1));
+    const tone = pickCol(r, ['tone', '말투']) || '존댓말';
+    const icon = pickCol(r, ['icon', '아이콘']) || 'fa-star';
+    const roman = pickCol(r, ['roman', 'romanization', '발음']);
+    const en = pickCol(r, ['meaning_en', 'en', '영어', '뜻_영어']);
+    const es = pickCol(r, ['meaning_es', 'es', '스페인어', '뜻_스페인어']);
+    const vi = pickCol(r, ['meaning_vi', 'vi', '베트남어', '뜻_베트남어']);
+    const idMean = pickCol(r, ['meaning_id', 'id_meaning', '인도네시아어', '뜻_인도네시아어']);
+    const grammar = pickCol(r, ['grammar', 'grammar_en', '문법']);
+    const grammarVi = pickCol(r, ['grammar_vi', '문법_베트남어']);
+    const grammarId = pickCol(r, ['grammar_id', '문법_인도네시아어']);
+    const noteEn = pickCol(r, ['culture_note_en', 'culture_note', '문화노트']);
+    const noteEs = pickCol(r, ['culture_note_es', '문화노트_스페인어']);
+    const noteVi = pickCol(r, ['culture_note_vi', '문화노트_베트남어']);
+    const noteId = pickCol(r, ['culture_note_id', '문화노트_인도네시아어']);
+    const casual = pickCol(r, ['casual', '반말']);
+    const casualRoman = pickCol(r, ['casual_roman', '반말발음']);
+    const audioUrl = pickCol(r, ['audio_url', '오디오']);
+    const casualAudioUrl = pickCol(r, ['casual_audio_url']);
+    const videoId = pickCol(r, ['video_id', '유튜브']);
+    const startSec = Number(pickCol(r, ['start_sec'])) || 0;
+    const endSec = Number(pickCol(r, ['end_sec'])) || 0;
+    const cardsRaw = pickCol(r, ['culture_cards_json']);
+    let parsedCards = null;
+    if (cardsRaw) {
+      try { const p = JSON.parse(cardsRaw); if (Array.isArray(p)) parsedCards = p; } catch (e) {}
+    }
+
+    if (!lessonsData[cat]) {
+      lessonsData[cat] = {
+        badge: { en: cat.toUpperCase(), es: cat.toUpperCase() },
+        title: { en: cat, es: cat },
+        goal: { en: 'Synced from Google Sheets', es: 'Sincronizado desde Google Sheets' },
+        lessons: []
+      };
+    }
+
+    const existing = lessonsData[cat].lessons.find(l => l.id === id);
+    if (existing) {
+      existing.level = level;
+      existing.tone = tone;
+      if (icon) existing.icon = icon;
+      existing.korean = korean;
+      if (roman) existing.roman = roman;
+      if (en) existing.meaning.en = en;
+      if (es) existing.meaning.es = es;
+      if (vi) existing.meaning.vi = vi;
+      if (idMean) existing.meaning.id = idMean;
+      if (grammar) existing.grammar = grammar;
+      if (grammarVi) existing.grammar_vi = grammarVi;
+      if (grammarId) existing.grammar_id = grammarId;
+      if (noteEn) existing.culture_note_en = noteEn;
+      if (noteEs) existing.culture_note_es = noteEs;
+      if (noteVi) existing.culture_note_vi = noteVi;
+      if (noteId) existing.culture_note_id = noteId;
+      if (casual) existing.casual = casual;
+      if (casualRoman) existing.casualRoman = casualRoman;
+      if (audioUrl) existing.audio_url = audioUrl;
+      if (casualAudioUrl) existing.casual_audio_url = casualAudioUrl;
+      if (videoId) { existing.video_id = videoId; existing.start_sec = startSec; existing.end_sec = endSec; }
+      if (parsedCards) existing.culture_cards = parsedCards;
+    } else {
+      lessonsData[cat].lessons.push({
+        id, level, tone, icon, korean, roman,
+        meaning: { en: en || korean, es: es || en || korean, ...(vi ? { vi } : {}), ...(idMean ? { id: idMean } : {}) },
+        grammar,
+        ...(grammarVi ? { grammar_vi: grammarVi } : {}),
+        ...(grammarId ? { grammar_id: grammarId } : {}),
+        culture_note_en: noteEn,
+        culture_note_es: noteEs || noteEn,
+        ...(noteVi ? { culture_note_vi: noteVi } : {}),
+        ...(noteId ? { culture_note_id: noteId } : {}),
+        audio_url: audioUrl,
+        casual_audio_url: casualAudioUrl,
+        video_id: videoId,
+        start_sec: startSec,
+        end_sec: endSec,
+        culture_cards: parsedCards || DEFAULT_CULTURE_CARDS[id] || [],
+        ...(casual ? { casual, casualRoman } : {})
+      });
+    }
+    count += 1;
+  });
+  return count;
+}
+
+function mergeWordsFromCsv(csvText) {
+  const rows = parseCsvText(csvText);
+  let count = 0;
+  rows.forEach((r, idx) => {
+    const ko = pickCol(r, ['korean', 'ko', '한국어', '단어']);
+    if (!ko) return;
+    const wordId = pickCol(r, ['word_id', 'id', '단어id']) || `sw_${idx + 1}`;
+    const roman = pickCol(r, ['roman', 'romanization', '발음']);
+    const en = pickCol(r, ['meaning_en', 'en', '영어', '뜻_영어']);
+    const es = pickCol(r, ['meaning_es', 'es', '스페인어', '뜻_스페인어']);
+    const vi = pickCol(r, ['meaning_vi', 'vi', '베트남어', '뜻_베트남어']);
+    const idMean = pickCol(r, ['meaning_id', 'id_meaning', '인도네시아어', '뜻_인도네시아어']);
+    const cat = pickCol(r, ['category', 'cat', '카테고리']) || 'Basics';
+    const audioUrl = pickCol(r, ['audio_url', '오디오']);
+
+    const existing = CORE_WORDS.find(w => w.word_id === wordId || w.ko === ko);
+    if (existing) {
+      if (roman) existing.roman = roman;
+      if (en) existing.en = en;
+      if (es) existing.es = es;
+      if (vi) existing.vi = vi;
+      if (idMean) existing.id = idMean;
+      if (cat) existing.cat = cat;
+      if (audioUrl) existing.audio_url = audioUrl;
+    } else {
+      CORE_WORDS.push({
+        word_id: wordId, ko, roman,
+        en: en || ko, es: es || en || ko,
+        vi: vi || '', id: idMean || '',
+        cat, audio_url: audioUrl
+      });
+    }
+    count += 1;
+  });
+  return count;
+}
+
+async function syncFromGoogleSheets(isManual = false) {
+  const lessonsUrl = String(sheetConfig?.lessonsCsvUrl || '').trim();
+  const wordsUrl = String(sheetConfig?.wordsCsvUrl || '').trim();
+  if (!sheetConfig?.enabled || (!lessonsUrl && !wordsUrl)) {
+    if (isManual) showToast('⚙️ data/sheet-config.json에 구글시트 CSV 주소를 먼저 입력해 주세요.');
+    return { synced: false, lessons: 0, words: 0 };
+  }
+
+  let lCsv = '', wCsv = '';
+  let fromCache = false;
+  try {
+    const [lRes, wRes] = await Promise.all([
+      lessonsUrl ? fetch(lessonsUrl, { cache: 'no-store' }) : Promise.resolve(null),
+      wordsUrl ? fetch(wordsUrl, { cache: 'no-store' }) : Promise.resolve(null)
+    ]);
+    if (lRes && lRes.ok) lCsv = await lRes.text();
+    if (wRes && wRes.ok) wCsv = await wRes.text();
+    if (lCsv || wCsv) {
+      try {
+        localStorage.setItem(SHEET_CACHE_KEY, JSON.stringify({ lessonsCsv: lCsv, wordsCsv: wCsv, savedAt: new Date().toISOString() }));
+      } catch (e) {}
+    }
+  } catch (e) {
+    try {
+      const cached = JSON.parse(localStorage.getItem(SHEET_CACHE_KEY) || 'null');
+      if (cached) {
+        lCsv = cached.lessonsCsv || '';
+        wCsv = cached.wordsCsv || '';
+        fromCache = true;
+      }
+    } catch (err) {}
+  }
+
+  const lCount = lCsv ? mergeLessonsFromCsv(lCsv) : 0;
+  const wCount = wCsv ? mergeWordsFromCsv(wCsv) : 0;
+  if (lCount > 0 || wCount > 0) {
+    lastSheetSyncInfo = `Sheet ${fromCache ? '(Offline Cache)' : 'Live'}: ${lCount}L · ${wCount}W`;
+    if (isManual) {
+      applyLanguage();
+      showToast(`✅ 구글시트 동기화 완료! (레슨 ${lCount}개 · 단어 ${wCount}개)`);
+    }
+    return { synced: true, lessons: lCount, words: wCount };
+  }
+  if (isManual) showToast('⚠️ 시트 데이터를 불러오지 못했습니다. 웹에 게시(CSV) 주소를 확인해 주세요.');
+  return { synced: false, lessons: 0, words: 0 };
+}
+
+function ensureSheetSyncButton() {
+  const statusBox = document.getElementById('audio-engine-status');
+  if (!statusBox || document.getElementById('sheet-sync-bar')) return;
+  const bar = document.createElement('div');
+  bar.id = 'sheet-sync-bar';
+  bar.className = 'flex items-center justify-between gap-2 pt-1';
+  bar.innerHTML = `
+    <span id="sheet-sync-status" class="text-[10px] font-bold text-slate-500 truncate">📊 Google Sheets: ${sheetConfig?.enabled ? 'Connected' : 'Ready'}</span>
+    <button type="button" onclick="syncFromGoogleSheets(true)" class="px-2.5 py-1 rounded-lg bg-bora-600 hover:bg-bora-700 text-white text-[10px] font-extrabold shrink-0 transition-colors">
+      <i class="fa-solid fa-rotate mr-1"></i>Sync Sheet
+    </button>`;
+  statusBox.insertAdjacentElement('afterend', bar);
 }
 
 /* ============================================================
@@ -565,7 +815,6 @@ async function loadLocale(lang) {
   }
 }
 
-// 선택된 언어의 레슨 번역팩(lessons-vi.json, lessons-id.json) 지연 로딩 및 병합
 async function loadLessonPack(lang) {
   if (!SUPPORTED_LANGS.includes(lang) || loadedLessonPacks[lang]) return;
   try {
@@ -586,9 +835,9 @@ async function loadLessonPack(lang) {
         (catObj.lessons || []).forEach(l => {
           const tr = pack.lessons[l.id];
           if (!tr) return;
-          if (tr.meaning) l.meaning[lang] = tr.meaning;
-          if (tr.grammar) l[`grammar_${lang}`] = tr.grammar;
-          if (tr.culture_note) l[`culture_note_${lang}`] = tr.culture_note;
+          if (tr.meaning && !l.meaning[lang]) l.meaning[lang] = tr.meaning;
+          if (tr.grammar && !l[`grammar_${lang}`]) l[`grammar_${lang}`] = tr.grammar;
+          if (tr.culture_note && !l[`culture_note_${lang}`]) l[`culture_note_${lang}`] = tr.culture_note;
         });
       });
     }
@@ -661,6 +910,11 @@ function applyLanguage() {
     mobSel.value = state.category;
   }
 
+  const syncStatusEl = document.getElementById('sheet-sync-status');
+  if (syncStatusEl) {
+    syncStatusEl.textContent = lastSheetSyncInfo ? `📊 ${lastSheetSyncInfo}` : `📊 Google Sheets: ${sheetConfig?.enabled ? 'Connected' : 'Ready'}`;
+  }
+
   renderRomanToggle(); renderTextSizeUI(); renderStats(); renderWeeklyStamps();
   renderPotd(); renderTodayReview(); renderContinueCard(); renderCategoryNav();
   renderLessons(); renderWordCatChips(); renderWordCard(); renderWordbook(); renderSpeakingList();
@@ -725,18 +979,20 @@ async function loadAllExternalData() {
     }
   };
 
-  const [enJson, activeLangJson, lessonsJson, cultureCardsJson, wordsJson, photosJson, hotspotsJson] = await Promise.all([
+  const [enJson, activeLangJson, lessonsJson, cultureCardsJson, wordsJson, photosJson, hotspotsJson, sheetCfgJson] = await Promise.all([
     fetchJson('./locales/en.json'),
     state.lang !== 'en' ? fetchJson(`./locales/${state.lang}.json`) : Promise.resolve(null),
     fetchJson('./data/lessons.json'),
     fetchJson('./data/culture-cards.json'),
     fetchJson('./data/words.json'),
     fetchJson('./data/photos.json'),
-    fetchJson('./data/hotspots.json')
+    fetchJson('./data/hotspots.json'),
+    fetchJson('./data/sheet-config.json')
   ]);
 
   if (enJson) i18n.en = enJson;
   if (activeLangJson && state.lang !== 'en') i18n[state.lang] = activeLangJson;
+  if (sheetCfgJson && typeof sheetCfgJson === 'object') sheetConfig = { ...sheetConfig, ...sheetCfgJson };
 
   if (lessonsJson && typeof lessonsJson === 'object' && lessonsJson.cultureCards && typeof lessonsJson.cultureCards === 'object') {
     DEFAULT_CULTURE_CARDS = { ...lessonsJson.cultureCards };
@@ -783,6 +1039,8 @@ async function loadAllExternalData() {
   if (state.lang !== 'en' && state.lang !== 'es') {
     await loadLessonPack(state.lang);
   }
+
+  await syncFromGoogleSheets(false);
 
   if (!lessonsData[state.category]) {
     state.category = Object.keys(lessonsData)[0] || 'cafe';
