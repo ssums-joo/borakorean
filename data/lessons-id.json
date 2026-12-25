@@ -1,0 +1,571 @@
+{
+"tracks": {
+"cafe": {
+"badge": "Kehidupan Nyata · Kafe",
+"title": "Pesan di Kafe",
+"goal": "Tujuan: Memesan kopi, menyesuaikan minuman, dan memilih minum di tempat atau bawa pulang."
+},
+"streetfood": {
+"badge": "Kehidupan Nyata · Kuliner",
+"title": "Restoran & Kuliner",
+"goal": "Tujuan: Memesan makanan, mengatur level pedas, minta tambah lauk, dan membayar."
+},
+"travel": {
+"badge": "Kehidupan Nyata · Transit",
+"title": "Transportasi & Subway",
+"goal": "Tujuan: Naik subway Seoul, transit, naik taksi, dan menanyakan arah jalan."
+},
+"shopping": {
+"badge": "Kehidupan Nyata · Belanja",
+"title": "Belanja & Pembayaran",
+"goal": "Tujuan: Menanyakan ukuran, mencoba pakaian, tax-free, dan metode pembayaran."
+},
+"friends": {
+"badge": "Kehidupan Nyata · Teman",
+"title": "Berteman di Korea",
+"goal": "Tujuan: Mencairkan suasana, bertukar kontak, dan mengajak teman Korea jalan-jalan."
+},
+"basic": {
+"badge": "Pemula A1 · Dasar",
+"title": "Sapaan & Dasar",
+"goal": "Tujuan: Menguasai sapaan sopan dan ungkapan bertahan hidup sehari-hari."
+},
+"airport": {
+"badge": "Pemula A1 · Kedatangan",
+"title": "Tiba di Bandara",
+"goal": "Tujuan: Menangani imigrasi, pengambilan bagasi, dan keperluan saat tiba di bandara."
+},
+"unit2_meal": {
+"badge": "Dasar A2 · Harian",
+"title": "Sudah Makan?",
+"goal": "Tujuan: Menguasai sapaan hangat seputar makan dan etiket meja makan di Korea."
+},
+"unit3_seongsu": {
+"badge": "Dasar A2 · Gaya Hidup",
+"title": "Kafe Seongsu",
+"goal": "Tujuan: Meminta rekomendasi menu dan menanyakan tempat duduk di kafe populer."
+},
+"drama": {
+"badge": "Budaya · K-Drama",
+"title": "Ungkapan K-Drama",
+"goal": "Tujuan: Mengenali reaksi emosional yang sering terdengar di K-Drama."
+},
+"kpop": {
+"badge": "Budaya · K-Pop",
+"title": "K-Pop & Fandom",
+"goal": "Tujuan: Menyemangati idola dan mengobrol akrab dengan sesama penggemar."
+},
+"culture": {
+"badge": "Budaya · Tradisi",
+"title": "Tradisi Korea",
+"goal": "Tujuan: Mempelajari kosakata penting tentang warisan budaya dan hari raya Korea."
+},
+"culture2": {
+"badge": "Budaya · Modern",
+"title": "Gaya Hidup & Etiket",
+"goal": "Tujuan: Berbicara natural saat makan dan dalam situasi etiket sehari-hari."
+}
+},
+"lessons": {
+"cafe-1": {
+"meaning": "Tolong satu es Americano.",
+"grammar": "'아아' adalah singkatan dari 아이스 아메리카노 (es Americano).",
+"culture_note": "Minuman paling populer di kafe-kafe Seoul, diminum sepanjang tahun bahkan saat musim dingin."
+},
+"cafe-2": {
+"meaning": "Tolong dibungkus (bawa pulang).",
+"grammar": "'-해 주세요' digunakan untuk meminta tolong dengan sopan.",
+"culture_note": "Di Korea, minum di dalam kafe wajib memakai gelas kaca/mug; gelas plastik hanya untuk bawa pulang."
+},
+"cafe-3": {
+"meaning": "Saya minum di sini saja.",
+"grammar": "'-(으)ㄹ게요' menyatakan niat atau rencana pembicara.",
+"culture_note": "Minuman akan disajikan dalam mug atau gelas yang bisa dipakai ulang."
+},
+"cafe-4": {
+"meaning": "Apa kata sandi Wi-Fi-nya?",
+"grammar": "'비밀번호' berarti kata sandi (password).",
+"culture_note": "Kata sandi Wi-Fi biasanya tercetak di struk pembayaran atau ditempel dekat kasir."
+},
+"cafe-5": {
+"meaning": "Tolong satu latte panas.",
+"grammar": "'따뜻한' (hangat/panas) diletakkan di depan kata benda untuk menerangkannya.",
+"culture_note": "Sangat populer diminum saat musim dingin di Seoul."
+},
+"cafe-6": {
+"meaning": "Tanpa sirup, ya.",
+"grammar": "'빼 주세요' berarti 'tolong keluarkan / jangan pakai'.",
+"culture_note": "Sangat berguna jika kamu tidak terlalu suka minuman manis."
+},
+"cafe-7": {
+"meaning": "Tolong es batunya sedikit saja.",
+"grammar": "'적게' berarti dalam jumlah sedikit.",
+"culture_note": "Permintaan kustom yang sangat umum di kafe Korea."
+},
+"cafe-8": {
+"meaning": "Bisakah diganti ke kopi tanpa kafein (decaf)?",
+"grammar": "'-(으)ㄹ 수 있어요?' digunakan untuk menanyakan kemungkinan (bisakah...?).",
+"culture_note": "Hampir semua jaringan kafe besar di Korea menyediakan opsi decaf."
+},
+"cafe-9": {
+"meaning": "Saya ganti pakai susu oat saja.",
+"grammar": "'-(으)로 바꾸다' berarti mengganti ke pilihan lain.",
+"culture_note": "Susu oat dan susu kedelai sudah sangat mudah ditemukan di Seoul."
+},
+"cafe-10": {
+"meaning": "Tolong tambah satu shot espresso.",
+"grammar": "'추가하다' berarti menambahkan.",
+"culture_note": "Cocok jika kamu butuh kopi yang lebih kuat di pagi hari."
+},
+"cafe-11": {
+"meaning": "Tolong masukkan ke tumbler saya.",
+"grammar": "'담다' berarti menaruh atau memasukkan ke dalam wadah.",
+"culture_note": "Banyak kafe di Korea memberikan potongan harga jika membawa tumbler sendiri."
+},
+"cafe-12": {
+"meaning": "Tutup jam berapa ya?",
+"grammar": "'마감하다' berarti menutup toko atau mengakhiri jam operasional.",
+"culture_note": "Banyak kafe di Seoul buka sampai cukup malam, sekitar pukul 22.00."
+},
+"u1_exp_01": {
+"meaning": "Permisi, pesan 1 porsi tteokbokki di sini.",
+"grammar": "'인분' adalah satuan hitung untuk porsi per orang.",
+"culture_note": "Mengucapkan '여기' (di sini) dengan sopan membantu memanggil penjual di pasar."
+},
+"u1_exp_02": {
+"meaning": "Tolong buat tidak pedas.",
+"grammar": "'안 + kata sifat + -게' digunakan untuk meminta agar tidak dibuat dengan cara tertentu.",
+"culture_note": "Sangat berguna jika kamu ingin menikmati masakan Korea yang tidak terlalu pedas."
+},
+"u1_exp_03": {
+"meaning": "Benar-benar enak!",
+"grammar": "'정말' menekankan arti 'sungguh / benar-benar'.",
+"culture_note": "Penjual makanan di Korea sangat senang mendengar pujian ini."
+},
+"u1_exp_04": {
+"meaning": "Tolong hitung tagihannya (minta bon).",
+"grammar": "'계산하다' berarti menghitung atau membayar tagihan.",
+"culture_note": "Di restoran Korea, pembayaran biasanya dilakukan di kasir dekat pintu keluar."
+},
+"u1_exp_05": {
+"meaning": "Tolong minta air minum.",
+"grammar": "'좀' membuat kalimat permintaan terdengar lebih halus dan sopan.",
+"culture_note": "Air minum selalu gratis di restoran Korea (sering kali ambil sendiri di dispenser)."
+},
+"u1_exp_06": {
+"meaning": "Tolong tambah lauk pendampingnya (banchan).",
+"grammar": "'더' berarti lebih / lagi.",
+"culture_note": "Isi ulang lauk pendamping seperti kimchi biasanya gratis di Korea."
+},
+"u1_exp_07": {
+"meaning": "Kami berdua (meja untuk dua orang).",
+"grammar": "'명' adalah kata satuan untuk menghitung jumlah orang.",
+"culture_note": "Ucapkan ini saat pertama kali masuk restoran agar staf menyiapkan meja."
+},
+"u1_exp_08": {
+"meaning": "Tolong tanpa daging, ya.",
+"grammar": "'-고' setelah '빼다' berarti mengeluarkan bahan tersebut. Bisa juga diganti '돼지고기 빼고 주세요' (tanpa daging babi).",
+"culture_note": "Sangat penting bagi wisatawan Muslim atau vegetarian saat memesan makanan di Korea."
+},
+"u1_exp_09": {
+"meaning": "Tolong bayar terpisah, ya.",
+"grammar": "'따로' berarti secara terpisah.",
+"culture_note": "Sangat praktis saat makan bersama teman dan ingin membagi tagihan."
+},
+"u1_exp_10": {
+"meaning": "Bolehkah sisa makanannya dibungkus?",
+"grammar": "'남은 음식' berarti makanan yang tersisa.",
+"culture_note": "Cara sopan untuk meminta kotak bawa pulang jika makanan tidak habis."
+},
+"u1_exp_11": {
+"meaning": "Apakah ini mengandung daging babi?",
+"grammar": "Gunakan '[bahan] 들어가요?' untuk menanyakan apakah suatu masakan mengandung bahan tertentu.",
+"culture_note": "Berguna untuk mengecek kaldu tulang babi (육수) atau ham (햄) yang tersembunyi."
+},
+"u1_exp_12": {
+"meaning": "Tolong tanpa daging babi ya.",
+"grammar": "Gunakan '[bahan] 빼고 주세요' untuk meminta dengan sopan agar suatu bahan tidak dimasukkan.",
+"culture_note": "Kalimat penting untuk menyesuaikan pesanan makanan (misalnya: 고수 빼고 주세요 - tanpa ketumbar)."
+},
+"u1_exp_13": {
+"meaning": "Apakah ada makanan halal?",
+"grammar": "Gunakan '[kata benda] 있어요?' untuk menanyakan ketersediaan makanan tersebut.",
+"culture_note": "Sangat berguna saat mencari restoran bersertifikat Halal (KMF) di kawasan Itaewon dan Myeongdong."
+},
+"tr-1": {
+"meaning": "Di mana stasiun subway-nya?",
+"grammar": "'-이' adalah partikel penanda subjek.",
+"culture_note": "Selalu siapkan kartu transportasi T-money agar perjalanan lebih praktis."
+},
+"tr-2": {
+"meaning": "Di mana saya bisa isi ulang kartu transportasi?",
+"grammar": "'어디서' adalah bentuk lisan dari '어디에서' (di mana).",
+"culture_note": "Mesin isi ulang tersedia di setiap stasiun subway dan juga di minimarket."
+},
+"tr-3": {
+"meaning": "Kira-kira butuh waktu berapa lama?",
+"grammar": "'얼마나' digunakan untuk menanyakan durasi atau kadar.",
+"culture_note": "Sangat berguna saat naik taksi atau bus."
+},
+"tr-4": {
+"meaning": "Apakah saya harus transit (pindah jalur)?",
+"grammar": "'-아/어야 하다' berarti 'harus'.",
+"culture_note": "Transit antara subway dan bus di Seoul gratis atau dapat diskon dalam 30 menit."
+},
+"tr-5": {
+"meaning": "Tolong turunkan saya di sini.",
+"grammar": "'내리다' berarti turun dari kendaraan.",
+"culture_note": "Ungkapan paling wajib saat naik taksi di Korea."
+},
+"tr-6": {
+"meaning": "Pintu keluar nomor berapa ya?",
+"grammar": "'몇 번' digunakan untuk menanyakan nomor urut.",
+"culture_note": "Stasiun subway di Seoul sering memiliki 8 hingga 14 pintu keluar."
+},
+"tr-7": {
+"meaning": "Tolong antarkan ke Stasiun Seoul.",
+"grammar": "'-(으)로' menunjukkan arah atau tujuan.",
+"culture_note": "Pola kalimat standar untuk menyebutkan tujuan kepada sopir taksi."
+},
+"tr-8": {
+"meaning": "Kereta terakhir jam berapa ya?",
+"grammar": "'막차' berarti kereta atau bus terakhir hari itu.",
+"culture_note": "Subway Seoul biasanya berhenti beroperasi sekitar tengah malam."
+},
+"tr-9": {
+"meaning": "Permisi, bolehkah saya bertanya arah jalan?",
+"grammar": "'여쭤보다' adalah bentuk sangat sopan dari '묻다' (bertanya).",
+"culture_note": "Cara yang sangat ramah untuk meminta bantuan orang yang lewat."
+},
+"sh-1": {
+"meaning": "Apakah bisa bayar pakai kartu?",
+"grammar": "'돼요?' digunakan untuk menanyakan apakah sesuatu bisa atau diperbolehkan.",
+"culture_note": "Pembayaran dengan kartu diterima hampir di seluruh tempat di Korea."
+},
+"sh-2": {
+"meaning": "Apakah ada ukuran yang lebih besar?",
+"grammar": "'더' berarti lebih.",
+"culture_note": "Ganti '큰' (besar) dengan '작은' (kecil) jika mencari ukuran lebih kecil."
+},
+"sh-3": {
+"meaning": "Bolehkah saya mencoba pakaian ini?",
+"grammar": "'-어 보다' berarti mencoba melakukan sesuatu.",
+"culture_note": "Untuk mencoba sepatu, gunakan '신어 봐도 돼요?'."
+},
+"sh-4": {
+"meaning": "Berapa harga barang ini?",
+"grammar": "'이거' berarti 'benda ini'.",
+"culture_note": "Ungkapan belanja paling serbaguna di toko maupun pasar tradisional."
+},
+"sh-5": {
+"meaning": "Apakah tersedia layanan tax-free?",
+"grammar": "Selalu bawa paspor asli saat berbelanja untuk pengembalian pajak.",
+"culture_note": "Sangat umum di kawasan Myeongdong, Hongdae, dan toko Olive Young."
+},
+"sh-6": {
+"meaning": "Saya cuma lihat-lihat dulu, terima kasih.",
+"grammar": "'구경하다' berarti melihat-lihat.",
+"culture_note": "Jawaban sopan saat staf toko menghampiri untuk menawarkan bantuan."
+},
+"sh-7": {
+"meaning": "Apakah ada warna lain?",
+"grammar": "'다른' berarti lain atau berbeda.",
+"culture_note": "Sangat berguna di toko pakaian dan kosmetik."
+},
+"sh-8": {
+"meaning": "Bisakah saya menukar barang ini?",
+"grammar": "'교환' berarti tukar barang, sedangkan '환불' berarti pengembalian dana (refund).",
+"culture_note": "Selalu simpan struk belanja (영수증) jika ingin menukar barang."
+},
+"fr-1": {
+"meaning": "Mau berteman denganku?",
+"grammar": "'-(으)ㄹ래요?' digunakan untuk mengajak dengan ramah.",
+"culture_note": "Kalimat pencair suasana yang menyenangkan untuk mendapat teman baru."
+},
+"fr-2": {
+"meaning": "Apa ID KakaoTalk kamu?",
+"grammar": "'카톡' adalah singkatan populer dari 카카오톡 (KakaoTalk).",
+"culture_note": "KakaoTalk adalah aplikasi chatting utama yang dipakai semua orang di Korea."
+},
+"fr-3": {
+"meaning": "Bolehkah kita berbicara santai (informal)?",
+"grammar": "'편하게' berarti dengan nyaman/santai (menggunakan 반말).",
+"culture_note": "Di Korea, selalu minta izin terlebih dahulu sebelum beralih ke bahasa santai."
+},
+"fr-4": {
+"meaning": "Apakah kamu ada waktu akhir pekan ini?",
+"grammar": "'-에' adalah partikel penanda waktu.",
+"culture_note": "Cara alami untuk mengajak teman bertemu dan jalan-jalan."
+},
+"fr-5": {
+"meaning": "Hari ini benar-benar seru!",
+"grammar": "Bentuk lampau santai '-었어!' (dipakai dengan teman akrab).",
+"culture_note": "Cocok dikirim lewat chat setelah selesai main bareng."
+},
+"fr-6": {
+"meaning": "Hati-hati di jalan pulang, ya!",
+"grammar": "'들어가다' (masuk) sering digunakan dengan arti pulang ke rumah.",
+"culture_note": "Ucapan perpisahan hangat khas Korea saat berpisah di malam hari."
+},
+"fr-7": {
+"meaning": "Apa hobimu?",
+"grammar": "'취미' berarti hobi.",
+"culture_note": "Topik obrolan ringan yang mudah untuk memulai percakapan."
+},
+"fr-8": {
+"meaning": "Nanti mau main ke Sungai Han?",
+"grammar": "Ajakan santai dengan akhiran '-(으)ㄹ래?'.",
+"culture_note": "Makan ramyeon dan ayam goreng di tepi Sungai Han adalah kegiatan wajib di Seoul!"
+},
+"basic-1": {
+"meaning": "Halo (sopan)",
+"grammar": "Akhiran '-세요' adalah bentuk sapaan yang sopan dan hormat.",
+"culture_note": "Digunakan kepada orang baru, orang lebih tua, dan staf toko sambil sedikit membungkuk."
+},
+"basic-2": {
+"meaning": "Terima kasih banyak",
+"grammar": "'-합니다' adalah bentuk kalimat pernyataan yang sangat formal.",
+"culture_note": "Sedikit membungkukkan badan saat mengucapkannya akan memberi kesan hangat."
+},
+"basic-3": {
+"meaning": "Ya, saya mengerti",
+"grammar": "'-겠습니다' menyatakan penerimaan informasi dengan sopan.",
+"culture_note": "Sering dipakai di tempat kerja, kelas, dan layanan pelanggan."
+},
+"basic-4": {
+"meaning": "Tidak apa-apa / Saya baik-baik saja",
+"grammar": "Tambahkan '-요' untuk sopan; hilangkan '-요' (괜찮아) untuk teman dekat.",
+"culture_note": "Ungkapan serbaguna untuk menenangkan orang lain atau menolak secara halus."
+},
+"basic-5": {
+"meaning": "Saya minta maaf (sopan)",
+"grammar": "Ungkapan permintaan maaf formal dalam bahasa Korea.",
+"culture_note": "Gunakan saat tidak sengaja menyenggol orang atau meminta maaf secara resmi."
+},
+"basic-6": {
+"meaning": "Tolong bicara pelan-pelan.",
+"grammar": "'천천히' berarti perlahan-lahan.",
+"culture_note": "Kalimat penyelamat terbaik bagi pemula yang baru belajar bahasa Korea."
+},
+"basic-7": {
+"meaning": "Saya bisa berbicara sedikit bahasa Korea.",
+"grammar": "'조금' berarti sedikit.",
+"culture_note": "Orang Korea sangat senang dan menghargai usaha orang asing yang mencoba berbahasa Korea!"
+},
+"basic-8": {
+"meaning": "Ini bahasa Koreanya apa ya?",
+"grammar": "'-(으)로' berarti 'dalam (suatu bahasa)'.",
+"culture_note": "Kalimat terbaik untuk terus menambah kosakata baru setiap hari."
+},
+"air-1": {
+"meaning": "Saya datang untuk berwisata",
+"grammar": "'-(으)로' menunjukkan tujuan kedatangan.",
+"culture_note": "Jawaban paling umum saat ditanya petugas imigrasi di Bandara Incheon."
+},
+"air-2": {
+"meaning": "Saya akan tinggal selama satu minggu",
+"grammar": "'-(으)ㄹ 거예요' menyatakan rencana di masa depan.",
+"culture_note": "Ganti '일주일' (1 minggu) dengan '3일' (3 hari) atau '5일' (5 hari)."
+},
+"air-3": {
+"meaning": "Di mana tempat pengambilan bagasi?",
+"grammar": "'-는 곳' berarti 'tempat di mana...'.",
+"culture_note": "Ikuti papan petunjuk bertuliskan '수하물' (bagasi)."
+},
+"air-4": {
+"meaning": "Di mana saya naik kereta bandara?",
+"grammar": "'어디서' berarti di mana.",
+"culture_note": "Kereta AREX langsung menghubungkan Bandara Incheon ke Stasiun Seoul."
+},
+"air-5": {
+"meaning": "Di mana tempat ambil kartu SIM?",
+"grammar": "'수령' berarti pengambilan barang yang sudah dipesan.",
+"culture_note": "Konter kartu SIM berada tepat di luar area kedatangan."
+},
+"air-6": {
+"meaning": "Di mana tempat penukaran uang?",
+"grammar": "'환전' berarti penukaran mata uang asing.",
+"culture_note": "Tersedia 24 jam di ruang kedatangan bandara."
+},
+"u2_exp_01": {
+"meaning": "Kamu sudah makan?",
+"grammar": "Bentuk lampau santai '-었어?'.",
+"culture_note": "Di Korea, bertanya 'Sudah makan?' sering berfungsi seperti menanyakan 'Apa kabar?'."
+},
+"u2_exp_02": {
+"meaning": "Apakah Anda sudah makan? (sopan)",
+"grammar": "Akhiran hormat '-셨어요' untuk orang yang lebih tua atau atasan.",
+"culture_note": "Gunakan kepada orang lebih tua atau rekan kerja."
+},
+"u2_exp_03": {
+"meaning": "Mau makan siang bersama?",
+"grammar": "'드시다' adalah bentuk hormat dari kata kerja '먹다' (makan).",
+"culture_note": "Makan bersama adalah cara penting membangun keakraban di Korea."
+},
+"u2_exp_04": {
+"meaning": "Selamat menikmati makanan!",
+"grammar": "'맛있게' berarti dengan nikmat/lezat.",
+"culture_note": "Diucapkan dengan ramah sebelum mulai makan."
+},
+"u2_exp_05": {
+"meaning": "Hari ini saya yang traktir.",
+"grammar": "'-(으)ㄹ게요' menyatakan niat hangat.",
+"culture_note": "Orang Korea sering bergantian mentraktir makan saat berkumpul."
+},
+"u2_exp_06": {
+"meaning": "Terima kasih atas makanannya! (Makanannya enak sekali)",
+"grammar": "Bentuk lampau yang diucapkan setelah selesai makan.",
+"culture_note": "Ucapkan kepada orang yang memasak atau yang mentraktirmu."
+},
+"u3_exp_01": {
+"meaning": "Menu rekomendasinya apa ya?",
+"grammar": "'추천' berarti rekomendasi.",
+"culture_note": "Sangat berguna saat mampir ke kafe dan toko roti hits di Seongsu."
+},
+"u3_exp_02": {
+"meaning": "Bolehkah saya duduk di sini?",
+"grammar": "'-아/어도 돼요?' digunakan untuk meminta izin.",
+"culture_note": "Sopan diucapkan di kafe yang sedang ramai pengunjung."
+},
+"u3_exp_03": {
+"meaning": "Bolehkah saya mengambil foto?",
+"grammar": "'찍다' berarti mengambil foto.",
+"culture_note": "Sopan ditanyakan di pop-up store atau galeri seni."
+},
+"u3_exp_04": {
+"meaning": "Tolong satu roti garam (salt bread).",
+"grammar": "'소금빵' adalah roti paling tren di Korea saat ini.",
+"culture_note": "Renyah di bagian bawah, lembut dan gurih mentega di dalam."
+},
+"u3_exp_05": {
+"meaning": "Apakah ada tempat duduk yang ada colokannya?",
+"grammar": "'있는' (yang ada) menerangkan kata '자리' (tempat duduk).",
+"culture_note": "Sangat membantu jika ingin belajar atau bekerja pakai laptop di kafe."
+},
+"u3_exp_06": {
+"meaning": "Bisakah masuk tanpa reservasi?",
+"grammar": "'없이' berarti tanpa.",
+"culture_note": "Pertanyaan wajib saat mengunjungi pop-up store akhir pekan di Seoul."
+},
+"dr-1": {
+"meaning": "Benarkah? / Serius?",
+"grammar": "Tambahkan '-요' (진짜요?) untuk berbicara sopan.",
+"culture_note": "Kata yang paling sering muncul hampir di setiap episode K-Drama."
+},
+"dr-2": {
+"meaning": "Keren banget! / Luar biasa!",
+"grammar": "Kata seru yang berdiri sendiri.",
+"culture_note": "Bahasa gaul sehari-hari untuk menanggapi kabar yang menakjubkan."
+},
+"dr-3": {
+"meaning": "Tidak mungkin! / Tidak masuk akal!",
+"grammar": "'-도' menambahkan arti 'bahkan'.",
+"culture_note": "Reaksi dramatis klasik yang sangat sering terdengar di K-Drama."
+},
+"dr-4": {
+"meaning": "Aku kangen kamu.",
+"grammar": "'-고 싶다' berarti ingin melakukan sesuatu.",
+"culture_note": "Dialog romantis ikonik dalam drama Korea."
+},
+"dr-5": {
+"meaning": "Tunggu sebentar!",
+"grammar": "Tambahkan '-요' (잠깐만요!) untuk orang yang belum dikenal.",
+"culture_note": "Sering terdengar pada adegan mengejar seseorang atau perpisahan."
+},
+"dr-6": {
+"meaning": "Jangan khawatir.",
+"grammar": "'-지 마' adalah bentuk larangan santai (jangan...).",
+"culture_note": "Kalimat hangat untuk menenangkan teman atau orang terdekat."
+},
+"kp-1": {
+"meaning": "Aku selalu mendukungmu!",
+"grammar": "Akhiran kata kerja sopan '-해요'.",
+"culture_note": "Sangat populer ditulis di live chat atau diucapkan saat konser."
+},
+"kp-2": {
+"meaning": "Siapa bias (idola favorit) kamu?",
+"grammar": "'최애' berarti idola yang paling disukai.",
+"culture_note": "Pertanyaan seru untuk akrab dengan sesama penggemar K-Pop."
+},
+"kp-3": {
+"meaning": "Penampilan panggungnya keren sekali!",
+"grammar": "'무대' berarti panggung pertunjukan.",
+"culture_note": "Komentar pujian terbaik setelah menonton konser atau acara musik."
+},
+"kp-4": {
+"meaning": "Semangat! (Fighting!)",
+"grammar": "Seruan penyemangat khas Korea.",
+"culture_note": "Dipakai di mana saja untuk memberi dukungan sebelum ujian atau bekerja."
+},
+"kp-5": {
+"meaning": "Aku berhasil dapat tiketnya!",
+"grammar": "'티켓팅' (ticketing) berarti war tiket konser.",
+"culture_note": "Ungkapan perayaan yang sangat akrab di kalangan fans K-Pop."
+},
+"kp-6": {
+"meaning": "Aku sedang belajar bahasa Korea!",
+"grammar": "'-고 있다' menunjukkan kegiatan yang sedang berlangsung.",
+"culture_note": "Kalimat yang sangat manis untuk disampaikan ke idola saat fansign."
+},
+"cu-1": {
+"meaning": "Pakaian tradisional Korea (Hanbok)",
+"grammar": "한 (Korea) + 복 (pakaian).",
+"culture_note": "Biasa dikenakan saat hari raya Seollal dan Chuseok."
+},
+"cu-2": {
+"meaning": "Sistem pemanas bawah lantai (Ondol)",
+"grammar": "Sistem pemanas lantai tradisional Korea.",
+"culture_note": "Hingga kini masih digunakan di apartemen dan rumah modern Korea."
+},
+"cu-3": {
+"meaning": "Selamat Tahun Baru (Semoga mendapat banyak berkah)!",
+"grammar": "Secara harfiah berarti 'Semoga menerima banyak keberuntungan di tahun baru'.",
+"culture_note": "Diucapkan saat Tahun Baru Masehi maupun Imlek (Seollal)."
+},
+"cu-4": {
+"meaning": "Hari Raya Panen Korea (Chuseok)",
+"grammar": "Hari raya panen musim gugur (Thanksgiving versi Korea).",
+"culture_note": "Keluarga berkumpul dan menyantap kue beras songpyeon."
+},
+"cu-5": {
+"meaning": "Alfabet Korea (Hangeul)",
+"grammar": "Diciptakan oleh Raja Sejong pada tahun 1443 agar mudah dipelajari rakyat.",
+"culture_note": "Hari Hangeul diperingati setiap tanggal 9 Oktober."
+},
+"cu-6": {
+"meaning": "Istana Gyeongbokgung",
+"grammar": "Istana kerajaan terbesar dari Dinasti Joseon.",
+"culture_note": "Tiket masuk gratis jika kamu mengenakan Hanbok!"
+},
+"cu2-1": {
+"meaning": "Terima kasih atas makanannya (Selamat makan)!",
+"grammar": "Diucapkan sebelum menyantap suapan pertama.",
+"culture_note": "Menunjukkan rasa syukur kepada tuan rumah atau koki."
+},
+"cu2-2": {
+"meaning": "Terima kasih atas kerja kerasnya",
+"grammar": "Ucapan penutup yang hangat setelah bekerja atau belajar bersama.",
+"culture_note": "Sangat umum diucapkan setelah kelas atau jam kerja berakhir."
+},
+"cu2-3": {
+"meaning": "Permisi (sopan)",
+"grammar": "Digunakan saat masuk ruangan atau berjalan melewati orang lain.",
+"culture_note": "Etiket kesopanan dasar dalam kehidupan sehari-hari."
+},
+"cu2-4": {
+"meaning": "Halo? (di telepon)",
+"grammar": "Hanya digunakan khusus saat mengangkat panggilan telepon.",
+"culture_note": "Tidak pernah digunakan untuk menyapa secara langsung tatap muka."
+},
+"cu2-5": {
+"meaning": "Semoga harimu menyenangkan hari ini!",
+"grammar": "'오늘도' berarti 'hari ini juga'.",
+"culture_note": "Sering dipakai di pesan KakaoTalk dan di kafe."
+},
+"cu2-6": {
+"meaning": "Jaga kesehatanmu baik-baik, ya.",
+"grammar": "'건강' berarti kesehatan.",
+"culture_note": "Sapaan hangat yang sering diucapkan terutama saat pergantian musim."
+}
+}
+}

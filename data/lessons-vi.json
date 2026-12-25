@@ -1,0 +1,571 @@
+{
+"tracks": {
+"cafe": {
+"badge": "Thực tế · Cà phê",
+"title": "Gọi đồ quán cà phê",
+"goal": "Mục tiêu: Gọi cà phê, tùy chỉnh đồ uống và chọn uống tại quán hay mang đi."
+},
+"streetfood": {
+"badge": "Thực tế · Ẩm thực",
+"title": "Nhà hàng & Ẩm thực",
+"goal": "Mục tiêu: Gọi món, chọn độ cay, xin thêm món ăn kèm và thanh toán."
+},
+"travel": {
+"badge": "Thực tế · Di chuyển",
+"title": "Tàu điện & Di chuyển",
+"goal": "Mục tiêu: Đi tàu điện ngầm Seoul, chuyển tuyến, đi taxi và hỏi đường."
+},
+"shopping": {
+"badge": "Thực tế · Mua sắm",
+"title": "Mua sắm & Thanh toán",
+"goal": "Mục tiêu: Hỏi size, thử đồ, hoàn thuế tax-free và cách thanh toán."
+},
+"friends": {
+"badge": "Thực tế · Bạn bè",
+"title": "Kết bạn người Hàn",
+"goal": "Mục tiêu: Bắt chuyện tự nhiên, xin liên lạc và rủ bạn Hàn đi chơi."
+},
+"basic": {
+"badge": "Sơ cấp A1 · Cơ bản",
+"title": "Chào hỏi & Cơ bản",
+"goal": "Mục tiêu: Thành thạo lời chào lịch sự và các câu giao tiếp sinh tồn."
+},
+"airport": {
+"badge": "Sơ cấp A1 · Nhập cảnh",
+"title": "Nhập cảnh sân bay",
+"goal": "Mục tiêu: Giao tiếp mượt mà khi nhập cảnh, lấy hành lý và đổi tiền."
+},
+"unit2_meal": {
+"badge": "Sơ cấp A2 · Hằng ngày",
+"title": "Bạn ăn cơm chưa?",
+"goal": "Mục tiêu: Hiểu văn hóa chào hỏi bằng bữa ăn và phép lịch sự trên bàn ăn."
+},
+"unit3_seongsu": {
+"badge": "Sơ cấp A2 · Phong cách",
+"title": "Quán cà phê Seongsu",
+"goal": "Mục tiêu: Xin gợi ý món ngon và hỏi chỗ ngồi tại các quán cà phê hot."
+},
+"drama": {
+"badge": "Văn hóa · K-Drama",
+"title": "Câu thoại K-Drama",
+"goal": "Mục tiêu: Nhận biết các câu cảm thán quen thuộc trong phim truyền hình Hàn."
+},
+"kpop": {
+"badge": "Văn hóa · K-Pop",
+"title": "K-Pop & Fandom",
+"goal": "Mục tiêu: Cổ vũ thần tượng và trò chuyện cùng cộng đồng fan."
+},
+"culture": {
+"badge": "Văn hóa · Truyền thống",
+"title": "Truyền thống Hàn Quốc",
+"goal": "Mục tiêu: Học từ vựng cốt lõi về di sản và các ngày lễ truyền thống Hàn Quốc."
+},
+"culture2": {
+"badge": "Văn hóa · Hiện đại",
+"title": "Đời sống & Phép lịch sự",
+"goal": "Mục tiêu: Giao tiếp tự nhiên trong bữa ăn và ứng xử lịch sự hằng ngày."
+}
+},
+"lessons": {
+"cafe-1": {
+"meaning": "Cho tôi một ly Americano đá ạ.",
+"grammar": "'아아' là viết tắt của 아이스 아메리카노 (Americano đá). Đuôi '-요' thể hiện sự lịch sự giống chữ 'ạ' trong tiếng Việt.",
+"culture_note": "Thức uống phổ biến nhất tại các quán cà phê ở Seoul, uống quanh năm kể cả mùa đông."
+},
+"cafe-2": {
+"meaning": "Gói mang đi giúp tôi ạ.",
+"grammar": "'-해 주세요' dùng để nhờ vả một cách lịch sự (làm giúp tôi).",
+"culture_note": "Ở Hàn Quốc, uống tại quán phải dùng cốc sứ/thủy tinh; mang đi mới được dùng cốc nhựa."
+},
+"cafe-3": {
+"meaning": "Tôi sẽ uống ở đây ạ.",
+"grammar": "'-(으)ㄹ게요' diễn tả ý định của người nói.",
+"culture_note": "Đồ uống sẽ được phục vụ trong cốc tái sử dụng khi bạn ngồi lại quán."
+},
+"cafe-4": {
+"meaning": "Mật khẩu Wi-Fi là gì ạ?",
+"grammar": "'비밀번호' nghĩa là mật khẩu.",
+"culture_note": "Mật khẩu Wi-Fi thường được in sẵn trên hóa đơn hoặc dán gần quầy gọi món."
+},
+"cafe-5": {
+"meaning": "Cho tôi một ly Latte nóng ạ.",
+"grammar": "'따뜻한' (ấm/nóng) đứng trước danh từ để bổ nghĩa.",
+"culture_note": "Rất được ưa chuộng vào mùa đông lạnh ở Seoul."
+},
+"cafe-6": {
+"meaning": "Bỏ si-rô giúp tôi nhé.",
+"grammar": "'빼 주세요' nghĩa là 'làm ơn bỏ ra / không cho vào'.",
+"culture_note": "Rất hữu ích khi bạn muốn uống ít ngọt."
+},
+"cafe-7": {
+"meaning": "Cho ít đá giúp tôi ạ.",
+"grammar": "'적게' nghĩa là một lượng ít.",
+"culture_note": "Yêu cầu tùy chỉnh rất quen thuộc tại các quán cà phê Hàn Quốc."
+},
+"cafe-8": {
+"meaning": "Tôi có thể đổi sang loại không caffeine (decaf) không?",
+"grammar": "'-(으)ㄹ 수 있어요?' dùng để hỏi khả năng (có thể ... không?).",
+"culture_note": "Hầu hết các chuỗi cà phê lớn ở Hàn đều có tùy chọn decaf."
+},
+"cafe-9": {
+"meaning": "Tôi đổi sang sữa yến mạch nhé.",
+"grammar": "'-(으)로 바꾸다' nghĩa là đổi sang loại khác.",
+"culture_note": "Sữa yến mạch và sữa đậu nành rất phổ biến ở các quán cà phê Seoul."
+},
+"cafe-10": {
+"meaning": "Thêm một shot cà phê giúp tôi ạ.",
+"grammar": "'추가하다' nghĩa là thêm vào.",
+"culture_note": "Tuyệt vời nếu bạn thích uống cà phê đậm vị buổi sáng."
+},
+"cafe-11": {
+"meaning": "Đựng vào bình giữ nhiệt giúp tôi ạ.",
+"grammar": "'담다' nghĩa là đựng/cho vào bên trong.",
+"culture_note": "Nhiều quán cà phê giảm giá khi bạn mang theo bình giữ nhiệt cá nhân."
+},
+"cafe-12": {
+"meaning": "Quán đóng cửa lúc mấy giờ ạ?",
+"grammar": "'마감하다' nghĩa là đóng cửa/kết thúc giờ bán.",
+"culture_note": "Nhiều quán cà phê ở Seoul mở cửa khá muộn, thường đến 10 giờ tối."
+},
+"u1_exp_01": {
+"meaning": "Cho tôi 1 phần bánh gạo cay (tteokbokki) ạ.",
+"grammar": "'인분' là đơn vị đếm khẩu phần ăn theo đầu người.",
+"culture_note": "Nói '여기' (ở đây) nhẹ nhàng giúp thu hút sự chú ý của chủ quán."
+},
+"u1_exp_02": {
+"meaning": "Làm không cay giúp tôi ạ.",
+"grammar": "'안 + tính từ + -게' dùng để yêu cầu phủ định cách chế biến.",
+"culture_note": "Rất hữu ích nếu bạn không ăn được đồ cay Hàn Quốc."
+},
+"u1_exp_03": {
+"meaning": "Thật sự rất ngon ạ!",
+"grammar": "'정말' nhấn mạnh mức độ (thật sự/rất).",
+"culture_note": "Chủ quán Hàn Quốc rất vui khi nghe khách khen món ăn ngon."
+},
+"u1_exp_04": {
+"meaning": "Cho tôi thanh toán ạ.",
+"grammar": "'계산하다' nghĩa là tính tiền/thanh toán.",
+"culture_note": "Ở Hàn Quốc thường thanh toán tại quầy thu ngân gần cửa ra vào."
+},
+"u1_exp_05": {
+"meaning": "Cho tôi xin chút nước ạ.",
+"grammar": "'좀' giúp câu yêu cầu nghe mềm mại và lịch sự hơn.",
+"culture_note": "Nước lọc luôn miễn phí tại các nhà hàng Hàn Quốc (thường tự phục vụ)."
+},
+"u1_exp_06": {
+"meaning": "Cho tôi thêm món ăn kèm (banchan) ạ.",
+"grammar": "'더' nghĩa là thêm nữa.",
+"culture_note": "Các món ăn kèm như kim chi thường được xin thêm miễn phí."
+},
+"u1_exp_07": {
+"meaning": "Chúng tôi đi hai người ạ.",
+"grammar": "'명' là đơn vị đếm số người.",
+"culture_note": "Hãy nói câu này ngay khi bước vào nhà hàng để nhân viên xếp bàn."
+},
+"u1_exp_08": {
+"meaning": "Bỏ thịt ra giúp tôi ạ.",
+"grammar": "'-고' sau '빼다' mang nghĩa bỏ ra rồi làm gì đó.",
+"culture_note": "Câu rất cần thiết cho người ăn chay hoặc kiêng thịt."
+},
+"u1_exp_09": {
+"meaning": "Tính tiền riêng giúp chúng tôi ạ.",
+"grammar": "'따로' nghĩa là riêng biệt.",
+"culture_note": "Rất tiện lợi khi đi ăn nhóm và muốn chia hóa đơn."
+},
+"u1_exp_10": {
+"meaning": "Tôi gói đồ ăn thừa mang về được không ạ?",
+"grammar": "'남은 음식' nghĩa là thức ăn còn thừa.",
+"culture_note": "Cách lịch sự để xin hộp đựng đồ ăn mang về."
+},
+"u1_exp_11": {
+"meaning": "Món này có thịt heo không ạ?",
+"grammar": "Dùng '[nguyên liệu] 들어가요?' để hỏi món ăn có chứa nguyên liệu đó không.",
+"culture_note": "Hữu ích để kiểm tra nước dùng xương heo (육수) hoặc giăm bông (햄) ẩn trong món ăn."
+},
+"u1_exp_12": {
+"meaning": "Bỏ thịt heo ra giúp tôi ạ.",
+"grammar": "Dùng '[nguyên liệu] 빼고 주세요' để lịch sự nhờ bỏ một nguyên liệu ra.",
+"culture_note": "Câu nói thiết yếu khi tùy chỉnh món ăn (ví dụ: 고수 빼고 주세요 - không rau mùi)."
+},
+"u1_exp_13": {
+"meaning": "Quán có đồ ăn Halal không ạ?",
+"grammar": "Dùng '[danh từ] 있어요?' để hỏi xem quán có bán món đó không.",
+"culture_note": "Rất hữu ích khi tìm quán ăn Halal (có dấu KMF) tại khu Itaewon và Myeongdong."
+},
+"tr-1": {
+"meaning": "Ga tàu điện ngầm ở đâu ạ?",
+"grammar": "'-이' là tiểu từ đánh dấu chủ ngữ.",
+"culture_note": "Hãy chuẩn bị sẵn thẻ giao thông T-money để đi lại thuận tiện."
+},
+"tr-2": {
+"meaning": "Nạp tiền thẻ giao thông ở đâu ạ?",
+"grammar": "'어디서' là dạng nói gọn của '어디에서' (ở đâu).",
+"culture_note": "Máy nạp thẻ có ở mọi ga tàu điện ngầm và cả cửa hàng tiện lợi."
+},
+"tr-3": {
+"meaning": "Mất bao lâu ạ?",
+"grammar": "'얼마나' dùng để hỏi khoảng thời gian hoặc mức độ.",
+"culture_note": "Rất hữu ích khi đi taxi hoặc xe buýt."
+},
+"tr-4": {
+"meaning": "Tôi có cần chuyển tuyến không ạ?",
+"grammar": "'-아/어야 하다' nghĩa là phải làm gì đó.",
+"culture_note": "Chuyển tuyến giữa tàu điện và xe buýt được miễn phí/giảm giá trong 30 phút."
+},
+"tr-5": {
+"meaning": "Cho tôi xuống ở đây ạ.",
+"grammar": "'내리다' nghĩa là xuống xe.",
+"culture_note": "Câu giao tiếp thiết yếu nhất khi đi taxi ở Hàn Quốc."
+},
+"tr-6": {
+"meaning": "Là cửa ra số mấy ạ?",
+"grammar": "'몇 번' dùng để hỏi số thứ tự (số mấy).",
+"culture_note": "Các ga lớn ở Seoul thường có từ 8 đến 14 cửa ra khác nhau."
+},
+"tr-7": {
+"meaning": "Cho tôi đến Ga Seoul ạ.",
+"grammar": "'-(으)로' chỉ phương hướng hoặc điểm đến.",
+"culture_note": "Mẫu câu chuẩn khi nói địa điểm với tài xế taxi."
+},
+"tr-8": {
+"meaning": "Chuyến tàu cuối lúc mấy giờ ạ?",
+"grammar": "'막차' nghĩa là chuyến tàu/xe buýt cuối cùng trong ngày.",
+"culture_note": "Tàu điện ngầm Seoul thường ngừng chạy quanh nửa đêm."
+},
+"tr-9": {
+"meaning": "Xin phép cho tôi hỏi đường một chút được không ạ?",
+"grammar": "'여쭤보다' là dạng khiêm nhường, lịch sự của '묻다' (hỏi).",
+"culture_note": "Cách mở lời rất lịch sự khi muốn nhờ người đi đường chỉ dẫn."
+},
+"sh-1": {
+"meaning": "Ở đây có nhận thẻ không ạ?",
+"grammar": "'돼요?' dùng để hỏi xem có được/có khả thi không.",
+"culture_note": "Thẻ thanh toán được chấp nhận ở hầu hết mọi nơi tại Hàn Quốc."
+},
+"sh-2": {
+"meaning": "Có size lớn hơn không ạ?",
+"grammar": "'더' nghĩa là hơn nữa.",
+"culture_note": "Thay '큰' (lớn) bằng '작은' (nhỏ) nếu bạn muốn tìm size nhỏ hơn."
+},
+"sh-3": {
+"meaning": "Tôi có thể mặc thử cái này không ạ?",
+"grammar": "'-어 보다' nghĩa là làm thử việc gì đó.",
+"culture_note": "Nếu thử giày dép, hãy nói '신어 봐도 돼요?'."
+},
+"sh-4": {
+"meaning": "Cái này bao nhiêu tiền ạ?",
+"grammar": "'이거' nghĩa là cái này.",
+"culture_note": "Câu hỏi giá thông dụng nhất ở mọi cửa hàng và chợ."
+},
+"sh-5": {
+"meaning": "Có hoàn thuế (tax-free) không ạ?",
+"grammar": "Nhớ mang theo hộ chiếu bản gốc để làm thủ tục hoàn thuế.",
+"culture_note": "Rất phổ biến tại khu mua sắm Myeongdong, Hongdae và Olive Young."
+},
+"sh-6": {
+"meaning": "Tôi chỉ xem qua thôi ạ.",
+"grammar": "'구경하다' nghĩa là ngắm/xem qua.",
+"culture_note": "Cách trả lời lịch sự khi nhân viên cửa hàng lại gần hỏi thăm."
+},
+"sh-7": {
+"meaning": "Có màu khác không ạ?",
+"grammar": "'다른' nghĩa là khác.",
+"culture_note": "Rất hay dùng tại các shop thời trang và mỹ phẩm."
+},
+"sh-8": {
+"meaning": "Tôi có thể đổi sản phẩm này không ạ?",
+"grammar": "'교환' là đổi hàng, còn '환불' là hoàn tiền.",
+"culture_note": "Luôn giữ lại hóa đơn (영수증) nếu bạn có ý định đổi/trả hàng."
+},
+"fr-1": {
+"meaning": "Chúng mình làm bạn nhé?",
+"grammar": "'-(으)ㄹ래요?' dùng để đề nghị nhẹ nhàng, thân thiện.",
+"culture_note": "Câu mở lời dễ thương để kết bạn mới."
+},
+"fr-2": {
+"meaning": "ID KakaoTalk của bạn là gì thế?",
+"grammar": "'카톡' là viết tắt của ứng dụng 카카오톡 (KakaoTalk).",
+"culture_note": "KakaoTalk là ứng dụng nhắn tin phổ biến số 1 tại Hàn Quốc."
+},
+"fr-3": {
+"meaning": "Chúng mình nói chuyện thoải mái (không kính ngữ) nhé?",
+"grammar": "'편하게' nghĩa là thoải mái, dùng lối nói thân mật (반말).",
+"culture_note": "Trong văn hóa Hàn, luôn nên xin phép trước khi chuyển sang nói ngang hàng."
+},
+"fr-4": {
+"meaning": "Cuối tuần này bạn có thời gian không?",
+"grammar": "'-에' là tiểu từ chỉ thời gian.",
+"culture_note": "Cách mở lời tự nhiên để hẹn bạn đi chơi."
+},
+"fr-5": {
+"meaning": "Hôm nay vui thật đấy!",
+"grammar": "Thì quá khứ thân mật '-었어!' (dùng với bạn bè đồng trang lứa).",
+"culture_note": "Rất hay dùng để nhắn tin sau buổi đi chơi cùng bạn bè."
+},
+"fr-6": {
+"meaning": "Bạn về nhà cẩn thận nhé!",
+"grammar": "'들어가다' (đi vào) thường dùng với nghĩa trở về nhà.",
+"culture_note": "Lời chào tạm biệt ấm áp của người Hàn vào buổi tối."
+},
+"fr-7": {
+"meaning": "Sở thích của bạn là gì ạ?",
+"grammar": "'취미' nghĩa là sở thích (từ gốc Hán: thú vị).",
+"culture_note": "Chủ đề bắt chuyện dễ dàng khi mới làm quen."
+},
+"fr-8": {
+"meaning": "Lát nữa ra sông Hàn chơi không?",
+"grammar": "Câu rủ rê thân mật bằng đuôi '-(으)ㄹ래?'.",
+"culture_note": "Ăn mì gói và gà rán bên bờ sông Hàn là trải nghiệm kinh điển ở Seoul!"
+},
+"basic-1": {
+"meaning": "Xin chào ạ (lịch sự)",
+"grammar": "Đuôi '-세요' là dạng kính ngữ lịch sự.",
+"culture_note": "Dùng cho người lạ, người lớn tuổi và nhân viên cửa hàng kèm cúi đầu nhẹ."
+},
+"basic-2": {
+"meaning": "Xin chân thành cảm ơn ạ",
+"grammar": "'-합니다' là đuôi câu trần thuật trang trọng (감사 = cảm tạ).",
+"culture_note": "Cúi nhẹ đầu khi nói sẽ tạo ấn tượng rất thân thiện và lễ phép."
+},
+"basic-3": {
+"meaning": "Vâng, tôi hiểu rồi ạ",
+"grammar": "'-겠습니다' thể hiện sự tiếp nhận thông tin một cách lịch sự.",
+"culture_note": "Rất thông dụng trong công việc, lớp học và dịch vụ."
+},
+"basic-4": {
+"meaning": "Không sao đâu ạ / Tôi ổn",
+"grammar": "Thêm '-요' để nói lịch sự; bỏ '-요' (괜찮아) khi nói với bạn thân.",
+"culture_note": "Câu nói đa năng dùng để trấn an hoặc từ chối khéo."
+},
+"basic-5": {
+"meaning": "Tôi xin lỗi ạ (trang trọng)",
+"grammar": "Câu xin lỗi lịch sự, trang trọng nhất trong tiếng Hàn.",
+"culture_note": "Dùng khi lỡ va phải ai đó hoặc muốn nhờ giúp đỡ."
+},
+"basic-6": {
+"meaning": "Làm ơn nói chậm một chút ạ.",
+"grammar": "'천천히' nghĩa là chậm rãi.",
+"culture_note": "Câu cứu cánh tuyệt vời cho người mới học tiếng Hàn."
+},
+"basic-7": {
+"meaning": "Tôi có thể nói một chút tiếng Hàn ạ.",
+"grammar": "'조금' nghĩa là một chút.",
+"culture_note": "Người Hàn rất thích và trân trọng khi nghe người nước ngoài cố gắng nói tiếng Hàn!"
+},
+"basic-8": {
+"meaning": "Cái này tiếng Hàn nói là gì ạ?",
+"grammar": "'-(으)로' mang nghĩa 'bằng (một ngôn ngữ nào đó)'.",
+"culture_note": "Câu hỏi tốt nhất để học thêm từ vựng mới mỗi ngày."
+},
+"air-1": {
+"meaning": "Tôi đến để du lịch ạ",
+"grammar": "'-(으)로' biểu thị mục đích (여행 = du lịch).",
+"culture_note": "Câu trả lời phổ biến nhất tại quầy nhập cảnh sân bay Incheon."
+},
+"air-2": {
+"meaning": "Tôi sẽ ở lại một tuần ạ",
+"grammar": "'-(으)ㄹ 거예요' diễn tả kế hoạch tương lai.",
+"culture_note": "Bạn có thể thay '일주일' (1 tuần) bằng '3일' (3 ngày) hoặc '5일' (5 ngày)."
+},
+"air-3": {
+"meaning": "Khu vực lấy hành lý ở đâu ạ?",
+"grammar": "'-는 곳' nghĩa là 'nơi mà ...'.",
+"culture_note": "Hãy đi theo biển chỉ dẫn có chữ '수하물' (hành lý)."
+},
+"air-4": {
+"meaning": "Tôi đón tàu sân bay ở đâu ạ?",
+"grammar": "'어디서' nghĩa là ở tại đâu.",
+"culture_note": "Tàu AREX chạy thẳng từ sân bay Incheon về Ga Seoul rất nhanh."
+},
+"air-5": {
+"meaning": "Tôi nhận thẻ SIM ở đâu ạ?",
+"grammar": "'수령' (thụ lĩnh) nghĩa là nhận đồ đã đặt trước.",
+"culture_note": "Các quầy nhận SIM nằm ngay bên ngoài sảnh đến."
+},
+"air-6": {
+"meaning": "Quầy đổi tiền ở đâu ạ?",
+"grammar": "'환전' nghĩa là đổi ngoại tệ.",
+"culture_note": "Quầy đổi tiền ở sân bay mở cửa 24/7 tại sảnh đến."
+},
+"u2_exp_01": {
+"meaning": "Cậu ăn cơm chưa?",
+"grammar": "Thì quá khứ thân mật '-었어?'.",
+"culture_note": "Giống người Việt Nam, người Hàn hỏi 'Ăn cơm chưa?' như một lời hỏi thăm sức khỏe ấm áp."
+},
+"u2_exp_02": {
+"meaning": "Bác/Anh/Chị đã dùng bữa chưa ạ?",
+"grammar": "Kính ngữ '-셨어요' dành cho người lớn tuổi hoặc cấp trên.",
+"culture_note": "Nên dùng với người lớn tuổi, đồng nghiệp hoặc đối tác."
+},
+"u2_exp_03": {
+"meaning": "Cùng ăn trưa nhé ạ?",
+"grammar": "'드시다' là kính ngữ của động từ '먹다' (ăn).",
+"culture_note": "Cùng nhau ăn cơm là cách gắn kết tình cảm rất quan trọng ở Hàn Quốc."
+},
+"u2_exp_04": {
+"meaning": "Chúc ngon miệng ạ!",
+"grammar": "'맛있게' nghĩa là một cách ngon lành.",
+"culture_note": "Câu chúc lịch sự trước khi bắt đầu bữa ăn."
+},
+"u2_exp_05": {
+"meaning": "Hôm nay để tôi mời nhé.",
+"grammar": "'-(으)ㄹ게요' thể hiện ý muốn vui vẻ.",
+"culture_note": "Người Hàn thường thay phiên nhau trả tiền bữa ăn thay vì lúc nào cũng chia lẻ."
+},
+"u2_exp_06": {
+"meaning": "Tôi đã ăn rất ngon ạ (Cảm ơn vì bữa ăn)!",
+"grammar": "Thì quá khứ nói sau khi dùng bữa xong.",
+"culture_note": "Hãy nói câu này với người đã nấu ăn hoặc người mời bạn."
+},
+"u3_exp_01": {
+"meaning": "Quán gợi ý món nào ngon nhất ạ?",
+"grammar": "'추천' nghĩa là đề xuất/gợi ý.",
+"culture_note": "Rất hữu ích khi ghé các tiệm bánh nổi tiếng ở khu Seongsu."
+},
+"u3_exp_02": {
+"meaning": "Tôi ngồi ở đây được không ạ?",
+"grammar": "'-아/어도 돼요?' dùng để xin phép một cách lịch sự.",
+"culture_note": "Phép lịch sự cần thiết tại các quán cà phê đông khách."
+},
+"u3_exp_03": {
+"meaning": "Tôi chụp ảnh được không ạ?",
+"grammar": "'찍다' nghĩa là chụp ảnh.",
+"culture_note": "Nên hỏi trước khi chụp ảnh ở triển lãm hoặc pop-up store."
+},
+"u3_exp_04": {
+"meaning": "Cho tôi một chiếc bánh mì muối ạ.",
+"grammar": "'소금빵' (bánh mì muối) là món bánh hot nhất Hàn Quốc hiện nay.",
+"culture_note": "Vỏ giòn rụm, bên trong mềm thơm mùi bơ và chút muối biển."
+},
+"u3_exp_05": {
+"meaning": "Có chỗ ngồi nào có ổ cắm điện không ạ?",
+"grammar": "'있는' (có) bổ nghĩa cho danh từ '자리' (chỗ ngồi).",
+"culture_note": "Rất tiện nếu bạn muốn học bài hoặc làm việc bằng laptop tại quán."
+},
+"u3_exp_06": {
+"meaning": "Không đặt trước có vào được không ạ?",
+"grammar": "'없이' nghĩa là không có.",
+"culture_note": "Câu hỏi thiết yếu khi đi các pop-up store cuối tuần ở Seoul."
+},
+"dr-1": {
+"meaning": "Thật á? / Thật không vậy?",
+"grammar": "Thêm '-요' (진짜요?) khi nói với người lớn tuổi hơn.",
+"culture_note": "Từ xuất hiện với tần suất cao nhất trong hầu hết mọi bộ phim K-Drama."
+},
+"dr-2": {
+"meaning": "Đỉnh quá! / Không thể tin nổi!",
+"grammar": "Từ cảm thán đứng độc lập.",
+"culture_note": "Tiếng lóng quen thuộc khi nghe tin tuyệt vời hoặc bất ngờ."
+},
+"dr-3": {
+"meaning": "Vô lý! / Không đời nào!",
+"grammar": "'-도' mang nghĩa 'ngay cả/cũng'.",
+"culture_note": "Câu phản ứng kinh điển trong các cảnh kịch tính của phim Hàn."
+},
+"dr-4": {
+"meaning": "Anh/Em đã nhớ em/anh lắm.",
+"grammar": "'-고 싶다' nghĩa là muốn làm gì đó.",
+"culture_note": "Lời thoại tình cảm kinh điển trong K-Drama."
+},
+"dr-5": {
+"meaning": "Khoan đã! / Chờ một chút!",
+"grammar": "Thêm '-요' (잠깐만요!) khi nói với người lạ.",
+"culture_note": "Thường nghe trong các cảnh níu kéo hoặc chia tay."
+},
+"dr-6": {
+"meaning": "Đừng lo lắng nhé.",
+"grammar": "'-지 마' là dạng khuyên ngăn thân mật (đừng làm gì).",
+"culture_note": "Câu an ủi ấm áp dành cho bạn bè hoặc người thân."
+},
+"kp-1": {
+"meaning": "Mình luôn cổ vũ cho bạn!",
+"grammar": "Đuôi động từ lịch sự '-해요' (응원 = ứng viện/cổ vũ).",
+"culture_note": "Rất phổ biến khi bình luận livestream hoặc đi concert."
+},
+"kp-2": {
+"meaning": "Bias (thần tượng yêu thích nhất) của bạn là ai?",
+"grammar": "'최애' (tối ái) nghĩa là người mình yêu thích nhất.",
+"culture_note": "Câu hỏi mở đầu cực vui khi làm quen với các fan K-Pop khác."
+},
+"kp-3": {
+"meaning": "Sân khấu hôm nay đỉnh quá đi!",
+"grammar": "'무대' (vũ đài) nghĩa là sân khấu biểu diễn.",
+"culture_note": "Lời khen tuyệt vời sau khi xem xong một buổi diễn."
+},
+"kp-4": {
+"meaning": "Cố lên nhé! (Fighting!)",
+"grammar": "Câu cổ vũ tinh thần đặc trưng của Hàn Quốc.",
+"culture_note": "Được dùng ở khắp mọi nơi để khích lệ trước kỳ thi hay công việc."
+},
+"kp-5": {
+"meaning": "Mình săn vé thành công rồi!",
+"grammar": "'티켓팅' (ticketing) nghĩa là cuộc chiến săn vé concert.",
+"culture_note": "Câu ăn mừng quen thuộc của cộng đồng fan K-Pop."
+},
+"kp-6": {
+"meaning": "Mình đang học tiếng Hàn đấy!",
+"grammar": "'-고 있다' là thì hiện tại tiếp diễn (đang làm gì).",
+"culture_note": "Câu nói cực hay để nhắn cho idol ở buổi ký tặng (fansign)."
+},
+"cu-1": {
+"meaning": "Trang phục truyền thống Hàn Quốc (Hanbok)",
+"grammar": "한 (Hàn) + 복 (Phục = trang phục).",
+"culture_note": "Thường được mặc vào dịp Tết Nguyên đán (Seollal) và Trung thu (Chuseok)."
+},
+"cu-2": {
+"meaning": "Hệ thống sưởi ấm dưới sàn (Ondol)",
+"grammar": "Hệ thống sưởi sàn truyền thống (ôn đột).",
+"culture_note": "Vẫn được ứng dụng rộng rãi trong các căn hộ hiện đại ở Hàn Quốc ngày nay."
+},
+"cu-3": {
+"meaning": "Chúc mừng năm mới (Chúc nhận nhiều phúc lộc)!",
+"grammar": "Nghĩa đen là 'Hãy nhận thật nhiều phúc lành năm mới'.",
+"culture_note": "Câu chúc Tết quen thuộc vào dịp Tết Dương lịch và Tết Nguyên đán."
+},
+"cu-4": {
+"meaning": "Tết Trung thu Hàn Quốc (Chuseok)",
+"grammar": "Lễ tạ ơn mùa thu hoạch (Thu tịch).",
+"culture_note": "Gia đình sum họp và cùng thưởng thức bánh gạo bán nguyệt songpyeon."
+},
+"cu-5": {
+"meaning": "Bảng chữ cái tiếng Hàn (Hangeul)",
+"grammar": "Được Vua Sejong sáng tạo năm 1443 để mọi người dân đều dễ học.",
+"culture_note": "Ngày kỷ niệm Hangeul (한글날) là ngày 9 tháng 10 hằng năm."
+},
+"cu-6": {
+"meaning": "Cung điện Gyeongbokgung (Cảnh Phúc Cung)",
+"grammar": "Cung điện hoàng gia lớn nhất thời đại Joseon.",
+"culture_note": "Bạn sẽ được miễn phí vé vào cổng nếu mặc Hanbok!"
+},
+"cu2-1": {
+"meaning": "Xin cảm ơn vì bữa ăn (Chúc ăn ngon)!",
+"grammar": "Nói trước khi gắp miếng ăn đầu tiên.",
+"culture_note": "Thể hiện lòng biết ơn với người nấu hoặc người mời bữa ăn."
+},
+"cu2-2": {
+"meaning": "Bạn đã vất vả rồi ạ",
+"grammar": "Lời chào ấm áp sau khi cùng nhau hoàn thành công việc.",
+"culture_note": "Rất phổ biến sau giờ học, giờ làm hoặc khi kết thúc một dự án."
+},
+"cu2-3": {
+"meaning": "Xin lỗi / Cho tôi đi nhờ ạ (lịch sự)",
+"grammar": "Dùng khi bước vào phòng hoặc cần đi ngang qua ai đó.",
+"culture_note": "Phép lịch sự cơ bản trong giao tiếp hằng ngày."
+},
+"cu2-4": {
+"meaning": "A-lô? (khi nghe điện thoại)",
+"grammar": "Chỉ dùng riêng cho các cuộc gọi điện thoại.",
+"culture_note": "Không bao giờ dùng câu này khi chào hỏi trực tiếp mặt đối mặt."
+},
+"cu2-5": {
+"meaning": "Chúc bạn hôm nay có một ngày tốt lành nhé!",
+"grammar": "'오늘도' nghĩa là 'hôm nay cũng'.",
+"culture_note": "Câu chúc rất phổ biến trên KakaoTalk và tại các quán cà phê."
+},
+"cu2-6": {
+"meaning": "Hãy giữ gìn sức khỏe thật tốt nhé.",
+"grammar": "'건강' (kiện khang) nghĩa là sức khỏe.",
+"culture_note": "Lời hỏi thăm ấm áp, đặc biệt hay dùng vào dịp giao mùa."
+}
+}
+}

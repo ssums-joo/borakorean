@@ -1,144 +1,98 @@
-/**
- * BoraKorean PWA Service Worker
- * - data/*.json (레슨/단어 데이터): Network-First 전략 (온라인 시 최신 데이터 우선, 오프라인 시 캐시 사용)
- * - 앱 셸 (index.html, manifest.webmanifest 등): Stale-While-Revalidate 전략 (빠른 로딩 + 백그라운드 갱신)
- */
+// BoraKorean 오프라인 PWA 서비스 워커 (v6)
+const CACHE_NAME = 'borakorean-cache-v6';
 
-const STATIC_CACHE = 'borakorean-static-v1';
-const DATA_CACHE = 'borakorean-data-v1';
-
-// 앱 구동을 위한 핵심 정적 파일
+// 오프라인에서도 반드시 열려야 하는 핵심 앱 파일 및 분리된 데이터 목록
 const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest'
-];
-
-// 오프라인에서도 사용할 JSON 데이터 경로
-const DATA_ASSETS = [
+  './manifest.webmanifest',
+  './js/core.js',
+  './js/learn.js',
+  './js/tools.js',
+  './locales/en.json',
+  './locales/es.json',
+  './locales/vi.json',
+  './locales/id.json',
   './data/lessons.json',
-  './data/words.json'
+  './data/lessons-vi.json',
+  './data/lessons-id.json',
+  './data/culture-cards.json',
+  './data/words.json',
+  './data/hotspots.json',
+  './data/photos.json'
 ];
 
-/**
- * 1. 설치(Install) 단계: 핵심 앱 셸과 데이터 파일 사전 캐싱
- */
+// 1) 설치 단계: 핵심 파일들을 브라우저 내부 저장소(Cache)에 안전하게 저장
 self.addEventListener('install', event => {
-  event.waitUntil((async () => {
-    try {
-      const staticCache = await caches.open(STATIC_CACHE);
-      await staticCache.addAll(CORE_ASSETS);
-    } catch (err) {
-      console.warn('[SW] Core assets precache warning:', err);
-    }
-
-    // data/*.json이 아직 생성되지 않았더라도 설치가 실패하지 않도록 개별 시도
-    try {
-      const dataCache = await caches.open(DATA_CACHE);
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(async cache => {
       await Promise.allSettled(
-        DATA_ASSETS.map(async url => {
-          const res = await fetch(url, { cache: 'no-cache' });
-          if (res.ok) await dataCache.put(url, res);
-        })
+        CORE_ASSETS.map(url =>
+          cache.add(url).catch(err => console.warn('[SW] 캐시 건너뜀:', url, err))
+        )
       );
-    } catch (err) {
-      console.warn('[SW] Data assets precache skipped:', err);
-    }
-
-    // 새 버전 서비스 워커를 즉시 활성화 대기 해제
-    await self.skipWaiting();
-  })());
-});
-
-/**
- * 2. 활성화(Activate) 단계: 이전 버전의 불필요한 캐시 정리
- */
-self.addEventListener('activate', event => {
-  event.waitUntil((async () => {
-    const allowedCaches = [STATIC_CACHE, DATA_CACHE];
-    const cacheKeys = await caches.keys();
-    await Promise.all(
-      cacheKeys.map(key => {
-        if (!allowedCaches.includes(key)) {
-          return caches.delete(key);
-        }
-      })
-    );
-    // 열려 있는 모든 탭이 즉시 새 서비스 워커의 제어를 받도록 설정
-    await self.clients.claim();
-  })());
-});
-
-/**
- * Network-First 전략 (data/*.json 및 HTML 페이지 탐색용)
- */
-async function networkFirst(request, cacheName, fallbackUrl = null) {
-  const cache = await caches.open(cacheName);
-  try {
-    const networkResponse = await fetch(request);
-    if (networkResponse && networkResponse.ok) {
-      cache.put(request, networkResponse.clone());
-    }
-    return networkResponse;
-  } catch (err) {
-    const cachedResponse = await cache.match(request);
-    if (cachedResponse) return cachedResponse;
-    if (fallbackUrl) {
-      const fallbackResponse = await caches.match(fallbackUrl);
-      if (fallbackResponse) return fallbackResponse;
-    }
-    return new Response(JSON.stringify({ error: 'Offline and no cached data available.' }), {
-      status: 503,
-      headers: { 'Content-Type': 'application/json' }
-    });
-  }
-}
-
-/**
- * Stale-While-Revalidate 전략 (동일 출처 정적 파일용)
- */
-async function staleWhileRevalidate(request, cacheName) {
-  const cache = await caches.open(cacheName);
-  const cachedResponse = await cache.match(request);
-
-  const networkFetch = fetch(request)
-    .then(networkResponse => {
-      if (networkResponse && networkResponse.ok) {
-        cache.put(request, networkResponse.clone());
-      }
-      return networkResponse;
     })
-    .catch(() => null);
+  );
+  self.skipWaiting();
+});
 
-  return cachedResponse || networkFetch || new Response('', { status: 504 });
-}
+// 2) 활성화 단계: 이전 버전의 낡은 캐시 자동 정리
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME)
+          .map(oldKey => caches.delete(oldKey))
+      )
+    )
+  );
+  self.clients.claim();
+});
 
-/**
- * 3. 요청 가로채기(Fetch) 단계: 리소스 유형별 캐시 전략 분기
- */
+// 3) 네트워크 요청 가로채기 (온라인: 최신 파일 우선 / 오프라인: 저장된 캐시 즉시 제공)
 self.addEventListener('fetch', event => {
-  const { request } = event;
+  const req = event.request;
+  if (req.method !== 'GET') return;
 
-  // GET 요청 및 http/https 프로토콜만 처리
-  if (request.method !== 'GET') return;
-  const url = new URL(request.url);
+  const url = new URL(req.url);
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  // 외부 도메인(CDN, Unsplash, Google Sheets 등)은 브라우저 기본 네트워크에 위임
-  if (url.origin !== self.location.origin) return;
+  const isSameOrigin = url.origin === self.location.origin;
 
-  // 1) data/*.json 데이터 파일 -> Network-First (항상 최신 레슨/단어 우선)
-  if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
-    event.respondWith(networkFirst(request, DATA_CACHE));
-    return;
+  if (isSameOrigin) {
+    event.respondWith(
+      fetch(req)
+        .then(networkRes => {
+          if (networkRes && networkRes.status === 200) {
+            const copy = networkRes.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+          }
+          return networkRes;
+        })
+        .catch(() =>
+          caches.match(req).then(cached => {
+            if (cached) return cached;
+            if (req.mode === 'navigate') return caches.match('./index.html');
+            return new Response('', { status: 503, statusText: 'Offline' });
+          })
+        )
+    );
+  } else {
+    event.respondWith(
+      caches.match(req).then(cached => {
+        const fetchPromise = fetch(req)
+          .then(networkRes => {
+            if (networkRes && (networkRes.status === 200 || networkRes.type === 'opaque')) {
+              const copy = networkRes.clone();
+              caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+            }
+            return networkRes;
+          })
+          .catch(() => cached);
+
+        return cached || fetchPromise;
+      })
+    );
   }
-
-  // 2) 페이지 이동(HTML 문서) -> Network-First (오프라인 시 index.html 폴백)
-  if (request.mode === 'navigate') {
-    event.respondWith(networkFirst(request, STATIC_CACHE, './index.html'));
-    return;
-  }
-
-  // 3) 그 외 동일 출처 정적 에셋(js, css, webmanifest, 아이콘 등) -> Stale-While-Revalidate
-  event.respondWith(staleWhileRevalidate(request, STATIC_CACHE));
 });

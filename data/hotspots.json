@@ -1,0 +1,362 @@
+[
+{
+"id": "hs-cafe-menu",
+"badge": "☕ Menu",
+"title_en": "Seoul Cafe Menu Board",
+"title_es": "Menú de Café en Seúl",
+"title_vi": "Bảng menu quán cà phê Seoul",
+"title_id": "Papan Menu Kafe Seoul",
+"loc": "Seongsu-dong, Seoul",
+"image_url": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80",
+"spots": [
+{
+"x": 26, "y": 34, "ko": "아메리카노", "roman": "a-me-ri-ka-no",
+"en": "Americano", "es": "Americano", "vi": "Cà phê Americano", "id": "Americano",
+"note_en": "Most cafes list HOT / ICE prices right beside it.",
+"note_es": "Casi todos los cafés muestran el precio HOT / ICE al lado.",
+"note_vi": "Hầu hết quán cà phê đều ghi giá nóng (HOT) / đá (ICE) ngay bên cạnh.",
+"note_id": "Sebagian besar kafe menuliskan harga HOT / ICE tepat di sampingnya."
+},
+{
+"x": 70, "y": 42, "ko": "주문하는 곳", "roman": "ju-mun-ha-neun got",
+"en": "Order Here", "es": "Pedir aquí", "vi": "Nơi gọi đồ", "id": "Tempat Memesan",
+"note_en": "Look for this sign at the counter or kiosk.",
+"note_es": "Busca este cartel en el mostrador o kiosco.",
+"note_vi": "Hãy tìm biển này tại quầy thu ngân hoặc máy đặt món (kiosk).",
+"note_id": "Cari tanda ini di meja kasir atau mesin pesan mandiri (kiosk)."
+},
+{
+"x": 46, "y": 74, "ko": "포장 가능", "roman": "po-jang ga-neung",
+"en": "Takeout Available", "es": "Para llevar disponible", "vi": "Có gói mang đi", "id": "Bisa Dibawa Pulang",
+"note_en": "'가능' means available/possible.",
+"note_es": "'가능' significa disponible o posible.",
+"note_vi": "'가능' nghĩa là có thể / khả dụng.",
+"note_id": "'가능' berarti tersedia atau bisa dilakukan."
+}
+]
+},
+{
+"id": "hs-restaurant-self",
+"badge": "🍜 Diner",
+"title_en": "Korean Restaurant Signs",
+"title_es": "Carteles en Restaurante",
+"title_vi": "Biển hiệu nhà hàng Hàn Quốc",
+"title_id": "Papan Tanda Restoran Korea",
+"loc": "Gwangjang Market, Seoul",
+"image_url": "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1000&q=80",
+"spots": [
+{
+"x": 28, "y": 32, "ko": "물은 셀프", "roman": "mu-reun sel-peu",
+"en": "Water is Self-Service", "es": "Agua de autoservicio", "vi": "Nước tự phục vụ", "id": "Air Minum Ambil Sendiri",
+"note_en": "Help yourself to free cold water at the dispenser.",
+"note_es": "Sírvete agua fría gratis en el dispensador.",
+"note_vi": "Bạn có thể tự lấy nước lạnh miễn phí ở cây nước lọc.",
+"note_id": "Kamu bisa mengambil air dingin gratis sendiri di dispenser."
+},
+{
+"x": 72, "y": 38, "ko": "영업중", "roman": "yeong-eop-jung",
+"en": "Open Now", "es": "Abierto ahora", "vi": "Đang mở cửa", "id": "Sedang Buka",
+"note_en": "Opposite of '준비중' (Break time / Preparing).",
+"note_es": "Lo contrario de '준비중' (Preparando / Cerrado).",
+"note_vi": "Trái nghĩa với '준비중' (Đang chuẩn bị / Giờ nghỉ).",
+"note_id": "Kebalikan dari '준비중' (Sedang persiapan / Istirahat)."
+},
+{
+"x": 50, "y": 72, "ko": "추가 반찬", "roman": "chu-ga ban-chan",
+"en": "Extra Side Dishes", "es": "Guarniciones extra", "vi": "Quầy lấy thêm món phụ", "id": "Tambah Lauk Pendamping",
+"note_en": "Self-bar for free kimchi & banchan refills.",
+"note_es": "Barra libre de kimchi y acompañamientos.",
+"note_vi": "Quầy tự lấy thêm kim chi và các món ăn kèm miễn phí.",
+"note_id": "Meja prasmanan gratis untuk isi ulang kimchi & banchan."
+}
+]
+},
+{
+"id": "hs-subway-sign",
+"badge": "🚇 Metro",
+"title_en": "Seoul Subway Exit & Transfer",
+"title_es": "Señales del Metro de Seúl",
+"title_vi": "Biển chỉ dẫn tàu điện ngầm Seoul",
+"title_id": "Papan Petunjuk Subway Seoul",
+"loc": "Euljiro 3-ga Station",
+"image_url": "https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1000&q=80",
+"spots": [
+{
+"x": 25, "y": 30, "ko": "나가는 곳", "roman": "na-ga-neun got",
+"en": "Exit / Way Out", "es": "Salida", "vi": "Lối ra", "id": "Pintu Keluar",
+"note_en": "Follow yellow signs with exit numbers (1, 2, 3...).",
+"note_es": "Sigue los carteles amarillos con números de salida.",
+"note_vi": "Đi theo biển màu vàng có ghi số cửa ra (1, 2, 3...).",
+"note_id": "Ikuti papan kuning dengan nomor pintu keluar (1, 2, 3...)."
+},
+{
+"x": 72, "y": 34, "ko": "갈아타는 곳", "roman": "ga-ra-ta-neun got",
+"en": "Transfer Here", "es": "Transbordo aquí", "vi": "Nơi chuyển tuyến", "id": "Tempat Transit / Pindah Jalur",
+"note_en": "Color-coded arrows guide you to the next line.",
+"note_es": "Las flechas de colores te guían a la siguiente línea.",
+"note_vi": "Mũi tên theo màu sắc sẽ dẫn bạn đến tuyến tàu tiếp theo.",
+"note_id": "Panah berwarna akan memandumu ke jalur kereta berikutnya."
+},
+{
+"x": 48, "y": 72, "ko": "교통카드 충전", "roman": "gyo-tong-ka-deu chung-jeon",
+"en": "Transit Card Top-Up", "es": "Recarga de tarjeta", "vi": "Nạp thẻ giao thông", "id": "Isi Ulang Kartu Transportasi",
+"note_en": "Touchscreen machines support English & cash.",
+"note_es": "Las máquinas aceptan efectivo y tienen menú en inglés.",
+"note_vi": "Máy cảm ứng hỗ trợ tiếng Anh và nhận tiền mặt.",
+"note_id": "Mesin layar sentuh mendukung bahasa Inggris & uang tunai."
+}
+]
+},
+{
+"id": "hs-conv-store",
+"badge": "🏪 Mart",
+"title_en": "Convenience Store Deals",
+"title_es": "Ofertas en Tienda 24h",
+"title_vi": "Ưu đãi cửa hàng tiện lợi 24h",
+"title_id": "Promo Minimarket 24 Jam",
+"loc": "Hongdae, Seoul",
+"image_url": "https://images.unsplash.com/photo-1583833008338-31a6657917ab?auto=format&fit=crop&w=1000&q=80",
+"spots": [
+{
+"x": 26, "y": 34, "ko": "행사 상품", "roman": "haeng-sa sang-pum",
+"en": "Promo / 1+1 Item", "es": "Producto en oferta", "vi": "Sản phẩm khuyến mãi 1+1", "id": "Produk Promo / 1+1",
+"note_en": "Look for 1+1 (buy 1 get 1) or 2+1 price tags!",
+"note_es": "Busca las etiquetas 1+1 o 2+1 para ahorrar.",
+"note_vi": "Hãy tìm tem 1+1 (mua 1 tặng 1) hoặc 2+1 để tiết kiệm!",
+"note_id": "Cari label harga 1+1 (beli 1 gratis 1) atau 2+1 agar lebih hemat!"
+},
+{
+"x": 72, "y": 40, "ko": "전자레인지", "roman": "jeon-ja-re-in-ji",
+"en": "Microwave", "es": "Microondas", "vi": "Lò vi sóng", "id": "Microwave",
+"note_en": "Free to heat up kimbap, bento, or snacks inside.",
+"note_es": "Gratis para calentar kimbap o comida dentro.",
+"note_vi": "Dùng miễn phí để hâm nóng kimbap, cơm hộp ngay tại quán.",
+"note_id": "Gratis dipakai untuk menghangatkan kimbap, nasi kotak, atau camilan."
+},
+{
+"x": 46, "y": 74, "ko": "계산대", "roman": "gye-san-dae",
+"en": "Checkout Counter", "es": "Caja de pago", "vi": "Quầy thanh toán", "id": "Meja Kasir",
+"note_en": "Say '봉투 필요 없어요' if you don't need a bag.",
+"note_es": "Donde pagas con tarjeta, efectivo o T-money.",
+"note_vi": "Nói '봉투 필요 없어요' nếu bạn không cần túi nilon.",
+"note_id": "Ucapkan '봉투 필요 없어요' jika kamu tidak perlu kantong plastik."
+}
+]
+},
+{
+"id": "hs-palace-gate",
+"badge": "🏯 Palace",
+"title_en": "Gyeongbokgung Palace Signs",
+"title_es": "Carteles en Gyeongbokgung",
+"title_vi": "Biển báo tại Cung Gyeongbokgung",
+"title_id": "Papan Tanda Istana Gyeongbokgung",
+"loc": "Jongno-gu, Seoul",
+"image_url": "https://images.unsplash.com/photo-1617634667039-8e4cb277ab46?auto=format&fit=crop&w=1000&q=80",
+"spots": [
+{
+"x": 28, "y": 34, "ko": "매표소", "roman": "mae-pyo-so",
+"en": "Ticket Office", "es": "Taquilla", "vi": "Quầy bán vé", "id": "Loket Tiket",
+"note_en": "Free entry if you are wearing a Hanbok!",
+"note_es": "¡Entrada gratuita si llevas puesto Hanbok!",
+"note_vi": "Miễn phí vé vào cổng nếu bạn mặc Hanbok!",
+"note_id": "Gratis tiket masuk jika kamu mengenakan Hanbok!"
+},
+{
+"x": 72, "y": 38, "ko": "입구", "roman": "ip-gu",
+"en": "Entrance", "es": "Entrada", "vi": "Lối vào", "id": "Pintu Masuk",
+"note_en": "Paired with '출구' (Exit).",
+"note_es": "Lo contrario de '출구' (Salida).",
+"note_vi": "Đi cặp với '출구' (Lối ra).",
+"note_id": "Pasangan dari '출구' (Pintu Keluar)."
+},
+{
+"x": 50, "y": 74, "ko": "촬영 가능", "roman": "chwa-ryeong ga-neung",
+"en": "Photos Allowed", "es": "Fotos permitidas", "vi": "Được phép chụp ảnh", "id": "Boleh Berfoto",
+"note_en": "Flash off inside historic halls.",
+"note_es": "Se permiten fotos (sin flash en interiores).",
+"note_vi": "Hãy tắt đèn flash khi chụp bên trong điện thờ cổ.",
+"note_id": "Matikan lampu kilat (flash) di dalam bangunan bersejarah."
+}
+]
+},
+{
+"id": "hs-bakery-cafe",
+"badge": "🥐 Bakery",
+"title_en": "Seongsu Bakery Counter",
+"title_es": "Panadería en Seongsu",
+"title_vi": "Quầy tiệm bánh Seongsu",
+"title_id": "Konter Toko Roti Seongsu",
+"loc": "Seongsu-dong, Seoul",
+"image_url": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80",
+"spots": [
+{
+"x": 26, "y": 36, "ko": "소금빵", "roman": "so-geum-ppang",
+"en": "Salt Bread", "es": "Pan de sal", "vi": "Bánh mì muối", "id": "Roti Garam (Salt Bread)",
+"note_en": "Korea's hottest buttery bread with sea salt.",
+"note_es": "El famoso pan coreano de mantequilla y sal.",
+"note_vi": "Món bánh mì bơ rắc muối biển hot nhất Hàn Quốc.",
+"note_id": "Roti mentega dengan taburan garam laut yang paling tren di Korea."
+},
+{
+"x": 72, "y": 36, "ko": "인기 메뉴", "roman": "in-gi me-nyu",
+"en": "Best Seller", "es": "Menú popular", "vi": "Món bán chạy nhất", "id": "Menu Terlaris",
+"note_en": "Safe choice when you don't know what to pick!",
+"note_es": "Excelente opción si no sabes qué elegir.",
+"note_vi": "Lựa chọn an toàn nhất khi bạn chưa biết gọi món nào!",
+"note_id": "Pilihan paling aman saat kamu bingung mau pesan apa!"
+},
+{
+"x": 50, "y": 74, "ko": "품절", "roman": "pum-jeol",
+"en": "Sold Out", "es": "Agotado", "vi": "Hết hàng", "id": "Habis Terjual",
+"note_en": "Often stamped on popular bakery items by afternoon.",
+"note_es": "Muy común por la tarde en panaderías famosas.",
+"note_vi": "Các món hot ở tiệm bánh nổi tiếng thường treo biển này từ chiều.",
+"note_id": "Sering terpasang di menu roti populer menjelang sore hari."
+}
+]
+},
+{
+"id": "hs-hanriver",
+"badge": "🍜 Park",
+"title_en": "Han River Park & Ramyeon",
+"title_es": "Parque del Río Han",
+"title_vi": "Công viên sông Hàn & Mì gói",
+"title_id": "Taman Sungai Han & Ramyeon",
+"loc": "Banpo Han River Park",
+"image_url": "https://images.unsplash.com/photo-1548115184-bc6544d06a58?auto=format&fit=crop&w=1000&q=80",
+"spots": [
+{
+"x": 28, "y": 34, "ko": "한강 라면", "roman": "han-gang ra-myeon",
+"en": "Han River Ramyeon", "es": "Ramen del Río Han", "vi": "Mì gói sông Hàn", "id": "Ramyeon Sungai Han",
+"note_en": "Cooked in a paper bowl on outdoor induction stoves.",
+"note_es": "Preparado al aire libre en cocinas de inducción.",
+"note_vi": "Mì nấu trực tiếp trong tô giấy trên bếp từ ngoài trời cực thú vị.",
+"note_id": "Dimasak dalam mangkuk kertas di kompor induksi luar ruangan."
+},
+{
+"x": 72, "y": 38, "ko": "화장실", "roman": "hwa-jang-sil",
+"en": "Restroom", "es": "Baño", "vi": "Nhà vệ sinh", "id": "Toilet / Kamar Kecil",
+"note_en": "Clean public restrooms are free throughout Seoul.",
+"note_es": "Los baños públicos en Seúl son limpios y gratuitos.",
+"note_vi": "Nhà vệ sinh công cộng ở Seoul rất sạch sẽ và miễn phí.",
+"note_id": "Toilet umum di seluruh Seoul bersih dan gratis."
+},
+{
+"x": 48, "y": 74, "ko": "분리수거", "roman": "bul-li-su-geo",
+"en": "Recycling Bin", "es": "Reciclaje", "vi": "Phân loại rác tái chế", "id": "Tempat Sampah Pilah",
+"note_en": "Sort plastic, cans, and food waste separately.",
+"note_es": "Separa plástico, latas y restos de comida.",
+"note_vi": "Hãy phân loại riêng nhựa, lon và thức ăn thừa.",
+"note_id": "Pisahkan plastik, kaleng, dan sisa makanan sesuai tempatnya."
+}
+]
+},
+{
+"id": "hs-shopping",
+"badge": "🛍️ Shop",
+"title_en": "Myeongdong Storefront",
+"title_es": "Tienda en Myeongdong",
+"title_vi": "Cửa hàng tại Myeongdong",
+"title_id": "Toko di Myeongdong",
+"loc": "Myeongdong, Seoul",
+"image_url": "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=1000&q=80",
+"spots": [
+{
+"x": 26, "y": 34, "ko": "할인", "roman": "ha-rin",
+"en": "Discount / Sale", "es": "Descuento", "vi": "Giảm giá", "id": "Diskon / Promo",
+"note_en": "Often written with % like '30% 할인'.",
+"note_es": "Suele aparecer con porcentaje como '30% 할인'.",
+"note_vi": "Thường đi kèm phần trăm như '30% 할인' (giảm 30%).",
+"note_id": "Sering ditulis dengan persen seperti '30% 할인' (diskon 30%)."
+},
+{
+"x": 72, "y": 38, "ko": "탈의실", "roman": "ta-rui-sil",
+"en": "Fitting Room", "es": "Probador", "vi": "Phòng thử đồ", "id": "Ruang Ganti / Kamar Pas",
+"note_en": "Take off your shoes before stepping inside!",
+"note_es": "¡Quítate los zapatos antes de entrar al probador!",
+"note_vi": "Nhớ cởi giày trước khi bước vào phòng thử đồ ở Hàn Quốc nhé!",
+"note_id": "Lepaskan sepatumu sebelum melangkah masuk ke ruang ganti!"
+},
+{
+"x": 48, "y": 74, "ko": "면세", "roman": "myeon-se",
+"en": "Tax-Free", "es": "Libre de impuestos", "vi": "Miễn thuế (Tax-Free)", "id": "Bebas Pajak (Tax-Free)",
+"note_en": "Show your passport at checkout for instant refund.",
+"note_es": "Muestra tu pasaporte en caja para el descuento.",
+"note_vi": "Xuất trình hộ chiếu tại quầy thu ngân để được trừ thuế ngay.",
+"note_id": "Tunjukkan paspormu di kasir untuk potongan pajak langsung."
+}
+]
+},
+{
+"id": "hs-airport",
+"badge": "✈️ Airport",
+"title_en": "Incheon Airport Arrivals",
+"title_es": "Llegadas Aeropuerto Incheon",
+"title_vi": "Sảnh đến sân bay Incheon",
+"title_id": "Kedatangan Bandara Incheon",
+"loc": "Incheon Intl Airport (ICN)",
+"image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=80",
+"spots": [
+{
+"x": 28, "y": 34, "ko": "수하물 찾는 곳", "roman": "su-ha-mul chan-neun got",
+"en": "Baggage Claim", "es": "Recogida de equipaje", "vi": "Khu vực lấy hành lý", "id": "Pengambilan Bagasi",
+"note_en": "Check your flight number on the overhead screen.",
+"note_es": "Verifica tu número de vuelo en las pantallas.",
+"note_vi": "Kiểm tra số hiệu chuyến bay trên màn hình phía trên.",
+"note_id": "Periksa nomor penerbanganmu pada layar di atas."
+},
+{
+"x": 72, "y": 38, "ko": "환전소", "roman": "hwan-jeon-so",
+"en": "Currency Exchange", "es": "Casa de cambio", "vi": "Quầy đổi tiền", "id": "Tempat Penukaran Uang",
+"note_en": "Open 24/7 inside the arrival hall.",
+"note_es": "Abierto las 24 horas en la zona de llegadas.",
+"note_vi": "Mở cửa 24/7 ngay bên trong sảnh đến sân bay.",
+"note_id": "Buka 24 jam di dalam area kedatangan."
+},
+{
+"x": 50, "y": 74, "ko": "공항철도", "roman": "gong-hang-cheol-do",
+"en": "Airport Railroad (AREX)", "es": "Tren del Aeropuerto", "vi": "Tàu sân bay (AREX)", "id": "Kereta Bandara (AREX)",
+"note_en": "Fastest train straight to Seoul Station.",
+"note_es": "El tren más rápido directo a la Estación de Seúl.",
+"note_vi": "Tàu nhanh nhất đi thẳng một mạch về Ga Seoul.",
+"note_id": "Kereta tercepat langsung menuju Stasiun Seoul."
+}
+]
+},
+{
+"id": "hs-hanok-village",
+"badge": "🏘️ Hanok",
+"title_en": "Bukchon Hanok Village Signs",
+"title_es": "Carteles en Bukchon Hanok",
+"title_vi": "Biển báo làng cổ Bukchon Hanok",
+"title_id": "Papan Tanda Desa Bukchon Hanok",
+"loc": "Bukchon, Seoul",
+"image_url": "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1000&q=80",
+"spots": [
+{
+"x": 28, "y": 34, "ko": "조용히 해 주세요", "roman": "jo-yong-hi hae ju-se-yo",
+"en": "Please Keep Quiet", "es": "Por favor guarda silencio", "vi": "Vui lòng giữ yên lặng", "id": "Harap Tenang / Jangan Berisik",
+"note_en": "Real families live inside Bukchon Hanok Village.",
+"note_es": "Viven familias reales en las casas de Bukchon.",
+"note_vi": "Có các hộ gia đình đang sinh sống thực sự bên trong làng Bukchon.",
+"note_id": "Ada keluarga asli yang tinggal di dalam Desa Bukchon Hanok."
+},
+{
+"x": 72, "y": 38, "ko": "전통 찻집", "roman": "jeon-tong chat-jip",
+"en": "Traditional Tea House", "es": "Casa de té tradicional", "vi": "Quán trà truyền thống", "id": "Kedai Teh Tradisional",
+"note_en": "Try warm omija-cha or jujube tea in a hanok!",
+"note_es": "Prueba té tradicional coreano en una casa hanok.",
+"note_vi": "Hãy thử trà ngũ vị tử hoặc trà táo tàu ấm trong nhà cổ hanok nhé!",
+"note_id": "Cobalah teh omija atau teh kurma hangat di dalam rumah hanok!"
+},
+{
+"x": 48, "y": 74, "ko": "출입 금지", "roman": "chu-rip geum-ji",
+"en": "Do Not Enter", "es": "Prohibido el paso", "vi": "Cấm vào", "id": "Dilarang Masuk",
+"note_en": "'금지' means prohibited (e.g. 금연 = No smoking).",
+"note_es": "'금지' significa prohibido.",
+"note_vi": "'금지' (cấm chỉ) nghĩa là cấm (vd: 금연 = Cấm hút thuốc).",
+"note_id": "'금지' berarti dilarang (cth: 금연 = Dilarang merokok)."
+}
+]
+}
+]

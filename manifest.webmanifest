@@ -1,22 +1,13 @@
 {
 "name": "BoraKorean — Learn Korean with K-Culture",
 "short_name": "BoraKorean",
-"description": "Learn Korean in 5 minutes a day with real cafe, restaurant, travel, and K-culture phrases.",
+"description": "5-minute daily Korean habits with real travel, cafe, and K-culture phrases.",
 "start_url": "./index.html",
+"scope": "./",
 "display": "standalone",
+"orientation": "portrait",
 "background_color": "#f5f3ff",
 "theme_color": "#7c3aed",
-"orientation": "portrait",
-"icons": [
-{
-"src": "https://borakorean.com/assets/icon-192.png",
-"sizes": "192x192",
-"type": "image/png"
-},
-{
-"src": "https://borakorean.com/assets/icon-512.png",
-"sizes": "512x512",
-"type": "image/png"
-}
-]
+"lang": "en",
+"categories": ["education", "books"]
 }

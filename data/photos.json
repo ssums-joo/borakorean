@@ -1,0 +1,61 @@
+{
+"curated": {
+"palace": [
+{ "url": "https://images.unsplash.com/photo-1617634667039-8e4cb277ab46?auto=format&fit=crop&w=1000&q=80", "title": "Changdeokgung Palace (창덕궁)", "loc": "Jongno-gu, Seoul", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1601621915196-2621bfb0cd6e?auto=format&fit=crop&w=1000&q=80", "title": "Gyeongbokgung & Gwanghwamun (경복궁)", "loc": "Jongno-gu, Seoul", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=1000&q=80", "title": "Royal Palace Roofs (고궁 단청)", "loc": "Seoul, Korea", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1000&q=80", "title": "Palace Courtyard & Hanok (고궁 산책)", "loc": "Jongno-gu, Seoul", "credit": "Curated Korea" }
+],
+"heritage": [
+{ "url": "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1000&q=80", "title": "Bukchon Hanok Village (북촌 한옥마을)", "loc": "Jongno-gu, Seoul", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=1000&q=80", "title": "Traditional Hanok Alley (한옥 골목)", "loc": "Jeonju / Seoul, Korea", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1617634667039-8e4cb277ab46?auto=format&fit=crop&w=1000&q=80", "title": "UNESCO Royal Heritage (세계문화유산)", "loc": "Seoul, Korea", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1601621915196-2621bfb0cd6e?auto=format&fit=crop&w=1000&q=80", "title": "Historic Seoul Gate (광화문·전통)", "loc": "Jongno-gu, Seoul", "credit": "Curated Korea" }
+],
+"cafe": [
+{ "url": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80", "title": "Seongsu-dong Cafe Street (성수동 카페거리)", "loc": "Seongsu-dong, Seoul", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80", "title": "Korean Bakery & Coffee (카페 디저트)", "loc": "Yeonnam-dong, Seoul", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1000&q=80", "title": "Iced Americano Culture (아아 문화)", "loc": "Gangnam, Seoul", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80", "title": "Hanok Tea & Latte (한옥 카페)", "loc": "Ikseon-dong, Seoul", "credit": "Curated Korea" }
+],
+"food": [
+{ "url": "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1000&q=80", "title": "Gwangjang Market Food (광장시장)", "loc": "Jongno-gu, Seoul", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=1000&q=80", "title": "Korean Hansik Table (한정식)", "loc": "Seoul, Korea", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1580651315530-69c8e0026377?auto=format&fit=crop&w=1000&q=80", "title": "Spicy Tteokbokki & Snacks (분식·떡볶이)", "loc": "Myeongdong, Seoul", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=1000&q=80", "title": "Korean BBQ & Dining (삼겹살·식당)", "loc": "Hongdae, Seoul", "credit": "Curated Korea" }
+],
+"street": [
+{ "url": "https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1000&q=80", "title": "Seoul City Streets & Metro (서울 거리)", "loc": "Downtown Seoul", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1583833008338-31a6657917ab?auto=format&fit=crop&w=1000&q=80", "title": "Myeongdong Shopping Street (명동 거리)", "loc": "Myeongdong, Seoul", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=1000&q=80", "title": "Euljiro Night Lights (을지로 야경)", "loc": "Euljiro, Seoul", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1517154421773-0529f29ea451?auto=format&fit=crop&w=1000&q=80", "title": "Namsan & Seoul Skyline (남산·서울 야경)", "loc": "Yongsan-gu, Seoul", "credit": "Curated Korea" }
+],
+"region": [
+{ "url": "https://images.unsplash.com/photo-1548115184-bc6544d06a58?auto=format&fit=crop&w=1000&q=80", "title": "Banpo Han River Park (반포 한강공원)", "loc": "Seocho-gu, Seoul", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1517154421773-0529f29ea451?auto=format&fit=crop&w=1000&q=80", "title": "Busan & Regional Korea (부산·지역문화)", "loc": "Busan, Korea", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=1000&q=80", "title": "Gyeongju Historic City (경주 문화유산)", "loc": "Gyeongju, Korea", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=1000&q=80", "title": "Jeonju Hanok Culture (전주 한옥마을)", "loc": "Jeonju, Korea", "credit": "Curated Korea" }
+],
+"conv": [
+{ "url": "https://images.unsplash.com/photo-1583833008338-31a6657917ab?auto=format&fit=crop&w=1000&q=80", "title": "24h Convenience & Night Street (편의점·거리)", "loc": "Hongdae, Seoul", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=80", "title": "Seoul Night Culture (서울 밤거리)", "loc": "Gangnam, Seoul", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1000&q=80", "title": "Seoul Metro & Daily Life (서울 지하철)", "loc": "Seoul, Korea", "credit": "Curated Korea" },
+{ "url": "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=1000&q=80", "title": "Late-Night Neon Alley (심야 편의점 골목)", "loc": "Euljiro, Seoul", "credit": "Curated Korea" }
+]
+},
+"landmarks": {
+"cafe": { "url": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80", "loc": "Seongsu-dong Cafe Street, Seoul" },
+"streetfood": { "url": "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1000&q=80", "loc": "Gwangjang Market, Seoul" },
+"travel": { "url": "https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1000&q=80", "loc": "Seoul Metro & City Streets" },
+"shopping": { "url": "https://images.unsplash.com/photo-1583833008338-31a6657917ab?auto=format&fit=crop&w=1000&q=80", "loc": "Myeongdong & Downtown Seoul" },
+"friends": { "url": "https://images.unsplash.com/photo-1548115184-bc6544d06a58?auto=format&fit=crop&w=1000&q=80", "loc": "Banpo Han River Park, Seoul" },
+"basic": { "url": "https://images.unsplash.com/photo-1601621915196-2621bfb0cd6e?auto=format&fit=crop&w=1000&q=80", "loc": "Gwanghwamun & Seoul Cityscape" },
+"airport": { "url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=80", "loc": "Incheon Intl Airport (ICN)" },
+"unit2_meal": { "url": "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=1000&q=80", "loc": "Traditional Korean Dining Table" },
+"unit3_seongsu": { "url": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80", "loc": "Seongsu-dong Bakery & Coffee" },
+"drama": { "url": "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=1000&q=80", "loc": "Euljiro & Seoul Night Streets" },
+"kpop": { "url": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=80", "loc": "K-Pop Concert Arena, Seoul" },
+"culture": { "url": "https://images.unsplash.com/photo-1617634667039-8e4cb277ab46?auto=format&fit=crop&w=1000&q=80", "loc": "Changdeokgung Palace, Seoul" },
+"culture2": { "url": "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1000&q=80", "loc": "Bukchon Hanok Village, Seoul" }
+}
+}
