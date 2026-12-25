@@ -421,7 +421,7 @@ function renderLessons() {
   const cat = lessonsData[state.category] || lessonsData.cafe;
   if (!cat) return;
   const doneCount = cat.lessons.filter(l => state.completedLessons.includes(l.id)).length;
-  document.getElementById('header-track-label').textContent = cat.title[state.lang] || cat.title.en;
+  document.getElementById('header-track-label').textContent = 'borakorean.com';
   document.getElementById('track-badge').textContent = cat.badge[state.lang] || cat.badge.en;
   document.getElementById('track-title').textContent = cat.title[state.lang] || cat.title.en;
   document.getElementById('track-goal').textContent = cat.goal[state.lang] || cat.goal.en;
