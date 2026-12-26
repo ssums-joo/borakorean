@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BoraKorean — 3단계 통합 플러그인 (js/bora-culture-sns.js) v3.1
+ * BoraKorean — 3단계 통합 플러그인 (js/bora-culture-sns.js) v3.2
  * ============================================================================
  * 기존 index.html 전체를 덮어쓰지 않고, </body> 바로 위에 1줄만 추가하여
  * 1단계(좌측 대한민국 문화 홍보 허브) + 2단계(SNS 공유카드 스튜디오)를
@@ -18,7 +18,7 @@
   // --------------------------------------------------------------------------
   const KOREA_SPOTS = [
     {
-      id: 'gyeongbokgung', short: '🏯 경복궁', tracks: ['culture', 'culture2', 'basic'],
+      id: 'gyeongbokgung', short: '🏯 Gyeongbok 경복궁', tracks: ['culture', 'culture2', 'basic'],
       img: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1080&q=85',
       loc: 'Gyeongbokgung Palace, Seoul (경복궁)',
       ko: '한국의 전통은 정말 아름다워요.',
@@ -29,7 +29,7 @@
       id: { badge: 'Warisan Kerajaan · Seoul', title: '600 Tahun Kemegahan Joseon', desc: 'Dibangun tahun 1395, istana ini memadukan atap Dancheong penuh warna dengan latar Gunung Bukhansan.', meaning: 'Tradisi Korea sungguh sangat indah.', tip: 'Pakai Hanbok untuk masuk gratis ke istana sepanjang tahun!' }
     },
     {
-      id: 'seongsu', short: '☕ 성수동', tracks: ['cafe', 'unit3_seongsu'],
+      id: 'seongsu', short: '☕ Seongsu 성수', tracks: ['cafe', 'unit3_seongsu'],
       img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1080&q=85',
       loc: 'Seongsu-dong, Seoul (성수동)',
       ko: '분위기가 너무 좋아요.',
@@ -40,7 +40,7 @@
       id: { badge: 'Distrik Kreatif · Seoul', title: 'Pabrik Bata Merah Jadi Kafe Seni', desc: 'Dahulu sentra sepatu, kini Seongsu menjadi pusat kafe estetik dan galeri desain di Seoul.', meaning: 'Suasananya sangat nyaman dan indah.', tip: 'Orang Korea suka minum Es Americano (아아) bahkan saat salju turun!' }
     },
     {
-      id: 'cheonggyecheon', short: '🌃 청계천', tracks: ['airport', 'drama'],
+      id: 'cheonggyecheon', short: '🌃 Cheonggye 청계천', tracks: ['airport', 'drama'],
       img: 'https://images.unsplash.com/photo-1601621915196-2621bfb0cd6e?auto=format&fit=crop&w=1080&q=85',
       loc: 'Cheonggyecheon Stream, Seoul (청계천)',
       ko: '서울의 밤은 정말 빛나요.',
@@ -51,7 +51,7 @@
       id: { badge: 'Oase Kota · Seoul', title: 'Aliran Sungai Damai di Tengah Kota', desc: 'Sungai kota sepanjang 11 km yang menjadi tempat jalan santai favorit di malam hari.', meaning: 'Malam di Seoul sungguh bersinar.', tip: 'Datanglah bulan November untuk menikmati Festival Lentera Seoul.' }
     },
     {
-      id: 'hongdae', short: '🎤 홍대', tracks: ['kpop'],
+      id: 'hongdae', short: '🎤 Hongdae 홍대', tracks: ['kpop'],
       img: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1080&q=85',
       loc: 'Hongdae Street, Seoul (홍대)',
       ko: '열정이 가득한 거리예요!',
@@ -62,7 +62,7 @@
       id: { badge: 'Musik & K-Pop · Seoul', title: 'Musik, Tari & Energi Tanpa Henti', desc: 'Setiap malam jalanan Hongdae dipenuhi musik indie dan penampilan tari K-Pop langsung.', meaning: 'Jalanan ini penuh dengan semangat!', tip: 'Ucapkan "잘한다!" (Keren sekali!) untuk menyemangati penampil jalanan.' }
     },
     {
-      id: 'gwangjang', short: '🍲 광장시장', tracks: ['streetfood', 'unit2_meal'],
+      id: 'gwangjang', short: '🍲 Gwangjang 광장', tracks: ['streetfood', 'unit2_meal'],
       img: 'https://images.unsplash.com/photo-1580651315530-69c8e0026377?auto=format&fit=crop&w=1080&q=85',
       loc: 'Gwangjang Market, Seoul (광장시장)',
       ko: '같이 먹으니까 더 맛있어요.',
@@ -73,7 +73,7 @@
       id: { badge: 'Kuliner Tradisional · Seoul', title: '100 Tahun Kehangatan Pasar Rakyat', desc: 'Pasar tradisional tertua di Korea yang terkenal dengan Bindaetteok hangat dan keramahan warganya.', meaning: 'Rasanya jauh lebih enak saat makan bersama.', tip: 'Ucapkan "잘 먹겠습니다" sebelum makan sebagai tanda terima kasih.' }
     },
     {
-      id: 'bukchon', short: '✨ 북촌·명동', tracks: ['shopping'],
+      id: 'bukchon', short: '✨ Bukchon 북촌', tracks: ['shopping'],
       img: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1080&q=85',
       loc: 'Bukchon & Myeongdong, Seoul (북촌 · 명동)',
       ko: '오늘 하루도 수고했어요.',
@@ -84,7 +84,7 @@
       id: { badge: 'Gaya Hidup · Seoul', title: 'Seni Merawat Diri & Apresiasi', desc: 'Gaya hidup Korea menghargai ketenangan harian serta apresiasi tulus atas kerja keras setiap hari.', meaning: 'Kamu sudah bekerja keras hari ini.', tip: '"수고했어요" adalah ungkapan hangat untuk menghargai usaha seseorang.' }
     },
     {
-      id: 'jeju', short: '🏝️ 제주도', tracks: ['travel'],
+      id: 'jeju', short: '🏝️ Jeju 제주', tracks: ['travel'],
       img: 'https://images.unsplash.com/photo-1579169825453-8d4b4653cc2c?auto=format&fit=crop&w=1080&q=85',
       loc: 'Jeju Island · Seongsan (제주도)',
       ko: '제주의 바다는 정말 평화로워요.',
@@ -95,7 +95,7 @@
       id: { badge: 'Pulau UNESCO · Jeju', title: 'Tebing Vulkanik & Laut Zamrud', desc: 'Warisan Alam UNESCO yang memukau dengan Gunung Hallasan, jeruk manis, dan penyelam Haenyeo.', meaning: 'Laut di Jeju sungguh sangat damai.', tip: 'Dalam dialek lokal Jeju, "혼저 옵서예" berarti Selamat Datang!' }
     },
     {
-      id: 'busan', short: '🌊 부산', tracks: ['friends'],
+      id: 'busan', short: '🌊 Busan 부산', tracks: ['friends'],
       img: 'https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=1080&q=85',
       loc: 'Busan · Haeundae & Gamcheon (부산)',
       ko: '부산 바다 보러 갈래요?',
@@ -106,7 +106,7 @@
       id: { badge: 'Kota Pesisir · Busan', title: 'Desa Warna-Warni & Cahaya Laut', desc: 'Busan memikat dengan Desa Budaya Gamcheon yang penuh warna, pantai Haeundae, dan festival film.', meaning: 'Mau pergi melihat laut di Busan?', tip: 'Dialek Busan (Satoori) terkenal ekspresif, hangat, dan ramah.' }
     },
     {
-      id: 'gyeongju', short: '🏛️ 경주', tracks: [],
+      id: 'gyeongju', short: '🏛️ Gyeongju 경주', tracks: [],
       img: 'https://images.unsplash.com/photo-1617541086271-4d43983704bd?auto=format&fit=crop&w=1080&q=85',
       loc: 'Gyeongju · Wolji & Bulguksa (경주)',
       ko: '천년의 역사가 살아 숨 쉬어요.',
@@ -117,7 +117,7 @@
       id: { badge: 'Ibu Kota Kuno · Gyeongju', title: '1.000 Tahun Kejayaan Kerajaan Silla', desc: 'Kuil Bulguksa dan pantulan cahaya malam Kolam Wolji menjaga keagungan sejarah seribu tahun.', meaning: 'Sejarah seribu tahun hidup di sini.', tip: 'Kunjungi Kolam Wolji saat senja untuk melihat pantulan istana keemasan.' }
     },
     {
-      id: 'jeonju', short: '🍵 전주 한옥', tracks: [],
+      id: 'jeonju', short: '🍵 Jeonju 전주', tracks: [],
       img: 'https://images.unsplash.com/photo-1583149577728-9ab503747013?auto=format&fit=crop&w=1080&q=85',
       loc: 'Jeonju Hanok Village (전주 한옥마을)',
       ko: '따뜻한 한옥에서 차 한 잔 어때요?',
@@ -506,6 +506,35 @@
   // --------------------------------------------------------------------------
   // 6. 1단계 렌더링: 좌측 패널 & 모바일 프로필을 '대한민국 문화 홍보 허브'로 교체
   // --------------------------------------------------------------------------
+  function hideTopSoundEffectButtons() {
+    const pcTextBtn = document.getElementById('pc-textsize-btn');
+    const mobTextBtn = document.getElementById('mob-textsize-btn');
+    const containers = [
+      pcTextBtn ? pcTextBtn.parentElement : null,
+      mobTextBtn ? mobTextBtn.parentElement : null,
+      document.querySelector('#mobile-frame header')
+    ].filter(Boolean);
+
+    const seen = new Set();
+    containers.forEach(function (box) {
+      box.querySelectorAll('button').forEach(function (btn) {
+        if (seen.has(btn)) return;
+        seen.add(btn);
+        const meta = [
+          btn.id || '',
+          btn.getAttribute('onclick') || '',
+          btn.getAttribute('aria-label') || '',
+          btn.getAttribute('title') || ''
+        ].join(' ').toLowerCase();
+        const hasVolIcon = Boolean(btn.querySelector('[class*="fa-volume"]'));
+        if (hasVolIcon || /sfx|sound|mute|효과음/.test(meta)) {
+          btn.classList.add('hidden');
+          btn.style.setProperty('display', 'none', 'important');
+        }
+      });
+    });
+  }
+
   function renderCultureHub() {
     const lang = UI_COPY[state.lang] ? state.lang : 'en';
     const copy = UI_COPY[lang];
@@ -517,7 +546,7 @@
       affEl.innerHTML = `
         <div class="relative overflow-hidden rounded-3xl shadow-md border border-bora-100 bg-slate-900 text-white">
           <img src="${spot.img}" alt="${spot.loc}" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/30 to-slate-950/92"></div>
+          <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(8,12,24,0.78) 0%, rgba(15,23,42,0.62) 44%, rgba(10,14,28,0.92) 78%, rgba(6,9,20,0.97) 100%);"></div>
           <div class="relative z-10 p-4 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/15 text-[10px] font-extrabold uppercase tracking-wider truncate">${loc.badge}</span>
@@ -530,17 +559,17 @@
 
             <div class="flex gap-1 overflow-x-auto no-scrollbar">
               ${KOREA_SPOTS.map(function (s, i) {
-                return `<button onclick="BoraCultureSns.selectHubSpot(${i})" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold shrink-0 transition-all ${i === state.hubSpotIdx ? 'bg-white text-bora-800 shadow-sm' : 'bg-slate-950/40 text-white/80 hover:bg-white/20'}">${s.short}</button>`;
+                return `<button onclick="BoraCultureSns.selectHubSpot(${i})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold shrink-0 transition-all ${i === state.hubSpotIdx ? 'bg-white text-bora-800 shadow-sm' : 'bg-slate-950/55 text-white/90 hover:bg-white/20'}">${s.short}</button>`;
               }).join('')}
             </div>
 
-            <div>
+            <div style="text-shadow:0 1px 6px rgba(0,0,0,0.7);">
               <p class="text-[10px] font-bold text-bora-200"><i class="fa-solid fa-location-dot mr-1"></i>${spot.loc}</p>
               <h3 class="text-[15px] font-black leading-snug mt-0.5">${loc.title}</h3>
-              <p class="text-[11px] text-white/85 leading-relaxed mt-1">${loc.desc}</p>
+              <p class="text-[11px] text-white/95 leading-relaxed mt-1">${loc.desc}</p>
             </div>
 
-            <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-2.5 flex items-center justify-between gap-2">
+            <div class="border border-white/20 rounded-2xl p-2.5 flex items-center justify-between gap-2" style="background:rgba(15,23,42,0.56);backdrop-filter:blur(10px);">
               <div class="min-w-0">
                 <p class="bcs-serif text-sm font-bold text-white truncate">${spot.ko}</p>
                 <p class="text-[10px] text-bora-100 truncate">${loc.meaning}</p>
@@ -554,7 +583,7 @@
                 </button>
               </div>
             </div>
-            <p class="text-[10px] text-amber-200/95 font-medium leading-snug">💡 ${loc.tip}</p>
+            <p class="text-[10px] text-amber-200 font-medium leading-snug" style="text-shadow:0 1px 4px rgba(0,0,0,0.7);">💡 ${loc.tip}</p>
           </div>
         </div>
       `;
@@ -659,6 +688,8 @@
         </div>
       `;
     }
+
+    hideTopSoundEffectButtons();
   }
 
   // --------------------------------------------------------------------------
@@ -1050,7 +1081,7 @@
         const mean = p.meaning || p.en || loc;
         KOREA_SPOTS.push({
           id: p.id || ('sheet_' + i),
-          short: '📸 ' + loc.split(',')[0].slice(0, 6),
+          short: '📸 ' + loc.split(',')[0].slice(0, 12),
           tracks: [],
           img: img,
           loc: loc,
@@ -1361,6 +1392,7 @@
     if (mobLang && UI_COPY[mobLang]) state.lang = mobLang;
 
     hookExistingApp();
+    hideTopSoundEffectButtons();
     renderCultureHub();
     renderStudio();
     syncPhotosJson();
@@ -1380,6 +1412,7 @@
   }
   window.addEventListener('load', function () {
     hookExistingApp();
+    hideTopSoundEffectButtons();
     renderCultureHub();
   });
 })();
