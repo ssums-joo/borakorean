@@ -1,14 +1,14 @@
 {
 "curated": {
 "palace": [
-{ "url": "https://images.unsplash.com/photo-1617634667039-8e4cb277ab46?auto=format&fit=crop&w=1000&q=80", "title": "Changdeokgung Palace (창덕궁)", "loc": "Jongno-gu, Seoul", "credit": "Curated Korea" },
-{ "url": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=1000&q=80", "title": "Royal Palace Roofs (고궁 단청)", "loc": "Seoul, Korea", "credit": "Curated Korea" },
-{ "url": "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1000&q=80", "title": "Palace Courtyard & Hanok (고궁 산책)", "loc": "Jongno-gu, Seoul", "credit": "Curated Korea" }
+{ "url": "images/gallery/gallery-1.webp", "title": "Changdeokgung Palace (창덕궁)", "loc": "Jongno-gu, Seoul", "credit": "Curated Korea" },
+{ "url": "images/gallery/gallery-2.webp", "title": "Royal Palace Roofs (고궁 단청)", "loc": "Seoul, Korea", "credit": "Curated Korea" },
+{ "url": "images/gallery/gallery-3.webp", "title": "Palace Courtyard & Hanok (고궁 산책)", "loc": "Jongno-gu, Seoul", "credit": "Curated Korea" }
 ],
 "heritage": [
-{ "url": "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1000&q=80", "title": "Bukchon Hanok Village (북촌 한옥마을)", "loc": "Jongno-gu, Seoul", "credit": "Curated Korea" },
-{ "url": "https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=1000&q=80", "title": "Traditional Hanok Alley (한옥 골목)", "loc": "Jeonju / Seoul, Korea", "credit": "Curated Korea" },
-{ "url": "https://images.unsplash.com/photo-1617634667039-8e4cb277ab46?auto=format&fit=crop&w=1000&q=80", "title": "UNESCO Royal Heritage (세계문화유산)", "loc": "Seoul, Korea", "credit": "Curated Korea" }
+{ "url": "images/gallery/gallery-3.webp", "title": "Bukchon Hanok Village (북촌 한옥마을)", "loc": "Jongno-gu, Seoul", "credit": "Curated Korea" },
+{ "url": "images/gallery/gallery-4.webp", "title": "Traditional Hanok Alley (한옥 골목)", "loc": "Jeonju / Seoul, Korea", "credit": "Curated Korea" },
+{ "url": "images/gallery/gallery-1.webp", "title": "UNESCO Royal Heritage (세계문화유산)", "loc": "Seoul, Korea", "credit": "Curated Korea" }
 ],
 "cafe": [
 { "url": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80", "title": "Seongsu-dong Cafe Street (성수동 카페거리)", "loc": "Seongsu-dong, Seoul", "credit": "Curated Korea" },
@@ -32,8 +32,8 @@
 "region": [
 { "url": "https://images.unsplash.com/photo-1548115184-bc6544d06a58?auto=format&fit=crop&w=1000&q=80", "title": "Banpo Han River Park (반포 한강공원)", "loc": "Seocho-gu, Seoul", "credit": "Curated Korea" },
 { "url": "https://images.unsplash.com/photo-1517154421773-0529f29ea451?auto=format&fit=crop&w=1000&q=80", "title": "Busan & Regional Korea (부산·지역문화)", "loc": "Busan, Korea", "credit": "Curated Korea" },
-{ "url": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=1000&q=80", "title": "Gyeongju Historic City (경주 문화유산)", "loc": "Gyeongju, Korea", "credit": "Curated Korea" },
-{ "url": "https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=1000&q=80", "title": "Jeonju Hanok Culture (전주 한옥마을)", "loc": "Jeonju, Korea", "credit": "Curated Korea" }
+{ "url": "images/gallery/gallery-2.webp", "title": "Gyeongju Historic City (경주 문화유산)", "loc": "Gyeongju, Korea", "credit": "Curated Korea" },
+{ "url": "images/gallery/gallery-4.webp", "title": "Jeonju Hanok Culture (전주 한옥마을)", "loc": "Jeonju, Korea", "credit": "Curated Korea" }
 ],
 "conv": [
 { "url": "https://images.unsplash.com/photo-1583833008338-31a6657917ab?auto=format&fit=crop&w=1000&q=80", "title": "24h Convenience & Night Street (편의점·거리)", "loc": "Hongdae, Seoul", "credit": "Curated Korea" },
@@ -54,7 +54,7 @@
 "unit3_seongsu": { "url": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80", "loc": "Seongsu-dong Bakery & Coffee" },
 "drama": { "url": "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=1000&q=80", "loc": "Euljiro & Seoul Night Streets" },
 "kpop": { "url": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=80", "loc": "K-Pop Concert Arena, Seoul" },
-"culture": { "url": "https://images.unsplash.com/photo-1617634667039-8e4cb277ab46?auto=format&fit=crop&w=1000&q=80", "loc": "Changdeokgung Palace, Seoul" },
-"culture2": { "url": "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1000&q=80", "loc": "Bukchon Hanok Village, Seoul" }
+"culture": { "url": "images/gallery/gallery-1.webp", "loc": "Changdeokgung Palace, Seoul" },
+"culture2": { "url": "images/gallery/gallery-3.webp", "loc": "Bukchon Hanok Village, Seoul" }
 }
 }
