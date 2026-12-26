@@ -31,7 +31,7 @@ jobs:
           const fs = require('fs');
           const path = require('path');
 
-          const SHEET_ID = '1dWliulCtCBICzZGrnepv3MFSXQ-5-J5OrXB4aGN8e6o';
+          const SHEET_ID = '1dWIiulCtCBICzZGrnepv3MFSXQ-5-J5OrXB4aGN8e6o';
           const SHEET_NAME = 'photos';
           const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
 
