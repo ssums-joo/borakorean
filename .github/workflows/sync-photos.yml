@@ -1,0 +1,209 @@
+name: Sync Photos from Google Sheets
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/sync-photos.yml"
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-photos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Apply photo updates from Google Sheets (photos tab)
+        run: |
+          node << 'EOF'
+          const fs = require('fs');
+          const path = require('path');
+
+          const SHEET_ID = '1dWliulCtCBICzZGrnepv3MFSXQ-5-J5OrXB4aGN8e6o';
+          const SHEET_NAME = 'photos';
+          const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
+
+          // 표준 RFC4180 CSV 파서 (따옴표, 쉼표, 줄바꿈 안전 처리)
+          function parseCsv(text) {
+            const rows = [];
+            let row = [];
+            let field = '';
+            let inQuotes = false;
+            const clean = text.replace(/^\uFEFF/, '');
+            for (let i = 0; i < clean.length; i++) {
+              const ch = clean[i];
+              const next = clean[i + 1];
+              if (inQuotes) {
+                if (ch === '"' && next === '"') {
+                  field += '"';
+                  i++;
+                } else if (ch === '"') {
+                  inQuotes = false;
+                } else {
+                  field += ch;
+                }
+              } else {
+                if (ch === '"') {
+                  inQuotes = true;
+                } else if (ch === ',') {
+                  row.push(field);
+                  field = '';
+                } else if (ch === '\r' && next === '\n') {
+                  row.push(field);
+                  rows.push(row);
+                  row = [];
+                  field = '';
+                  i++;
+                } else if (ch === '\n' || ch === '\r') {
+                  row.push(field);
+                  rows.push(row);
+                  row = [];
+                  field = '';
+                } else {
+                  field += ch;
+                }
+              }
+            }
+            if (field.length > 0 || row.length > 0) {
+              row.push(field);
+              rows.push(row);
+            }
+            return rows;
+          }
+
+          function extractSourceFile(sourceLabel) {
+            const m = String(sourceLabel || '').match(/\(([^)]+\.(?:html|json|js))\)/i);
+            return m ? m[1].trim() : '';
+          }
+
+          (async () => {
+            console.log('Fetching Google Sheet CSV:', CSV_URL);
+            const res = await fetch(CSV_URL, { redirect: 'follow' });
+            const body = await res.text();
+
+            if (!res.ok || /^\s*<!doctype html/i.test(body) || /<html[\s>]/i.test(body.slice(0, 300))) {
+              console.error('❌ 구글 시트에 접근할 수 없습니다!');
+              console.error('👉 구글 시트 오른쪽 위 [공유] → 일반 액세스를 [링크가 있는 모든 사용자 (뷰어)]로 변경한 뒤 다시 실행해 주세요.');
+              process.exit(1);
+            }
+
+            const rows = parseCsv(body);
+            if (rows.length < 2) {
+              console.log('No data rows found in photos tab.');
+              return;
+            }
+
+            const allTargetFiles = [
+              'data/photos.json',
+              'data/hotspots.json',
+              'data/culture-cards.json',
+              'data/lessons.json',
+              'js/learn.js',
+              'js/tools.js',
+              'js/core.js',
+              'index.html'
+            ].filter((f) => fs.existsSync(f));
+
+            const fileCache = {};
+            const modifiedFiles = new Set();
+            allTargetFiles.forEach((f) => {
+              fileCache[f] = fs.readFileSync(f, 'utf8');
+            });
+
+            let appliedCount = 0;
+            let skippedMissingFile = 0;
+            let skippedNotFound = 0;
+
+            for (let i = 1; i < rows.length; i++) {
+              const r = rows[i];
+              const source = (r[0] || '').trim();
+              const targetId = (r[1] || '').trim();
+              const currentUrl = (r[4] || '').trim();
+              const status = (r[6] || '').trim();
+              const newId = (r[7] || '').trim();
+              const folder = (r[8] || '').trim() || 'lessons';
+              let newPath = (r[9] || '').trim();
+
+              if (!status.includes('교체')) continue;
+              if (!currentUrl) continue;
+
+              // J열 수식 값이 비어있을 경우 H/I열로 자동 조합
+              if (!newPath && newId) {
+                if (/^https?:\/\//i.test(newId)) {
+                  newPath = newId;
+                } else {
+                  const cleanId = newId.toLowerCase().replace(/\.(webp|jpe?g|png)$/i, '');
+                  newPath = `images/${folder}/${cleanId}.webp`;
+                }
+              }
+
+              if (!newPath || newPath === currentUrl) continue;
+
+              // 안전장치: 로컬 경로(images/...)라면 실제 파일이 GitHub에 있는지 확인
+              if (!/^https?:\/\//i.test(newPath)) {
+                const normalizedRel = newPath.replace(/^\.?\//, '');
+                if (!fs.existsSync(normalizedRel)) {
+                  console.log(`⚠️ 건너뜀 (아직 GitHub에 파일 없음): ${normalizedRel} [${targetId}]`);
+                  skippedMissingFile++;
+                  continue;
+                }
+                newPath = normalizedRel;
+              }
+
+              const preferredFile = extractSourceFile(source);
+              const candidates = preferredFile && fileCache[preferredFile] !== undefined
+                ? [preferredFile]
+                : allTargetFiles;
+
+              let replaced = false;
+              for (const f of candidates) {
+                if (fileCache[f].includes(currentUrl)) {
+                  fileCache[f] = fileCache[f].split(currentUrl).join(newPath);
+                  modifiedFiles.add(f);
+                  replaced = true;
+                  appliedCount++;
+                  console.log(`✅ 교체 완료 [${f}] ${targetId}: ${currentUrl} -> ${newPath}`);
+                }
+              }
+
+              if (!replaced) {
+                console.log(`ℹ️ 이미 교체되었거나 파일에서 주소를 찾지 못함: ${targetId}`);
+                skippedNotFound++;
+              }
+            }
+
+            modifiedFiles.forEach((f) => {
+              fs.writeFileSync(f, fileCache[f], 'utf8');
+            });
+
+            console.log('----------------------------------------');
+            console.log(`Summary -> 교체 완료: ${appliedCount}건 | 파일 미업로드 건너뜀: ${skippedMissingFile}건 | 이미 반영/미발견: ${skippedNotFound}건`);
+          })().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF
+
+      - name: Commit updated photo references
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync updated photos from Google Sheets"
+            git push
+          else
+            echo "No photo reference changes to commit."
+          fi
