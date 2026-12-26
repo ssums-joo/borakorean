@@ -67,9 +67,11 @@
 {
 "name": "Run BoraKorean HD AI Voice Robot",
 "env": {
-"VOICE_CHOICE": "${{ inputs.voice || 'sunhi' }}"
+"VOICE_CHOICE": "${{ inputs.voice || 'sunhi' }}",
+"WITH_SLOW": "${{ inputs.with_slow }}",
+"FORCE_REBUILD": "${{ inputs.force_rebuild }}"
 },
-"run": "set -e; S=borakorean_hd_ai_voice_robot.py; if [ ! -f $S ]; then S=hd_voice_robot.py; fi; SL=; if [ '${{ inputs.with_slow }}' != 'false' ]; then SL=--with-slow; fi; FR=; if [ '${{ inputs.force_rebuild }}' = 'true' ]; then FR=--force; fi; if [ -d data ]; then python $S --input data --voice$VOICE_CHOICE --clean --emit-bridge $SL$FR; else python $S --demo --voice$VOICE_CHOICE --emit-bridge $SL$FR; fi"
+"run": "python -c 'import os, pathlib, subprocess, sys; s = sys.argv[1] if pathlib.Path(sys.argv[1]).exists() else sys.argv[2]; c = [sys.executable, s, sys.argv[3], os.environ.get(sys.argv[4]) or sys.argv[5], sys.argv[6]]; c += [sys.argv[7], sys.argv[8], sys.argv[9]] if pathlib.Path(sys.argv[8]).is_dir() else [sys.argv[10]]; c += [sys.argv[11]] if os.environ.get(sys.argv[12]) != sys.argv[13] else []; c += [sys.argv[14]] if os.environ.get(sys.argv[15]) == sys.argv[16] else []; sys.exit(subprocess.call(c))' borakorean_hd_ai_voice_robot.py hd_voice_robot.py --voice VOICE_CHOICE sunhi --emit-bridge --input data --clean --demo --with-slow WITH_SLOW false --force FORCE_REBUILD true"
 },
 {
 "name": "Auto-connect hd-audio-bridge.js in index.html",
