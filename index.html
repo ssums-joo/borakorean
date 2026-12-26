@@ -183,6 +183,9 @@
           </button>
           <button onclick="toggleRomanization()" id="pc-roman-btn" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-bora-200 bg-white hover:bg-bora-50 text-bora-700 transition-colors">ABC: ON</button>
           <button onclick="toggleTextSize()" id="pc-textsize-btn" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-bora-200 bg-white hover:bg-bora-50 text-slate-700 transition-colors" title="Toggle text size">A±</button>
+          <button onclick="BoraSound.toggleMute()" id="pc-sfx-btn" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-bora-200 bg-bora-50 hover:bg-bora-100 text-bora-700 transition-colors" title="Toggle UI sound effects" aria-label="Toggle UI sound effects">
+            <i id="pc-sfx-icon" class="fa-solid fa-volume-high"></i>
+          </button>
         </div>
 
         <!-- 컴팩트 13개 트랙 스위처 (기본 접힘 → 첫 화면에 수익 카드 모두 노출) -->
@@ -323,6 +326,7 @@
             </div>
           </button>
           <div class="flex items-center gap-1">
+            <button onclick="BoraSound.toggleMute()" id="mob-sfx-btn" class="px-1.5 py-1 rounded-lg bg-bora-50 text-bora-700 text-[10px] font-extrabold border border-bora-100" title="Toggle UI sound effects" aria-label="Toggle UI sound effects"><i id="mob-sfx-icon" class="fa-solid fa-volume-high"></i></button>
             <button onclick="toggleTextSize()" id="mob-textsize-btn" class="px-1.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-extrabold" aria-label="Toggle text size">A±</button>
             <button onclick="toggleRomanization()" id="mob-roman-btn" class="px-1.5 py-1 rounded-lg bg-bora-50 text-bora-700 text-[10px] font-extrabold border border-bora-100">ABC</button>
             <button onclick="openLanguageModal()" id="mob-lang-btn" class="px-1.5 py-1 rounded-lg bg-slate-100 hover:bg-bora-50 text-slate-700 text-[10px] font-extrabold" aria-label="Select language">EN</button>
@@ -711,6 +715,21 @@
                 <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-white text-bora-700 border border-bora-200" data-i18n="badgeCurated">Curated</span>
               </div>
               <div id="mobile-biz-slot" class="space-y-2"></div>
+            </div>
+
+            <!-- UI 효과음(SFX) 설정 카드 (음소거 · 음색 테마 3종 · 진동) -->
+            <div class="bg-white rounded-2xl p-4 border border-bora-100 shadow-sm space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">🔊 Sound Effects (SFX)</h3>
+                <button onclick="BoraSound.toggleMute()" id="prof-sfx-toggle" class="px-2.5 py-1 rounded-xl bg-bora-50 border border-bora-200 text-bora-700 text-[11px] font-extrabold transition-colors">
+                  SFX: ON
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button onclick="BoraSound.setTheme('crystal', true)" data-sfx-theme="crystal" class="sfx-theme-btn py-2 px-1.5 rounded-xl text-[11px] font-extrabold bg-bora-600 text-white shadow-sm transition-all">✨ Crystal</button>
+                <button onclick="BoraSound.setTheme('marimba', true)" data-sfx-theme="marimba" class="sfx-theme-btn py-2 px-1.5 rounded-xl text-[11px] font-extrabold bg-slate-100 text-slate-600 hover:bg-bora-50 transition-all">🪵 Marimba</button>
+                <button onclick="BoraSound.setTheme('arcade', true)" data-sfx-theme="arcade" class="sfx-theme-btn py-2 px-1.5 rounded-xl text-[11px] font-extrabold bg-slate-100 text-slate-600 hover:bg-bora-50 transition-all">🎮 Arcade</button>
+              </div>
             </div>
 
             <div class="bg-white rounded-2xl p-4 border border-bora-100 shadow-sm space-y-2.5">
@@ -2022,14 +2041,480 @@
     })();
 
     /**
+     * 2.5. BoraSound — 0KB Web Audio API 프리미엄 UI 효과음 엔진 (실서버 + 미리보기 공용)
+     * - 크고 길게 튜닝된 9종 효과음(tap, flip, correct, wrong, coin, fanfare, cafeBell, shutter, subway)
+     * - 3가지 테마(crystal, marimba, arcade) & 음소거 상태 localStorage 자동 저장
+     * - 기존 core.js / learn.js / tools.js 수정 없이 자동 후킹 및 DOM 감지로 즉시 작동
+     */
+    const BoraSound = (() => {
+      const MUTE_KEY = 'borakorean_sfx_muted_v1';
+      const THEME_KEY = 'borakorean_sfx_theme_v1';
+      let ctx = null;
+      let masterGain = null;
+      let compressor = null;
+      let muted = false;
+      let currentTheme = 'crystal';
+      let volume = 0.90;
+      let initialized = false;
+      const lastPlayedAt = {};
+
+      // 저장된 사용자 효과음 설정 복원
+      try {
+        muted = localStorage.getItem(MUTE_KEY) === '1';
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === 'crystal' || savedTheme === 'marimba' || savedTheme === 'arcade') {
+          currentTheme = savedTheme;
+        }
+      } catch (e) {}
+
+      function ensureContext() {
+        try {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            ctx = new AudioCtx();
+            masterGain = ctx.createGain();
+            compressor = ctx.createDynamicsCompressor();
+            compressor.threshold.setValueAtTime(-12, ctx.currentTime);
+            compressor.knee.setValueAtTime(12, ctx.currentTime);
+            compressor.ratio.setValueAtTime(8, ctx.currentTime);
+            compressor.attack.setValueAtTime(0.003, ctx.currentTime);
+            compressor.release.setValueAtTime(0.18, ctx.currentTime);
+            masterGain.gain.value = muted ? 0 : volume * 2.4;
+            masterGain.connect(compressor);
+            compressor.connect(ctx.destination);
+          }
+          if (ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function vibrate(pattern) {
+        if (muted) return;
+        try {
+          if (navigator.vibrate) navigator.vibrate(pattern);
+        } catch (e) {}
+      }
+
+      function getThemeProfile() {
+        if (currentTheme === 'marimba') {
+          return { mainWave: 'sine', pitchScale: 0.92, decayScale: 1.15, filterFreq: 2100 };
+        }
+        if (currentTheme === 'arcade') {
+          return { mainWave: 'triangle', pitchScale: 1.08, decayScale: 1.05, filterFreq: 4800 };
+        }
+        return { mainWave: 'sine', pitchScale: 1.0, decayScale: 1.2, filterFreq: 5600 };
+      }
+
+      function playTone({ freq, startOffset = 0, duration = 0.30, gain = 0.36, wave = 'sine', endFreq = null, filterFreq = 4800, sustain = 0.28 }) {
+        const ac = ensureContext();
+        if (!ac || muted) return;
+
+        const now = ac.currentTime + startOffset;
+        const osc = ac.createOscillator();
+        const filter = ac.createBiquadFilter();
+        const env = ac.createGain();
+
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq !== null) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+        }
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(filterFreq, now);
+
+        const attackEnd = now + Math.min(0.012, duration * 0.15);
+        const holdEnd = now + Math.max(attackEnd - now + 0.01, duration * sustain);
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(gain, attackEnd);
+        env.gain.linearRampToValueAtTime(gain * 0.82, holdEnd);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(filter);
+        filter.connect(env);
+        env.connect(masterGain);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.04);
+      }
+
+      function playNoise({ startOffset = 0, duration = 0.16, gain = 0.30, startFreq = 900, endFreq = 2400, q = 1.4 }) {
+        const ac = ensureContext();
+        if (!ac || muted) return;
+
+        const now = ac.currentTime + startOffset;
+        const sampleCount = Math.max(1, Math.floor(ac.sampleRate * duration));
+        const buffer = ac.createBuffer(1, sampleCount, ac.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < sampleCount; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+
+        const src = ac.createBufferSource();
+        src.buffer = buffer;
+
+        const filter = ac.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.Q.value = q;
+        filter.frequency.setValueAtTime(startFreq, now);
+        filter.frequency.exponentialRampToValueAtTime(Math.max(100, endFreq), now + duration);
+
+        const env = ac.createGain();
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(gain, now + Math.min(0.018, duration * 0.25));
+        env.gain.linearRampToValueAtTime(gain * 0.72, now + duration * 0.45);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        src.connect(filter);
+        filter.connect(env);
+        env.connect(masterGain);
+
+        src.start(now);
+        src.stop(now + duration + 0.02);
+      }
+
+      const SOUNDS = {
+        tap() {
+          if (currentTheme === 'marimba') {
+            playTone({ freq: 520, endFreq: 380, duration: 0.15, gain: 0.42, wave: 'sine', filterFreq: 1800, sustain: 0.24 });
+            playTone({ freq: 1040, endFreq: 760, duration: 0.09, gain: 0.14, wave: 'triangle', filterFreq: 2200, sustain: 0.18 });
+          } else if (currentTheme === 'arcade') {
+            playTone({ freq: 660, endFreq: 980, duration: 0.13, gain: 0.30, wave: 'triangle', filterFreq: 3600, sustain: 0.28 });
+          } else {
+            playTone({ freq: 760, endFreq: 540, duration: 0.14, gain: 0.36, wave: 'sine', filterFreq: 4600, sustain: 0.24 });
+            playTone({ freq: 1520, endFreq: 1080, duration: 0.10, gain: 0.15, wave: 'sine', filterFreq: 5400, sustain: 0.2 });
+          }
+          vibrate(12);
+        },
+        flip() {
+          const p = getThemeProfile();
+          playNoise({ duration: 0.19, gain: 0.36, startFreq: 750 * p.pitchScale, endFreq: 2900 * p.pitchScale, q: 1.25 });
+          playTone({ freq: 330 * p.pitchScale, endFreq: 560 * p.pitchScale, startOffset: 0.025, duration: 0.17, gain: 0.20, wave: 'sine', filterFreq: 2200, sustain: 0.28 });
+          vibrate(10);
+        },
+        correct() {
+          const p = getThemeProfile();
+          const s = p.pitchScale;
+          const d = p.decayScale;
+          playTone({ freq: 523.25 * s, startOffset: 0.00, duration: 0.28 * d, gain: 0.36, wave: p.mainWave, filterFreq: p.filterFreq, sustain: 0.30 });
+          playTone({ freq: 659.25 * s, startOffset: 0.11, duration: 0.32 * d, gain: 0.38, wave: p.mainWave, filterFreq: p.filterFreq, sustain: 0.30 });
+          playTone({ freq: 783.99 * s, startOffset: 0.22, duration: 0.62 * d, gain: 0.42, wave: p.mainWave, filterFreq: p.filterFreq, sustain: 0.34 });
+          playTone({ freq: 1046.50 * s, startOffset: 0.22, duration: 0.56 * d, gain: 0.18, wave: 'sine', filterFreq: 5200, sustain: 0.28 });
+          if (currentTheme !== 'marimba') {
+            playTone({ freq: 1567.98 * s, startOffset: 0.22, duration: 0.48 * d, gain: 0.14, wave: 'sine', filterFreq: 5800, sustain: 0.22 });
+          }
+          vibrate([15, 30, 25]);
+        },
+        wrong() {
+          const p = getThemeProfile();
+          const s = p.pitchScale;
+          playTone({ freq: 340 * s, endFreq: 295 * s, startOffset: 0.00, duration: 0.28, gain: 0.36, wave: 'triangle', filterFreq: 950, sustain: 0.32 });
+          playTone({ freq: 277 * s, endFreq: 215 * s, startOffset: 0.19, duration: 0.46, gain: 0.38, wave: 'triangle', filterFreq: 820, sustain: 0.35 });
+          vibrate([30, 40, 35]);
+        },
+        coin() {
+          const p = getThemeProfile();
+          const s = p.pitchScale;
+          playTone({ freq: 987.77 * s, startOffset: 0.00, duration: 0.17, gain: 0.34, wave: p.mainWave, filterFreq: p.filterFreq, sustain: 0.28 });
+          playTone({ freq: 1318.51 * s, startOffset: 0.10, duration: 0.54, gain: 0.38, wave: p.mainWave, filterFreq: p.filterFreq, sustain: 0.32 });
+          if (currentTheme === 'crystal') {
+            playTone({ freq: 2637.02 * s, startOffset: 0.10, duration: 0.40, gain: 0.12, wave: 'sine', filterFreq: 6400, sustain: 0.24 });
+          }
+          vibrate(16);
+        },
+        fanfare() {
+          const p = getThemeProfile();
+          const s = p.pitchScale;
+          const d = p.decayScale;
+          const notes = [
+            { f: 523.25, t: 0.00, dur: 0.24 },
+            { f: 659.25, t: 0.13, dur: 0.24 },
+            { f: 783.99, t: 0.26, dur: 0.24 },
+            { f: 1046.50, t: 0.39, dur: 0.95 }
+          ];
+          notes.forEach((n) => {
+            playTone({ freq: n.f * s, startOffset: n.t, duration: n.dur * d, gain: 0.34, wave: p.mainWave, filterFreq: p.filterFreq, sustain: 0.34 });
+          });
+          playTone({ freq: 523.25 * s, startOffset: 0.39, duration: 0.92 * d, gain: 0.24, wave: 'triangle', filterFreq: p.filterFreq, sustain: 0.36 });
+          playTone({ freq: 659.25 * s, startOffset: 0.39, duration: 0.92 * d, gain: 0.20, wave: 'sine', filterFreq: p.filterFreq, sustain: 0.36 });
+          playTone({ freq: 783.99 * s, startOffset: 0.39, duration: 0.92 * d, gain: 0.24, wave: 'sine', filterFreq: p.filterFreq, sustain: 0.36 });
+          playTone({ freq: 1318.51 * s, startOffset: 0.44, duration: 0.85 * d, gain: 0.16, wave: 'sine', filterFreq: 5800, sustain: 0.30 });
+          vibrate([20, 40, 20, 40, 60]);
+        },
+        cafeBell() {
+          const base = currentTheme === 'marimba' ? 1174.66 : 1396.91;
+          [0, 0.22].forEach((offset, idx) => {
+            const amp = idx === 0 ? 0.32 : 0.25;
+            const dur = idx === 0 ? 1.05 : 1.45;
+            playTone({ freq: base, startOffset: offset, duration: dur, gain: amp, wave: 'sine', filterFreq: 6800, sustain: 0.24 });
+            playTone({ freq: base * 2.01, startOffset: offset, duration: dur * 0.72, gain: amp * 0.48, wave: 'sine', filterFreq: 7200, sustain: 0.20 });
+            playTone({ freq: base * 2.76, startOffset: offset, duration: dur * 0.48, gain: amp * 0.28, wave: 'sine', filterFreq: 7800, sustain: 0.16 });
+          });
+          vibrate(14);
+        },
+        shutter() {
+          playNoise({ startOffset: 0.00, duration: 0.055, gain: 0.48, startFreq: 2500, endFreq: 850, q: 0.9 });
+          playTone({ freq: 210, endFreq: 95, startOffset: 0.00, duration: 0.055, gain: 0.30, wave: 'triangle', filterFreq: 950, sustain: 0.2 });
+          playNoise({ startOffset: 0.085, duration: 0.085, gain: 0.40, startFreq: 3100, endFreq: 1200, q: 1.1 });
+          playTone({ freq: 165, endFreq: 80, startOffset: 0.085, duration: 0.075, gain: 0.24, wave: 'triangle', filterFreq: 850, sustain: 0.2 });
+          vibrate([12, 30, 12]);
+        },
+        subway() {
+          const s = currentTheme === 'marimba' ? 0.94 : 1.0;
+          const melody = [
+            { f: 523.25, t: 0.00, dur: 0.42 },
+            { f: 659.25, t: 0.19, dur: 0.42 },
+            { f: 783.99, t: 0.38, dur: 0.45 },
+            { f: 880.00, t: 0.57, dur: 0.45 },
+            { f: 1046.50, t: 0.76, dur: 0.95 }
+          ];
+          melody.forEach((m) => {
+            playTone({ freq: m.f * s, startOffset: m.t, duration: m.dur, gain: 0.32, wave: 'sine', filterFreq: 4000, sustain: 0.34 });
+            playTone({ freq: m.f * 2 * s, startOffset: m.t, duration: m.dur * 0.6, gain: 0.10, wave: 'sine', filterFreq: 5200, sustain: 0.24 });
+          });
+          vibrate(18);
+        }
+      };
+
+      function play(name) {
+        if (muted || !SOUNDS[name]) return;
+        const nowMs = Date.now();
+        const cooldown = name === 'fanfare' ? 900 : (name === 'correct' || name === 'wrong' ? 220 : 80);
+        if (lastPlayedAt[name] && nowMs - lastPlayedAt[name] < cooldown) return;
+        lastPlayedAt[name] = nowMs;
+
+        const ac = ensureContext();
+        if (!ac) return;
+        if (ac.state === 'suspended') {
+          ac.resume().then(() => { if (!muted) SOUNDS[name](); }).catch(() => {});
+          return;
+        }
+        SOUNDS[name]();
+      }
+
+      function syncUi() {
+        const iconCls = muted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+        const pcIcon = document.getElementById('pc-sfx-icon');
+        const mobIcon = document.getElementById('mob-sfx-icon');
+        const pcBtn = document.getElementById('pc-sfx-btn');
+        const mobBtn = document.getElementById('mob-sfx-btn');
+        const profBtn = document.getElementById('prof-sfx-toggle');
+
+        if (pcIcon) pcIcon.className = iconCls;
+        if (mobIcon) mobIcon.className = iconCls;
+        if (pcBtn) {
+          pcBtn.className = muted
+            ? 'px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-100 text-slate-400 transition-colors'
+            : 'px-2.5 py-1.5 rounded-xl text-xs font-bold border border-bora-200 bg-bora-50 hover:bg-bora-100 text-bora-700 transition-colors';
+        }
+        if (mobBtn) {
+          mobBtn.className = muted
+            ? 'px-1.5 py-1 rounded-lg bg-slate-100 text-slate-400 text-[10px] font-extrabold border border-slate-200'
+            : 'px-1.5 py-1 rounded-lg bg-bora-50 text-bora-700 text-[10px] font-extrabold border border-bora-100';
+        }
+        if (profBtn) {
+          profBtn.textContent = muted ? 'SFX: OFF' : 'SFX: ON';
+          profBtn.className = muted
+            ? 'px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-200 text-slate-500 text-[11px] font-extrabold transition-colors'
+            : 'px-2.5 py-1 rounded-xl bg-bora-50 border border-bora-200 text-bora-700 text-[11px] font-extrabold transition-colors';
+        }
+
+        document.querySelectorAll('.sfx-theme-btn').forEach((btn) => {
+          const active = btn.dataset.sfxTheme === currentTheme;
+          btn.className = active
+            ? 'sfx-theme-btn py-2 px-1.5 rounded-xl text-[11px] font-extrabold bg-bora-600 text-white shadow-sm transition-all'
+            : 'sfx-theme-btn py-2 px-1.5 rounded-xl text-[11px] font-extrabold bg-slate-100 text-slate-600 hover:bg-bora-50 transition-all';
+        });
+      }
+
+      /** 기존 전역 함수에 안전하게 효과음 래퍼 연결 (실서버 JS 무수정 연동) */
+      function wrapFn(fnName, soundOrResolver) {
+        try {
+          const orig = window[fnName];
+          if (typeof orig !== 'function' || orig.__sfxWrapped) return;
+          const wrapped = function (...args) {
+            const soundName = typeof soundOrResolver === 'function' ? soundOrResolver(args) : soundOrResolver;
+            if (soundName) play(soundName);
+            return orig.apply(this, args);
+          };
+          wrapped.__sfxWrapped = true;
+          window[fnName] = wrapped;
+        } catch (e) {}
+      }
+
+      /** 퀴즈 정답/오답 배너, 꽃가루(팡파레), 롤플레이 완료를 자동 감지해 효과음 재생 */
+      function attachObservers() {
+        // 1) 일반 퀴즈 & 간판 퀴즈 피드백 배너 감지
+        ['quiz-feedback', 'hs-quiz-feedback'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el || el.__sfxObserved) return;
+          el.__sfxObserved = true;
+          const obs = new MutationObserver(() => {
+            if (el.classList.contains('hidden')) return;
+            const cls = el.className || '';
+            const txt = el.textContent || '';
+            if (cls.includes('emerald') || cls.includes('green') || txt.includes('✅')) {
+              play('correct');
+            } else if (cls.includes('rose') || cls.includes('red') || txt.includes('❌')) {
+              play('wrong');
+            }
+          });
+          obs.observe(el, { attributes: true, childList: true, subtree: true, characterData: true });
+        });
+
+        // 2) 롤플레이 대화 완료 축하 메시지 감지
+        const rpLog = document.getElementById('rp-chat-log');
+        if (rpLog && !rpLog.__sfxObserved) {
+          rpLog.__sfxObserved = true;
+          const rpObs = new MutationObserver((mutations) => {
+            for (const m of mutations) {
+              for (const node of m.addedNodes) {
+                if (node.nodeType !== 1) continue;
+                const cls = node.className || '';
+                const txt = node.textContent || '';
+                if (cls.includes('emerald') || txt.includes('🎉')) {
+                  play('fanfare');
+                  return;
+                }
+              }
+            }
+          });
+          rpObs.observe(rpLog, { childList: true });
+        }
+
+        // 3) 레슨 완료 꽃가루(confetti-piece) 등장 시 팡파레 자동 재생
+        if (document.body && !document.body.__sfxConfettiObserved) {
+          document.body.__sfxConfettiObserved = true;
+          const bodyObs = new MutationObserver((mutations) => {
+            for (const m of mutations) {
+              for (const node of m.addedNodes) {
+                if (node.nodeType === 1 && node.classList && node.classList.contains('confetti-piece')) {
+                  play('fanfare');
+                  return;
+                }
+              }
+            }
+          });
+          bodyObs.observe(document.body, { childList: true });
+        }
+
+        // 4) 한글 자모 버튼 & 사진 간판 핀 클릭 위임 리스너
+        document.addEventListener('click', (e) => {
+          const btn = e.target && e.target.closest ? e.target.closest('button') : null;
+          if (!btn) return;
+          if (btn.closest('#hangul-consonants, #hangul-vowels, #hangul-batchims, #hangul-presets')) {
+            play('tap');
+          } else if (btn.closest('#photo-hotspot-strip, #hs-pins-layer')) {
+            play('shutter');
+          }
+        }, true);
+      }
+
+      function attachFunctionHooks() {
+        // 기본 UI 탭 & 필터
+        ['switchTab', 'switchLearnSubTab', 'switchLessonCategory', 'setLevelFilter',
+         'setConsonantGroup', 'setVowelGroup', 'setQuizMode', 'setStudioMode',
+         'setListenRate', 'toggleRomanization', 'toggleTextSize', 'switchWordSubTab',
+         'setWordbookFilter', 'toggleLearningFlowAccordion', 'goNextQuizStep'
+        ].forEach((fn) => wrapFn(fn, 'tap'));
+
+        // 단어 카드 뒤집기 & 넘기기
+        ['flipWordCard', 'nextWordCard', 'prevWordCard'].forEach((fn) => wrapFn(fn, 'flip'));
+
+        // 북마크 / SRS 저장 / 오늘의 표현 XP 보너스
+        ['toggleBookmarkCurrent', 'addCurrentWordToSrs', 'saveLookupWordToSrs',
+         'saveActiveHotspotToSrs', 'claimPotdBonus'
+        ].forEach((fn) => wrapFn(fn, 'coin'));
+
+        // 온보딩 목표 선택 완료
+        wrapFn('selectOnboardingGoal', 'correct');
+
+        // K-Culture 현장 시그널음 (카페 종소리 / 지하철 차임 / 카메라 셔터)
+        wrapFn('openRoleplay', (args) => {
+          const type = String(args[0] || '').toLowerCase();
+          if (type === 'cafe') return 'cafeBell';
+          if (type === 'transport' || type === 'subway') return 'subway';
+          return 'tap';
+        });
+        ['openHotspotModal', 'openShareCardCurrent', 'downloadSharePng', 'cycleSharePhoto', '__openDemoHotspot']
+          .forEach((fn) => wrapFn(fn, 'shutter'));
+      }
+
+      return {
+        init() {
+          if (initialized) {
+            attachFunctionHooks();
+            syncUi();
+            return;
+          }
+          initialized = true;
+
+          // iOS Safari / Chrome 첫 터치 시 오디오 잠금 자동 해제
+          const unlock = () => {
+            if (!muted) ensureContext();
+            window.removeEventListener('pointerdown', unlock, true);
+            window.removeEventListener('touchstart', unlock, true);
+            window.removeEventListener('keydown', unlock, true);
+          };
+          window.addEventListener('pointerdown', unlock, true);
+          window.addEventListener('touchstart', unlock, true);
+          window.addEventListener('keydown', unlock, true);
+
+          attachFunctionHooks();
+          attachObservers();
+          syncUi();
+        },
+        play,
+        toggleMute() {
+          muted = !muted;
+          try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0'); } catch (e) {}
+          if (masterGain) masterGain.gain.value = muted ? 0 : volume * 2.4;
+          syncUi();
+          if (!muted) play('correct');
+          if (typeof window.showToast === 'function') {
+            window.showToast(muted ? '🔇 Sound Effects OFF' : '🔊 Sound Effects ON');
+          }
+        },
+        setTheme(theme, previewSound = false) {
+          if (theme !== 'crystal' && theme !== 'marimba' && theme !== 'arcade') return;
+          currentTheme = theme;
+          try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+          syncUi();
+          if (previewSound) {
+            if (muted) {
+              muted = false;
+              try { localStorage.setItem(MUTE_KEY, '0'); } catch (e) {}
+              if (masterGain) masterGain.gain.value = volume * 2.4;
+              syncUi();
+            }
+            play('correct');
+          }
+        },
+        isMuted() { return muted; },
+        getTheme() { return currentTheme; }
+      };
+    })();
+    window.BoraSound = BoraSound;
+
+    /**
      * 3. 단독 미리보기 폴백 엔진
      *    - 실서버에 ./js/core.js, learn.js, tools.js 가 존재하면 간섭하지 않습니다.
      *    - Preview 환경처럼 외부 JS 파일이 없을 때만 모든 탭·퀴즈·롤플레이·한글·단어장을 동작시킵니다.
      */
     (function initStandalonePreviewFallback() {
       if (typeof window.switchLessonCategory === 'function' && typeof window.switchTab === 'function') {
-        window.addEventListener('DOMContentLoaded', () => BoraBizEngine.init());
-        if (document.readyState !== 'loading') BoraBizEngine.init();
+        const bootProd = () => {
+          BoraBizEngine.init();
+          BoraSound.init();
+        };
+        window.addEventListener('DOMContentLoaded', bootProd);
+        if (document.readyState !== 'loading') bootProd();
         return;
       }
 
@@ -2695,6 +3180,7 @@
         renderPracticeExtras();
         renderWordCard();
         BoraBizEngine.init();
+        BoraSound.init();
         // 미리보기 첫 화면에서 청계천 온보딩(Skip) 모달 표시
         window.openOnboardingModal();
       }
