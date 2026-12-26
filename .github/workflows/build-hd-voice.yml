@@ -1,0 +1,200 @@
+=============================================================================
+
+BoraKorean — 2단계: HD AI 한국어 음성 무인 자동 빌드 (GitHub Actions)
+
+=============================================================================
+
+저장 위치: .github/workflows/build-hd-voice.yml
+
+동작 방식:
+
+1) data/ 폴더의 레슨·단어 JSON이 수정되어 GitHub에 푸시되거나
+
+2) GitHub [Actions] 탭에서 "Run workflow" 버튼을 직접 눌렀을 때
+
+→ 무료 클라우드 서버에서 AI 성우 MP3 생성 + 매니페스트 작성 +
+
+js/hd-audio-bridge.js 생성 + index.html 자동 연결 후 저장소에 자동 커밋합니다.
+
+=============================================================================
+
+name: Build HD AI Korean Voices
+
+on:
+
+1. 데이터나 음성 로봇 파일이 변경되어 푸시될 때 자동 실행
+
+push:
+branches:
+- main
+- master
+paths:
+- 'data/'
+- 'borakorean_hd_ai_voice_robot.py'
+- 'hd_voice_robot.py'
+- '.github/workflows/build-hd-voice.yml'
+
+2. GitHub 웹의 Actions 탭에서 클릭 한 번으로 수동 실행 (성우/옵션 선택 가능)
+
+workflow_dispatch:
+inputs:
+voice:
+description: 'AI 성우 선택 (sunhi=여성 표준, injoon=남성 표준, alternate=남녀 교차)'
+required: true
+default: 'sunhi'
+type: choice
+options:
+- sunhi
+- injoon
+- alternate
+- hyunsu
+with_slow:
+description: '초보자용 느린 발음(0.7x) MP3도 함께 생성할까요?'
+required: true
+default: true
+type: boolean
+force_rebuild:
+description: '기존 캐시를 무시하고 전체 MP3를 처음부터 다시 녹음할까요?'
+required: true
+default: false
+type: boolean
+
+생성된 MP3, 매니페스트, 브릿지 파일을 저장소에 자동 커밋하기 위한 쓰기 권한
+
+permissions:
+contents: write
+
+동시에 두 번 실행되어 충돌하는 것을 방지
+
+concurrency:
+group: bora-hd-voice-build
+cancel-in-progress: false
+
+jobs:
+generate-hd-voices:
+# 자동 커밋 메시지에 [skip ci]가 있으면 무한 반복 실행을 차단
+if: "!contains(github.event.head_commit.message, '[skip ci]')"
+runs-on: ubuntu-latest
+
+steps:
+  # 1단계: 현재 프로젝트 파일 불러오기
+  - name: Checkout repository
+    uses: actions/checkout@v4
+    with:
+      fetch-depth: 0
+
+  # 2단계: 클라우드 서버에 Python 3.11 자동 준비
+  - name: Set up Python 3.11
+    uses: actions/setup-python@v5
+    with:
+      python-version: '3.11'
+
+  # 3단계: 무료 신경망 한국어 성우 패키지(edge-tts) 설치
+  - name: Install edge-tts (Free Neural Korean TTS)
+    run: |
+      python -m pip install --upgrade pip
+      python -m pip install --upgrade edge-tts
+
+  # 4단계: HD AI 한국어 음성 자동 생성 로봇 실행
+  - name: Run BoraKorean HD AI Voice Robot
+    env:
+      VOICE_CHOICE: ${{ inputs.voice || 'sunhi' }}
+      WITH_SLOW: ${{ inputs.with_slow == '' && 'true' || inputs.with_slow }}
+      FORCE_REBUILD: ${{ inputs.force_rebuild || 'false' }}
+    run: |
+      # 파일명이 borakorean_hd_ai_voice_robot.py 또는 hd_voice_robot.py 중 무엇이든 자동 인식
+      if [ -f "borakorean_hd_ai_voice_robot.py" ]; then
+        ROBOT_SCRIPT="borakorean_hd_ai_voice_robot.py"
+      elif [ -f "hd_voice_robot.py" ]; then
+        ROBOT_SCRIPT="hd_voice_robot.py"
+      else
+        echo "❌ 음성 로봇 파이썬 파일(borakorean_hd_ai_voice_robot.py)을 찾을 수 없습니다."
+        exit 1
+      fi
+
+      echo "🤖 실행 대상 로봇: $ROBOT_SCRIPT"
+      EXTRA_ARGS=""
+      if [ "$WITH_SLOW" = "true" ]; then
+        EXTRA_ARGS="$EXTRA_ARGS --with-slow"
+      fi
+      if [ "$FORCE_REBUILD" = "true" ]; then
+        EXTRA_ARGS="$EXTRA_ARGS --force"
+      fi
+
+      # data 폴더가 있으면 실제 커리큘럼 스캔, 없으면 데모 모드로 안전 실행
+      if [ -d "./data" ]; then
+        python "$ROBOT_SCRIPT" \
+          --input ./data \
+          --voice "$VOICE_CHOICE" \
+          --clean \
+          --emit-bridge \
+          $EXTRA_ARGS
+      else
+        echo "⚠️ ./data 폴더가 없어 --demo 모드로 실행합니다."
+        python "$ROBOT_SCRIPT" \
+          --demo \
+          --voice "$VOICE_CHOICE" \
+          --emit-bridge \
+          $EXTRA_ARGS
+      fi
+
+  # 5단계: index.html에 HD 오디오 브릿지 1줄이 빠져 있으면 자동 연결
+  - name: Auto-connect hd-audio-bridge.js in index.html
+    run: |
+      python - << 'PYEOF'
+      from pathlib import Path
+
+      index_path = Path("index.html")
+      if not index_path.exists():
+          print("ℹ️ index.html 파일이 없어 연결 단계를 건너뜁니다.")
+          raise SystemExit(0)
+
+      html = index_path.read_text(encoding="utf-8")
+      bridge_tag = '<script src="./js/hd-audio-bridge.js"></script>'
+
+      if "hd-audio-bridge.js" in html:
+          print("✅ index.html에 이미 hd-audio-bridge.js가 연결되어 있습니다.")
+          raise SystemExit(0)
+
+      anchor = '<script src="./js/tools.js"></script>'
+      if anchor in html:
+          updated = html.replace(anchor, f"{anchor}\n  {bridge_tag}", 1)
+          index_path.write_text(updated, encoding="utf-8")
+          print("🔌 index.html의 tools.js 바로 아래에 hd-audio-bridge.js를 자동 연결했습니다!")
+      else:
+          # tools.js 태그를 못 찾은 경우 </body> 바로 위에 안전하게 삽입
+          updated = html.replace("</body>", f"  {bridge_tag}\n</body>", 1)
+          index_path.write_text(updated, encoding="utf-8")
+          print("🔌 index.html의 </body> 위에 hd-audio-bridge.js를 자동 연결했습니다!")
+      PYEOF
+
+  # 6단계: 새로 생성된 MP3, 매니페스트, 브릿지, index.html을 자동 커밋 & 푸시
+  # (build-tailwind.yml과 동시에 푸시될 때 충돌하지 않도록 자동 재시도 포함)
+  - name: Commit & push generated HD audio assets
+    run: |
+      git config user.name "github-actions[bot]"
+      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      git add audio/ js/hd-audio-bridge.js index.html 2>/dev/null || true
+
+      if git diff --cached --quiet; then
+        echo "✅ 새로 생성되거나 변경된 음성 파일이 없습니다. (모두 최신 상태)"
+        exit 0
+      fi
+
+      COUNT=$(find audio/hd -name "*.mp3" 2>/dev/null | wc -l | tr -d ' ')
+      git commit -m "chore(audio): auto-generate HD AI Korean voices (${COUNT} MP3s) [skip ci]"
+
+      # 동시 실행된 다른 워크플로(Tailwind 빌드 등)와 충돌 시 최대 3회 자동 rebase 후 푸시
+      for i in 1 2 3; do
+        if git push; then
+          echo "🚀 GitHub 저장소에 HD 음성 파일(${COUNT}개) 자동 반영 완료!"
+          exit 0
+        fi
+        echo "⏳ 다른 자동 빌드와 겹쳐 재동기화 후 다시 푸시합니다... (시도 $i/3)"
+        git pull --rebase --autostash
+        sleep 3
+      done
+
+      echo "❌ 푸시에 실패했습니다. GitHub 저장소의 Workflow 권한을 확인해 주세요."
+      exit 1
