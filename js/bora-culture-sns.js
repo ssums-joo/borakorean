@@ -1,0 +1,1379 @@
+/
+
+============================================================================
+
+BoraKorean — 3단계 통합 플러그인 (js/bora-culture-sns.js)
+
+============================================================================
+
+기존 index.html 전체를 덮어쓰지 않고,  바로 위에 1줄만 추가하여
+
+1단계(좌측 대한민국 문화 홍보 허브) + 2단계(SNS 공유카드 스튜디오)를
+
+실서버(borakorean.com)에 충돌 없이 즉시 적용합니다.
+
+포함 기능:
+
+[1단계] 대한민국 10대 명소 스포트라이트 (서울 6 + 제주·부산·경주·전주)
+
+     + data/photos.json 자동 병합 + 4개 국어(EN/ES/VI/ID) + HD AI 음성 연동
+
+
+     + 5대 문화 매거진 모달 (예절 · 사계절 · 한식 · 한글 · 한국정신)
+
+
+[2단계] 고도화된 SNS 공유카드 스튜디오
+
+     + 3종 비율 (1:1 Post · 4:5 Feed · 9:16 Story/Reels)
+
+
+     + 5종 한국 테마 (Film · 한지 · 단청 · 네온 · 파스텔)
+
+
+     + 내 사진 업로드 · 전통 세로쓰기 붓글씨 · 빨간 낙관 · 하단 QR코드
+
+
+     + 실제 1080px 고화질 PNG 저장 · 4개 국어 해시태그 복사 · 모바일 네이티브 공유
+
+
+============================================================================
+*/
+(function initBoraCultureAndSnsPlugin() {
+'use strict';
+
+if (window.BORA_CULTURE_SNS_LOADED) return;
+window.BORA_CULTURE_SNS_LOADED = true;
+
+// --------------------------------------------------------------------------
+// 1. 대한민국 10대 대표 명소 데이터 (data/photos.json 자동 병합 지원)
+// --------------------------------------------------------------------------
+const KOREA_SPOTS = [
+{
+id: 'gyeongbokgung', short: '🏯 경복궁', tracks: ['culture', 'culture2', 'basic'],
+img: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1080&q=85',
+loc: 'Gyeongbokgung Palace, Seoul (경복궁)',
+ko: '한국의 전통은 정말 아름다워요.',
+roman: 'han-gu-gui jeon-tong-eun jeong-mal a-reum-da-wo-yo.',
+en: { badge: 'Royal Heritage · Seoul', title: '600 Years of Joseon Grandeur', desc: 'Built in 1395, Gyeongbokgung frames colorful Dancheong eaves against the granite peaks of Bukhansan Mountain.', meaning: 'Korean tradition is truly beautiful.', tip: 'Wear Hanbok for free royal palace admission year-round!' },
+es: { badge: 'Patrimonio Real · Seúl', title: '600 Años de Historia Joseon', desc: 'Construido en 1395, el palacio combina tejados Dancheong con las montañas de Bukhansan.', meaning: 'La tradición coreana es realmente hermosa.', tip: '¡Si llevas Hanbok, la entrada al palacio es gratuita!' },
+vi: { badge: 'Di sản Hoàng gia · Seoul', title: '600 Năm Huy Hoàng Triều Joseon', desc: 'Xây dựng năm 1395, Gyeongbokgung hòa quyện kiến trúc cung đình rực rỡ giữa núi Bukhansan.', meaning: 'Truyền thống Hàn Quốc thật sự rất đẹp.', tip: 'Mặc Hanbok được miễn phí vé vào cổng cung điện quanh năm!' },
+id: { badge: 'Warisan Kerajaan · Seoul', title: '600 Tahun Kemegahan Joseon', desc: 'Dibangun tahun 1395, istana ini memadukan atap Dancheong penuh warna dengan latar Gunung Bukhansan.', meaning: 'Tradisi Korea sungguh sangat indah.', tip: 'Pakai Hanbok untuk masuk gratis ke istana sepanjang tahun!' }
+},
+{
+id: 'seongsu', short: '☕ 성수동', tracks: ['cafe', 'unit3_seongsu'],
+img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1080&q=85',
+loc: 'Seongsu-dong, Seoul (성수동)',
+ko: '분위기가 너무 좋아요.',
+roman: 'bun-wi-gi-ga neo-mu jo-a-yo.',
+en: { badge: 'Creative District · Seoul', title: 'Red-Brick Factories Turned Art Cafes', desc: 'Once a shoemaking district, Seongsu is now Seoul's design heart—blending warm espresso aroma with brick lofts.', meaning: 'The atmosphere is so lovely.', tip: 'Koreans love "아아" (Iced Americano) even in snowy winter!' },
+es: { badge: 'Distrito Creativo · Seúl', title: 'Fábricas de Ladrillo y Cafés de Diseño', desc: 'Antiguo barrio zapatero convertido en el corazón artístico de Seúl con cafés únicos.', meaning: 'El ambiente es encantador.', tip: '¡En Corea el café helado se toma incluso en pleno invierno!' },
+vi: { badge: 'Khu Nghệ thuật · Seoul', title: 'Xưởng Gạch Đỏ Hóa Cafe Thiết Kế', desc: 'Từ khu xưởng giày cũ, Seongsu nay là thiên đường cafe nghệ thuật và sáng tạo của giới trẻ Seoul.', meaning: 'Không khí ở đây thật tuyệt vời.', tip: 'Người Hàn cực kỳ chuộng cà phê đá "아아" ngay cả giữa mùa đông!' },
+id: { badge: 'Distrik Kreatif · Seoul', title: 'Pabrik Bata Merah Jadi Kafe Seni', desc: 'Dahulu sentra sepatu, kini Seongsu menjadi pusat kafe estetik dan galeri desain di Seoul.', meaning: 'Suasananya sangat nyaman dan indah.', tip: 'Orang Korea suka minum Es Americano (아아) bahkan saat salju turun!' }
+},
+{
+id: 'cheonggyecheon', short: '🌃 청계천', tracks: ['airport', 'drama'],
+img: 'https://images.unsplash.com/photo-1601621915196-2621bfb0cd6e?auto=format&fit=crop&w=1080&q=85',
+loc: 'Cheonggyecheon Stream, Seoul (청계천)',
+ko: '서울의 밤은 정말 빛나요.',
+roman: 'seo-u-rui ba-meun jeong-mal bin-na-yo.',
+en: { badge: 'Urban Oasis · Seoul', title: 'A Peaceful Stream Under City Lights', desc: 'A restored 11km stream flowing gently beneath Seoul's skyline—a favorite evening walk for locals and travelers.', meaning: 'Seoul's night truly shines.', tip: 'Visit in November for the Seoul Lantern Festival glowing on the water.' },
+es: { badge: 'Oasis Urbano · Seúl', title: 'Un Arroyo Sereno Bajo las Luces', desc: 'Un arroyo restaurado de 11 km ideal para caminar al atardecer en el corazón de Seúl.', meaning: 'La noche de Seúl realmente brilla.', tip: 'En noviembre se celebra el famoso Festival de Linternas de Seúl.' },
+vi: { badge: 'Ốc đảo Đô thị · Seoul', title: 'Dòng Suối Yên Bình Giữa Lòng Phố', desc: 'Con suối dài 11km chảy qua trung tâm Seoul, nơi người dân tản bộ thư giãn mỗi tối.', meaning: 'Đêm Seoul thật sự tỏa sáng.', tip: 'Tháng 11 hàng năm có Lễ hội Đèn lồng Seoul lung linh trên mặt nước.' },
+id: { badge: 'Oase Kota · Seoul', title: 'Aliran Sungai Damai di Tengah Kota', desc: 'Sungai kota sepanjang 11 km yang menjadi tempat jalan santai favorit di malam hari.', meaning: 'Malam di Seoul sungguh bersinar.', tip: 'Datanglah bulan November untuk menikmati Festival Lentera Seoul.' }
+},
+{
+id: 'hongdae', short: '🎤 홍대', tracks: ['kpop'],
+img: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1080&q=85',
+loc: 'Hongdae Street, Seoul (홍대)',
+ko: '열정이 가득한 거리예요!',
+roman: 'yeol-jeong-i ga-deu-kan geo-ri-ye-yo!',
+en: { badge: 'Youth & K-Pop · Seoul', title: 'Music, Dance & Endless Energy', desc: 'Every evening Hongdae's pedestrian streets burst into live indie busking and high-energy K-Pop dance stages.', meaning: 'It's a street full of passion!', tip: 'Cheering "잘한다!" (You're awesome!) brings huge smiles to buskers.' },
+es: { badge: 'Juventud y K-Pop · Seúl', title: 'Música, Baile y Energía Sin Fin', desc: 'Cada noche las calles de Hongdae cobran vida con música indie y baile K-Pop en vivo.', meaning: '¡Es una calle llena de pasión!', tip: 'Aplaudir y decir "잘한다!" anima muchísimo a los artistas callejeros.' },
+vi: { badge: 'Nhịp sống K-Pop · Seoul', title: 'Âm Nhạc, Vũ Đạo & Năng Lượng Trẻ', desc: 'Mỗi tối phố đi bộ Hongdae rực rỡ với các màn biểu diễn indie và nhảy K-Pop đường phố.', meaning: 'Đây là con phố tràn đầy đam mê!', tip: 'Cổ vũ "잘한다!" (Giỏi quá!) khiến nghệ sĩ đường phố rất vui.' },
+id: { badge: 'Musik & K-Pop · Seoul', title: 'Musik, Tari & Energi Tanpa Henti', desc: 'Setiap malam jalanan Hongdae dipenuhi musik indie dan penampilan tari K-Pop langsung.', meaning: 'Jalanan ini penuh dengan semangat!', tip: 'Ucapkan "잘한다!" (Keren sekali!) untuk menyemangati penampil jalanan.' }
+},
+{
+id: 'gwangjang', short: '🍲 광장시장', tracks: ['streetfood', 'unit2_meal'],
+img: 'https://images.unsplash.com/photo-1580651315530-69c8e0026377?auto=format&fit=crop&w=1080&q=85',
+loc: 'Gwangjang Market, Seoul (광장시장)',
+ko: '같이 먹으니까 더 맛있어요.',
+roman: 'ga-chi meo-geu-ni-kka deo ma-si-sseo-yo.',
+en: { badge: 'Taste & Jeong · Seoul', title: '100 Years of Warm Market Hospitality', desc: 'Korea's oldest traditional market where sizzling Bindaetteok, hand-cut noodles, and warm smiles welcome everyone.', meaning: 'It tastes even better when we eat together.', tip: 'Saying "잘 먹겠습니다" before eating shows heartfelt gratitude.' },
+es: { badge: 'Sabor y Calidez · Seúl', title: '100 Años de Hospitalidad Tradicional', desc: 'El mercado tradicional más antiguo de Corea, famoso por sus platos caseros y trato cercano.', meaning: 'Sabe aún mejor cuando comemos juntos.', tip: 'Decir "잘 먹겠습니다" antes de comer expresa profunda gratitud.' },
+vi: { badge: 'Ẩm thực Truyền thống · Seoul', title: '100 Năm Hương Vị Chợ Cổ Ấm Áp', desc: 'Khu chợ truyền thống lâu đời nhất Hàn Quốc với bánh đậu xanh giòn rụm và nụ cười hiếu khách.', meaning: 'Ăn cùng nhau thấy ngon hơn hẳn.', tip: 'Nói "잘 먹겠습니다" trước bữa ăn thể hiện sự trân trọng.' },
+id: { badge: 'Kuliner Tradisional · Seoul', title: '100 Tahun Kehangatan Pasar Rakyat', desc: 'Pasar tradisional tertua di Korea yang terkenal dengan Bindaetteok hangat dan keramahan warganya.', meaning: 'Rasanya jauh lebih enak saat makan bersama.', tip: 'Ucapkan "잘 먹겠습니다" sebelum makan sebagai tanda terima kasih.' }
+},
+{
+id: 'bukchon', short: '✨ 북촌·명동', tracks: ['shopping'],
+img: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1080&q=85',
+loc: 'Bukchon & Myeongdong, Seoul (북촌 · 명동)',
+ko: '오늘 하루도 수고했어요.',
+roman: 'o-neul ha-ru-do su-go-hae-sseo-yo.',
+en: { badge: 'Mindful K-Lifestyle · Seoul', title: 'The Art of Self-Care & Kindness', desc: 'Korean daily life treasures quiet beauty and gentle encouragement—telling loved ones "You worked hard today."', meaning: 'You worked hard today.', tip: '"수고했어요" warmly honors someone's quiet effort throughout the day.' },
+es: { badge: 'Estilo de Vida · Seúl', title: 'El Arte del Cuidado y la Gratitud', desc: 'La vida en Corea valora los pequeños rituales diarios y reconocer con cariño el esfuerzo.', meaning: 'Te esforzaste mucho hoy.', tip: '"수고했어요" es una expresión muy querida para agradecer el esfuerzo diario.' },
+vi: { badge: 'Phong cách sống · Seoul', title: 'Nghệ Thuật Chăm Sóc & Sẻ Chia', desc: 'Lối sống Hàn Quốc đề cao sự dịu dàng mỗi ngày và lời động viên ấm áp sau giờ làm việc.', meaning: 'Hôm nay bạn đã vất vả rồi.', tip: '"수고했어요" là lời ghi nhận công sức đầy tinh tế của người Hàn.' },
+id: { badge: 'Gaya Hidup · Seoul', title: 'Seni Merawat Diri & Apresiasi', desc: 'Gaya hidup Korea menghargai ketenangan harian serta apresiasi tulus atas kerja keras setiap hari.', meaning: 'Kamu sudah bekerja keras hari ini.', tip: '"수고했어요" adalah ungkapan hangat untuk menghargai usaha seseorang.' }
+},
+{
+id: 'jeju', short: '🏝️ 제주도', tracks: ['travel'],
+img: 'https://images.unsplash.com/photo-1579169825453-8d4b4653cc2c?auto=format&fit=crop&w=1080&q=85',
+loc: 'Jeju Island · Seongsan (제주도)',
+ko: '제주의 바다는 정말 평화로워요.',
+roman: 'je-ju-ui ba-da-neun jeong-mal pyeong-hwa-ro-wo-yo.',
+en: { badge: 'UNESCO Island · Jeju', title: 'Volcanic Cliffs & Emerald Ocean', desc: 'A UNESCO Natural Heritage island famed for Hallasan Mountain, basalt stone walls, sweet tangerines, and Haenyeo divers.', meaning: 'The sea of Jeju is truly peaceful.', tip: 'In Jeju dialect, locals warmly greet visitors with "혼저 옵서예" (Welcome!).' },
+es: { badge: 'Isla UNESCO · Jeju', title: 'Acantilados Volcánicos y Mar Turquesa', desc: 'Patrimonio de la UNESCO famosa por el monte Hallasan, mandarinas y las buceadoras Haenyeo.', meaning: 'El mar de Jeju es realmente tranquilo.', tip: 'En el dialecto de Jeju, "혼저 옵서예" significa ¡Bienvenidos!' },
+vi: { badge: 'Đảo Ngọc UNESCO · Jeju', title: 'Bờ Biển Ngọc Bích & Núi Lửa', desc: 'Di sản thiên nhiên UNESCO nổi tiếng với núi Hallasan, vườn quýt vàng và các nữ thợ lặn Haenyeo.', meaning: 'Biển đảo Jeju thật sự rất yên bình.', tip: 'Tiếng địa phương Jeju có câu chào dễ thương: "혼저 옵서예" (Chào mừng!).' },
+id: { badge: 'Pulau UNESCO · Jeju', title: 'Tebing Vulkanik & Laut Zamrud', desc: 'Warisan Alam UNESCO yang memukau dengan Gunung Hallasan, jeruk manis, dan penyelam Haenyeo.', meaning: 'Laut di Jeju sungguh sangat damai.', tip: 'Dalam dialek lokal Jeju, "혼저 옵서예" berarti Selamat Datang!' }
+},
+{
+id: 'busan', short: '🌊 부산', tracks: ['friends'],
+img: 'https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=1080&q=85',
+loc: 'Busan · Haeundae & Gamcheon (부산)',
+ko: '부산 바다 보러 갈래요?',
+roman: 'bu-san ba-da bo-reo gal-lae-yo?',
+en: { badge: 'Coastal City · Busan', title: 'Pastel Villages & Ocean Bridges', desc: 'Korea's vibrant coastal city shines with colorful Gamcheon Culture Village, Haeundae waves, and film festivals.', meaning: 'Want to go see the sea in Busan?', tip: 'Busan's warm Satoori phrase "밥 뭇나?" means "Have you eaten?"' },
+es: { badge: 'Ciudad Costera · Busán', title: 'Pueblos de Colores frente al Mar', desc: 'Busán deslumbra con la Aldea Gamcheon, la playa Haeundae y su festival internacional de cine.', meaning: '¿Vamos a ver el mar en Busán?', tip: 'El dialecto de Busán suena expresivo, apasionado y muy acogedor.' },
+vi: { badge: 'Thành phố Biển · Busan', title: 'Làng Sắc Màu & Biển Đêm Rực Rỡ', desc: 'Busan cuốn hút với Làng Văn hóa Gamcheon rực rỡ, bãi biển Haeundae và Liên hoan phim Quốc tế.', meaning: 'Bạn có muốn đi ngắm biển Busan không?', tip: 'Người Busan có giọng địa phương ấm áp và vô cùng hiếu khách.' },
+id: { badge: 'Kota Pesisir · Busan', title: 'Desa Warna-Warni & Cahaya Laut', desc: 'Busan memikat dengan Desa Budaya Gamcheon yang penuh warna, pantai Haeundae, dan festival film.', meaning: 'Mau pergi melihat laut di Busan?', tip: 'Dialek Busan (Satoori) terkenal ekspresif, hangat, dan ramah.' }
+},
+{
+id: 'gyeongju', short: '🏛️ 경주', tracks: [],
+img: 'https://images.unsplash.com/photo-1617541086271-4d43983704bd?auto=format&fit=crop&w=1080&q=85',
+loc: 'Gyeongju · Wolji & Bulguksa (경주)',
+ko: '천년의 역사가 살아 숨 쉬어요.',
+roman: 'cheon-nyeon-ui yeok-sa-ga sa-ra sum swi-eo-yo.',
+en: { badge: 'Ancient Capital · Gyeongju', title: '1,000 Years of the Golden Silla Kingdom', desc: 'A "museum without walls" where Bulguksa Temple and mirror-like Wolji Pond preserve a millennium of Korean artistry.', meaning: 'A thousand years of history lives here.', tip: 'Visit Wolji Pond at dusk to see golden pavilions mirrored on the water.' },
+es: { badge: 'Capital Antigua · Gyeongju', title: 'Mil Años del Reino Dorado de Silla', desc: 'El templo Bulguksa y los reflejos nocturnos del estanque Wolji guardan mil años de arte coreano.', meaning: 'Mil años de historia viven aquí.', tip: 'Al atardecer, el estanque Wolji refleja los pabellones iluminados como un espejo.' },
+vi: { badge: 'Cố đô Ngàn Năm · Gyeongju', title: 'Nghìn Năm Rực Rỡ Vương Triều Silla', desc: 'Chùa Bulguksa và hồ Wolji lung linh ánh đèn lưu giữ trọn vẹn tinh hoa nghệ thuật ngàn năm.', meaning: 'Lịch sử ngàn năm vẫn đang sống động nơi đây.', tip: 'Hồ Wolji đẹp nhất vào hoàng hôn khi cung điện phản chiếu xuống mặt nước.' },
+id: { badge: 'Ibu Kota Kuno · Gyeongju', title: '1.000 Tahun Kejayaan Kerajaan Silla', desc: 'Kuil Bulguksa dan pantulan cahaya malam Kolam Wolji menjaga keagungan sejarah seribu tahun.', meaning: 'Sejarah seribu tahun hidup di sini.', tip: 'Kunjungi Kolam Wolji saat senja untuk melihat pantulan istana keemasan.' }
+},
+{
+id: 'jeonju', short: '🍵 전주 한옥', tracks: [],
+img: 'https://images.unsplash.com/photo-1583149577728-9ab503747013?auto=format&fit=crop&w=1080&q=85',
+loc: 'Jeonju Hanok Village (전주 한옥마을)',
+ko: '따뜻한 한옥에서 차 한 잔 어때요?',
+roman: 'tta-tteu-tan ha-no-ge-seo cha han jan eo-ttae-yo?',
+en: { badge: 'Slow Beauty · Jeonju', title: 'Curved Hanok Roofs & UNESCO Gastronomy', desc: 'Over 700 traditional Hanok houses, artisan Hanji paper craft, and Korea's celebrated Bibimbap culinary heritage.', meaning: 'How about warm tea in a Hanok?', tip: 'Traditional "Ondol" underfloor heating keeps Hanok houses cozy all winter.' },
+es: { badge: 'Tradición y Sabor · Jeonju', title: 'Tejados Hanok y Gastronomía UNESCO', desc: 'Más de 700 casas Hanok, papel artesanal Hanji y el famoso Bibimbap tradicional.', meaning: '¿Qué tal una taza de té en un Hanok?', tip: 'El sistema "Ondol" calienta el suelo del Hanok de forma natural en invierno.' },
+vi: { badge: 'Làng Cổ & Ẩm Thực · Jeonju', title: 'Mái Ngói Hanok & Kinh Đô Ẩm Thực', desc: 'Hơn 700 ngôi nhà cổ Hanok, nghề giấy Hanji và món cơm trộn Bibimbap trứ danh.', meaning: 'Uống một tách trà ấm trong nhà Hanok nhé?', tip: 'Hệ thống sưởi sàn "Ondol" giúp nhà Hanok luôn ấm áp vào mùa đông.' },
+id: { badge: 'Desa Tradisional · Jeonju', title: 'Atap Hanok & Kota Gastronomi UNESCO', desc: 'Lebih dari 700 rumah Hanok klasik, kerajinan kertas Hanji, dan tradisi kuliner Bibimbap.', meaning: 'Bagaimana kalau minum teh hangat di Hanok?', tip: 'Pemanas lantai tradisional "Ondol" menjaga rumah Hanok hangat saat musim dingin.' }
+}
+];
+
+// --------------------------------------------------------------------------
+// 2. 5대 한국 문화 매거진 가이드 & SNS 프리셋 & 테마 정의
+// --------------------------------------------------------------------------
+const CULTURE_GUIDES = {
+etiquette: {
+badge: 'Warm Respect · 한국 예절',
+title: 'Korean Etiquette Made Simple',
+sub: 'Small gestures that immediately warm Korean hearts',
+items: [
+{ icon: '🙇', title: 'A Gentle Bow (인사)', desc: 'A slight nod of the head paired with "안녕하세요" shows instant warmth and politeness.' },
+{ icon: '👐', title: 'Two Hands Matter (두 손)', desc: 'When giving or receiving a card, gift, or drink with elders, use both hands (or support your wrist).' },
+{ icon: '👟', title: 'Shoes Off Indoors (신발 벗기)', desc: 'Homes, Hanok stays, and floor-seating restaurants keep floors spotless—step out of shoes at the entrance.' },
+{ icon: '🥢', title: 'Dining Table Harmony (식사 예절)', desc: 'Wait for the eldest to take the first bite, and avoid sticking chopsticks upright into rice.' }
+]
+},
+seasons: {
+badge: 'Nature's Palette · 한국의 사계절',
+title: 'Four Distinct Seasons of Korea',
+sub: 'Every season transforms the country into a new painting',
+items: [
+{ icon: '🌸', title: 'Spring · 봄 (Mar–May)', desc: 'Pink cherry blossoms line Yeouido, Jinhae, and Gyeongju under gentle sunshine.' },
+{ icon: '🌊', title: 'Summer · 여름 (Jun–Aug)', desc: 'Emerald Jeju waters, Busan beach breezes, and refreshing Bingsu shaved ice.' },
+{ icon: '🍁', title: 'Autumn · 가을 (Sep–Nov)', desc: 'Crisp blue skies and crimson maple leaves glowing over Namsan and Seoraksan.' },
+{ icon: '❄️', title: 'Winter · 겨울 (Dec–Feb)', desc: 'Snow-dusted palace roofs, street hotteok pancakes, and cozy Hanok teahouses.' }
+]
+},
+kfood: {
+badge: 'Taste of Korea · 한식 이야기',
+title: 'Traditional Korean Food & Jeong',
+sub: 'Balanced colors, natural fermentation, and shared tables',
+items: [
+{ icon: '🥬', title: 'Kimchi & Kimjang (김치와 김장)', desc: 'UNESCO Intangible Cultural Heritage where families and neighbors gather each autumn to make and share kimchi.' },
+{ icon: '🍚', title: 'Bibimbap & Five Colors (비빔밥)', desc: 'Five vibrant colors of seasoned vegetables and warm rice symbolizing harmony between nature and health.' },
+{ icon: '🍲', title: 'Banchan & Shared Tables (반찬)', desc: 'Generous side dishes placed at the center reflect Korea's communal spirit and hospitality.' },
+{ icon: '🍵', title: 'Traditional Tea & Han-gwa (전통차)', desc: 'Sweet cinnamon Sujeonggwa, roasted barley tea, and honey Yakgwa pastries slow down the afternoon.' }
+]
+},
+hangul: {
+badge: 'World Heritage · 한글 이야기 (1443)',
+title: 'Hangul: Designed with Compassion',
+sub: 'Created by King Sejong so everyone could read and write',
+items: [
+{ icon: '👑', title: 'Hunminjeongeum (훈민정음)', desc: 'Created in 1443 so ordinary people—not only scholars—could easily express their thoughts.' },
+{ icon: '👄', title: 'Mirrors Speech Organs (상형의 원리)', desc: 'Consonants copy mouth shapes: ㄱ mirrors the tongue back, ㅁ the lips, and ㅇ an open throat.' },
+{ icon: '🌌', title: 'Sky, Earth & Human (천지인)', desc: 'Vowels combine three cosmic elements: a dot (Sky), horizontal line ㅡ (Earth), and vertical line ㅣ (Human).' },
+{ icon: '🧩', title: 'Syllable Blocks (모아쓰기)', desc: 'Letters stack cleanly into compact syllable blocks like 한 (ㅎ+ㅏ+ㄴ) and 글 (ㄱ+ㅡ+ㄹ).' }
+]
+},
+aboutKorea: {
+badge: 'Soul of Korea · 대한민국',
+title: 'Why the World Falls in Love with Korea',
+sub: 'Where 5,000 years of heritage meets tomorrow's creativity',
+items: [
+{ icon: '🏯', title: 'Harmony of Old & New (전통과 현대)', desc: 'Walk five minutes from a 600-year-old palace and discover modern art, design cafes, and vibrant street culture.' },
+{ icon: '💜', title: 'Jeong (정) & Heung (흥)', desc: '"Jeong" is deep human warmth and care; "Heung" is joyful, infectious energy shared in music and festivals.' },
+{ icon: '🌏', title: 'Open to the World (세계와 함께)', desc: 'From UNESCO treasures to K-Pop and K-Drama, Korean culture welcomes global friends with warmth.' }
+]
+}
+};
+
+const PHRASE_PRESETS = [
+{ label: '✨ 수고했어요', ko: '오늘 하루도 수고했어요.', roman: 'o-neul ha-ru-do su-go-hae-sseo-yo.', en: 'You worked hard today.', es: 'Te esforzaste mucho hoy.', vi: 'Hôm nay bạn đã vất vả rồi.', id: 'Kamu sudah bekerja keras hari ini.' },
+{ label: '🌸 꽃길만 걸어요', ko: '꽃길만 걸어요.', roman: 'kkot-gil-man geo-reo-yo.', en: 'May you walk only on flower paths.', es: 'Que camines solo por senderos de flores.', vi: 'Chúc bạn chỉ bước đi trên con đường hoa.', id: 'Semoga langkahmu selalu dipenuhi bunga.' },
+{ label: '💜 함께해요', ko: '끝까지 함께해요.', roman: 'kkeut-kka-ji ham-kke-hae-yo.', en: 'Let's stay together till the end.', es: 'Estemos juntos hasta el final.', vi: 'Hãy cùng nhau đi đến cuối cùng nhé.', id: 'Mari bersama sampai akhir.' },
+{ label: '☕ 아아 한 잔', ko: '아아 한 잔 주세요.', roman: 'a-a han jan ju-se-yo.', en: 'One Iced Americano, please.', es: 'Un americano helado, por favor.', vi: 'Cho tôi một ly Americano đá nhé.', id: 'Tolong satu Es Americano.' },
+{ label: '🏯 아름다운 한국', ko: '한국의 전통은 정말 아름다워요.', roman: 'han-gu-gui jeon-tong-eun jeong-mal a-reum-da-wo-yo.', en: 'Korean tradition is truly beautiful.', es: 'La tradición coreana es realmente hermosa.', vi: 'Truyền thống Hàn Quốc thật sự rất đẹp.', id: 'Tradisi Korea sungguh sangat indah.' }
+];
+
+const UI_COPY = {
+en: {
+listen: 'Listen', makeCard: 'SNS Card', studioTag: 'SNS Card Studio',
+studioTitle: 'Create Beautiful Korean Cards', studioDesc: '1:1 · 4:5 · 9:16, Hanji calligraphy, My Photo & 1080px PNG.',
+studioBtn: 'Open SNS Studio', qrTitle: '📱 Carry Korea in Your Pocket', qrDesc: 'Free offline Korean & K-Culture PWA.',
+etqT: 'Korean Etiquette', etqD: 'Bows, two hands & dining.', seaT: '4 Seasons', seaD: 'Blossoms, maples & snow.',
+foodT: 'Taste of Korea', foodD: 'Kimchi, Bibimbap & Jeong.', hanT: 'Story of Hangul', hanD: 'King Sejong's 1443 gift.',
+mobHubTitle: '🇰🇷 Explore Korea & SNS Cards'
+},
+es: {
+listen: 'Escuchar', makeCard: 'Tarjeta SNS', studioTag: 'Estudio SNS',
+studioTitle: 'Crea Tarjetas de Corea para SNS', studioDesc: '1:1 · 4:5 · 9:16, caligrafía Hanji, tu foto y PNG 1080px.',
+studioBtn: 'Abrir Estudio SNS', qrTitle: '📱 Lleva Corea en tu bolsillo', qrDesc: 'App PWA gratis de idioma y cultura.',
+etqT: 'Etiqueta Coreana', etqD: 'Saludos, respeto y mesa.', seaT: '4 Estaciones', seaD: 'Cerezos, otoño y nieve.',
+foodT: 'Sabor de Corea', foodD: 'Kimchi, Bibimbap y calidez.', hanT: 'Historia del Hangul', hanD: 'El regalo del Rey Sejong.',
+mobHubTitle: '🇰🇷 Explora Corea y Tarjetas SNS'
+},
+vi: {
+listen: 'Nghe', makeCard: 'Thẻ SNS', studioTag: 'SNS Card Studio',
+studioTitle: 'Tạo Thẻ Tiếng Hàn & Văn Hóa', studioDesc: '1:1 · 4:5 · 9:16, thư pháp Hanji, ảnh cá nhân & PNG 1080px.',
+studioBtn: 'Mở Studio Thẻ SNS', qrTitle: '📱 Mang Hàn Quốc theo bên bạn', qrDesc: 'PWA học tiếng & văn hóa miễn phí.',
+etqT: 'Phép lịch sự Hàn', etqD: 'Cúi chào, hai tay & ẩm thực.', seaT: '4 Mùa Hàn Quốc', seaD: 'Hoa anh đào, lá đỏ & tuyết.',
+foodT: 'Tinh hoa Ẩm thực', foodD: 'Kimchi, Bibimbap & tình cảm.', hanT: 'Câu chuyện Hangul', hanD: 'Món quà năm 1443 của Vua.',
+mobHubTitle: '🇰🇷 Khám phá Hàn Quốc & Thẻ SNS'
+},
+id: {
+listen: 'Dengar', makeCard: 'Kartu SNS', studioTag: 'Studio Kartu SNS',
+studioTitle: 'Buat Kartu Estetik Korea', studioDesc: '1:1 · 4:5 · 9:16, kaligrafi Hanji, fotomu & PNG 1080px.',
+studioBtn: 'Buka Studio SNS', qrTitle: '📱 Bawa Korea di Saku Anda', qrDesc: 'PWA bahasa & budaya Korea gratis.',
+etqT: 'Etika Korea', etqD: 'Membungkuk & sopan santun.', seaT: '4 Musim Korea', seaD: 'Sakura, gugur & salju.',
+foodT: 'Kuliner Korea', foodD: 'Kimchi, Bibimbap & Jeong.', hanT: 'Kisah Hangul', hanD: 'Hadiah Raja Sejong 1443.',
+mobHubTitle: '🇰🇷 Jelajahi Korea & Kartu SNS'
+}
+};
+
+const FORMATS = {
+post:     { w: 1080, h: 1080, cls: 'bcs-ratio-post',     label: '1080 × 1080 px (1:1 Post)' },
+portrait: { w: 1080, h: 1350, cls: 'bcs-ratio-portrait', label: '1080 × 1350 px (4:5 Feed)' },
+story:    { w: 1080, h: 1920, cls: 'bcs-ratio-story',    label: '1080 × 1920 px (9:16 Story)' }
+};
+
+const THEMES = {
+film:      { name: 'Film', icon: '🎞️', isLight: false, serif: false, cardCls: 'bcs-theme-film',      grad: ['#1e1b4b', '#4c1d95', '#0f172a'], text: '#ffffff', sub: '#e9d5ff' },
+hanji:     { name: '한지', icon: '📜', isLight: true,  serif: true,  cardCls: 'bcs-theme-hanji',     grad: ['#fbf8f1', '#f3ead8', '#e9dec7'], text: '#1c1917', sub: '#6d28d9' },
+dancheong: { name: '단청', icon: '🏯', isLight: false, serif: true,  cardCls: 'bcs-theme-dancheong', grad: ['#0f3d3e', '#7c2d12', '#1c1917'], text: '#fef3c7', sub: '#fcd34d' },
+neon:      { name: '네온', icon: '🌃', isLight: false, serif: false, cardCls: 'bcs-theme-neon',      grad: ['#581c87', '#312e81', '#09090b'], text: '#ffffff', sub: '#f0abfc' },
+pastel:    { name: '파스텔', icon: '🌸', isLight: true, serif: false, cardCls: 'bcs-theme-pastel',    grad: ['#ffe4e6', '#ede9fe', '#e0e7ff'], text: '#1e1b4b', sub: '#6d28d9' }
+};
+
+const QR_URL = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=2&data=https%3A%2F%2Fborakorean.com';
+
+// --------------------------------------------------------------------------
+// 3. 전용 폰트 및 안전 CSS 주입 (Tailwind dist/output.css 빌드 전에도 100% 정상 표시)
+// --------------------------------------------------------------------------
+function injectFontsAndStyles() {
+if (!document.getElementById('bcs-google-fonts')) {
+const link = document.createElement('link');
+link.id = 'bcs-google-fonts';
+link.rel = 'stylesheet';
+link.href = 'https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Brush+Script&display=swap';
+document.head.appendChild(link);
+}
+
+if (document.getElementById('bcs-plugin-styles')) return;
+const style = document.createElement('style');
+style.id = 'bcs-plugin-styles';
+style.textContent = `
+  .bcs-serif { font-family: 'Gowun Batang', 'Noto Sans KR', Georgia, serif; }
+  .bcs-brush { font-family: 'Nanum Brush Script', 'Gowun Batang', cursive, serif; }
+  .bcs-vertical { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: 0.14em; line-height: 1.3; margin: 0 auto; }
+  .bcs-modal-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 14px; }
+  .bcs-modal-backdrop.hidden { display: none !important; }
+  .bcs-studio-shell { width: 100%; max-width: 920px; max-height: 92vh; background: #ffffff; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 28px 70px rgba(0,0,0,0.55); border: 1px solid #ede9fe; }
+  .bcs-studio-body { flex: 1; overflow-y: auto; display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .bcs-studio-body { grid-template-columns: 5fr 7fr; overflow: hidden; } .bcs-studio-left, .bcs-studio-right { overflow-y: auto; max-height: calc(92vh - 58px); } }
+  .bcs-ratio-post { aspect-ratio: 1 / 1; max-width: 340px; }
+  .bcs-ratio-portrait { aspect-ratio: 4 / 5; max-width: 310px; }
+  .bcs-ratio-story { aspect-ratio: 9 / 16; max-width: 245px; }
+  .bcs-theme-film { background: #0f172a; color: #ffffff; }
+  .bcs-theme-hanji { background-color: #f7f2e7; background-image: radial-gradient(rgba(139,115,85,0.09) 1px, transparent 0); background-size: 20px 20px; color: #1c1917; border: 1px solid rgba(139,115,85,0.28); }
+  .bcs-theme-dancheong { background: #17282b; color: #fef3c7; box-shadow: inset 0 0 0 5px rgba(217,119,6,0.85), inset 0 0 0 9px rgba(13,148,136,0.82), inset 0 0 0 12px rgba(190,18,60,0.78); }
+  .bcs-theme-neon { background: #120b2e; color: #ffffff; }
+  .bcs-theme-pastel { background: linear-gradient(135deg, #ffe4e6, #ede9fe, #e0e7ff); color: #1e1b4b; }
+  .bcs-stamp { width: 38px; height: 38px; border-radius: 8px; border: 2px solid rgba(185,28,28,0.9); background: rgba(254,242,242,0.92); color: #b91c1c; font-weight: 700; font-size: 11px; line-height: 1.08; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+`;
+document.head.appendChild(style);
+
+
+}
+
+// --------------------------------------------------------------------------
+// 4. 전역 모달 2종 (5대 문화 매거진 + 고도화 SNS 공유카드 스튜디오) DOM 생성
+// --------------------------------------------------------------------------
+function injectModals() {
+if (!document.getElementById('bcs-guide-modal')) {
+const guideWrap = document.createElement('div');
+guideWrap.id = 'bcs-guide-modal';
+guideWrap.className = 'bcs-modal-backdrop hidden';
+guideWrap.onclick = (e) => { if (e.target === guideWrap) BoraCultureSns.closeGuide(); };
+guideWrap.innerHTML = <div style="width:100%;max-width:440px;max-height:86vh;background:#fff;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,0.45);"> <div style="background:linear-gradient(135deg,#6d28d9,#7c3aed,#4338ca);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;"> <div> <span id="bcs-cg-badge" style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,0.2);">Discover Korea</span> <h3 id="bcs-cg-title" style="font-size:18px;font-weight:900;margin:8px 0 2px;line-height:1.25;">Korean Culture</h3> <p id="bcs-cg-sub" style="font-size:12px;color:#ede9fe;margin:0;">Warm traditions of Korea</p> </div> <button onclick="BoraCultureSns.closeGuide()" style="width:32px;height:32px;border-radius:999px;background:rgba(255,255,255,0.18);color:#fff;border:0;display:flex;align-items:center;justify-content:center;" aria-label="Close"> <i class="fa-solid fa-xmark"></i> </button> </div> <div style="padding:12px 16px 0;display:flex;gap:6px;overflow-x:auto;" class="no-scrollbar"> <button onclick="BoraCultureSns.openGuide('etiquette')" id="bcs-tab-etiquette" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0">🏮 Etiquette</button> <button onclick="BoraCultureSns.openGuide('seasons')" id="bcs-tab-seasons" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0">🌸 4 Seasons</button> <button onclick="BoraCultureSns.openGuide('kfood')" id="bcs-tab-kfood" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0">🍚 K-Food</button> <button onclick="BoraCultureSns.openGuide('hangul')" id="bcs-tab-hangul" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0">🔤 Hangul</button> <button onclick="BoraCultureSns.openGuide('aboutKorea')" id="bcs-tab-aboutKorea" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0">🇰🇷 Heritage</button> </div> <div id="bcs-cg-body" style="flex:1;overflow-y:auto;padding:16px 18px 20px;" class="no-scrollbar space-y-2.5 text-xs"></div> </div>;
+document.body.appendChild(guideWrap);
+}
+
+if (!document.getElementById('bcs-studio-modal')) {
+  const studioWrap = document.createElement('div');
+  studioWrap.id = 'bcs-studio-modal';
+  studioWrap.className = 'bcs-modal-backdrop hidden';
+  studioWrap.onclick = (e) => { if (e.target === studioWrap) BoraCultureSns.closeStudio(); };
+  studioWrap.innerHTML = `
+    <div class="bcs-studio-shell">
+      <!-- 상단 헤더 -->
+      <div style="padding:12px 18px;border-bottom:1px solid #ede9fe;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#ffffff;">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <span style="width:32px;height:32px;border-radius:12px;background:#7c3aed;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-solid fa-wand-magic-sparkles text-xs"></i></span>
+          <div style="min-width:0;">
+            <p style="font-size:13px;font-weight:900;color:#0f172a;margin:0;line-height:1.2;">BoraKorean SNS Card Studio</p>
+            <p id="bcs-dim-label" style="font-size:10px;font-weight:700;color:#7c3aed;margin:2px 0 0;">1080 × 1080 px (1:1 Post)</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button onclick="BoraCultureSns.speakStudioPhrase()" class="px-2.5 py-1.5 rounded-xl bg-bora-50 text-bora-700 text-[11px] font-extrabold"><i class="fa-solid fa-volume-high mr-1"></i>Listen</button>
+          <button onclick="BoraCultureSns.closeStudio()" style="width:32px;height:32px;border-radius:12px;background:#f1f5f9;color:#475569;border:0;display:flex;align-items:center;justify-content:center;" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+
+      <!-- 본문 2분할 (좌: 실시간 카드 / 우: 컨트롤) -->
+      <div class="bcs-studio-body">
+        <!-- 좌측: 카드 무대 -->
+        <div class="bcs-studio-left no-scrollbar" style="background:linear-gradient(145deg,#0f172a,#2e1065,#0f172a);padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+          <div id="bcs-card-preview" class="bcs-ratio-post bcs-theme-film" style="position:relative;width:100%;border-radius:24px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,0.65);display:flex;flex-direction:column;justify-content:space-between;">
+            <img id="bcs-bg-img" src="" alt="Korea backdrop" crossorigin="anonymous" onerror="this.classList.add('hidden')" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+            <div id="bcs-bg-overlay" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,0.52),rgba(15,23,42,0.34),rgba(15,23,42,0.88));"></div>
+
+            <div style="position:relative;z-index:2;flex:1;padding:18px;display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+                <span id="bcs-brand-pill" style="font-size:10px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,0.16);color:#fff;">borakorean.com</span>
+                <div id="bcs-stamp" class="bcs-stamp bcs-serif"><span>한국</span><span>보라</span></div>
+              </div>
+
+              <div style="margin:auto 0;padding:10px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;">
+                <span id="bcs-tag-pill" style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,0.16);">✨ Beautiful Korean</span>
+                <p id="bcs-ko" style="font-size:24px;font-weight:900;line-height:1.3;margin:0;word-break:keep-all;"></p>
+                <p id="bcs-roman" style="font-size:11px;font-weight:600;opacity:0.9;margin:0;"></p>
+                <p id="bcs-meaning" style="font-size:14px;font-weight:700;opacity:0.95;margin:2px 0 0;"></p>
+                <p id="bcs-note" class="hidden" style="font-size:10px;opacity:0.85;margin:2px 0 0;line-height:1.4;max-width:92%;"></p>
+              </div>
+
+              <div id="bcs-footer-bar" style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.18);">
+                <div style="min-width:0;text-align:left;flex:1;">
+                  <p id="bcs-location" style="font-size:11px;font-weight:700;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">📍 Seoul, Korea</p>
+                  <p id="bcs-handle-view" style="font-size:10px;font-weight:800;opacity:0.85;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#BoraKorean</p>
+                </div>
+                <div id="bcs-qr-wrap" style="width:42px;height:42px;border-radius:8px;background:#fff;padding:3px;flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                  <img id="bcs-qr-img" src="${QR_URL}" crossorigin="anonymous" alt="QR" style="width:100%;height:100%;object-fit:contain;" onerror="this.style.display='none'" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 저장 및 공유 버튼 -->
+          <div style="width:100%;max-width:340px;display:grid;grid-template-columns:2fr 1fr;gap:8px;">
+            <button id="bcs-btn-png" onclick="BoraCultureSns.downloadPng()" class="py-2.5 px-3 rounded-2xl bg-bora-600 hover:bg-bora-500 text-white text-xs font-black shadow-lg">
+              <i class="fa-solid fa-download mr-1.5"></i>Save 1080px PNG
+            </button>
+            <button onclick="BoraCultureSns.nativeShare()" class="py-2.5 px-3 rounded-2xl bg-white hover:bg-bora-50 text-bora-800 text-xs font-black shadow-lg">
+              <i class="fa-solid fa-share-nodes mr-1"></i>Share
+            </button>
+          </div>
+        </div>
+
+        <!-- 우측: 커스터마이징 컨트롤 -->
+        <div class="bcs-studio-right no-scrollbar" style="padding:18px;display:flex;flex-direction:column;gap:14px;background:#ffffff;">
+          <!-- 1. 비율 -->
+          <div class="space-y-1.5">
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider">1. SNS Format (1080px HD)</p>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="BoraCultureSns.setFormat('post')" data-bcs-fmt="post" class="bcs-fmt-btn py-2 rounded-xl text-[11px] font-extrabold">1:1 Post</button>
+              <button onclick="BoraCultureSns.setFormat('portrait')" data-bcs-fmt="portrait" class="bcs-fmt-btn py-2 rounded-xl text-[11px] font-extrabold">4:5 Feed</button>
+              <button onclick="BoraCultureSns.setFormat('story')" data-bcs-fmt="story" class="bcs-fmt-btn py-2 rounded-xl text-[11px] font-extrabold">9:16 Story</button>
+            </div>
+          </div>
+
+          <!-- 2. 테마 -->
+          <div class="space-y-1.5">
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider">2. Korean Aesthetic Theme</p>
+            <div id="bcs-theme-chips" class="grid grid-cols-5 gap-1.5"></div>
+          </div>
+
+          <!-- 3. 명소 & 내 사진 업로드 -->
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider">3. Backdrop &amp; My Photo</p>
+              <div class="flex items-center gap-1">
+                <button onclick="BoraCultureSns.triggerUpload()" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold"><i class="fa-solid fa-camera mr-1"></i>My Photo</button>
+                <button id="bcs-clear-upload" onclick="BoraCultureSns.clearUpload()" class="hidden px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-extrabold" title="Reset"><i class="fa-solid fa-rotate-left"></i></button>
+                <button onclick="BoraCultureSns.cycleStudioSpot()" class="px-2 py-1 rounded-lg bg-bora-50 text-bora-700 text-[10px] font-extrabold"><i class="fa-solid fa-shuffle mr-1"></i>Random</button>
+                <button id="bcs-photo-toggle" onclick="BoraCultureSns.toggleOption('photo')" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-extrabold">Photo: ON</button>
+              </div>
+            </div>
+            <input id="bcs-file-input" type="file" accept="image/*" class="hidden" onchange="BoraCultureSns.handleUpload(event)" />
+            <div id="bcs-spot-strip" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          </div>
+
+          <!-- 4. 레이아웃 & 전통 요소 토글 -->
+          <div class="space-y-1.5">
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider">4. Traditional Elements</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="BoraCultureSns.toggleOption('vertical')" id="bcs-opt-vertical" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold">🖌️ 세로쓰기: OFF</button>
+              <button onclick="BoraCultureSns.toggleOption('qr')" id="bcs-opt-qr" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold">QR Code: ON</button>
+              <button onclick="BoraCultureSns.toggleOption('stamp')" id="bcs-opt-stamp" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold">낙관 Stamp: ON</button>
+              <button onclick="BoraCultureSns.toggleOption('roman')" id="bcs-opt-roman" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold">ABC: ON</button>
+              <button onclick="BoraCultureSns.toggleOption('meaning')" id="bcs-opt-meaning" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold">Meaning: ON</button>
+              <button onclick="BoraCultureSns.toggleOption('note')" id="bcs-opt-note" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold">Culture Tip: OFF</button>
+            </div>
+          </div>
+
+          <!-- 5. 프리셋 & 직접 편집 -->
+          <div class="space-y-2 bg-bora-50/60 rounded-2xl p-3 border border-bora-100">
+            <div id="bcs-preset-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+            <input id="bcs-in-ko" type="text" oninput="BoraCultureSns.onEdit()" placeholder="한국어 문장" class="w-full px-3 py-1.5 rounded-xl bg-white border border-bora-200 text-xs font-bold text-slate-900" />
+            <div class="grid grid-cols-2 gap-1.5">
+              <input id="bcs-in-roman" type="text" oninput="BoraCultureSns.onEdit()" placeholder="Romanization" class="px-2.5 py-1.5 rounded-xl bg-white border border-bora-200 text-[11px]" />
+              <input id="bcs-in-meaning" type="text" oninput="BoraCultureSns.onEdit()" placeholder="Meaning" class="px-2.5 py-1.5 rounded-xl bg-white border border-bora-200 text-[11px]" />
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <input id="bcs-in-loc" type="text" oninput="BoraCultureSns.onEdit()" placeholder="Location" class="px-2.5 py-1.5 rounded-xl bg-white border border-bora-200 text-[11px]" />
+              <input id="bcs-in-handle" type="text" oninput="BoraCultureSns.onEdit()" placeholder="@your_sns_id" class="px-2.5 py-1.5 rounded-xl bg-white border border-bora-200 text-[11px] font-bold text-bora-700" />
+            </div>
+          </div>
+
+          <!-- 6. 캡션 복사 -->
+          <button onclick="BoraCultureSns.copyCaption()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-bora-700 text-white text-xs font-extrabold transition-colors">
+            <i class="fa-regular fa-copy mr-1.5"></i>Copy SNS Caption &amp; Hashtags
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(studioWrap);
+}
+
+
+}
+
+// --------------------------------------------------------------------------
+// 5. 핵심 통합 컨트롤러 (BoraCultureSns)
+// --------------------------------------------------------------------------
+const state = {
+lang: 'en',
+hubSpotIdx: 1, // 기본: 성수동
+format: 'post',
+theme: 'film',
+studioSpotIdx: 0,
+showPhoto: true,
+showRoman: true,
+showMeaning: true,
+showStamp: true,
+showNote: false,
+isVertical: false,
+showQr: true,
+customPhotoUrl: '',
+externalPhotoUrl: '',
+ko: KOREA_SPOTS[0].ko,
+roman: KOREA_SPOTS[0].roman,
+meaning: KOREA_SPOTS[0].en.meaning,
+note: KOREA_SPOTS[0].en.tip,
+location: KOREA_SPOTS[0].loc,
+handle: ''
+};
+
+function toast(msg) {
+if (typeof window.showToast === 'function') {
+window.showToast(msg);
+return;
+}
+const el = document.getElementById('toast');
+if (!el) return;
+el.textContent = msg;
+el.classList.remove('hidden');
+clearTimeout(window.__bcsToastTimer);
+window.__bcsToastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+}
+
+function speakKorean(text) {
+if (!text) return;
+if (typeof window.speakText === 'function') {
+window.speakText(text, 0.95);
+return;
+}
+try {
+if ('speechSynthesis' in window) {
+window.speechSynthesis.cancel();
+const u = new SpeechSynthesisUtterance(text);
+u.lang = 'ko-KR';
+u.rate = 0.95;
+window.speechSynthesis.speak(u);
+}
+} catch (e) {}
+}
+
+// --------------------------------------------------------------------------
+// 1단계 렌더링: 좌측 패널 & 모바일 프로필을 '대한민국 문화 홍보 허브'로 교체
+// --------------------------------------------------------------------------
+function renderCultureHub() {
+const lang = UI_COPY[state.lang] ? state.lang : 'en';
+const copy = UI_COPY[lang];
+const spot = KOREA_SPOTS[state.hubSpotIdx % KOREA_SPOTS.length];
+const loc = spot[lang] || spot.en;
+
+// 1) 좌측 상단 수익화 카드(#biz-affiliate-card) → 대한민국 10대 명소 스포트라이트
+const affEl = document.getElementById('biz-affiliate-card');
+if (affEl) {
+  affEl.innerHTML = `
+    <div class="relative overflow-hidden rounded-3xl shadow-md border border-bora-100 bg-slate-900 text-white">
+      <img src="${spot.img}" alt="${spot.loc}" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/30 to-slate-950/92"></div>
+      <div class="relative z-10 p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/15 text-[10px] font-extrabold uppercase tracking-wider truncate">${loc.badge}</span>
+          <div class="flex items-center gap-1 shrink-0">
+            <span class="text-[10px] font-bold text-white/80 mr-1">${(state.hubSpotIdx % KOREA_SPOTS.length) + 1}/${KOREA_SPOTS.length}</span>
+            <button onclick="BoraCultureSns.stepHubSpot(-1)" class="w-6 h-6 rounded-full bg-slate-950/45 hover:bg-slate-950/75 border border-white/20 flex items-center justify-center" aria-label="Previous"><i class="fa-solid fa-chevron-left text-[9px]"></i></button>
+            <button onclick="BoraCultureSns.stepHubSpot(1)" class="w-6 h-6 rounded-full bg-slate-950/45 hover:bg-slate-950/75 border border-white/20 flex items-center justify-center" aria-label="Next"><i class="fa-solid fa-chevron-right text-[9px]"></i></button>
+          </div>
+        </div>
+
+        <div class="flex gap-1 overflow-x-auto no-scrollbar">
+          ${KOREA_SPOTS.map((s, i) => `
+            <button onclick="BoraCultureSns.selectHubSpot(${i})" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold shrink-0 transition-all ${i === state.hubSpotIdx ? 'bg-white text-bora-800 shadow-sm' : 'bg-slate-950/40 text-white/80 hover:bg-white/20'}">${s.short}</button>
+          `).join('')}
+        </div>
+
+        <div>
+          <p class="text-[10px] font-bold text-bora-200"><i class="fa-solid fa-location-dot mr-1"></i>${spot.loc}</p>
+          <h3 class="text-[15px] font-black leading-snug mt-0.5">${loc.title}</h3>
+          <p class="text-[11px] text-white/85 leading-relaxed mt-1">${loc.desc}</p>
+        </div>
+
+        <div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="bcs-serif text-sm font-bold text-white truncate">${spot.ko}</p>
+            <p class="text-[10px] text-bora-100 truncate">${loc.meaning}</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="BoraCultureSns.speakHubSpot()" class="px-2.5 py-1.5 rounded-xl bg-white text-bora-700 hover:bg-bora-50 text-[10px] font-black shadow-sm">
+              <i class="fa-solid fa-volume-high mr-1"></i>${copy.listen}
+            </button>
+            <button onclick="BoraCultureSns.openStudioFromHub()" class="px-2.5 py-1.5 rounded-xl bg-bora-600 hover:bg-bora-500 text-white text-[10px] font-black shadow-sm" title="Create SNS Card">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </button>
+          </div>
+        </div>
+        <p class="text-[10px] text-amber-200/95 font-medium leading-snug">💡 ${loc.tip}</p>
+      </div>
+    </div>
+  `;
+}
+
+// 2) 좌측 디지털 상품 카드(#biz-digital-card) → SNS 공유카드 스튜디오 진입 배너
+const digEl = document.getElementById('biz-digital-card');
+if (digEl) {
+  digEl.innerHTML = `
+    <div class="bg-white rounded-3xl p-4 border border-bora-200/80 shadow-sm space-y-2.5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <span class="inline-block px-2 py-0.5 rounded-md bg-bora-100 text-bora-700 text-[9px] font-black uppercase">${copy.studioTag}</span>
+          <h3 class="text-sm font-black text-slate-900 leading-snug">${copy.studioTitle}</h3>
+          <p class="text-[11px] text-slate-500 leading-snug">${copy.studioDesc}</p>
+        </div>
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-bora-500 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="BoraCultureSns.openStudioFromHub()" class="flex-1 py-2 rounded-xl bg-bora-600 hover:bg-bora-700 text-white text-xs font-extrabold shadow-sm transition-all">
+          <i class="fa-solid fa-image mr-1.5"></i>${copy.studioBtn}
+        </button>
+        <button onclick="BoraCultureSns.openStudio({ format: 'story', theme: 'hanji', isVertical: true })" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-extrabold transition-all" title="Hanji Calligraphy Story">
+          🖌️ 한지
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+// 3) 좌측 2열 성장 카드(#biz-growth-cards) → 대한민국 4대 문화 탐험 카드
+const grwEl = document.getElementById('biz-growth-cards');
+if (grwEl) {
+  grwEl.innerHTML = `
+    <button onclick="BoraCultureSns.openGuide('etiquette')" class="bg-white hover:bg-rose-50/50 rounded-2xl p-3 border border-rose-200/70 shadow-sm text-left space-y-1 transition-all">
+      <div class="flex items-center justify-between"><span class="w-7 h-7 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xs">🏮</span><span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-rose-100 text-rose-700">GUIDE</span></div>
+      <p class="text-xs font-black text-slate-900 leading-tight">${copy.etqT}</p>
+      <p class="text-[10px] text-slate-500 leading-snug">${copy.etqD}</p>
+    </button>
+    <button onclick="BoraCultureSns.openGuide('seasons')" class="bg-white hover:bg-emerald-50/50 rounded-2xl p-3 border border-emerald-200/70 shadow-sm text-left space-y-1 transition-all">
+      <div class="flex items-center justify-between"><span class="w-7 h-7 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs">🌸</span><span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">NATURE</span></div>
+      <p class="text-xs font-black text-slate-900 leading-tight">${copy.seaT}</p>
+      <p class="text-[10px] text-slate-500 leading-snug">${copy.seaD}</p>
+    </button>
+    <button onclick="BoraCultureSns.openGuide('kfood')" class="bg-white hover:bg-amber-50/50 rounded-2xl p-3 border border-amber-200/70 shadow-sm text-left space-y-1 transition-all">
+      <div class="flex items-center justify-between"><span class="w-7 h-7 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xs">🍚</span><span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-100 text-amber-700">K-FOOD</span></div>
+      <p class="text-xs font-black text-slate-900 leading-tight">${copy.foodT}</p>
+      <p class="text-[10px] text-slate-500 leading-snug">${copy.foodD}</p>
+    </button>
+    <button onclick="BoraCultureSns.openGuide('hangul')" class="bg-white hover:bg-bora-50/60 rounded-2xl p-3 border border-bora-200/70 shadow-sm text-left space-y-1 transition-all">
+      <div class="flex items-center justify-between"><span class="w-7 h-7 rounded-xl bg-bora-100 text-bora-700 flex items-center justify-center text-xs font-black">가</span><span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-bora-100 text-bora-700">1443</span></div>
+      <p class="text-xs font-black text-slate-900 leading-tight">${copy.hanT}</p>
+      <p class="text-[10px] text-slate-500 leading-snug">${copy.hanD}</p>
+    </button>
+  `;
+}
+
+// 4) QR 문구 & 하단 상업 버튼(Support/Partner)을 한국 문화 Heritage로 순화
+const qrT = document.getElementById('biz-qr-title');
+if (qrT) qrT.textContent = copy.qrTitle;
+const qrD = document.getElementById('biz-qr-desc');
+if (qrD) qrD.textContent = copy.qrDesc;
+
+document.querySelectorAll('button[onclick*="openSupportLink"]').forEach((btn) => {
+  btn.setAttribute('onclick', "BoraCultureSns.openGuide('aboutKorea')");
+  btn.className = 'px-2.5 py-1.5 rounded-xl bg-bora-50 hover:bg-bora-100 border border-bora-200 text-bora-700 text-[10px] font-extrabold transition-all whitespace-nowrap';
+  btn.textContent = '🇰🇷 Heritage';
+});
+
+const partnerSpan = document.getElementById('biz-partner-link');
+if (partnerSpan && partnerSpan.closest('button')) {
+  const pBtn = partnerSpan.closest('button');
+  pBtn.classList.add('hidden');
+  if (pBtn.nextElementSibling && pBtn.nextElementSibling.textContent.trim() === '·') {
+    pBtn.nextElementSibling.classList.add('hidden');
+  }
+}
+document.querySelectorAll('button[onclick*="openPartnerModal"]').forEach((btn) => btn.classList.add('hidden'));
+
+// 5) 모바일 프로필 허브(#mobile-biz-hub)도 한국 문화 & SNS 스튜디오로 전환
+const mobHubTitle = document.querySelector('#mobile-biz-hub h3');
+if (mobHubTitle) mobHubTitle.textContent = copy.mobHubTitle;
+const mobSlot = document.getElementById('mobile-biz-slot');
+if (mobSlot) {
+  mobSlot.innerHTML = `
+    <button onclick="BoraCultureSns.openStudioFromHub()" class="w-full p-3 rounded-xl bg-white hover:bg-bora-50 border border-bora-200/70 flex items-center justify-between gap-2 text-left transition-all">
+      <div class="min-w-0">
+        <p class="text-[10px] font-extrabold text-bora-600 uppercase">${copy.studioTag}</p>
+        <p class="text-xs font-black text-slate-900 truncate">${copy.studioTitle}</p>
+      </div>
+      <i class="fa-solid fa-wand-magic-sparkles text-xs text-bora-600 shrink-0"></i>
+    </button>
+    <div class="grid grid-cols-2 gap-2">
+      <button onclick="BoraCultureSns.openGuide('etiquette')" class="p-2.5 rounded-xl bg-white border border-bora-200/70 text-left">
+        <p class="text-[11px] font-black text-slate-900">🏮 ${copy.etqT}</p>
+        <p class="text-[10px] font-semibold text-slate-500 truncate">${copy.etqD}</p>
+      </button>
+      <button onclick="BoraCultureSns.openGuide('hangul')" class="p-2.5 rounded-xl bg-white border border-bora-200/70 text-left">
+        <p class="text-[11px] font-black text-slate-900">🔤 ${copy.hanT}</p>
+        <p class="text-[10px] font-semibold text-slate-500 truncate">${copy.hanD}</p>
+      </button>
+    </div>
+  `;
+}
+
+
+}
+
+// --------------------------------------------------------------------------
+// 2단계 렌더링: SNS 공유카드 스튜디오 + 1080px HD PNG 캔버스 엔진
+// --------------------------------------------------------------------------
+function getActivePhotoUrl() {
+if (state.customPhotoUrl) return state.customPhotoUrl;
+if (state.externalPhotoUrl) return state.externalPhotoUrl;
+return KOREA_SPOTS[state.studioSpotIdx % KOREA_SPOTS.length].img;
+}
+
+function syncStudioInputs() {
+const map = {
+'bcs-in-ko': state.ko,
+'bcs-in-roman': state.roman,
+'bcs-in-meaning': state.meaning,
+'bcs-in-loc': state.location,
+'bcs-in-handle': state.handle
+};
+Object.entries(map).forEach(([id, val]) => {
+const el = document.getElementById(id);
+if (el && el.value !== val) el.value = val;
+});
+}
+
+function renderStudio() {
+const fmt = FORMATS[state.format] || FORMATS.post;
+const th = THEMES[state.theme] || THEMES.film;
+const photoUrl = getActivePhotoUrl();
+
+const dimEl = document.getElementById('bcs-dim-label');
+if (dimEl) dimEl.textContent = fmt.label;
+
+const card = document.getElementById('bcs-card-preview');
+if (card) card.className = `${fmt.cls} ${th.cardCls}`;
+
+const bgImg = document.getElementById('bcs-bg-img');
+if (bgImg) {
+  if (bgImg.getAttribute('src') !== photoUrl) bgImg.src = photoUrl;
+  const hideImg = !state.showPhoto || (state.theme === 'hanji' && !state.customPhotoUrl);
+  bgImg.classList.toggle('hidden', hideImg);
+}
+
+const overlay = document.getElementById('bcs-bg-overlay');
+if (overlay) {
+  if (th.isLight) {
+    overlay.style.background = 'linear-gradient(180deg,rgba(247,242,231,0.80),rgba(247,242,231,0.72),rgba(247,242,231,0.90))';
+    overlay.classList.toggle('hidden', (!state.showPhoto || state.theme === 'hanji') && !state.customPhotoUrl);
+  } else {
+    overlay.style.background = 'linear-gradient(180deg,rgba(15,23,42,0.52),rgba(15,23,42,0.34),rgba(15,23,42,0.88))';
+    overlay.classList.remove('hidden');
+  }
+}
+
+const pillBg = th.isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.16)';
+const pillColor = th.isLight ? '#1e293b' : '#ffffff';
+const bPill = document.getElementById('bcs-brand-pill');
+if (bPill) { bPill.style.background = pillBg; bPill.style.color = pillColor; }
+const tPill = document.getElementById('bcs-tag-pill');
+if (tPill) { tPill.style.background = pillBg; tPill.style.color = pillColor; }
+const fBar = document.getElementById('bcs-footer-bar');
+if (fBar) fBar.style.borderTopColor = th.isLight ? 'rgba(15,23,42,0.15)' : 'rgba(255,255,255,0.18)';
+
+const koEl = document.getElementById('bcs-ko');
+if (koEl) {
+  koEl.textContent = state.ko;
+  if (state.isVertical) {
+    koEl.className = 'bcs-brush bcs-vertical';
+    koEl.style.fontSize = state.format === 'story' ? '28px' : '26px';
+    koEl.style.maxHeight = state.format === 'story' ? '210px' : '150px';
+    koEl.style.fontWeight = '400';
+  } else {
+    koEl.className = th.serif ? 'bcs-serif' : '';
+    koEl.style.fontSize = state.format === 'story' ? '21px' : '24px';
+    koEl.style.maxHeight = 'none';
+    koEl.style.fontWeight = th.serif ? '700' : '900';
+  }
+}
+
+const rEl = document.getElementById('bcs-roman');
+if (rEl) { rEl.textContent = state.roman; rEl.classList.toggle('hidden', !state.showRoman || !state.roman); }
+const mEl = document.getElementById('bcs-meaning');
+if (mEl) { mEl.textContent = state.meaning; mEl.classList.toggle('hidden', !state.showMeaning || !state.meaning); }
+const nEl = document.getElementById('bcs-note');
+if (nEl) { nEl.textContent = state.note ? `💡 ${state.note}` : ''; nEl.classList.toggle('hidden', !state.showNote || !state.note); }
+
+const locEl = document.getElementById('bcs-location');
+if (locEl) locEl.textContent = state.location ? `📍 ${state.location}` : '📍 Korea';
+const hEl = document.getElementById('bcs-handle-view');
+if (hEl) hEl.textContent = state.handle || '#BoraKorean';
+
+document.getElementById('bcs-stamp')?.classList.toggle('hidden', !state.showStamp);
+document.getElementById('bcs-qr-wrap')?.classList.toggle('hidden', !state.showQr);
+
+// 컨트롤 버튼 상태 갱신
+document.querySelectorAll('.bcs-fmt-btn').forEach((btn) => {
+  const on = btn.dataset.bcsFmt === state.format;
+  btn.className = on
+    ? 'bcs-fmt-btn py-2 rounded-xl text-[11px] font-extrabold bg-bora-600 text-white shadow-sm'
+    : 'bcs-fmt-btn py-2 rounded-xl text-[11px] font-extrabold bg-slate-100 text-slate-600 hover:bg-bora-50';
+});
+
+const thWrap = document.getElementById('bcs-theme-chips');
+if (thWrap) {
+  thWrap.innerHTML = Object.entries(THEMES).map(([k, t]) => `
+    <button onclick="BoraCultureSns.setTheme('${k}')" class="py-1.5 px-1 rounded-xl text-[10px] font-extrabold flex flex-col items-center gap-0.5 border ${state.theme === k ? 'bg-bora-600 text-white border-bora-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-bora-50'}">
+      <span>${t.icon}</span><span>${t.name}</span>
+    </button>
+  `).join('');
+}
+
+const strip = document.getElementById('bcs-spot-strip');
+if (strip) {
+  strip.innerHTML = KOREA_SPOTS.map((s, i) => `
+    <button onclick="BoraCultureSns.selectStudioSpot(${i})" class="relative w-14 h-12 rounded-xl overflow-hidden shrink-0 border-2 ${!state.customPhotoUrl && !state.externalPhotoUrl && state.studioSpotIdx === i ? 'border-bora-600' : 'border-transparent opacity-80'}" title="${s.loc}">
+      <img src="${s.img}" alt="${s.loc}" class="w-full h-full object-cover" />
+    </button>
+  `).join('');
+}
+
+const pWrap = document.getElementById('bcs-preset-chips');
+if (pWrap) {
+  pWrap.innerHTML = PHRASE_PRESETS.map((p, i) => `
+    <button onclick="BoraCultureSns.applyPreset(${i})" class="px-2 py-1 rounded-lg bg-white border border-bora-200 text-bora-700 text-[10px] font-extrabold shrink-0 hover:bg-bora-600 hover:text-white">${p.label}</button>
+  `).join('');
+}
+
+document.getElementById('bcs-clear-upload')?.classList.toggle('hidden', !state.customPhotoUrl);
+const pToggle = document.getElementById('bcs-photo-toggle');
+if (pToggle) pToggle.textContent = `Photo: ${state.showPhoto ? 'ON' : 'OFF'}`;
+
+const optMap = {
+  'bcs-opt-vertical': ['🖌️ 세로쓰기', state.isVertical],
+  'bcs-opt-qr': ['QR Code', state.showQr],
+  'bcs-opt-stamp': ['낙관 Stamp', state.showStamp],
+  'bcs-opt-roman': ['ABC', state.showRoman],
+  'bcs-opt-meaning': ['Meaning', state.showMeaning],
+  'bcs-opt-note': ['Culture Tip', state.showNote]
+};
+Object.entries(optMap).forEach(([id, [lbl, on]]) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = `${lbl}: ${on ? 'ON' : 'OFF'}`;
+  el.className = on
+    ? 'px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-bora-600 text-white shadow-sm'
+    : 'px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-slate-100 text-slate-500';
+});
+
+
+}
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+const rad = Math.min(r, w / 2, h / 2);
+ctx.beginPath();
+ctx.moveTo(x + rad, y);
+ctx.arcTo(x + w, y, x + w, y + h, rad);
+ctx.arcTo(x + w, y + h, x, y + h, rad);
+ctx.arcTo(x, y + h, x, y, rad);
+ctx.arcTo(x, y, x + w, y, rad);
+ctx.closePath();
+}
+
+function drawQrFallback(ctx, x, y, size) {
+const u = size / 11;
+const finder = (gx, gy) => {
+ctx.fillStyle = '#0f172a'; ctx.fillRect(x + gx * u, y + gy * u, u * 3, u * 3);
+ctx.fillStyle = '#ffffff'; ctx.fillRect(x + (gx + 0.6) * u, y + (gy + 0.6) * u, u * 1.8, u * 1.8);
+ctx.fillStyle = '#0f172a'; ctx.fillRect(x + (gx + 1) * u, y + (gy + 1) * u, u, u);
+};
+finder(0, 0); finder(8, 0); finder(0, 8);
+ctx.fillStyle = '#0f172a';
+[[4,1],[6,1],[4,3],[5,4],[6,4],[4,6],[7,5],[9,5],[5,7],[7,7],[9,8],[6,9],[8,9],[10,10]].forEach(([bx, by]) => {
+ctx.fillRect(x + bx * u, y + by * u, u * 0.9, u * 0.9);
+});
+}
+
+function wrapLines(ctx, text, maxW) {
+const words = String(text || '').split(' ');
+const lines = [];
+let cur = '';
+for (const w of words) {
+const test = cur ? ${cur} ${w} : w;
+if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; }
+else cur = test;
+}
+if (cur) lines.push(cur);
+return lines;
+}
+
+function splitVerticalCols(text, maxChars) {
+const clean = String(text || '').trim();
+if (!clean) return [''];
+const words = clean.split(/\s+/);
+const cols = [];
+let cur = '';
+for (const w of words) {
+if (cur && (cur.length + w.length) > maxChars) { cols.push(cur); cur = w; }
+else cur = cur ? ${cur} ${w} : w;
+}
+if (cur) cols.push(cur);
+const out = [];
+cols.forEach((c) => {
+if (c.length <= maxChars + 2) out.push(c);
+else for (let i = 0; i < c.length; i += maxChars) out.push(c.slice(i, i + maxChars));
+});
+return out;
+}
+
+function loadImg(url) {
+return new Promise((resolve) => {
+if (!url) { resolve(null); return; }
+const img = new Image();
+if (!url.startsWith('data:')) img.crossOrigin = 'anonymous';
+img.onload = () => resolve(img);
+img.onerror = () => resolve(null);
+img.src = url;
+});
+}
+
+async function renderCardBlob() {
+const fmt = FORMATS[state.format] || FORMATS.post;
+const th = THEMES[state.theme] || THEMES.film;
+const W = fmt.w;
+const H = fmt.h;
+
+try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+
+const canvas = document.createElement('canvas');
+canvas.width = W;
+canvas.height = H;
+const ctx = canvas.getContext('2d');
+
+const grad = ctx.createLinearGradient(0, 0, W, H);
+grad.addColorStop(0, th.grad[0]); grad.addColorStop(0.5, th.grad[1]); grad.addColorStop(1, th.grad[2]);
+ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+const drawPhoto = state.showPhoto && (state.theme !== 'hanji' || Boolean(state.customPhotoUrl));
+if (drawPhoto) {
+  const img = await loadImg(getActivePhotoUrl());
+  if (img) {
+    const ir = img.width / img.height;
+    const cr = W / H;
+    let dw = W, dh = H, dx = 0, dy = 0;
+    if (ir > cr) { dw = H * ir; dx = (W - dw) / 2; }
+    else { dh = W / ir; dy = (H - dh) / 2; }
+    ctx.drawImage(img, dx, dy, dw, dh);
+  }
+  const ov = ctx.createLinearGradient(0, 0, 0, H);
+  if (th.isLight) {
+    ov.addColorStop(0, 'rgba(247,242,231,0.80)'); ov.addColorStop(0.5, 'rgba(247,242,231,0.72)'); ov.addColorStop(1, 'rgba(247,242,231,0.90)');
+  } else {
+    ov.addColorStop(0, 'rgba(15,23,42,0.52)'); ov.addColorStop(0.45, 'rgba(15,23,42,0.36)'); ov.addColorStop(1, 'rgba(15,23,42,0.90)');
+  }
+  ctx.fillStyle = ov; ctx.fillRect(0, 0, W, H);
+}
+
+if (state.theme === 'dancheong') {
+  ctx.strokeStyle = 'rgba(217,119,6,0.85)'; ctx.lineWidth = 14; ctx.strokeRect(22, 22, W - 44, H - 44);
+  ctx.strokeStyle = 'rgba(13,148,136,0.82)'; ctx.lineWidth = 10; ctx.strokeRect(42, 42, W - 84, H - 84);
+  ctx.strokeStyle = 'rgba(190,18,60,0.78)'; ctx.lineWidth = 6; ctx.strokeRect(58, 58, W - 116, H - 116);
+} else if (state.theme === 'hanji') {
+  ctx.strokeStyle = 'rgba(139,115,85,0.28)'; ctx.lineWidth = 4; ctx.strokeRect(44, 44, W - 88, H - 88);
+}
+
+const padX = 92;
+const padTop = state.format === 'story' ? 140 : 92;
+const padBottom = state.format === 'story' ? 150 : 92;
+
+// 상단 브랜드 알약
+ctx.font = '800 28px Inter, "Noto Sans KR", sans-serif';
+ctx.fillStyle = th.isLight ? 'rgba(30,41,59,0.1)' : 'rgba(255,255,255,0.16)';
+drawRoundedRect(ctx, padX, padTop, 300, 56, 28); ctx.fill();
+ctx.fillStyle = th.text; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+ctx.fillText('BORAKOREAN.COM', padX + 150, padTop + 29);
+
+// 전통 낙관 도장
+if (state.showStamp) {
+  const sx = W - padX - 84, sy = padTop - 6;
+  ctx.fillStyle = 'rgba(254,242,242,0.92)'; ctx.strokeStyle = '#b91c1c'; ctx.lineWidth = 5;
+  drawRoundedRect(ctx, sx, sy, 84, 84, 14); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#b91c1c'; ctx.font = '700 28px "Gowun Batang", "Noto Sans KR", serif';
+  ctx.fillText('한국', sx + 42, sy + 28); ctx.fillText('보라', sx + 42, sy + 60);
+}
+
+// 중앙 한국어 문구 (가로 vs 세로 붓글씨)
+const cx = W / 2, maxW = W - padX * 2;
+let curY = H * 0.44;
+if (state.isVertical) {
+  const cols = splitVerticalCols(state.ko, state.format === 'story' ? 10 : 7);
+  const fs = state.format === 'story' ? 94 : 84;
+  const gap = 112, step = fs * 1.02;
+  const maxLen = Math.max(...cols.map((c) => c.length), 1);
+  const startY = Math.max(padTop + 170, (H * 0.45) - (maxLen * step / 2));
+
+  ctx.font = '800 24px Inter, sans-serif'; ctx.fillStyle = th.sub; ctx.textAlign = 'center';
+  ctx.fillText('✨ BEAUTIFUL KOREAN', cx, startY - 62);
+
+  ctx.fillStyle = th.text; ctx.font = `400 ${fs}px "Nanum Brush Script", "Gowun Batang", serif`;
+  if (!th.isLight) { ctx.shadowColor = 'rgba(0,0,0,0.48)'; ctx.shadowBlur = 20; }
+  const totalW = (cols.length - 1) * gap;
+  cols.forEach((col, ci) => {
+    const x = cx + (totalW / 2) - (ci * gap);
+    Array.from(col).forEach((ch, ri) => { if (ch !== ' ') ctx.fillText(ch, x, startY + ri * step); });
+  });
+  ctx.shadowBlur = 0;
+  curY = startY + maxLen * step + 44;
+} else {
+  ctx.font = '800 26px Inter, sans-serif'; ctx.fillStyle = th.sub; ctx.textAlign = 'center';
+  ctx.fillText('✨ BEAUTIFUL KOREAN', cx, curY - 94);
+  ctx.fillStyle = th.text;
+  ctx.font = th.serif ? '700 76px "Gowun Batang", "Noto Sans KR", serif' : '900 78px "Noto Sans KR", Inter, sans-serif';
+  if (!th.isLight) { ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 22; }
+  const lines = wrapLines(ctx, state.ko, maxW);
+  lines.forEach((l, i) => ctx.fillText(l, cx, curY + i * 96));
+  ctx.shadowBlur = 0;
+  curY += lines.length * 96 + 22;
+}
+
+if (state.showRoman && state.roman) {
+  ctx.font = '600 32px Inter, sans-serif'; ctx.fillStyle = th.sub; ctx.textAlign = 'center';
+  const rl = wrapLines(ctx, state.roman, maxW);
+  rl.forEach((l, i) => ctx.fillText(l, cx, curY + i * 42));
+  curY += rl.length * 42 + 24;
+}
+if (state.showMeaning && state.meaning) {
+  ctx.font = '700 40px Inter, "Noto Sans KR", sans-serif'; ctx.fillStyle = th.text; ctx.textAlign = 'center';
+  const ml = wrapLines(ctx, state.meaning, maxW);
+  ml.forEach((l, i) => ctx.fillText(l, cx, curY + i * 52));
+  curY += ml.length * 52 + 20;
+}
+if (state.showNote && state.note) {
+  ctx.font = '500 26px Inter, "Noto Sans KR", sans-serif'; ctx.fillStyle = th.sub; ctx.textAlign = 'center';
+  wrapLines(ctx, `💡 ${state.note}`, maxW - 40).slice(0, 2).forEach((l, i) => ctx.fillText(l, cx, curY + i * 36));
+}
+
+// 하단 위치 + 핸들 + QR코드
+const footY = H - padBottom;
+ctx.strokeStyle = th.isLight ? 'rgba(30,41,59,0.16)' : 'rgba(255,255,255,0.22)';
+ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(padX, footY - 82); ctx.lineTo(W - padX, footY - 82); ctx.stroke();
+
+ctx.textAlign = 'left'; ctx.font = '700 30px Inter, "Noto Sans KR", sans-serif'; ctx.fillStyle = th.text;
+ctx.fillText(`📍 ${state.location || 'Korea'}`, padX, footY - 26);
+ctx.font = '800 26px Inter, sans-serif'; ctx.fillStyle = th.sub;
+ctx.fillText(state.handle || '#BoraKorean · borakorean.com', padX, footY + 18);
+
+if (state.showQr) {
+  const qs = 116, qx = W - padX - qs, qy = footY - 62;
+  ctx.fillStyle = '#ffffff'; drawRoundedRect(ctx, qx, qy, qs, qs, 16); ctx.fill();
+  const qrImg = await loadImg(QR_URL);
+  if (qrImg) ctx.drawImage(qrImg, qx + 10, qy + 10, qs - 20, qs - 20);
+  else drawQrFallback(ctx, qx + 12, qy + 12, qs - 24);
+}
+
+return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), 'image/png', 1.0));
+
+
+}
+
+function buildCaption() {
+const l = UI_COPY[state.lang] ? state.lang : 'en';
+const intros = { en: '✨ Beautiful Korean Phrase', es: '✨ Frase Coreana de Hoy', vi: '✨ Câu tiếng Hàn đẹp hôm nay', id: '✨ Frasa Korea Indah Hari Ini' };
+const footers = { en: 'Learn Korean & feel K-Culture free 👉 https://borakorean.com', es: 'Aprende coreano gratis 👉 https://borakorean.com', vi: 'Học tiếng Hàn miễn phí 👉 https://borakorean.com', id: 'Belajar bahasa Korea gratis 👉 https://borakorean.com' };
+const tags = { en: '#BoraKorean #LearnKorean #KoreanCulture #VisitKorea #Seoul', es: '#BoraKorean #AprenderCoreano #CulturaCoreana #CoreaDelSur #Seul', vi: '#BoraKorean #HocTiengHan #VanHoaHanQuoc #DuLichHanQuoc #Seoul', id: '#BoraKorean #BelajarBahasaKorea #BudayaKorea #WisataKorea #Seoul' };
+return [intros[l], '', 🇰🇷 "${state.ko}", state.roman ? 🗣️ ${state.roman} : '', state.meaning ? 💬 ${state.meaning} : '', state.location ? 📍 ${state.location} : '', '', footers[l], tags[l]].filter(Boolean).join('\n');
+}
+
+async function syncPhotosJson() {
+try {
+const res = await fetch('./data/photos.json', { cache: 'no-cache' });
+if (!res.ok) return;
+const raw = await res.json();
+const list = Array.isArray(raw) ? raw : (raw.photos || raw.items || []);
+const existing = new Set(KOREA_SPOTS.map((s) => s.img));
+let added = 0;
+list.forEach((p, i) => {
+const img = p.url || p.img || p.image || '';
+if (!img || existing.has(img)) return;
+existing.add(img);
+const loc = p.location || p.loc || 'Korea';
+const ko = p.ko || p.phrase || '한국은 정말 아름다워요.';
+const mean = p.meaning || p.en || loc;
+KOREA_SPOTS.push({
+id: p.id || sheet_${i}, short: '📸 ' + loc.split(',')[0].slice(0, 6), tracks: [],
+img, loc, ko, roman: p.roman || '',
+en: { badge: p.tag || 'Korea Gallery', title: p.title || loc, desc: p.desc || Explore ${loc}., meaning: mean, tip: p.tip || Captured in ${loc}. }
+});
+added += 1;
+});
+if (added > 0) { renderCultureHub(); renderStudio(); }
+} catch (e) {}
+}
+
+// --------------------------------------------------------------------------
+// 6. 공개 API (window.BoraCultureSns)
+// --------------------------------------------------------------------------
+const BoraCultureSns = {
+syncLang(lang) {
+if (!lang) return;
+state.lang = UI_COPY[lang] ? lang : 'en';
+renderCultureHub();
+},
+
+syncTrack(track) {
+  if (!track) return;
+  const found = KOREA_SPOTS.findIndex((s) => s.tracks && s.tracks.includes(track));
+  if (found >= 0) state.hubSpotIdx = found;
+  renderCultureHub();
+},
+
+selectHubSpot(i) { state.hubSpotIdx = i % KOREA_SPOTS.length; renderCultureHub(); },
+stepHubSpot(dir) { state.hubSpotIdx = (state.hubSpotIdx + dir + KOREA_SPOTS.length) % KOREA_SPOTS.length; renderCultureHub(); },
+speakHubSpot() { speakKorean(KOREA_SPOTS[state.hubSpotIdx % KOREA_SPOTS.length].ko); },
+
+openGuide(tabKey = 'etiquette') {
+  const data = CULTURE_GUIDES[tabKey] || CULTURE_GUIDES.etiquette;
+  document.getElementById('bcs-cg-badge').textContent = data.badge;
+  document.getElementById('bcs-cg-title').textContent = data.title;
+  document.getElementById('bcs-cg-sub').textContent = data.sub;
+  ['etiquette', 'seasons', 'kfood', 'hangul', 'aboutKorea'].forEach((k) => {
+    const b = document.getElementById('bcs-tab-' + k);
+    if (!b) return;
+    b.className = k === tabKey
+      ? 'px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0 bg-bora-600 text-white shadow-sm'
+      : 'px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0 bg-slate-100 text-slate-600 hover:bg-bora-50';
+  });
+  document.getElementById('bcs-cg-body').innerHTML = data.items.map((it) => `
+    <div class="bg-bora-50/70 border border-bora-100 rounded-2xl p-3 flex items-start gap-2.5">
+      <span class="text-xl leading-none shrink-0 mt-0.5">${it.icon}</span>
+      <div><p class="font-black text-slate-900">${it.title}</p><p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">${it.desc}</p></div>
+    </div>
+  `).join('');
+  document.getElementById('bcs-guide-modal')?.classList.remove('hidden');
+},
+closeGuide() { document.getElementById('bcs-guide-modal')?.classList.add('hidden'); },
+
+openStudio(opts = {}) {
+  if (opts.format && FORMATS[opts.format]) state.format = opts.format;
+  if (opts.theme && THEMES[opts.theme]) state.theme = opts.theme;
+  if (typeof opts.isVertical === 'boolean') state.isVertical = opts.isVertical;
+  if (typeof opts.spotIdx === 'number') { state.studioSpotIdx = opts.spotIdx; state.externalPhotoUrl = ''; state.customPhotoUrl = ''; }
+  if (opts.externalPhotoUrl) { state.externalPhotoUrl = opts.externalPhotoUrl; state.customPhotoUrl = ''; }
+
+  const spot = KOREA_SPOTS[state.studioSpotIdx % KOREA_SPOTS.length];
+  const loc = spot[state.lang] || spot.en;
+  if (opts.ko) state.ko = opts.ko;
+  if (opts.roman !== undefined) state.roman = opts.roman;
+  if (opts.meaning !== undefined) state.meaning = opts.meaning;
+  if (opts.location) state.location = opts.location;
+  if (opts.note !== undefined) state.note = opts.note;
+  else if (!state.note) state.note = loc.tip;
+
+  syncStudioInputs();
+  renderStudio();
+  document.getElementById('bcs-studio-modal')?.classList.remove('hidden');
+},
+
+openStudioFromHub() {
+  const spot = KOREA_SPOTS[state.hubSpotIdx % KOREA_SPOTS.length];
+  const loc = spot[state.lang] || spot.en;
+  this.openStudio({
+    spotIdx: state.hubSpotIdx,
+    ko: spot.ko,
+    roman: spot.roman,
+    meaning: loc.meaning,
+    location: spot.loc,
+    note: loc.tip
+  });
+},
+
+closeStudio() { document.getElementById('bcs-studio-modal')?.classList.add('hidden'); },
+setFormat(f) { if (FORMATS[f]) { state.format = f; renderStudio(); } },
+setTheme(t) { if (THEMES[t]) { state.theme = t; renderStudio(); } },
+selectStudioSpot(i) {
+  state.customPhotoUrl = ''; state.externalPhotoUrl = '';
+  state.studioSpotIdx = i % KOREA_SPOTS.length;
+  const s = KOREA_SPOTS[state.studioSpotIdx];
+  const loc = s[state.lang] || s.en;
+  state.location = s.loc; state.note = loc.tip;
+  syncStudioInputs(); renderStudio();
+},
+cycleStudioSpot() { this.selectStudioSpot(state.studioSpotIdx + 1); },
+applyPreset(i) {
+  const p = PHRASE_PRESETS[i]; if (!p) return;
+  state.ko = p.ko; state.roman = p.roman; state.meaning = p[state.lang] || p.en;
+  syncStudioInputs(); renderStudio();
+},
+triggerUpload() { document.getElementById('bcs-file-input')?.click(); },
+handleUpload(e) {
+  const file = e?.target?.files?.[0];
+  if (!file || !file.type.startsWith('image/')) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    state.customPhotoUrl = String(ev.target?.result || '');
+    state.externalPhotoUrl = ''; state.showPhoto = true;
+    renderStudio(); toast('📷 My Photo applied!');
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+},
+clearUpload() { state.customPhotoUrl = ''; renderStudio(); },
+toggleOption(k) {
+  if (k === 'photo') state.showPhoto = !state.showPhoto;
+  if (k === 'vertical') state.isVertical = !state.isVertical;
+  if (k === 'qr') state.showQr = !state.showQr;
+  if (k === 'stamp') state.showStamp = !state.showStamp;
+  if (k === 'roman') state.showRoman = !state.showRoman;
+  if (k === 'meaning') state.showMeaning = !state.showMeaning;
+  if (k === 'note') state.showNote = !state.showNote;
+  renderStudio();
+},
+onEdit() {
+  state.ko = document.getElementById('bcs-in-ko')?.value || '';
+  state.roman = document.getElementById('bcs-in-roman')?.value || '';
+  state.meaning = document.getElementById('bcs-in-meaning')?.value || '';
+  state.location = document.getElementById('bcs-in-loc')?.value || '';
+  state.handle = (document.getElementById('bcs-in-handle')?.value || '').trim();
+  renderStudio();
+},
+speakStudioPhrase() { speakKorean(state.ko); },
+
+copyCaption() {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = buildCaption();
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    toast('📋 SNS Caption & Hashtags copied!');
+  } catch (e) { toast('Copy failed.'); }
+},
+
+async downloadPng() {
+  const btn = document.getElementById('bcs-btn-png');
+  if (btn) btn.disabled = true;
+  toast('🎨 Rendering 1080px HD PNG...');
+  try {
+    const blob = await renderCardBlob();
+    if (!blob) throw new Error('Render failed');
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `borakorean-${state.format}-${state.theme}.png`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    toast('✅ 1080px PNG saved!');
+  } catch (e) {
+    toast('Could not export PNG. Try Photo: OFF or local upload.');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+},
+
+async nativeShare() {
+  try {
+    const blob = await renderCardBlob();
+    const text = buildCaption();
+    if (blob && navigator.share && navigator.canShare) {
+      const file = new File([blob], `borakorean-${state.format}.png`, { type: 'image/png' });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ title: 'BoraKorean', text, files: [file] });
+        toast('🎉 Shared to SNS!');
+        return;
+      }
+    }
+    if (navigator.share) {
+      await navigator.share({ title: 'BoraKorean', text, url: 'https://borakorean.com' });
+      return;
+    }
+    this.copyCaption();
+    await this.downloadPng();
+  } catch (e) {
+    if (e && e.name !== 'AbortError') toast('Saved PNG & copied caption!');
+  }
+}
+
+
+};
+
+window.BoraCultureSns = BoraCultureSns;
+
+// --------------------------------------------------------------------------
+// 7. 기존 index.html / core.js / learn.js / tools.js 자동 연결 훅
+// --------------------------------------------------------------------------
+function hookExistingApp() {
+// 1) 기존 BoraBizEngine이 상업 카드로 덮어쓰지 못하도록 안전 교체
+if (typeof BoraBizEngine !== 'undefined' && BoraBizEngine) {
+const origSetGrp = BoraBizEngine.setTrackGroupTab?.bind(BoraBizEngine);
+BoraBizEngine.syncTrack = (track) => {
+const grpMap = { cafe: 'real', streetfood: 'real', travel: 'real', shopping: 'real', friends: 'real', basic: 'daily', airport: 'daily', unit2_meal: 'daily', unit3_seongsu: 'daily', drama: 'culture', kpop: 'culture', culture: 'culture', culture2: 'culture' };
+if (origSetGrp && grpMap[track]) origSetGrp(grpMap[track]);
+BoraCultureSns.syncTrack(track);
+};
+BoraBizEngine.syncLang = (lang) => BoraCultureSns.syncLang(lang);
+}
+
+// 2) 트랙/언어 변경 함수 후킹
+if (typeof window.switchLessonCategory === 'function' && !window.switchLessonCategory.__bcsHooked) {
+  const orig = window.switchLessonCategory;
+  window.switchLessonCategory = function (cat, ...args) {
+    const res = orig.apply(this, [cat, ...args]);
+    BoraCultureSns.syncTrack(cat);
+    return res;
+  };
+  window.switchLessonCategory.__bcsHooked = true;
+}
+
+if (typeof window.setLanguage === 'function' && !window.setLanguage.__bcsHooked) {
+  const orig = window.setLanguage;
+  window.setLanguage = function (lang, ...args) {
+    const res = orig.apply(this, [lang, ...args]);
+    BoraCultureSns.syncLang(lang);
+    return res;
+  };
+  window.setLanguage.__bcsHooked = true;
+}
+
+// 3) 레슨 퀴즈의 공유 버튼(openShareCardCurrent) → 새 SNS 스튜디오로 연결
+if (!window.__bcsShareHooked) {
+  const origShare = window.openShareCardCurrent;
+  window.openShareCardCurrent = function (...args) {
+    if (typeof origShare === 'function') {
+      try { origShare.apply(this, args); } catch (e) {}
+    }
+    const legacyModal = document.getElementById('share-modal');
+    const ko = document.getElementById('share-ko')?.textContent?.trim() || document.getElementById('quiz-korean')?.textContent?.trim() || state.ko;
+    const roman = document.getElementById('share-roman')?.textContent?.trim() || document.getElementById('quiz-roman')?.textContent?.trim() || '';
+    const meaning = document.getElementById('share-meaning')?.textContent?.trim() || '';
+    const loc = document.getElementById('share-location')?.textContent?.replace(/^📍\s*/, '').trim() || '';
+    const bg = document.getElementById('share-bg-img')?.getAttribute('src')?.trim() || '';
+    if (legacyModal) legacyModal.classList.add('hidden');
+    BoraCultureSns.openStudio({ ko, roman, meaning, location: loc || undefined, externalPhotoUrl: bg || undefined });
+  };
+  window.__bcsShareHooked = true;
+}
+
+// 4) Discover Korea Gallery 등에서 기존 #share-modal을 직접 열 때도 자동 전환
+const legacyModal = document.getElementById('share-modal');
+if (legacyModal && !legacyModal.__bcsObserved && typeof MutationObserver !== 'undefined') {
+  legacyModal.__bcsObserved = true;
+  new MutationObserver(() => {
+    if (legacyModal.classList.contains('hidden')) return;
+    const ko = document.getElementById('share-ko')?.textContent?.trim() || state.ko;
+    const roman = document.getElementById('share-roman')?.textContent?.trim() || '';
+    const meaning = document.getElementById('share-meaning')?.textContent?.trim() || '';
+    const loc = document.getElementById('share-location')?.textContent?.replace(/^📍\s*/, '').trim() || '';
+    const bg = document.getElementById('share-bg-img')?.getAttribute('src')?.trim() || '';
+    legacyModal.classList.add('hidden');
+    BoraCultureSns.openStudio({ ko, roman, meaning, location: loc || undefined, externalPhotoUrl: bg || undefined });
+  }).observe(legacyModal, { attributes: true, attributeFilter: ['class'] });
+}
+
+
+}
+
+function boot() {
+injectFontsAndStyles();
+injectModals();
+
+// 현재 선택된 언어 감지
+const mobLang = document.getElementById('mob-lang-btn')?.textContent?.trim()?.toLowerCase();
+if (mobLang && UI_COPY[mobLang]) state.lang = mobLang;
+
+hookExistingApp();
+renderCultureHub();
+renderStudio();
+syncPhotosJson();
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    BoraCultureSns.closeGuide();
+    BoraCultureSns.closeStudio();
+  }
+});
+
+
+}
+
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', () => setTimeout(boot, 40));
+} else {
+setTimeout(boot, 40);
+}
+// 실서버 외부 JS가 늦게 초기화되더라도 한 번 더 안전 연결
+window.addEventListener('load', () => {
+hookExistingApp();
+renderCultureHub();
+});
+})();
