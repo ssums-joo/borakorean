@@ -1,0 +1,99 @@
+name: Optimize Images to WebP
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "images/**/*.jpg"
+      - "images/**/*.jpeg"
+      - "images/**/*.png"
+      - "images/**/*.JPG"
+      - "images/**/*.JPEG"
+      - "images/**/*.PNG"
+      - ".github/workflows/optimize-images.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Resize & Convert JPG/PNG to WebP
+        run: |
+          mkdir -p /tmp/img-opt
+          cd /tmp/img-opt
+          npm init -y > /dev/null
+          npm install sharp > /dev/null
+          cd "$GITHUB_WORKSPACE"
+          node << 'EOF'
+          const fs = require('fs');
+          const path = require('path');
+          const sharp = require('/tmp/img-opt/node_modules/sharp');
+
+          const rootDir = path.join(process.cwd(), 'images');
+          if (!fs.existsSync(rootDir)) {
+            console.log('No images/ folder found. Skipping.');
+            process.exit(0);
+          }
+
+          function walk(dir) {
+            let results = [];
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) {
+                if (entry.name.toLowerCase() === 'brand') continue;
+                results = results.concat(walk(full));
+              } else if (/\.(jpe?g|png)$/i.test(entry.name)) {
+                results.push(full);
+              }
+            }
+            return results;
+          }
+
+          (async () => {
+            const files = walk(rootDir);
+            console.log(`Found ${files.length} image(s) to optimize.`);
+            for (const file of files) {
+              const dir = path.dirname(file);
+              const base = path.basename(file, path.extname(file))
+                .toLowerCase()
+                .replace(/\s+/g, '-');
+              const out = path.join(dir, `${base}.webp`);
+              await sharp(file)
+                .rotate()
+                .resize({ width: 1000, withoutEnlargement: true })
+                .webp({ quality: 80 })
+                .toFile(out);
+              fs.unlinkSync(file);
+              console.log(`Optimized: ${path.relative(process.cwd(), out)}`);
+            }
+          })().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF
+
+      - name: Commit optimized WebP images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d images ]; then
+            git add -A images/
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-optimize images to WebP"
+            git push
+          else
+            echo "No images to optimize."
+          fi
