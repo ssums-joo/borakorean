@@ -4,7 +4,7 @@
 "push": {
 "branches": ["main", "master"],
 "paths": [
-"data/*",
+"data/",
 "borakorean_hd_ai_voice_robot.py",
 "hd_voice_robot.py",
 ".github/workflows/build-hd-voice.yml"
@@ -20,13 +20,13 @@
 "options": ["sunhi", "injoon", "alternate", "hyunsu"]
 },
 "with_slow": {
-"description": "Also generate slow (0.7x) MP3 versions?",
+"description": "Also generate slow 0.7x MP3 files",
 "required": true,
 "default": true,
 "type": "boolean"
 },
 "force_rebuild": {
-"description": "Ignore cache and regenerate all MP3s?",
+"description": "Ignore cache and regenerate all MP3 files",
 "required": true,
 "default": false,
 "type": "boolean"
@@ -62,24 +62,22 @@
 },
 {
 "name": "Install edge-tts",
-"run": "python -m pip install --upgrade pip && python -m pip install --upgrade edge-tts"
+"run": "python -m pip install --upgrade pip edge-tts"
 },
 {
 "name": "Run BoraKorean HD AI Voice Robot",
 "env": {
-"VOICE_CHOICE": "${{ inputs.voice || 'sunhi' }}",
-"WITH_SLOW_RAW": "${{ inputs.with_slow }}",
-"FORCE_REBUILD_RAW": "${{ inputs.force_rebuild }}"
+"VOICE_CHOICE": "${{ inputs.voice || 'sunhi' }}"
 },
-"run": "WITH_SLOW="${WITH_SLOW_RAW:-true}\"; FORCE_REBUILD=\"${FORCE_REBUILD_RAW:-false}"; if [ -f borakorean_hd_ai_voice_robot.py ]; then ROBOT_SCRIPT=borakorean_hd_ai_voice_robot.py; elif [ -f hd_voice_robot.py ]; then ROBOT_SCRIPT=hd_voice_robot.py; else echo 'ERROR: robot script not found'; exit 1; fi; EXTRA_ARGS=''; if [ "$WITH_SLOW" = 'true' ]; then EXTRA_ARGS="$EXTRA_ARGS --with-slow"; fi; if [ "$FORCE_REBUILD" = 'true' ]; then EXTRA_ARGS="$EXTRA_ARGS --force"; fi; if [ -d ./data ]; then python "$ROBOT_SCRIPT" --input ./data --voice "$VOICE_CHOICE" --clean --emit-bridge $EXTRA_ARGS; else python "$ROBOT_SCRIPT" --demo --voice "$VOICE_CHOICE" --emit-bridge $EXTRA_ARGS; fi"
+"run": "set -e; S=borakorean_hd_ai_voice_robot.py; if [ ! -f $S ]; then S=hd_voice_robot.py; fi; SL=; if [ '${{ inputs.with_slow }}' != 'false' ]; then SL=--with-slow; fi; FR=; if [ '${{ inputs.force_rebuild }}' = 'true' ]; then FR=--force; fi; if [ -d data ]; then python $S --input data --voice$VOICE_CHOICE --clean --emit-bridge $SL$FR; else python $S --demo --voice$VOICE_CHOICE --emit-bridge $SL$FR; fi"
 },
 {
 "name": "Auto-connect hd-audio-bridge.js in index.html",
-"run": "python -c 'from pathlib import Path; q=chr(34); p=Path("index.html"); s=p.read_text(encoding="utf-8") if p.exists() else ""; tag=f""; anc=f""; out=(s.replace(anc, anc+chr(10)+"  "+tag, 1) if anc in s else s.replace("", "  "+tag+chr(10)+"", 1)) if (s and "hd-audio-bridge.js" not in s) else ""; p.write_text(out, encoding="utf-8") if out else None; print("index.html checked")'"
+"run": "if [ -f index.html ]; then python -c 'import pathlib, sys; p = pathlib.Path(sys.argv[1]); s = p.read_text(encoding=sys.argv[2]); q = chr(34); nl = chr(10); tag = sys.argv[3].replace(sys.argv[4], q); anc = sys.argv[5].replace(sys.argv[4], q); out = s.replace(anc, anc + nl + sys.argv[6] + tag, 1) if anc in s else s.replace(sys.argv[7], sys.argv[6] + tag + nl + sys.argv[7], 1); p.write_text(out, encoding=sys.argv[2]) if (sys.argv[8] not in s) else None' index.html utf-8 '' Q '' '  ' '' hd-audio-bridge.js; fi"
 },
 {
 "name": "Commit and push generated HD audio assets",
-"run": "git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && (git add audio/ js/hd-audio-bridge.js index.html 2>/dev/null || true) && if git diff --cached --quiet; then echo 'No new audio changes.'; exit 0; fi; COUNT=$(find audio/hd -type f 2>/dev/null | wc -l | tr -d ' '); git commit -m \"chore(audio): auto-generate HD AI Korean voices (${COUNT} files) [skip ci]"; for i in 1 2 3; do if git push; then echo 'Pushed successfully'; exit 0; fi; git pull --rebase --autostash; sleep 3; done; exit 1"
+"run": "git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'; git add audio js/hd-audio-bridge.js index.html || true; if git diff --cached --quiet; then echo 'No new audio changes'; exit 0; fi; git commit -m 'chore(audio): auto-generate HD AI Korean voices [skip ci]'; for i in 1 2 3; do if git push; then exit 0; fi; git pull --rebase --autostash; sleep 3; done; exit 1"
 }
 ]
 }
