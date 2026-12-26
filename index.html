@@ -83,8 +83,9 @@
     html, body { overscroll-behavior: none; overflow-x: hidden; margin: 0; font-family: 'Inter', 'Noto Sans KR', system-ui, -apple-system, sans-serif; color: var(--bora-text); background: var(--bora-bg); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
-    .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    /* 상·하단 노치(Safe Area) + 기본 여유 간격 확보 (기존 0px 덮어쓰기 문제 해결) */
+    .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.625rem); }
+    .pt-safe { padding-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
     html.large-text { font-size: 112.5%; }
     /* 고정 px 소형 글자 가독성 바닥선 확보 + A± 글자 크기 확대 대응 */
     .text-\[9px\]  { font-size: 11px !important; }
@@ -94,6 +95,32 @@
     html.large-text .text-\[10px\] { font-size: 13px !important; }
     html.large-text .text-\[11px\] { font-size: 14px !important; }
     #mobile-frame { background: var(--bora-surface); display: flex; flex-direction: column; overflow: hidden; }
+    /* 모바일·태블릿(1024px 미만): 테두리·여백 없이 화면 100% 꽉 차게 표시 */
+    @media (max-width: 1023px) {
+      html, body {
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        background: var(--bora-surface);
+      }
+      #mobile-frame {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+    /* PC 스마트폰 프레임(1024px 이상): 둥근 베젤 아래 BoraKorean 로고가 여유롭게 보이도록 상단 여백 보강 */
+    @media (min-width: 1024px) {
+      #mobile-frame > header.pt-safe {
+        padding-top: 1.25rem;
+      }
+    }
     button { cursor: pointer; font-family: inherit; }
     @keyframes confettiFall {
       0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
@@ -110,10 +137,10 @@
     .biz-fade { animation: bizFadeIn 0.25s ease-out forwards; }
   </style>
 </head>
-<body class="bg-gradient-to-br from-bora-50 via-white to-purple-50 text-slate-800 min-h-[100dvh] sm:min-h-screen antialiased">
+<body class="bg-gradient-to-br from-bora-50 via-white to-purple-50 text-slate-800 min-h-[100dvh] lg:min-h-screen antialiased">
 
   <!-- PC 2분할 중앙 정렬 레이아웃 -->
-  <div class="max-w-7xl mx-auto flex flex-col lg:flex-row min-h-[100dvh] sm:min-h-screen lg:items-start lg:justify-center lg:px-10 xl:px-16 lg:gap-12 xl:gap-16">
+  <div class="max-w-7xl mx-auto flex flex-col lg:flex-row min-h-[100dvh] lg:min-h-screen lg:items-start lg:justify-center lg:px-10 xl:px-16 lg:gap-12 xl:gap-16">
 
     <!-- ================================================================== -->
     <!-- 좌측 패널 (PC / 대형 태블릿 전용) — A안: 하이브리드 수익화 허브 적용 -->
@@ -276,8 +303,8 @@
     <!-- ================================================================== -->
     <!-- 우측 모바일 웹앱 프레임 (기존 index.html 기능 100% 보존 + UX 고도화) -->
     <!-- ================================================================== -->
-    <main class="flex-1 flex sm:items-center justify-center sm:py-6">
-      <div id="mobile-frame" class="fixed inset-0 sm:relative sm:inset-auto w-full sm:w-[420px] md:w-[440px] lg:w-[420px] xl:w-[440px] h-[100dvh] sm:h-[calc(100vh-3rem)] sm:min-h-[760px] sm:max-h-[920px] bg-white sm:rounded-[40px] sm:border-[8px] sm:border-slate-900 sm:shadow-2xl flex flex-col overflow-hidden transition-all">
+    <main class="flex-1 flex lg:items-center justify-center lg:py-6">
+      <div id="mobile-frame" class="fixed inset-0 lg:relative lg:inset-auto w-full lg:w-[420px] xl:w-[440px] h-[100dvh] lg:h-[calc(100vh-3rem)] lg:min-h-[760px] lg:max-h-[920px] bg-white lg:rounded-[40px] lg:border-[8px] lg:border-slate-900 lg:shadow-2xl flex flex-col overflow-hidden transition-all">
 
         <!-- 로컬 파일(file://) 열기 안내 배너 -->
         <div id="cors-warning-banner" class="hidden bg-amber-50 border-b border-amber-200 px-3 py-2 text-[11px] font-bold text-amber-800 text-center shrink-0">
@@ -285,7 +312,7 @@
         </div>
 
         <!-- 상단 헤더 -->
-        <header class="pt-safe bg-white/95 backdrop-blur border-b border-bora-100 px-3 py-2.5 flex items-center justify-between shrink-0 z-20">
+        <header class="pt-safe bg-white/95 backdrop-blur border-b border-bora-100 px-4 pb-3 flex items-center justify-between shrink-0 z-20">
           <button onclick="goHome()" class="flex items-center gap-2 text-left" aria-label="Go to Home">
             <div class="w-8 h-8 flex items-center justify-center">
               <i class="fa-solid fa-earth-asia text-[30px] leading-none bg-gradient-to-br from-bora-400 via-bora-600 to-purple-800 bg-clip-text text-transparent drop-shadow-sm"></i>
@@ -435,7 +462,7 @@
                   <span id="potd-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20 text-white">+5 XP</span>
                 </div>
                 <div class="flex items-center justify-between gap-2.5">
-                  <img id="potd-thumb" src="images/banners/banners-1.webp" alt="Korean landmark" loading="lazy" onerror="this.classList.add('hidden')" class="w-12 h-12 rounded-xl object-cover ring-2 ring-white/30 shrink-0 shadow-sm bg-white/10" />
+                  <img id="potd-thumb" src="https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=200&q=70" alt="Korean landmark" loading="lazy" onerror="this.classList.add('hidden')" class="w-12 h-12 rounded-xl object-cover ring-2 ring-white/30 shrink-0 shadow-sm bg-white/10" />
                   <div class="min-w-0 flex-1">
                     <p id="potd-ko" class="text-base font-black truncate tracking-tight">안녕하세요</p>
                     <p id="potd-meaning" class="text-[11px] text-bora-100 truncate">Hello (polite)</p>
@@ -2668,6 +2695,8 @@
         renderPracticeExtras();
         renderWordCard();
         BoraBizEngine.init();
+        // 미리보기 첫 화면에서 청계천 온보딩(Skip) 모달 표시
+        window.openOnboardingModal();
       }
       if (document.readyState === 'loading') {
         window.addEventListener('DOMContentLoaded', bootPreview);
