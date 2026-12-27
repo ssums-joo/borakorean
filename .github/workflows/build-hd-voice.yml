@@ -10,6 +10,12 @@
 ".github/workflows/build-hd-voice.yml"
 ]
 },
+"workflow_run": {
+"workflows": [
+"Sync Google Sheets to JSON"
+],
+"types": ["completed"]
+},
 "workflow_dispatch": {
 "inputs": {
 "voice": {
@@ -43,7 +49,7 @@
 },
 "jobs": {
 "generate-hd-voices": {
-"if": "!contains(github.event.head_commit.message, '[skip ci]')",
+"if": "(github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]')) && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')",
 "runs-on": "ubuntu-latest",
 "steps": [
 {
