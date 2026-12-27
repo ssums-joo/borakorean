@@ -1,16 +1,171 @@
-/* ... existing code ... */
-.lv-btn.bg-bora-600 {
+/* ============================================================================
+
+BoraKorean — Modern UI/UX Design System (css/bora-modern.css) v2.2
+
+============================================================================
+
+v2.0(플로팅 프레임 · 선명한 구분선 · 모바일 상단 여백 · 버튼 시인성)
+
+v2.1(화사한 우측 트랙 배너 사진) 완전 통합본
+
+SNS 공유카드 스튜디오(#bcs-studio-modal) 고유의 5테마 디자인은 보존
+
+============================================================================ */
+
+:root {
+--bm-bg: #f1f5f9;
+--bm-surface: #ffffff;
+--bm-surface-soft: #f8fafc;
+--bm-ink: #0f172a;
+--bm-ink-2: #334155;
+--bm-accent: #6d28d9;
+--bm-border: #e2e8f0;
+--bm-border-strong: #cbd5e1;
+--bm-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+--bm-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 22px -14px rgba(15, 23, 42, 0.14);
+--bm-shadow-lg: 0 24px 60px -20px rgba(15, 23, 42, 0.18), 0 4px 16px -6px rgba(15, 23, 42, 0.06);
+}
+
+/* 1. 전역 배경 및 타이포그래피 정돈 */
+html,
+body {
+background:
+radial-gradient(920px 520px at 10% -8%, rgba(124, 58, 237, 0.065), transparent 62%),
+radial-gradient(760px 460px at 92% 108%, rgba(99, 102, 241, 0.055), transparent 60%),
+var(--bm-bg) !important;
+color: var(--bm-ink);
+letter-spacing: -0.014em;
+-webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-black, .font-extrabold {
+letter-spacing: -0.024em;
+}
+
+button,
+select {
+transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:active {
+transform: scale(0.975);
+}
+
+/* 2. PC 우측 앱 프레임 — 두꺼운 검은 베젤 제거 → 모던 플로팅 화이트 프레임 */
+@media (min-width: 640px) {
+#mobile-frame {
+border: 1px solid var(--bm-border-strong) !important;
+border-radius: 32px !important;
+box-shadow: var(--bm-shadow-lg) !important;
+outline: 6px solid rgba(255, 255, 255, 0.78);
+}
+}
+
+/* 3. 모바일 상단 여백 확보 & 글래스모피즘 헤더 */
+.pt-safe {
+padding-top: calc(env(safe-area-inset-top, 0px) + 14px) !important;
+}
+
+#mobile-frame > header {
+background: rgba(255, 255, 255, 0.92) !important;
+backdrop-filter: blur(18px) saturate(180%);
+-webkit-backdrop-filter: blur(18px) saturate(180%);
+border-bottom: 1px solid var(--bm-border) !important;
+padding-left: 14px !important;
+padding-right: 14px !important;
+padding-bottom: 12px !important;
+}
+
+#mobile-frame > header button,
+#mobile-frame > header > div > div {
+border-radius: 10px !important;
+}
+
+/* 4. 스크롤 캔버스 & 카드 구분선 선명화 */
+#main-scroll-area,
+#mobile-frame > header + div {
+background: var(--bm-bg) !important;
+padding: 16px !important;
+}
+
+#mobile-frame .bg-white.rounded-2xl,
+#mobile-frame .bg-white.rounded-3xl,
+aside .bg-white,
+aside .bg-white/95,
+aside .bg-white/90 {
+background-color: var(--bm-surface) !important;
+border: 1px solid var(--bm-border) !important;
+box-shadow: var(--bm-shadow-sm) !important;
+}
+
+/* 5. 오늘의 추천 레슨 히어로 카드 */
+#tab-learn > button:first-child {
+background: linear-gradient(135deg, #5b21b6 0%, #6d28d9 48%, #4338ca 100%) !important;
+border-radius: 24px !important;
+padding: 18px !important;
+box-shadow:
+inset 0 1px 0 rgba(255, 255, 255, 0.24),
+0 14px 30px -12px rgba(91, 33, 182, 0.44) !important;
+}
+
+/* 6. 세그먼트 탭 (Lessons / Roleplay & Daily · Words / SRS) */
+div:has(> #learn-sub-lessons),
+div:has(> #ws-tab-deck) {
+background: #e2e8f0 !important;
+border: 1px solid #cbd5e1 !important;
+box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+padding: 4px !important;
+border-radius: 16px !important;
+}
+
+#learn-sub-lessons,
+#learn-sub-practice,
+#ws-tab-deck,
+#ws-tab-srs {
+border-radius: 12px !important;
+}
+
+#learn-sub-lessons.bg-bora-600,
+#learn-sub-practice.bg-bora-600,
+#ws-tab-deck.bg-bora-600,
+#ws-tab-srs.bg-bora-600 {
+background: #ffffff !important;
+color: #0f172a !important;
+box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.14), 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* 7. 레벨 필터(ALL / LV.1~3) & 좌측 빠른 트랙 버튼 (글자 소실 방지) */
+.lv-btn,
+[data-quick-cat] {
+border-radius: 12px !important;
+border: 1px solid var(--bm-border) !important;
+}
+
+.lv-btn:not(.bg-bora-600),
+[data-quick-cat]:not(.bg-bora-600) {
+background: #ffffff !important;
+color: #334155 !important;
+}
+
+.lv-btn:not(.bg-bora-600):hover,
+[data-quick-cat]:not(.bg-bora-600):hover {
+background: #f8fafc !important;
+border-color: var(--bm-border-strong) !important;
+}
+
+.lv-btn.bg-bora-600,
+[data-quick-cat].bg-bora-600 {
 background: #0f172a !important;
 border-color: #0f172a !important;
 color: #ffffff !important;
-box-shadow: 0 4px 10px -4px rgba(15, 23, 42, 0.4) !important;
+box-shadow: 0 4px 10px -4px rgba(15, 23, 42, 0.42) !important;
 }
 
-/* 7-2. 우측 트랙 배너 사진 박스 — 어두운 막을 걷어내고 화사하고 선명하게 개선 */
+/* 7-2. 우측 트랙 배너 사진 박스 — 화사하고 선명한 밝기 + 또렷한 가독성 */
 #track-banner,
 div:has(> #track-banner-img) {
 background: #312e81 !important;
-border: 1px solid #cbd5e1 !important;
+border: 1px solid var(--bm-border-strong) !important;
 border-radius: 20px !important;
 box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.28) !important;
 }
@@ -35,5 +190,75 @@ div:has(> #track-banner-img) p {
 text-shadow: 0 1px 6px rgba(15, 23, 42, 0.55);
 }
 
-/* 8. 레슨 리스트 카드 /
-/ ... existing code ... */
+/* 8. 레슨 리스트 카드 */
+#lesson-track > div {
+background: #ffffff !important;
+border: 1px solid var(--bm-border) !important;
+border-radius: 18px !important;
+padding: 14px 16px !important;
+box-shadow: var(--bm-shadow-xs) !important;
+}
+
+#lesson-track > div:hover {
+transform: translateY(-1px);
+border-color: rgba(109, 40, 217, 0.32) !important;
+box-shadow: 0 10px 22px -14px rgba(109, 40, 217, 0.28) !important;
+}
+
+/* 9. Interactive Mini Roleplays 4개 버튼 — 뚜렷한 박스 구분선 & 호버 피드백 */
+#learn-panel-practice .grid.grid-cols-2 > button {
+background: var(--bm-surface-soft) !important;
+border: 1px solid var(--bm-border-strong) !important;
+border-radius: 16px !important;
+box-shadow: var(--bm-shadow-xs) !important;
+}
+
+#learn-panel-practice .grid.grid-cols-2 > button:hover {
+background: #f5f3ff !important;
+border-color: rgba(109, 40, 217, 0.35) !important;
+transform: translateY(-1px);
+}
+
+/* 10. 좌측 4대 한국 문화 가이드 카드 */
+#culture-guides-slot > button {
+background: #ffffff !important;
+border: 1px solid var(--bm-border) !important;
+border-radius: 18px !important;
+box-shadow: var(--bm-shadow-xs) !important;
+}
+
+#culture-guides-slot > button:hover {
+transform: translateY(-2px);
+border-color: rgba(109, 40, 217, 0.32) !important;
+box-shadow: 0 12px 24px -16px rgba(109, 40, 217, 0.28) !important;
+}
+
+/* 11. 하단 5탭 글래스 내비게이션 & 상단 미니 인디케이터 바 */
+#mobile-frame > nav {
+background: rgba(255, 255, 255, 0.94) !important;
+backdrop-filter: blur(18px) saturate(180%);
+-webkit-backdrop-filter: blur(18px) saturate(180%);
+border-top: 1px solid var(--bm-border) !important;
+padding-top: 8px !important;
+}
+
+#mobile-frame > nav .nav-btn {
+position: relative;
+border-radius: 12px;
+}
+
+#mobile-frame > nav .nav-btn.text-bora-600 {
+color: var(--bm-accent) !important;
+}
+
+#mobile-frame > nav .nav-btn.text-bora-600::before {
+content: '';
+position: absolute;
+top: -8px;
+left: 50%;
+transform: translateX(-50%);
+width: 24px;
+height: 3px;
+border-radius: 0 0 999px 999px;
+background: var(--bm-accent);
+}
