@@ -1,101 +1,97 @@
-/* GitHub의 .github/workflows/build-seo-pages.yml 파일에 붙여넣을 때는
- * 아래 첫 번째 '{' 부터 맨 마지막 '}' 까지만 복사해서 덮어쓰세요. */
-const BUILD_SEO_PAGES_WORKFLOW =
 {
-  "name": "Build Google SEO Pages & Sitemap",
-  "on": {
-    "push": {
-      "branches": ["main", "master"],
-      "paths": [
-        "data/lessons.json",
-        "audio/hd_manifest.json",
-        "seo_page_robot.py",
-        ".github/workflows/build-seo-pages.yml"
-      ]
-    },
-    "workflow_run": {
-      "workflows": [
-        "Sync Google Sheets to JSON",
-        "Build HD AI Korean Voices"
-      ],
-      "types": ["completed"]
-    },
-    "schedule": [
-      {
-        "cron": "0 19 * * *"
-      }
-    ],
-    "workflow_dispatch": {
-      "inputs": {
-        "base_url": {
-          "description": "Official site URL (no trailing slash)",
-          "required": true,
-          "default": "https://borakorean.com",
-          "type": "string"
-        },
-        "langs": {
-          "description": "Languages to generate (comma-separated)",
-          "required": true,
-          "default": "en,es,vi,id",
-          "type": "string"
-        },
-        "ga4_id": {
-          "description": "Optional Google Analytics 4 ID (e.g. G-XXXXXXXXXX)",
-          "required": false,
-          "default": "",
-          "type": "string"
-        },
-        "clarity_id": {
-          "description": "Optional Microsoft Clarity Project ID",
-          "required": false,
-          "default": "",
-          "type": "string"
-        }
-      }
-    }
-  },
-  "permissions": {
-    "contents": "write"
-  },
-  "concurrency": {
-    "group": "bora-seo-pages-build",
-    "cancel-in-progress": false
-  },
-  "jobs": {
-    "generate-seo-pages": {
-      "if": "(github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]')) && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')",
-      "runs-on": "ubuntu-latest",
-      "steps": [
-        {
-          "name": "Checkout repository",
-          "uses": "actions/checkout@v4",
-          "with": {
-            "fetch-depth": 0
-          }
-        },
-        {
-          "name": "Set up Python 3.11",
-          "uses": "actions/setup-python@v5",
-          "with": {
-            "python-version": "3.11"
-          }
-        },
-        {
-          "name": "Run BoraKorean SEO Page Robot",
-          "env": {
-            "BASE_URL": "${{ inputs.base_url || vars.BASE_URL || 'https://borakorean.com' }}",
-            "LANGS": "${{ inputs.langs || 'en,es,vi,id' }}",
-            "GA4_ID": "${{ inputs.ga4_id || vars.GA4_ID || 'G-H7Q00FQSHL' }}",
-            "CLARITY_ID": "${{ inputs.clarity_id || vars.CLARITY_ID || 'zzhchtkpyh' }}"
-          },
-          "run": "python seo_page_robot.py --input ./data --manifest ./audio/hd_manifest.json --base-url \"$BASE_URL\" --langs \"$LANGS\" --ga4-id \"$GA4_ID\" --clarity-id \"$CLARITY_ID\" --clean"
-        },
-        {
-          "name": "Commit and push generated SEO pages",
-          "run": "git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'; for target in phrases es/phrases vi/phrases id/phrases sitemap.xml robots.txt; do git add -A $target 2>/dev/null || true; done; if git diff --cached --quiet; then echo 'No SEO page changes to commit.'; exit 0; fi; git commit -m 'chore(seo): auto-generate SEO pages and sitemap [skip ci]'; for i in 1 2 3; do if git push; then echo 'Pushed SEO pages successfully.'; exit 0; fi; git pull --rebase --autostash; sleep 3; done; exit 1"
-        }
-      ]
-    }
-  }
+"name": "Build Google SEO Pages & Sitemap",
+"on": {
+"push": {
+"branches": ["main", "master"],
+"paths": [
+"data/lessons.json",
+"audio/hd_manifest.json",
+"seo_page_robot.py",
+".github/workflows/build-seo-pages.yml"
+]
+},
+"workflow_run": {
+"workflows": [
+"Sync Google Sheets to JSON",
+"Build HD AI Korean Voices"
+],
+"types": ["completed"]
+},
+"schedule": [
+{
+"cron": "0 19 * * *"
 }
-void BUILD_SEO_PAGES_WORKFLOW;
+],
+"workflow_dispatch": {
+"inputs": {
+"base_url": {
+"description": "Official site URL (no trailing slash)",
+"required": true,
+"default": "https://borakorean.com",
+"type": "string"
+},
+"langs": {
+"description": "Languages to generate (comma-separated)",
+"required": true,
+"default": "en,es,vi,id",
+"type": "string"
+},
+"ga4_id": {
+"description": "Optional Google Analytics 4 ID (e.g. G-XXXXXXXXXX)",
+"required": false,
+"default": "",
+"type": "string"
+},
+"clarity_id": {
+"description": "Optional Microsoft Clarity Project ID",
+"required": false,
+"default": "",
+"type": "string"
+}
+}
+}
+},
+"permissions": {
+"contents": "write"
+},
+"concurrency": {
+"group": "bora-seo-pages-build",
+"cancel-in-progress": false
+},
+"jobs": {
+"generate-seo-pages": {
+"if": "(github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]')) && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')",
+"runs-on": "ubuntu-latest",
+"steps": [
+{
+"name": "Checkout repository",
+"uses": "actions/checkout@v4",
+"with": {
+"fetch-depth": 0
+}
+},
+{
+"name": "Set up Python 3.11",
+"uses": "actions/setup-python@v5",
+"with": {
+"python-version": "3.11"
+}
+},
+{
+"name": "Run BoraKorean SEO Page Robot",
+"env": {
+"BASE_URL": "${{ github.event.inputs.base_url || vars.BASE_URL || 'https://borakorean.com' }}",
+"LANGS": "${{ github.event.inputs.langs || 'en,es,vi,id' }}",
+"GA4_ID": "${{ github.event.inputs.ga4_id || vars.GA4_ID || 'G-H7Q00FQSHL' }}",
+"CLARITY_ID": "${{ github.event.inputs.clarity_id || vars.CLARITY_ID || 'zzhchtkpyh' }}"
+},
+"run": "python seo_page_robot.py --input ./data --manifest ./audio/hd_manifest.json --base-url "$BASE_URL" --langs "$LANGS" --ga4-id "$GA4_ID" --clarity-id "$CLARITY_ID" --clean"
+},
+{
+"name": "Commit and push generated SEO pages",
+"run": "git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'; for target in phrases es/phrases vi/phrases id/phrases sitemap.xml robots.txt; do git add -A $target 2>/dev/null || true; done; if git diff --cached --quiet; then echo 'No SEO page changes to commit.'; exit 0; fi; git commit -m 'chore(seo): auto-generate SEO pages and sitemap [skip ci]'; for i in 1 2 3; do if git push; then echo 'Pushed SEO pages successfully.'; exit 0; fi; git pull --rebase --autostash; sleep 3; done; exit 1"
+}
+]
+}
+}
+}
