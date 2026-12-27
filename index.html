@@ -3771,11 +3771,49 @@
         BoraCultureSns.refreshData();
         applyAppLanguage();
       }
+      applyUrlDeepLink(true);
     }
 
-    // 앱 부팅 (저장된 학습 기록 복원 + 한글 패드 초기화 + 구글 시트/HD 음성 비동기 동기화)
+    // 구글 검색(SEO) 정적 페이지에서 유입 시 ?lang=...&track=...&quiz=... 자동 연결
+    let pendingQuizDeepLink = '';
+    function applyUrlDeepLink(afterSheetSync = false) {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (!afterSheetSync) {
+          const qLang = (params.get('lang') || '').toLowerCase();
+          if (APP_I18N[qLang]) appLang = qLang;
+          const qTrack = params.get('track');
+          if (qTrack) {
+            const normCat = normalizeCategoryKey(qTrack);
+            if (TRACKS[normCat]) curTrack = normCat;
+          }
+          pendingQuizDeepLink = params.get('quiz') || '';
+        } else {
+          const qTrack = params.get('track');
+          if (qTrack) {
+            const normCat = normalizeCategoryKey(qTrack);
+            if (TRACKS[normCat] && curTrack !== normCat) {
+              curTrack = normCat;
+              renderTrack();
+              BoraCultureSns.syncTrack(curTrack);
+            }
+          }
+          if (pendingQuizDeepLink) {
+            const allItems = Object.values(TRACKS).flatMap((tr) => tr.items || []);
+            const found = allItems.find((it) => String(it.id) === String(pendingQuizDeepLink));
+            if (found) {
+              pendingQuizDeepLink = '';
+              openQuiz(found.id);
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    // 앱 부팅 (저장된 학습 기록 복원 + SEO 딥링크 + 한글 패드 초기화 + 구글 시트/HD 음성 비동기 동기화)
     window.addEventListener('DOMContentLoaded', () => {
       loadProgress();
+      applyUrlDeepLink(false);
       document.documentElement.classList.toggle('large-text', largeText);
       document.getElementById('pc-roman-btn').textContent = `ABC: ${showRoman ? 'ON' : 'OFF'}`;
       BoraCultureSns.init();
