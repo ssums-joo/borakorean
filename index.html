@@ -36,6 +36,70 @@
 
   <title>BoraKorean — Learn Korean with K-Culture</title>
 
+  <!-- ================================================================== -->
+  <!-- 3단계 무료 방문자 계측 설정 (GA4 & Microsoft Clarity)               -->
+  <!-- 발급받은 측정 ID만 따옴표 안에 넣으면 전 세계 방문자·행동이 자동 집계됩니다 -->
+  <!-- ================================================================== -->
+  <script>
+    window.BORA_ANALYTICS_CONFIG = {
+      ga4Id: 'G-H7Q00FQSHL',
+      clarityId: 'zzhchtkpyh'
+    };
+
+    window.BoraAnalytics = (function initBoraAnalytics() {
+      var cfg = window.BORA_ANALYTICS_CONFIG || {};
+      var proto = window.location.protocol;
+      var canLoad = (proto === 'https:' || proto === 'http:');
+      var ga4Id = String(cfg.ga4Id || '').trim();
+      var clarityId = String(cfg.clarityId || '').trim();
+
+      // 1) Google Analytics 4 로드 (유효한 G- ID가 입력된 경우에만 실행)
+      if (canLoad && ga4Id.indexOf('G-') === 0 && ga4Id.indexOf('XXXX') === -1) {
+        try {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', ga4Id, { anonymize_ip: true });
+          var gaScript = document.createElement('script');
+          gaScript.async = true;
+          gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
+          document.head.appendChild(gaScript);
+        } catch (e) {}
+      }
+
+      // 2) Microsoft Clarity 무료 히트맵·세션 녹화 로드
+      if (canLoad && clarityId.length >= 6 && clarityId.indexOf('XXXX') === -1) {
+        try {
+          (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r);
+            t.async = 1;
+            t.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(i);
+            y = l.getElementsByTagName(r)[0];
+            if (y && y.parentNode) y.parentNode.insertBefore(t, y);
+            else l.head.appendChild(t);
+          })(window, document, 'clarity', 'script', clarityId);
+        } catch (e) {}
+      }
+
+      return {
+        isReady: function () {
+          return Boolean((ga4Id.indexOf('G-') === 0 && ga4Id.indexOf('XXXX') === -1) || clarityId.length >= 6);
+        },
+        track: function (eventName, params) {
+          try {
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', eventName, params || {});
+            }
+            if (typeof window.clarity === 'function') {
+              window.clarity('event', eventName);
+            }
+          } catch (e) {}
+        }
+      };
+    })();
+  </script>
+
   <!-- Tailwind CSS & Bora 컬러 팔레트 -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -1729,6 +1793,7 @@
         stepHubSpot(d) { state.hubSpotIdx = (state.hubSpotIdx + d + KOREA_SPOTS.length) % KOREA_SPOTS.length; renderHub(); },
         speakHubSpot() { speakText(KOREA_SPOTS[state.hubSpotIdx].ko); },
         openGuide(tabKey = 'etiquette') {
+          if (window.BoraAnalytics) window.BoraAnalytics.track('culture_guide_open', { guide: tabKey, lang: state.lang });
           const data = CULTURE_GUIDES[tabKey] || CULTURE_GUIDES.etiquette;
           document.getElementById('bcs-cg-badge').textContent = data.badge;
           document.getElementById('bcs-cg-title').textContent = data.title;
@@ -1849,6 +1914,7 @@
             const a = document.createElement('a'); a.href = url; a.download = `borakorean-${state.format}-${state.theme}.png`;
             document.body.appendChild(a); a.click(); document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 1500);
+            if (window.BoraAnalytics) window.BoraAnalytics.track('sns_card_download', { format: state.format, theme: state.theme, vertical: state.isVertical });
             showToast('✅ 1080px PNG saved!');
           } catch (e) { showToast('Could not export PNG. Try Photo: OFF or upload a local photo.'); }
           finally { btn.disabled = false; }
@@ -1861,12 +1927,14 @@
               const file = new File([blob], `borakorean-${state.format}.png`, { type: 'image/png' });
               if (navigator.canShare({ files: [file] })) {
                 await navigator.share({ title: 'BoraKorean', text: caption, files: [file] });
+                if (window.BoraAnalytics) window.BoraAnalytics.track('sns_card_share', { format: state.format, theme: state.theme, method: 'native_file' });
                 showToast('🎉 Shared to SNS!');
                 return;
               }
             }
             if (navigator.share) {
               await navigator.share({ title: 'BoraKorean', text: caption, url: 'https://borakorean.com' });
+              if (window.BoraAnalytics) window.BoraAnalytics.track('sns_card_share', { format: state.format, theme: state.theme, method: 'native_link' });
               return;
             }
           } catch (e) {
@@ -3134,6 +3202,7 @@
     window.setLanguage = (l) => {
       if (!APP_I18N[l]) return;
       appLang = l;
+      if (window.BoraAnalytics) window.BoraAnalytics.track('language_change', { lang: l });
       saveProgress();
       closeLanguageModal();
       applyAppLanguage();
@@ -3182,6 +3251,7 @@
         if (firstTime) {
           doneIds.add(activeQuiz.id);
           awardXp(10);
+          if (window.BoraAnalytics) window.BoraAnalytics.track('lesson_complete', { lesson_id: activeQuiz.id, track: curTrack, lang: appLang });
           fb.textContent = t('quizCorrectXp');
         } else {
           fb.textContent = t('quizCorrectRepeat');
@@ -3238,6 +3308,7 @@
         if (firstClear) {
           claimedRoleplays.add(activeRpType);
           awardXp(15);
+          if (window.BoraAnalytics) window.BoraAnalytics.track('roleplay_complete', { scenario: activeRpType, lang: appLang });
         }
         log.innerHTML += `<div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-xs font-bold text-emerald-800">${firstClear ? t('rpFinishXp') : t('rpFinishRepeat')}</div>`;
         log.scrollTop = log.scrollHeight;
@@ -3788,6 +3859,9 @@
             if (TRACKS[normCat]) curTrack = normCat;
           }
           pendingQuizDeepLink = params.get('quiz') || '';
+          if ((qTrack || pendingQuizDeepLink) && window.BoraAnalytics) {
+            window.BoraAnalytics.track('seo_deeplink_entry', { track: curTrack, quiz: pendingQuizDeepLink, lang: appLang });
+          }
         } else {
           const qTrack = params.get('track');
           if (qTrack) {
