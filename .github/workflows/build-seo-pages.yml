@@ -1,3 +1,6 @@
+/* GitHub의 .github/workflows/build-seo-pages.yml 파일에 붙여넣을 때는
+ * 아래 첫 번째 '{' 부터 맨 마지막 '}' 까지만 복사해서 덮어쓰세요. */
+const BUILD_SEO_PAGES_WORKFLOW =
 {
   "name": "Build Google SEO Pages & Sitemap",
   "on": {
@@ -10,6 +13,18 @@
         ".github/workflows/build-seo-pages.yml"
       ]
     },
+    "workflow_run": {
+      "workflows": [
+        "Sync Google Sheets to JSON",
+        "Build HD AI Korean Voices"
+      ],
+      "types": ["completed"]
+    },
+    "schedule": [
+      {
+        "cron": "0 19 * * *"
+      }
+    ],
     "workflow_dispatch": {
       "inputs": {
         "base_url": {
@@ -48,7 +63,7 @@
   },
   "jobs": {
     "generate-seo-pages": {
-      "if": "!contains(github.event.head_commit.message, '[skip ci]')",
+      "if": "(github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]')) && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')",
       "runs-on": "ubuntu-latest",
       "steps": [
         {
@@ -83,3 +98,4 @@
     }
   }
 }
+void BUILD_SEO_PAGES_WORKFLOW;
