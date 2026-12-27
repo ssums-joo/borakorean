@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BoraKorean — 3단계 통합 플러그인 (js/bora-culture-sns.js) v3.3
+ * BoraKorean — 3단계 통합 플러그인 (js/bora-culture-sns.js) v3.4
  * ============================================================================
  * 기존 index.html 전체를 덮어쓰지 않고, </body> 바로 위에 1줄만 추가하여
  * 1단계(좌측 대한민국 문화 홍보 허브) + 2단계(SNS 공유카드 스튜디오)를
@@ -251,6 +251,66 @@
     pastel:    { name: '파스텔', icon: '🌸', isLight: true, serif: false, cardCls: 'bcs-theme-pastel',    grad: ['#ffe4e6', '#ede9fe', '#e0e7ff'], text: '#1e1b4b', sub: '#6d28d9' }
   };
 
+  // 누락되었던 4개 국어 허브 UI 문구 사전 복원
+  const UI_COPY = {
+    en: {
+      listen: 'Listen',
+      studioTag: 'SNS Card Studio',
+      studioTitle: 'Create Beautiful Korean Cards',
+      studioDesc: '1:1, 4:5 & 9:16 HD PNG with calligraphy, stamp & QR.',
+      studioBtn: 'Open SNS Studio',
+      etqT: 'Korean Etiquette', etqD: 'Bows, two hands & dining.',
+      seaT: '4 Seasons', seaD: 'Blossoms, maples & snow.',
+      foodT: 'Taste of Korea', foodD: 'Kimchi, Bibimbap & Jeong.',
+      hanT: 'Story of Hangul', hanD: "King Sejong's 1443 gift.",
+      qrTitle: '📱 Carry Korea in Your Pocket',
+      qrDesc: 'Free offline Korean & K-Culture PWA.',
+      mobHubTitle: '🇰🇷 K-Culture & SNS Studio'
+    },
+    es: {
+      listen: 'Escuchar',
+      studioTag: 'Estudio de Tarjetas SNS',
+      studioTitle: 'Crea Tarjetas Coreanas',
+      studioDesc: 'PNG HD 1:1, 4:5 y 9:16 con caligrafía, sello y QR.',
+      studioBtn: 'Abrir Estudio SNS',
+      etqT: 'Etiqueta Coreana', etqD: 'Saludos, respeto y mesa.',
+      seaT: '4 Estaciones', seaD: 'Cerezos, otoño y nieve.',
+      foodT: 'Sabor de Corea', foodD: 'Kimchi, Bibimbap y calidez.',
+      hanT: 'Historia del Hangul', hanD: 'El regalo del Rey Sejong.',
+      qrTitle: '📱 Lleva Corea en tu bolsillo',
+      qrDesc: 'App PWA gratis de idioma y cultura.',
+      mobHubTitle: '🇰🇷 Cultura K y Estudio SNS'
+    },
+    vi: {
+      listen: 'Nghe',
+      studioTag: 'Studio Thẻ SNS',
+      studioTitle: 'Tạo Thẻ Tiếng Hàn Đẹp',
+      studioDesc: 'Ảnh PNG HD 1:1, 4:5 & 9:16 kèm thư pháp, dấu đỏ & QR.',
+      studioBtn: 'Mở Studio SNS',
+      etqT: 'Phép lịch sự Hàn', etqD: 'Cúi chào, hai tay & ẩm thực.',
+      seaT: '4 Mùa Hàn Quốc', seaD: 'Hoa anh đào, lá đỏ & tuyết.',
+      foodT: 'Tinh hoa Ẩm thực', foodD: 'Kimchi, Bibimbap & tình cảm.',
+      hanT: 'Câu chuyện Hangul', hanD: 'Món quà năm 1443 của Vua.',
+      qrTitle: '📱 Mang Hàn Quốc theo bên bạn',
+      qrDesc: 'PWA học tiếng & văn hóa miễn phí.',
+      mobHubTitle: '🇰🇷 Văn hóa Hàn & Studio SNS'
+    },
+    id: {
+      listen: 'Dengar',
+      studioTag: 'Studio Kartu SNS',
+      studioTitle: 'Buat Kartu Korea Estetik',
+      studioDesc: 'PNG HD 1:1, 4:5 & 9:16 dengan kaligrafi, cap & QR.',
+      studioBtn: 'Buka Studio SNS',
+      etqT: 'Etika Korea', etqD: 'Membungkuk & sopan santun.',
+      seaT: '4 Musim Korea', seaD: 'Sakura, gugur & salju.',
+      foodT: 'Kuliner Korea', foodD: 'Kimchi, Bibimbap & Jeong.',
+      hanT: 'Kisah Hangul', hanD: 'Hadiah Raja Sejong 1443.',
+      qrTitle: '📱 Bawa Korea di Saku Anda',
+      qrDesc: 'PWA bahasa & budaya Korea gratis.',
+      mobHubTitle: '🇰🇷 Budaya Korea & Studio SNS'
+    }
+  };
+
   const QR_URL = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=2&data=https%3A%2F%2Fborakorean.com';
 
   // --------------------------------------------------------------------------
@@ -379,14 +439,6 @@
                     <p id="bcs-roman" class="bcs-sub-editorial" style="font-size:13px;opacity:0.92;margin:0;"></p>
                     <p id="bcs-meaning" style="font-size:13px;font-weight:500;opacity:0.96;margin:1px 0 0;line-height:1.45;font-family:'Pretendard Variable','Pretendard',Inter,sans-serif;letter-spacing:-0.01em;"></p>
                     <p id="bcs-note" class="hidden" style="font-size:10px;opacity:0.86;margin:2px 0 0;line-height:1.45;max-width:92%;"></p>
-                  </div>
-
-                  <div style="margin:auto 0;padding:10px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;">
-                    <span id="bcs-tag-pill" style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,0.16);">✨ Beautiful Korean</span>
-                    <p id="bcs-ko" style="font-size:24px;font-weight:900;line-height:1.3;margin:0;word-break:keep-all;"></p>
-                    <p id="bcs-roman" style="font-size:11px;font-weight:600;opacity:0.9;margin:0;"></p>
-                    <p id="bcs-meaning" style="font-size:14px;font-weight:700;opacity:0.95;margin:2px 0 0;"></p>
-                    <p id="bcs-note" class="hidden" style="font-size:10px;opacity:0.85;margin:2px 0 0;line-height:1.4;max-width:92%;"></p>
                   </div>
 
                   <div id="bcs-footer-bar" style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.18);">
@@ -862,14 +914,6 @@
         const active = !state.customPhotoUrl && !state.externalPhotoUrl && state.studioSpotIdx === i;
         const shortLbl = (s.short || '').replace(/^[^\w가-힣]+\s*/, '').split(' ')[0];
         return `<button onclick="BoraCultureSns.selectStudioSpot(${i})" class="relative w-14 h-12 rounded-xl overflow-hidden shrink-0 border-2 ${active ? 'border-bora-600 ring-2 ring-bora-200' : 'border-transparent opacity-80 hover:opacity-100'}" title="${s.loc}"><img src="${s.img}" alt="${s.loc}" class="w-full h-full object-cover" /><span style="position:absolute;left:0;right:0;bottom:0;background:rgba(15,23,42,0.68);color:#fff;font-size:8.5px;font-weight:700;padding:1px 2px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${shortLbl}</span></button>`;
-      }).join('');
-    }
-
-    const strip = document.getElementById('bcs-spot-strip');
-    if (strip) {
-      strip.innerHTML = KOREA_SPOTS.map(function (s, i) {
-        const active = !state.customPhotoUrl && !state.externalPhotoUrl && state.studioSpotIdx === i;
-        return `<button onclick="BoraCultureSns.selectStudioSpot(${i})" class="relative w-14 h-12 rounded-xl overflow-hidden shrink-0 border-2 ${active ? 'border-bora-600' : 'border-transparent opacity-80'}" title="${s.loc}"><img src="${s.img}" alt="${s.loc}" class="w-full h-full object-cover" /></button>`;
       }).join('');
     }
 
