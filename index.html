@@ -169,7 +169,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
-    .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    .pt-safe { padding-top: calc(env(safe-area-inset-top, 0px) + 14px) !important; }
     html.large-text { font-size: 112.5%; }
     .hidden { display: none; }
     #mobile-frame { background: var(--bora-surface); display: flex; flex-direction: column; overflow: hidden; }
