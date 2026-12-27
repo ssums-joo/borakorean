@@ -42,7 +42,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 from urllib.parse import quote
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 SUPPORTED_LANGS = ("en", "es", "vi", "id")
 
 # ---------------------------------------------------------------------------
@@ -660,12 +660,39 @@ def get_cat_label(category: str, lang: str) -> str:
     return "✨ " + category.replace("_", " ").title()
 
 
+def build_analytics_head(ga4_id: str, clarity_id: str) -> str:
+    """GA4 및 Microsoft Clarity ID가 제공된 경우 SEO 정적 페이지 <head>에 자동 삽입"""
+    blocks: List[str] = []
+    gid = (ga4_id or "").strip()
+    cid = (clarity_id or "").strip()
+
+    if gid.startswith("G-") and "XXXX" not in gid:
+        safe_gid = html.escape(gid)
+        blocks.append(
+            f'  <script async src="https://www.googletagmanager.com/gtag/js?id={safe_gid}"></script>\n'
+            f"  <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}"
+            f"gtag('js',new Date());gtag('config',{json.dumps(gid)},{{anonymize_ip:true}});</script>"
+        )
+
+    if len(cid) >= 6 and "XXXX" not in cid:
+        blocks.append(
+            f'  <script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};'
+            f't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+encodeURIComponent(i);'
+            f'y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})'
+            f'(window,document,"clarity","script",{json.dumps(cid)});</script>'
+        )
+
+    return "\n".join(blocks)
+
+
 def render_phrase_detail_html(
     phrase: PhraseEntry,
     lang: str,
     base_url: str,
     related: List[PhraseEntry],
     active_langs: Sequence[str],
+    ga4_id: str = "",
+    clarity_id: str = "",
 ) -> str:
     meta = LANG_META[lang]
     root_rel = root_rel_prefix(lang, is_detail=True)
@@ -756,6 +783,7 @@ def render_phrase_detail_html(
 
     audio_badge = meta["audio_hd_badge"] if has_hd else meta["audio_tts_badge"]
     badge_cls = "badge badge-hd" if has_hd else "badge"
+    analytics_head = build_analytics_head(ga4_id, clarity_id)
 
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
@@ -779,6 +807,7 @@ def render_phrase_detail_html(
   <meta name="twitter:description" content="{html.escape(desc)}" />
   <meta name="twitter:image" content="{html.escape(og_image)}" />
   <script type="application/ld+json">{safe_json_ld(ld_graph)}</script>
+{analytics_head}
   <style>{SHARED_CSS}</style>
 </head>
 <body>
@@ -825,7 +854,7 @@ def render_phrase_detail_html(
       <section class="cta-box">
         <h2>{html.escape(meta['cta_title'])}</h2>
         <p>{html.escape(meta['cta_desc'])}</p>
-        <a class="cta-btn" href="{html.escape(app_deep_link)}">{html.escape(meta['cta_btn'])}</a>
+        <a class="cta-btn" href="{html.escape(app_deep_link)}" onclick="if(window.gtag)gtag('event','seo_cta_click',{{phrase_id:{json.dumps(phrase.item_id)},lang:{json.dumps(lang)}}});">{html.escape(meta['cta_btn'])}</a>
       </section>
 
       <section class="card">
@@ -868,6 +897,7 @@ def render_phrase_detail_html(
       }}
 
       window.playKorean = function(rate){{
+        if(window.gtag) gtag('event', 'seo_audio_play', {{ phrase_id: {json.dumps(phrase.item_id)}, rate: rate }});
         var src = (rate <= 0.75 && slowUrl) ? slowUrl : hdUrl;
         if(src){{
           try{{
@@ -895,6 +925,8 @@ def render_hub_html(
     lang: str,
     base_url: str,
     active_langs: Sequence[str],
+    ga4_id: str = "",
+    clarity_id: str = "",
 ) -> str:
     meta = LANG_META[lang]
     root_rel = root_rel_prefix(lang, is_detail=False)
@@ -931,6 +963,7 @@ def render_hub_html(
         "inLanguage": lang,
         "isPartOf": {"@type": "WebSite", "name": "BoraKorean", "url": f"{base_url}/"},
     }
+    analytics_head = build_analytics_head(ga4_id, clarity_id)
 
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
@@ -952,6 +985,7 @@ def render_hub_html(
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="{html.escape(og_image)}" />
   <script type="application/ld+json">{safe_json_ld(ld_collection)}</script>
+{analytics_head}
   <style>{SHARED_CSS}</style>
 </head>
 <body>
@@ -1096,7 +1130,7 @@ def run_seo_robot(args: argparse.Namespace) -> int:
 
         # 허브 페이지 생성
         (hub_dir / "index.html").write_text(
-            render_hub_html(phrases, lang, base_url, active_langs),
+            render_hub_html(phrases, lang, base_url, active_langs, ga4_id=args.ga4_id, clarity_id=args.clarity_id),
             encoding="utf-8",
         )
         pages_written += 1
@@ -1107,7 +1141,7 @@ def run_seo_robot(args: argparse.Namespace) -> int:
             detail_dir = hub_dir / p.slug
             detail_dir.mkdir(parents=True, exist_ok=True)
             (detail_dir / "index.html").write_text(
-                render_phrase_detail_html(p, lang, base_url, rel_list, active_langs),
+                render_phrase_detail_html(p, lang, base_url, rel_list, active_langs, ga4_id=args.ga4_id, clarity_id=args.clarity_id),
                 encoding="utf-8",
             )
             pages_written += 1
@@ -1136,6 +1170,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--manifest", "-m", default="audio/hd_manifest.json", help="HD 음성 매니페스트 경로")
     parser.add_argument("--base-url", default="https://borakorean.com", help="사이트 공식 도메인 (예: https://borakorean.com)")
     parser.add_argument("--langs", default="en,es,vi,id", help="생성할 언어 목록 (기본값: en,es,vi,id)")
+    parser.add_argument("--ga4-id", default="G-H7Q00FQSHL", help="Google Analytics 4 측정 ID")
+    parser.add_argument("--clarity-id", default="zzhchtkpyh", help="Microsoft Clarity 프로젝트 ID")
     parser.add_argument("--clean", action="store_true", help="기존 생성된 phrases 폴더를 정리 후 새로 생성")
     parser.add_argument("--demo", action="store_true", help="내장 샘플 커리큘럼으로 즉시 테스트 생성")
     return parser
