@@ -581,7 +581,7 @@
                   <button onclick="setListenRate(0.85)" data-rate="0.85" class="listen-rate-btn px-2 py-1 rounded-lg text-[10px] font-extrabold text-slate-600">0.85x</button>
                   <button onclick="setListenRate(1)" data-rate="1" class="listen-rate-btn px-2 py-1 rounded-lg text-[10px] font-extrabold bg-bora-600 text-white">1.0x</button>
                 </div>
-                <button onclick="playAllTrack()" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-[11px] font-extrabold"><i class="fa-solid fa-play text-[10px] mr-1"></i><span data-i18n="btnPlayAll">Play All</span></button>
+                <button id="play-all-btn" onclick="playAllTrack()" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-[11px] font-extrabold"><i class="fa-solid fa-play text-[10px] mr-1"></i><span data-i18n="btnPlayAll">Play All</span></button>
               </div>
             </div>
             <div id="speaking-list" class="space-y-2.5"></div>
@@ -1126,19 +1126,31 @@
       } catch (e) {}
     }
 
-    function speakTtsFallback(text, rate = 0.95) {
+    function speakTtsFallback(text, rate = 0.95, onDone = null) {
+      let finished = false;
+      const done = () => {
+        if (!finished) {
+          finished = true;
+          if (typeof onDone === 'function') onDone();
+        }
+      };
       try {
         if ('speechSynthesis' in window) {
           window.speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(text);
           u.lang = 'ko-KR';
           u.rate = rate;
+          u.onend = done;
+          u.onerror = done;
           window.speechSynthesis.speak(u);
+          setTimeout(done, 8000);
         } else {
           showToast('🔊 ' + text);
+          setTimeout(done, 1200);
         }
       } catch (e) {
         showToast('🔊 ' + text);
+        setTimeout(done, 1200);
       }
     }
 
@@ -1151,8 +1163,11 @@
       window.__previewToastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
-    function speakText(text, rate = 0.95) {
-      if (!text) return;
+    function speakText(text, rate = 0.95, onDone = null) {
+      if (!text) {
+        if (typeof onDone === 'function') onDone();
+        return;
+      }
       const key = normalizeKoKey(text);
       const entry = key ? hdAudioMap[key] : null;
       if (entry && entry.url) {
@@ -1162,14 +1177,22 @@
         const audio = new Audio(useSlow ? entry.slowUrl : entry.url);
         audio.playbackRate = useSlow ? 1.0 : Math.max(0.5, Math.min(1.5, Number(rate) || 1));
         activeHdAudio = audio;
-        audio.addEventListener('error', () => speakTtsFallback(text, rate), { once: true });
+        let finished = false;
+        const done = () => {
+          if (!finished) {
+            finished = true;
+            if (typeof onDone === 'function') onDone();
+          }
+        };
+        audio.addEventListener('ended', done, { once: true });
+        audio.addEventListener('error', () => speakTtsFallback(text, rate, done), { once: true });
         const p = audio.play();
         if (p && typeof p.catch === 'function') {
-          p.catch(() => speakTtsFallback(text, rate));
+          p.catch(() => speakTtsFallback(text, rate, done));
         }
         return;
       }
-      speakTtsFallback(text, rate);
+      speakTtsFallback(text, rate, onDone);
     }
 
     function escapeAttr(str) {
@@ -1879,7 +1902,8 @@
         navLearn: 'Learn', navHangul: 'Hangul', navWords: 'Words', navSpeak: 'Speak', navProfile: 'Profile',
         tapReveal: 'Tap card to reveal meaning', btnAddSrs: 'Add to SRS', btnPrev: 'Prev', btnNext: 'Next',
         srsTitle: 'SRS Review Deck', srsEmpty: 'No saved phrases yet. Bookmark lessons or words to review here.',
-        speakTitle: 'Speaking & Listening Studio', speakDesc: 'Listen at 1.0x or slow speed (🐢 0.65x) and shadow aloud.', btnPlayAll: 'Play All',
+        speakTitle: 'Speaking & Listening Studio', speakDesc: 'Listen at 1.0x or slow speed (🐢 0.65x) and shadow aloud.', btnPlayAll: 'Play All', btnStop: 'Stop',
+        goalUpdatedToast: '🎯 Starting track set: {track}',
         profileTitle: 'My Progress', btnGoal: 'Goal', statStreak: 'Streak', statXp: 'Total XP',
         btnVerify: 'Verify', btnReset: 'Reset', btnInstallPwa: 'Install Offline App (PWA)',
         legalSectionTitle: 'About & Legal', btnAbout: 'About', btnPrivacy: 'Privacy', btnTerms: 'Terms', btnContact: 'Contact',
@@ -1917,7 +1941,8 @@
         navLearn: 'Aprender', navHangul: 'Hangul', navWords: 'Palabras', navSpeak: 'Hablar', navProfile: 'Perfil',
         tapReveal: 'Toca la tarjeta para ver el significado', btnAddSrs: 'Guardar en SRS', btnPrev: 'Anterior', btnNext: 'Siguiente',
         srsTitle: 'Mazo de repaso SRS', srsEmpty: 'Aún no hay frases guardadas. Guarda palabras o lecciones aquí.',
-        speakTitle: 'Estudio de Habla y Escucha', speakDesc: 'Escucha a 1.0x o lento (🐢 0.65x) y repite en voz alta.', btnPlayAll: 'Reproducir todo',
+        speakTitle: 'Estudio de Habla y Escucha', speakDesc: 'Escucha a 1.0x o lento (🐢 0.65x) y repite en voz alta.', btnPlayAll: 'Reproducir todo', btnStop: 'Detener',
+        goalUpdatedToast: '🎯 Meta actualizada: {track}',
         profileTitle: 'Mi progreso', btnGoal: 'Meta', statStreak: 'Racha', statXp: 'XP Total',
         btnVerify: 'Verificar', btnReset: 'Reiniciar', btnInstallPwa: 'Instalar App Sin Conexión (PWA)',
         legalSectionTitle: 'Acerca y Legal', btnAbout: 'Acerca', btnPrivacy: 'Privacidad', btnTerms: 'Términos', btnContact: 'Contacto',
@@ -1955,7 +1980,8 @@
         navLearn: 'Học', navHangul: 'Hangul', navWords: 'Từ vựng', navSpeak: 'Luyện nói', navProfile: 'Hồ sơ',
         tapReveal: 'Chạm vào thẻ để xem nghĩa', btnAddSrs: 'Lưu vào SRS', btnPrev: 'Trước', btnNext: 'Tiếp',
         srsTitle: 'Kho ôn tập SRS', srsEmpty: 'Chưa có từ nào được lưu. Hãy đánh dấu bài học hoặc từ vựng.',
-        speakTitle: 'Phòng luyện Nói & Nghe', speakDesc: 'Nghe tốc độ 1.0x hoặc chậm (🐢 0.65x) và đọc theo.', btnPlayAll: 'Phát tất cả',
+        speakTitle: 'Phòng luyện Nói & Nghe', speakDesc: 'Nghe tốc độ 1.0x hoặc chậm (🐢 0.65x) và đọc theo.', btnPlayAll: 'Phát tất cả', btnStop: 'Dừng lại',
+        goalUpdatedToast: '🎯 Đã chọn chủ đề: {track}',
         profileTitle: 'Tiến độ của tôi', btnGoal: 'Mục tiêu', statStreak: 'Chuỗi ngày', statXp: 'Tổng XP',
         btnVerify: 'Kiểm tra', btnReset: 'Đặt lại', btnInstallPwa: 'Cài đặt ứng dụng Offline (PWA)',
         legalSectionTitle: 'Giới thiệu & Pháp lý', btnAbout: 'Giới thiệu', btnPrivacy: 'Bảo mật', btnTerms: 'Điều khoản', btnContact: 'Liên hệ',
@@ -1993,7 +2019,8 @@
         navLearn: 'Belajar', navHangul: 'Hangul', navWords: 'Kosakata', navSpeak: 'Bicara', navProfile: 'Profil',
         tapReveal: 'Ketuk kartu untuk melihat arti', btnAddSrs: 'Simpan ke SRS', btnPrev: 'Sebelumnya', btnNext: 'Berikutnya',
         srsTitle: 'Dek Ulasan SRS', srsEmpty: 'Belum ada frasa tersimpan. Tandai pelajaran atau kosakata di sini.',
-        speakTitle: 'Studio Bicara & Dengar', speakDesc: 'Dengarkan 1.0x atau pelan (🐢 0.65x) lalu tirukan.', btnPlayAll: 'Putar Semua',
+        speakTitle: 'Studio Bicara & Dengar', speakDesc: 'Dengarkan 1.0x atau pelan (🐢 0.65x) lalu tirukan.', btnPlayAll: 'Putar Semua', btnStop: 'Berhenti',
+        goalUpdatedToast: '🎯 Topik dipilih: {track}',
         profileTitle: 'Progres Saya', btnGoal: 'Target', statStreak: 'Beruntun', statXp: 'Total XP',
         btnVerify: 'Verifikasi', btnReset: 'Reset', btnInstallPwa: 'Pasang Aplikasi Offline (PWA)',
         legalSectionTitle: 'Tentang & Legal', btnAbout: 'Tentang', btnPrivacy: 'Privasi', btnTerms: 'Ketentuan', btnContact: 'Kontak',
@@ -2806,6 +2833,7 @@
       renderTrack();
       renderWordCard();
       syncStats();
+      updatePlayAllButton();
     }
 
     function renderTrack() {
@@ -3035,6 +3063,7 @@
     window.switchTab = (tab) => {
       const tabs = ['learn', 'hangul', 'wordbook', 'speak', 'profile'];
       const target = tabs.includes(tab) ? tab : 'learn';
+      if (target !== 'speak') stopPlayAll();
       tabs.forEach((name) => {
         const sec = document.getElementById('tab-' + name);
         if (sec) sec.classList.toggle('hidden', name !== target);
@@ -3297,6 +3326,76 @@
       document.querySelectorAll('.listen-rate-btn').forEach((b) => { b.className = Number(b.dataset.rate) === r ? 'listen-rate-btn px-2 py-1 rounded-lg text-[10px] font-extrabold bg-bora-600 text-white' : 'listen-rate-btn px-2 py-1 rounded-lg text-[10px] font-extrabold text-slate-600'; });
       renderTrack();
     };
+
+    // 트랙 전체 순차 듣기 (Play All / Stop 토글 — HD MP3 및 TTS 모두 지원)
+    let playAllRunning = false;
+    let playAllToken = 0;
+
+    function updatePlayAllButton() {
+      const btn = document.getElementById('play-all-btn');
+      if (!btn) return;
+      if (playAllRunning) {
+        btn.className = 'px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold transition-colors';
+        btn.innerHTML = `<i class="fa-solid fa-stop text-[10px] mr-1"></i><span>${t('btnStop')}</span>`;
+      } else {
+        btn.className = 'px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-bora-700 text-white text-[11px] font-extrabold transition-colors';
+        btn.innerHTML = `<i class="fa-solid fa-play text-[10px] mr-1"></i><span>${t('btnPlayAll')}</span>`;
+      }
+    }
+
+    function stopPlayAll() {
+      if (!playAllRunning) return;
+      playAllRunning = false;
+      playAllToken += 1;
+      stopActiveAudio();
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      updatePlayAllButton();
+    }
+
+    window.playAllTrack = () => {
+      if (playAllRunning) {
+        stopPlayAll();
+        return;
+      }
+      const items = (TRACKS[curTrack] && TRACKS[curTrack].items) ? TRACKS[curTrack].items : [];
+      if (!items.length) return;
+      playAllRunning = true;
+      const myToken = ++playAllToken;
+      updatePlayAllButton();
+
+      let idx = 0;
+      const playNext = () => {
+        if (!playAllRunning || myToken !== playAllToken || idx >= items.length) {
+          if (myToken === playAllToken) {
+            playAllRunning = false;
+            updatePlayAllButton();
+          }
+          return;
+        }
+        const phrase = items[idx].ko;
+        idx += 1;
+        speakText(phrase, rate, () => {
+          if (!playAllRunning || myToken !== playAllToken) return;
+          setTimeout(playNext, 550);
+        });
+      };
+      playNext();
+    };
+
+    // 학습 목표 변경 모달 (Profile -> Goal 버튼)
+    window.openOnboardingModal = () => {
+      const modal = document.getElementById('onboarding-modal');
+      if (modal) modal.classList.remove('hidden');
+    };
+
+    window.pickGoal = (cat) => {
+      const modal = document.getElementById('onboarding-modal');
+      if (modal) modal.classList.add('hidden');
+      switchLessonCategory(cat);
+      const trTitle = (TRACKS[curTrack] && (TRACKS[curTrack].title[appLang] || TRACKS[curTrack].title.en)) || curTrack;
+      showToast(t('goalUpdatedToast').replace('{track}', trTitle));
+    };
+
     // 실제 localStorage 저장 상태 + 구글 시트/HD 음성 연동 상태 검증
     window.verifySavedData = () => {
       saveProgress();
@@ -3378,9 +3477,14 @@
     // ESC 키로 열려 있는 모달 닫기
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        stopPlayAll();
         BoraCultureSns.closeGuide(); BoraCultureSns.closeStudio();
         BoraCultureSns.closeDiscoverGallery();
         closeQuiz(); closeRoleplay(); closeLanguageModal();
+        ['onboarding-modal', 'legal-modal', 'reset-modal'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
       }
     });
 
