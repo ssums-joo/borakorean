@@ -37,7 +37,7 @@
 "type": "string"
 },
 "ga4_id": {
-"description": "Optional Google Analytics 4 ID (e.g. G-XXXXXXXXXX)",
+"description": "Optional Google Analytics 4 ID",
 "required": false,
 "default": "",
 "type": "string"
@@ -80,12 +80,12 @@
 {
 "name": "Run BoraKorean SEO Page Robot",
 "env": {
-"BASE_URL": "${{ github.event.inputs.base_url || vars.BASE_URL || 'https://borakorean.com' }}",
-"LANGS": "${{ github.event.inputs.langs || 'en,es,vi,id' }}",
-"GA4_ID": "${{ github.event.inputs.ga4_id || vars.GA4_ID || 'G-H7Q00FQSHL' }}",
-"CLARITY_ID": "${{ github.event.inputs.clarity_id || vars.CLARITY_ID || 'zzhchtkpyh' }}"
+"BASE_URL": "${{ inputs.base_url || vars.BASE_URL || 'https://borakorean.com' }}",
+"LANGS": "${{ inputs.langs || 'en,es,vi,id' }}",
+"GA4_ID": "${{ inputs.ga4_id || vars.GA4_ID || 'G-H7Q00FQSHL' }}",
+"CLARITY_ID": "${{ inputs.clarity_id || vars.CLARITY_ID || 'zzhchtkpyh' }}"
 },
-"run": "python seo_page_robot.py --input ./data --manifest ./audio/hd_manifest.json --base-url "$BASE_URL" --langs "$LANGS" --ga4-id "$GA4_ID" --clarity-id "$CLARITY_ID" --clean"
+"run": "python seo_page_robot.py --input=./data --manifest=./audio/hd_manifest.json --base-url=$BASE_URL --langs=$LANGS --ga4-id=$GA4_ID --clarity-id=$CLARITY_ID --clean"
 },
 {
 "name": "Commit and push generated SEO pages",
