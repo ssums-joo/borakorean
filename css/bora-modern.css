@@ -1,186 +1,4 @@
-/
-
-============================================================================
-
-BoraKorean — Modern Minimalist UI/UX Design System (css/bora-modern.css) v2.0
-
-============================================================================
-
-v2.0 개선 내역:
-
-모든 활성 버튼(Quick Tracks, 레벨 필터, 세그먼트 탭)의 배경·글자 대비 100% 보장
-
-카드·내부 버튼 간 선명한 1px 구분선(#e2e8f0 / #cbd5e1) 복구
-
-세그먼트 탭 바(:has 기반)와 롤플레이 4개 버튼 박스 경계 명확화
-
-모바일 상단 여백(.pt-safe) 및 글래스 헤더·하단 인디케이터 유지
-
-============================================================================
-*/
-
-:root {
---bm-bg: #f1f5f9;
---bm-surface: #ffffff;
---bm-surface-sub: #f8fafc;
---bm-ink: #0f172a;
---bm-ink-2: #334155;
---bm-muted: #64748b;
---bm-accent: #6d28d9;
---bm-accent-soft: #f5f3ff;
---bm-border: #e2e8f0;
---bm-border-strong: #cbd5e1;
---bm-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
---bm-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 18px -10px rgba(15, 23, 42, 0.12);
---bm-shadow-lg: 0 22px 54px -18px rgba(15, 23, 42, 0.22), 0 4px 14px -6px rgba(15, 23, 42, 0.08);
-}
-
-/* 1. 전역 배경 & 타이포그래피 (흰색 카드가 또렷하게 떠 보이는 쿨그레이 캔버스) */
-html,
-body {
-background:
-radial-gradient(920px 520px at 10% -6%, rgba(109, 40, 217, 0.07), transparent 60%),
-radial-gradient(760px 460px at 92% 106%, rgba(79, 70, 229, 0.06), transparent 58%),
-#f1f5f9 !important;
-color: #0f172a;
-letter-spacing: -0.014em;
--webkit-font-smoothing: antialiased;
--moz-osx-font-smoothing: grayscale;
-}
-
-h1, h2, h3, .font-black, .font-extrabold {
-letter-spacing: -0.024em;
-}
-
-button,
-a,
-select,
-input {
-transition:
-background-color 0.16s ease,
-border-color 0.16s ease,
-color 0.16s ease,
-box-shadow 0.18s ease,
-transform 0.14s ease;
-}
-
-button:active {
-transform: scale(0.98);
-}
-
-/* 2. PC / 모바일 앱 프레임 — 뚜렷한 경계선 + 입체 그림자 */
-#mobile-frame {
-background: #ffffff !important;
-}
-
-@media (min-width: 640px) {
-#mobile-frame {
-border: 1px solid #cbd5e1 !important;
-border-radius: 32px !important;
-box-shadow: var(--bm-shadow-lg) !important;
-}
-}
-
-/* 3. 상단 헤더 — 모바일 상단 여백(14px) + 깔끔한 구분선 */
-.pt-safe {
-padding-top: calc(env(safe-area-inset-top, 0px) + 14px) !important;
-}
-
-#mobile-frame > header {
-background: rgba(255, 255, 255, 0.94) !important;
-backdrop-filter: blur(14px);
--webkit-backdrop-filter: blur(14px);
-border-bottom: 1px solid #e2e8f0 !important;
-padding-left: 14px !important;
-padding-right: 14px !important;
-padding-bottom: 12px !important;
-}
-
-/* 4. 메인 스크롤 영역 & 모든 흰색 카드의 명확한 1px 구분선 */
-#mobile-frame > div.overflow-y-auto,
-#main-scroll-area {
-background: #f1f5f9 !important;
-padding: 14px !important;
-}
-
-#mobile-frame .bg-white.rounded-2xl,
-#mobile-frame .bg-white.rounded-3xl,
-aside > .bg-white,
-aside > .bg-white/95,
-aside > .bg-white/90,
-#culture-spotlight-slot > div,
-#culture-studio-slot > div {
-border: 1px solid #e2e8f0 !important;
-box-shadow: var(--bm-shadow-sm) !important;
-}
-
-/* 5. 오늘의 추천 레슨 히어로 카드 /
-#tab-learn > button[onclick="continueLearning"] {
-background: linear-gradient(135deg, #5b21b6 0%, #6d28d9 50%, #4338ca 100%) !important;
-color: #ffffff !important;
-border-radius: 22px !important;
-padding: 18px !important;
-box-shadow: 0 12px 26px -12px rgba(91, 33, 182, 0.5) !important;
-}
-
-/* 6. 세그먼트 탭 바 (Lessons / Roleplay & Daily, Words / SRS) — 확실한 트랙/활성 구분 */
-div:has(> #learn-sub-lessons),
-div:has(> #ws-tab-deck) {
-background: #e2e8f0 !important;
-border: 1px solid #cbd5e1 !important;
-box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06) !important;
-padding: 4px !important;
-border-radius: 16px !important;
-}
-
-#learn-sub-lessons,
-#learn-sub-practice,
-#ws-tab-deck,
-#ws-tab-srs {
-color: #475569 !important;
-border-radius: 12px !important;
-}
-
-#learn-sub-lessons.bg-bora-600,
-#learn-sub-practice.bg-bora-600,
-#ws-tab-deck.bg-bora-600,
-#ws-tab-srs.bg-bora-600 {
-background: #ffffff !important;
-color: #0f172a !important;
-border: 1px solid rgba(15, 23, 42, 0.08) !important;
-box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.14) !important;
-}
-
-/* 7. 좌측 빠른 트랙(Quick Tracks) & 레벨 필터 — 글자 시인성 100% 보장 */
-.culture-quick-pill,
-[data-quick-cat] {
-border: 1px solid #e2e8f0 !important;
-background: #f8fafc !important;
-color: #334155 !important;
-}
-
-.culture-quick-pill:hover,
-[data-quick-cat]:hover {
-background: #f1f5f9 !important;
-border-color: #cbd5e1 !important;
-color: #0f172a !important;
-}
-
-.culture-quick-pill.bg-bora-600,
-[data-quick-cat].bg-bora-600 {
-background: #0f172a !important;
-border-color: #0f172a !important;
-color: #ffffff !important;
-box-shadow: 0 4px 10px -4px rgba(15, 23, 42, 0.45) !important;
-}
-
-.lv-btn {
-border-radius: 12px !important;
-border: 1px solid #cbd5e1 !important;
-background: #ffffff !important;
-color: #475569 !important;
-}
-
+/* ... existing code ... */
 .lv-btn.bg-bora-600 {
 background: #0f172a !important;
 border-color: #0f172a !important;
@@ -188,104 +6,34 @@ color: #ffffff !important;
 box-shadow: 0 4px 10px -4px rgba(15, 23, 42, 0.4) !important;
 }
 
-/* 8. 레슨 리스트 카드 */
-#lesson-track > div {
-border-radius: 18px !important;
-padding: 14px 16px !important;
-background: #ffffff !important;
-border: 1px solid #e2e8f0 !important;
-box-shadow: var(--bm-shadow-xs) !important;
-}
-
-#lesson-track > div:hover {
-border-color: #a78bfa !important;
-box-shadow: 0 8px 20px -12px rgba(109, 40, 217, 0.28) !important;
-}
-
-/* 9. Interactive Mini Roleplays 4개 버튼 — 흰 카드 안에서 선명하게 구분되는 박스 */
-#learn-panel-practice .grid.grid-cols-2 > button {
-background: #f8fafc !important;
-border: 1px solid #e2e8f0 !important;
-border-radius: 16px !important;
-padding: 12px 13px !important;
-box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
-}
-
-#learn-panel-practice .grid.grid-cols-2 > button:hover {
-background: #f5f3ff !important;
-border-color: #c4b5fd !important;
-transform: translateY(-1px);
-}
-
-/* 10. 좌측 4대 문화 가이드 카드 (예절 · 사계절 · 한식 · 한글) — 명확한 카드 경계 */
-#culture-guides-slot > button {
-background: #ffffff !important;
-border: 1px solid #e2e8f0 !important;
-border-radius: 18px !important;
-padding: 13px 14px !important;
-box-shadow: var(--bm-shadow-xs) !important;
-}
-
-#culture-guides-slot > button:hover {
-border-color: #a78bfa !important;
-transform: translateY(-2px);
-box-shadow: 0 10px 22px -14px rgba(109, 40, 217, 0.3) !important;
-}
-
-/* 11. 모바일 셀렉트 박스 & 단어장 카드 경계 */
-#mobile-cat-select {
-border-radius: 14px !important;
+/* 7-2. 우측 트랙 배너 사진 박스 — 어두운 막을 걷어내고 화사하고 선명하게 개선 */
+#track-banner,
+div:has(> #track-banner-img) {
+background: #312e81 !important;
 border: 1px solid #cbd5e1 !important;
-background-color: #ffffff !important;
-color: #0f172a !important;
+border-radius: 20px !important;
+box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.28) !important;
 }
 
-#word-deck-view > div[onclick*="flipWordCard"] {
-border: 1px solid #cbd5e1 !important;
-border-radius: 24px !important;
-box-shadow: var(--bm-shadow-sm) !important;
+#track-banner-img {
+filter: brightness(1.22) contrast(1.04) saturate(1.12);
 }
 
-/* 12. 하단 5탭 내비게이션 바 — 또렷한 상단 구분선 + 활성 미니 바 */
-#mobile-frame > nav {
-background: rgba(255, 255, 255, 0.96) !important;
-backdrop-filter: blur(14px);
--webkit-backdrop-filter: blur(14px);
-border-top: 1px solid #e2e8f0 !important;
-padding-top: 8px !important;
+#track-banner-img + div {
+background: linear-gradient(
+180deg,
+rgba(15, 23, 42, 0.12) 0%,
+rgba(15, 23, 42, 0.22) 48%,
+rgba(15, 23, 42, 0.54) 100%
+) !important;
 }
 
-#mobile-frame > nav .nav-btn {
-position: relative;
+#track-banner h2,
+#track-banner p,
+div:has(> #track-banner-img) h2,
+div:has(> #track-banner-img) p {
+text-shadow: 0 1px 6px rgba(15, 23, 42, 0.55);
 }
 
-#mobile-frame > nav .nav-btn.text-bora-600 {
-color: #6d28d9 !important;
-}
-
-#mobile-frame > nav .nav-btn.text-bora-600::before {
-content: '';
-position: absolute;
-top: -8px;
-left: 50%;
-transform: translateX(-50%);
-width: 24px;
-height: 3px;
-border-radius: 0 0 999px 999px;
-background: #6d28d9;
-}
-
-/* 13. 토스트 알림 */
-#toast {
-background: rgba(15, 23, 42, 0.94) !important;
-color: #ffffff !important;
-border: 1px solid rgba(255, 255, 255, 0.14);
-box-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.55);
-}
-
-@media (prefers-reduced-motion: reduce) {
-*, *::before, *::after {
-transition-duration: 0.01ms !important;
-animation-duration: 0.01ms !important;
-}
-}
+/* 8. 레슨 리스트 카드 /
+/ ... existing code ... */
