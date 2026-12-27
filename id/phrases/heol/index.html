@@ -24,6 +24,9 @@
   <meta name="twitter:description" content="Pelajari cara mengatakan &quot;OMG! / No way!&quot; dalam bahasa Korea: 헐! (Heol!). Dengarkan audio Korea HD, romanisasi, dan tips budaya." />
   <meta name="twitter:image" content="https://borakorean.com/og-image.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Cara bilang \"OMG! / No way!\" dalam bahasa Korea — 헐! | BoraKorean","description":"Pelajari cara mengatakan \"OMG! / No way!\" dalam bahasa Korea: 헐! (Heol!). Dengarkan audio Korea HD, romanisasi, dan tips budaya.","url":"https://borakorean.com/id/phrases/heol/","inLanguage":"id","teaches":"헐! — OMG! / No way!","educationalLevel":"Level 1","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"BoraKorean","url":"https://borakorean.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":"https://borakorean.com/"},{"@type":"ListItem","position":2,"name":"Frasa Korea","item":"https://borakorean.com/id/phrases/"},{"@type":"ListItem","position":3,"name":"헐!","item":"https://borakorean.com/id/phrases/heol/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bagaimana cara mengatakan \"OMG! / No way!\" dalam bahasa Korea?","acceptedAnswer":{"@type":"Answer","text":"Dalam bahasa Korea sopan (존댓말), Anda mengucapkan \"헐!\", dibaca \"Heol!\"."}},{"@type":"Question","name":"Bagaimana cara melafalkan \"헐!\"?","acceptedAnswer":{"@type":"Answer","text":"Pelafalannya adalah \"Heol!\". Gunakan tombol audio normal (1.0x) dan pelan (0.65x) di atas untuk berlatih."}},{"@type":"Question","name":"Kapan menggunakan \"헐!\" di Korea?","acceptedAnswer":{"@type":"Answer","text":"Short youth exclamation."}}]}]}</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H7Q00FQSHL"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',"G-H7Q00FQSHL",{anonymize_ip:true});</script>
+  <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+encodeURIComponent(i);y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zzhchtkpyh");</script>
   <style>:root{--bora:#7c3aed;--bora-dark:#5b21b6;--bora-soft:#f5f3ff;--bora-border:#ede9fe;--ink:#0f172a;--muted:#475569;--surface:#ffffff}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR',sans-serif;background:linear-gradient(135deg,#f5f3ff 0%,#ffffff 55%,#faf5ff 100%);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -114,7 +117,7 @@ a{color:inherit;text-decoration:none}
       <section class="cta-box">
         <h2>Latih frasa ini secara interaktif</h2>
         <p>Ikuti kuis 30 detik dan latih bahasa Korea gratis di BoraKorean Offline PWA.</p>
-        <a class="cta-btn" href="../../../index.html?lang=id&amp;track=drama&amp;quiz=dr-13">Latihan di Aplikasi BoraKorean →</a>
+        <a class="cta-btn" href="../../../index.html?lang=id&amp;track=drama&amp;quiz=dr-13" onclick="if(window.gtag)gtag('event','seo_cta_click',{phrase_id:"dr-13",lang:"id"});">Latihan di Aplikasi BoraKorean →</a>
       </section>
 
       <section class="card">
@@ -190,6 +193,7 @@ a{color:inherit;text-decoration:none}
       }
 
       window.playKorean = function(rate){
+        if(window.gtag) gtag('event', 'seo_audio_play', { phrase_id: "dr-13", rate: rate });
         var src = (rate <= 0.75 && slowUrl) ? slowUrl : hdUrl;
         if(src){
           try{
