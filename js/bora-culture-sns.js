@@ -1094,6 +1094,36 @@
     return lines;
   }
 
+  // 세로쓰기 전통 붓글씨 열 분할 헬퍼 (오른쪽 → 왼쪽 열 배치용)
+  function splitVerticalCols(text, maxChars) {
+    const clean = String(text || '').trim();
+    if (!clean) return [''];
+    const words = clean.split(/\s+/);
+    const cols = [];
+    let cur = '';
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      if (cur && (cur.length + w.length) > maxChars) {
+        cols.push(cur);
+        cur = w;
+      } else {
+        cur = cur ? (cur + ' ' + w) : w;
+      }
+    }
+    if (cur) cols.push(cur);
+    const out = [];
+    cols.forEach(function (c) {
+      if (c.length <= maxChars + 2) {
+        out.push(c);
+      } else {
+        for (let j = 0; j < c.length; j += maxChars) {
+          out.push(c.slice(j, j + maxChars));
+        }
+      }
+    });
+    return out;
+  }
+
   // 캔버스 하단 텍스트가 QR코드 영역과 겹치지 않도록 말줄임 보정
   function fitCanvasText(ctx, text, maxW) {
     const str = String(text || '');
@@ -1620,6 +1650,19 @@
       });
     },
 
+    openFromWordCard: function () {
+      const koEl = document.getElementById('wc-ko');
+      const romEl = document.getElementById('wc-roman');
+      const meanEl = document.getElementById('wc-meaning');
+      this.openStudio({
+        ko: koEl ? koEl.textContent.trim() : state.ko,
+        roman: romEl ? romEl.textContent.trim() : '',
+        meaning: meanEl ? meanEl.textContent.trim() : '',
+        theme: 'hanji',
+        format: 'post'
+      });
+    },
+
     closeStudio: function () {
       const modal = document.getElementById('bcs-studio-modal');
       if (modal) modal.classList.add('hidden');
@@ -1831,19 +1874,22 @@
       legacyModal.bcsObserved = true;
       new MutationObserver(function () {
         if (legacyModal.classList.contains('hidden')) return;
-        const koEl = document.getElementById('share-ko');
-        const romEl = document.getElementById('share-roman');
-        const meanEl = document.getElementById('share-meaning');
-        const locEl = document.getElementById('share-location');
-        const bgEl = document.getElementById('share-bg-img');
         legacyModal.classList.add('hidden');
-        BoraCultureSns.openStudio({
-          ko: (koEl && koEl.textContent) ? koEl.textContent.trim() : state.ko,
-          roman: (romEl && romEl.textContent) ? romEl.textContent.trim() : '',
-          meaning: (meanEl && meanEl.textContent) ? meanEl.textContent.trim() : '',
-          location: (locEl && locEl.textContent) ? locEl.textContent.replace(/^📍\s*/, '').trim() : undefined,
-          externalPhotoUrl: (bgEl && bgEl.getAttribute('src')) ? bgEl.getAttribute('src').trim() : undefined
-        });
+        // tools.js가 모달 오픈 직후 텍스트/배경을 채우는 경우까지 안전하게 반영
+        setTimeout(function () {
+          const koEl = document.getElementById('share-ko');
+          const romEl = document.getElementById('share-roman');
+          const meanEl = document.getElementById('share-meaning');
+          const locEl = document.getElementById('share-location');
+          const bgEl = document.getElementById('share-bg-img');
+          BoraCultureSns.openStudio({
+            ko: (koEl && koEl.textContent) ? koEl.textContent.trim() : state.ko,
+            roman: (romEl && romEl.textContent) ? romEl.textContent.trim() : '',
+            meaning: (meanEl && meanEl.textContent) ? meanEl.textContent.trim() : '',
+            location: (locEl && locEl.textContent) ? locEl.textContent.replace(/^📍\s*/, '').trim() : undefined,
+            externalPhotoUrl: (bgEl && bgEl.getAttribute('src')) ? bgEl.getAttribute('src').trim() : undefined
+          });
+        }, 0);
       }).observe(legacyModal, { attributes: true, attributeFilter: ['class'] });
     }
   }
