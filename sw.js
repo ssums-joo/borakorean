@@ -1,18 +1,18 @@
 /**
  * ============================================================================
- * BoraKorean — Offline PWA Service Worker (sw.js) v5.4
+ * BoraKorean — Offline PWA Service Worker (sw.js) v5.5
  * ============================================================================
  * 1. App Shell (index.html, output.css, bora-modern.css, culture-guides-i18n.js):
- *    Network-First + 오프라인 폴백
+ *    Network-First + ignoreSearch 오프라인 폴백 (?v= 쿼리스트링 완벽 대응)
  * 2. Google Sheets JSON & HD Manifest (data/*.json, audio/hd_manifest.json):
- *    Network-First (온라인 시 항상 최신 구글 시트 반영, 오프라인 시 캐시 반환)
+ *    Network-First (온라인 시 최신 데이터 우선, 오프라인 시 캐시 반환)
  * 3. HD AI Audio MP3 (audio/hd/*.mp3) & 이미지:
- *    Cache-First Runtime Cache (사용자가 재생한 오디오만 스마트 저장, 최대 160개 제한)
+ *    Cache-First Runtime Cache (최대 160개 FIFO 제한)
  * ============================================================================
  */
-const SHELL_CACHE = 'borakorean-shell-v5.4';
-const DATA_CACHE = 'borakorean-data-v5.4';
-const MEDIA_CACHE = 'borakorean-media-v5.4';
+const SHELL_CACHE = 'borakorean-shell-v5.5';
+const DATA_CACHE = 'borakorean-data-v5.5';
+const MEDIA_CACHE = 'borakorean-media-v5.5';
 const MAX_MEDIA_ENTRIES = 160;
 
 const ACTIVE_CACHES = [SHELL_CACHE, DATA_CACHE, MEDIA_CACHE];
@@ -26,7 +26,7 @@ const SHELL_PRECACHE_URLS = [
   './manifest.webmanifest'
 ];
 
-// 설치 단계: 핵심 앱 셸 프리캐시 (개별 파일 누락 시에도 설치 중단 방지)
+// 설치 단계: 핵심 앱 셸 프리캐시
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE)
@@ -48,7 +48,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// 미디어 캐시 용량 상한(FIFO) 관리 — 스마트폰 저장공간 과다 점유 방지
+// 미디어 캐시 용량 상한(FIFO) 관리
 async function trimCache(cacheName, maxItems) {
   try {
     const cache = await caches.open(cacheName);
@@ -58,6 +58,13 @@ async function trimCache(cacheName, maxItems) {
       await Promise.all(excess.map((req) => cache.delete(req)));
     }
   } catch (e) {}
+}
+
+// 안전한 캐시 조회 (1차 정확 매칭 → 2차 ?v= 쿼리스트링 무시 매칭)
+async function matchCacheSafe(request) {
+  const exact = await caches.match(request);
+  if (exact) return exact;
+  return caches.match(request, { ignoreSearch: true });
 }
 
 // 전략 A: Network-First (HTML, CSS, JS, 구글 시트 JSON, 매니페스트용)
@@ -70,19 +77,19 @@ async function networkFirst(request, cacheName, fallbackUrl) {
     }
     return response;
   } catch (err) {
-    const cached = await caches.match(request);
+    const cached = await matchCacheSafe(request);
     if (cached) return cached;
     if (fallbackUrl) {
-      const fallback = await caches.match(fallbackUrl);
+      const fallback = await caches.match(fallbackUrl, { ignoreSearch: true });
       if (fallback) return fallback;
     }
     throw err;
   }
 }
 
-// 전략 B: Cache-First + Runtime Caching (HD AI MP3, 아이콘, 폰트용)
+// 전략 B: Cache-First + Runtime Caching (HD AI MP3, 아이콘, 이미지용)
 async function cacheFirstMedia(request) {
-  const cached = await caches.match(request);
+  const cached = await matchCacheSafe(request);
   if (cached) return cached;
 
   const response = await fetch(request);
@@ -109,7 +116,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 1-2) 동일 출처 CSS 및 JS 자산 (output.css, bora-modern.css, culture-guides-i18n.js 등)
+  // 1-2) 동일 출처 CSS 및 JS 자산 (?v= 버전 쿼리 포함 안전 처리)
   if (
     url.origin === self.location.origin &&
     (url.pathname.endsWith('.css') || (url.pathname.endsWith('.js') && !url.pathname.endsWith('/sw.js')))
@@ -118,7 +125,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2) 구글 시트 JSON 및 HD 음성 매니페스트 -> Network-First (항상 최신 데이터 우선)
+  // 2) 구글 시트 JSON 및 HD 음성 매니페스트 -> Network-First
   if (
     url.origin === self.location.origin &&
     (url.pathname.includes('/data/') || url.pathname.endsWith('hd_manifest.json') || url.pathname.endsWith('.webmanifest'))
@@ -127,7 +134,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3) HD AI 성우 MP3 및 정적 아이콘/이미지 -> Cache-First (재생한 파일만 런타임 캐싱)
+  // 3) HD AI 성우 MP3 및 정적 아이콘/이미지 -> Cache-First
   if (
     url.origin === self.location.origin &&
     (url.pathname.endsWith('.mp3') || url.pathname.includes('/icons/') || url.pathname.endsWith('.webp') || url.pathname.endsWith('.png') || url.pathname.endsWith('.svg'))
@@ -145,7 +152,7 @@ self.addEventListener('fetch', (event) => {
     url.hostname.includes('images.unsplash.com')
   ) {
     event.respondWith(
-      caches.match(request).then((cached) => {
+      matchCacheSafe(request).then((cached) => {
         const networkPromise = fetch(request)
           .then((res) => {
             if (res && (res.ok || res.type === 'opaque')) {
