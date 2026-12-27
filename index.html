@@ -3649,13 +3649,75 @@
       document.getElementById('import-confirm-modal').classList.add('hidden');
     };
 
+   window.copyContactEmail = () => {
+      const email = 'hello@borakorean.com';
+      const copiedMsg = {
+        en: '📋 hello@borakorean.com copied!',
+        es: '📋 ¡hello@borakorean.com copiado!',
+        vi: '📋 Đã sao chép hello@borakorean.com!',
+        id: '📋 hello@borakorean.com disalin!'
+      }[appLang] || '📋 hello@borakorean.com copied!';
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => showToast(copiedMsg)).catch(() => {});
+        return;
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(copiedMsg);
+      } catch (e) {}
+    };
+
     window.openLegalModal = (type) => {
       const titles = { about: t('btnAbout'), privacy: t('btnPrivacy'), terms: t('btnTerms'), contact: t('btnContact') };
-      const bodies = { about: t('legalAbout'), privacy: t('legalPrivacy'), terms: t('legalTerms'), contact: t('legalContact') };
+      const contactDesc = {
+        en: 'Questions, feedback, or partnership inquiries? Email us anytime at hello@borakorean.com.',
+        es: '¿Preguntas, sugerencias o colaboraciones? Escríbenos a hello@borakorean.com.',
+        vi: 'Bạn có câu hỏi, góp ý hoặc muốn hợp tác? Hãy gửi email đến hello@borakorean.com.',
+        id: 'Ada pertanyaan, masukan, atau kerja sama? Hubungi kami kapan saja di hello@borakorean.com.'
+      };
+      const sendLbl = { en: 'Send Email', es: 'Enviar correo', vi: 'Gửi Email', id: 'Kirim Email' }[appLang] || 'Send Email';
+      const copyLbl = { en: 'Copy Address', es: 'Copiar correo', vi: 'Sao chép', id: 'Salin Alamat' }[appLang] || 'Copy Address';
+      const bodies = {
+        about: t('legalAbout'),
+        privacy: t('legalPrivacy'),
+        terms: t('legalTerms'),
+        contact: contactDesc[appLang] || contactDesc.en
+      };
+
       document.getElementById('legal-modal-title').textContent = titles[type] || titles.about;
-      document.getElementById('legal-modal-body').textContent = bodies[type] || bodies.about;
+      const bodyEl = document.getElementById('legal-modal-body');
+
+      if (type === 'contact') {
+        bodyEl.innerHTML = `
+          <p class="mb-3">${bodies.contact}</p>
+          <div class="bg-bora-50 border border-bora-200 rounded-2xl p-3.5 space-y-2.5 text-center">
+            <a href="mailto:hello@borakorean.com?subject=%5BBoraKorean%5D%20Inquiry" class="block text-sm font-black text-bora-700 hover:underline break-all">
+              <i class="fa-regular fa-envelope mr-1.5"></i>hello@borakorean.com
+            </a>
+            <div class="flex gap-2">
+              <a href="mailto:hello@borakorean.com?subject=%5BBoraKorean%5D%20Inquiry" class="flex-1 py-2 px-3 rounded-xl bg-bora-600 hover:bg-bora-700 text-white text-[11px] font-extrabold text-center">
+                <i class="fa-solid fa-paper-plane mr-1"></i>${sendLbl}
+              </a>
+              <button type="button" onclick="copyContactEmail()" class="flex-1 py-2 px-3 rounded-xl bg-white hover:bg-bora-100 text-bora-700 border border-bora-200 text-[11px] font-extrabold">
+                <i class="fa-regular fa-copy mr-1"></i>${copyLbl}
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        bodyEl.textContent = bodies[type] || bodies.about;
+      }
       document.getElementById('legal-modal').classList.remove('hidden');
     };
+
 
     // PWA 설치 프롬프트 연동 및 Service Worker(sw.js) 등록
     window.addEventListener('beforeinstallprompt', (e) => {
