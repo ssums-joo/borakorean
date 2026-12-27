@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BoraKorean — 3단계 통합 플러그인 (js/bora-culture-sns.js) v3.2
+ * BoraKorean — 3단계 통합 플러그인 (js/bora-culture-sns.js) v3.3
  * ============================================================================
  * 기존 index.html 전체를 덮어쓰지 않고, </body> 바로 위에 1줄만 추가하여
  * 1단계(좌측 대한민국 문화 홍보 허브) + 2단계(SNS 공유카드 스튜디오)를
@@ -19,7 +19,7 @@
   const KOREA_SPOTS = [
     {
       id: 'gyeongbokgung', short: '🏯 Gyeongbok 경복궁', tracks: ['culture', 'culture2', 'basic'],
-      img: 'https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1080&q=85',
+      img: 'https://images.unsplash.com/photo-1611288618898-e2a93f848cf6?auto=format&fit=crop&w=1080&q=85',
       loc: 'Gyeongbokgung Palace, Seoul (경복궁)',
       ko: '한국의 전통은 정말 아름다워요.',
       roman: 'han-gu-gui jeon-tong-eun jeong-mal a-reum-da-wo-yo.',
@@ -74,8 +74,8 @@
     },
     {
       id: 'bukchon', short: '✨ Bukchon 북촌', tracks: ['shopping'],
-      img: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1080&q=85',
-      loc: 'Bukchon & Myeongdong, Seoul (북촌 · 명동)',
+      img: 'https://images.unsplash.com/photo-1669764372822-3cb8476d4f47?auto=format&fit=crop&w=1080&q=85',
+      loc: 'Bukchon Hanok Village, Seoul (북촌 한옥마을)',
       ko: '오늘 하루도 수고했어요.',
       roman: 'o-neul ha-ru-do su-go-hae-sseo-yo.',
       en: { badge: 'Mindful K-Lifestyle · Seoul', title: 'The Art of Self-Care & Kindness', desc: 'Korean daily life treasures quiet beauty and gentle encouragement—telling loved ones "You worked hard today."', meaning: 'You worked hard today.', tip: '"수고했어요" warmly honors someone\'s quiet effort throughout the day.' },
@@ -107,7 +107,7 @@
     },
     {
       id: 'gyeongju', short: '🏛️ Gyeongju 경주', tracks: [],
-      img: 'https://images.unsplash.com/photo-1617541086271-4d43983704bd?auto=format&fit=crop&w=1080&q=85',
+      img: 'https://images.unsplash.com/photo-1717346486980-1944518800fb?auto=format&fit=crop&w=1080&q=85',
       loc: 'Gyeongju · Wolji & Bulguksa (경주)',
       ko: '천년의 역사가 살아 숨 쉬어요.',
       roman: 'cheon-nyeon-ui yeok-sa-ga sa-ra sum swi-eo-yo.',
@@ -118,7 +118,7 @@
     },
     {
       id: 'jeonju', short: '🍵 Jeonju 전주', tracks: [],
-      img: 'https://images.unsplash.com/photo-1583149577728-9ab503747013?auto=format&fit=crop&w=1080&q=85',
+      img: 'https://images.unsplash.com/photo-1668850443435-c01eec56c4e5?auto=format&fit=crop&w=1080&q=85',
       loc: 'Jeonju Hanok Village (전주 한옥마을)',
       ko: '따뜻한 한옥에서 차 한 잔 어때요?',
       roman: 'tta-tteu-tan ha-no-ge-seo cha han jan eo-ttae-yo?',
@@ -190,45 +190,50 @@
   };
 
   const PHRASE_PRESETS = [
-    { label: '✨ 수고했어요', ko: '오늘 하루도 수고했어요.', roman: 'o-neul ha-ru-do su-go-hae-sseo-yo.', en: 'You worked hard today.', es: 'Te esforzaste mucho hoy.', vi: 'Hôm nay bạn đã vất vả rồi.', id: 'Kamu sudah bekerja keras hari ini.' },
-    { label: '🌸 꽃길만 걸어요', ko: '꽃길만 걸어요.', roman: 'kkot-gil-man geo-reo-yo.', en: 'May you walk only on flower paths.', es: 'Que camines solo por senderos de flores.', vi: 'Chúc bạn chỉ bước đi trên con đường hoa.', id: 'Semoga langkahmu selalu dipenuhi bunga.' },
-    { label: '💜 함께해요', ko: '끝까지 함께해요.', roman: 'kkeut-kka-ji ham-kke-hae-yo.', en: "Let's stay together till the end.", es: 'Estemos juntos hasta el final.', vi: 'Hãy cùng nhau đi đến cuối cùng nhé.', id: 'Mari bersama sampai akhir.' },
-    { label: '☕ 아아 한 잔', ko: '아아 한 잔 주세요.', roman: 'a-a han jan ju-se-yo.', en: 'One Iced Americano, please.', es: 'Un americano helado, por favor.', vi: 'Cho tôi một ly Americano đá nhé.', id: 'Tolong satu Es Americano.' },
-    { label: '🏯 아름다운 한국', ko: '한국의 전통은 정말 아름다워요.', roman: 'han-gu-gui jeon-tong-eun jeong-mal a-reum-da-wo-yo.', en: 'Korean tradition is truly beautiful.', es: 'La tradición coreana es realmente hermosa.', vi: 'Truyền thống Hàn Quốc thật sự rất đẹp.', id: 'Tradisi Korea sungguh sangat indah.' }
+    { label: '✨ 수고했어요', spotId: 'bukchon', ko: '오늘 하루도 수고했어요.', roman: 'o-neul ha-ru-do su-go-hae-sseo-yo.', en: 'You worked hard today.', es: 'Te esforzaste mucho hoy.', vi: 'Hôm nay bạn đã vất vả rồi.', id: 'Kamu sudah bekerja keras hari ini.' },
+    { label: '🌸 꽃길만 걸어요', spotId: 'jeju', ko: '꽃길만 걸어요.', roman: 'kkot-gil-man geo-reo-yo.', en: 'May you walk only on flower paths.', es: 'Que camines solo por senderos de flores.', vi: 'Chúc bạn chỉ bước đi trên con đường hoa.', id: 'Semoga langkahmu selalu dipenuhi bunga.' },
+    { label: '💜 함께해요', spotId: 'cheonggyecheon', ko: '끝까지 함께해요.', roman: 'kkeut-kka-ji ham-kke-hae-yo.', en: "Let's stay together till the end.", es: 'Estemos juntos hasta el final.', vi: 'Hãy cùng nhau đi đến cuối cùng nhé.', id: 'Mari bersama sampai akhir.' },
+    { label: '☕ 아아 한 잔', spotId: 'seongsu', ko: '아아 한 잔 주세요.', roman: 'a-a han jan ju-se-yo.', en: 'One Iced Americano, please.', es: 'Un americano helado, por favor.', vi: 'Cho tôi một ly Americano đá nhé.', id: 'Tolong satu Es Americano.' },
+    { label: '🏯 아름다운 한국', spotId: 'gyeongbokgung', ko: '한국의 전통은 정말 아름다워요.', roman: 'han-gu-gui jeon-tong-eun jeong-mal a-reum-da-wo-yo.', en: 'Korean tradition is truly beautiful.', es: 'La tradición coreana es realmente hermosa.', vi: 'Truyền thống Hàn Quốc thật sự rất đẹp.', id: 'Tradisi Korea sungguh sangat indah.' }
   ];
 
-  const UI_COPY = {
-    en: {
-      listen: 'Listen', makeCard: 'SNS Card', studioTag: 'SNS Card Studio',
-      studioTitle: 'Create Beautiful Korean Cards', studioDesc: '1:1 · 4:5 · 9:16, Hanji calligraphy, My Photo & 1080px PNG.',
-      studioBtn: 'Open SNS Studio', qrTitle: '📱 Carry Korea in Your Pocket', qrDesc: 'Free offline Korean & K-Culture PWA.',
-      etqT: 'Korean Etiquette', etqD: 'Bows, two hands & dining.', seaT: '4 Seasons', seaD: 'Blossoms, maples & snow.',
-      foodT: 'Taste of Korea', foodD: 'Kimchi, Bibimbap & Jeong.', hanT: 'Story of Hangul', hanD: "King Sejong's 1443 gift.",
-      mobHubTitle: '🇰🇷 Explore Korea & SNS Cards'
+  // 정교한 한국어·영문 타이포그래피 프리셋 4종
+  const FONT_STYLES = {
+    editorial: {
+      name: '명조',
+      sub: 'Editorial',
+      koClass: 'bcs-font-editorial',
+      subClass: 'bcs-sub-editorial',
+      canvasKo: '600 {size}px "Noto Serif KR", "Gowun Batang", Georgia, serif',
+      canvasRoman: 'italic 500 34px "Cormorant Garamond", Georgia, serif',
+      canvasMeaning: '500 38px "Pretendard Variable", "Pretendard", Inter, sans-serif'
     },
-    es: {
-      listen: 'Escuchar', makeCard: 'Tarjeta SNS', studioTag: 'Estudio SNS',
-      studioTitle: 'Crea Tarjetas de Corea para SNS', studioDesc: '1:1 · 4:5 · 9:16, caligrafía Hanji, tu foto y PNG 1080px.',
-      studioBtn: 'Abrir Estudio SNS', qrTitle: '📱 Lleva Corea en tu bolsillo', qrDesc: 'App PWA gratis de idioma y cultura.',
-      etqT: 'Etiqueta Coreana', etqD: 'Saludos, respeto y mesa.', seaT: '4 Estaciones', seaD: 'Cerezos, otoño y nieve.',
-      foodT: 'Sabor de Corea', foodD: 'Kimchi, Bibimbap y calidez.', hanT: 'Historia del Hangul', hanD: 'El regalo del Rey Sejong.',
-      mobHubTitle: '🇰🇷 Explora Corea y Tarjetas SNS'
+    modern: {
+      name: '모던',
+      sub: 'Modern',
+      koClass: 'bcs-font-modern',
+      subClass: 'bcs-sub-modern',
+      canvasKo: '700 {size}px "Pretendard Variable", "Pretendard", "Noto Sans KR", sans-serif',
+      canvasRoman: '500 28px "Pretendard Variable", Inter, sans-serif',
+      canvasMeaning: '600 36px "Pretendard Variable", Inter, sans-serif'
     },
-    vi: {
-      listen: 'Nghe', makeCard: 'Thẻ SNS', studioTag: 'SNS Card Studio',
-      studioTitle: 'Tạo Thẻ Tiếng Hàn & Văn Hóa', studioDesc: '1:1 · 4:5 · 9:16, thư pháp Hanji, ảnh cá nhân & PNG 1080px.',
-      studioBtn: 'Mở Studio Thẻ SNS', qrTitle: '📱 Mang Hàn Quốc theo bên bạn', qrDesc: 'PWA học tiếng & văn hóa miễn phí.',
-      etqT: 'Phép lịch sự Hàn', etqD: 'Cúi chào, hai tay & ẩm thực.', seaT: '4 Mùa Hàn Quốc', seaD: 'Hoa anh đào, lá đỏ & tuyết.',
-      foodT: 'Tinh hoa Ẩm thực', foodD: 'Kimchi, Bibimbap & tình cảm.', hanT: 'Câu chuyện Hangul', hanD: 'Món quà năm 1443 của Vua.',
-      mobHubTitle: '🇰🇷 Khám phá Hàn Quốc & Thẻ SNS'
+    soft: {
+      name: '감성',
+      sub: 'Soft',
+      koClass: 'bcs-font-soft',
+      subClass: 'bcs-sub-modern',
+      canvasKo: '400 {size}px "Gowun Dodum", "Pretendard Variable", sans-serif',
+      canvasRoman: '500 28px "Pretendard Variable", Inter, sans-serif',
+      canvasMeaning: '500 36px "Gowun Dodum", "Pretendard Variable", sans-serif'
     },
-    id: {
-      listen: 'Dengar', makeCard: 'Kartu SNS', studioTag: 'Studio Kartu SNS',
-      studioTitle: 'Buat Kartu Estetik Korea', studioDesc: '1:1 · 4:5 · 9:16, kaligrafi Hanji, fotomu & PNG 1080px.',
-      studioBtn: 'Buka Studio SNS', qrTitle: '📱 Bawa Korea di Saku Anda', qrDesc: 'PWA bahasa & budaya Korea gratis.',
-      etqT: 'Etika Korea', etqD: 'Membungkuk & sopan santun.', seaT: '4 Musim Korea', seaD: 'Sakura, gugur & salju.',
-      foodT: 'Kuliner Korea', foodD: 'Kimchi, Bibimbap & Jeong.', hanT: 'Kisah Hangul', hanD: 'Hadiah Raja Sejong 1443.',
-      mobHubTitle: '🇰🇷 Jelajahi Korea & Kartu SNS'
+    brush: {
+      name: '붓글씨',
+      sub: 'Brush',
+      koClass: 'bcs-font-brush',
+      subClass: 'bcs-sub-editorial',
+      canvasKo: '400 {size}px "Nanum Brush Script", "Gowun Batang", serif',
+      canvasRoman: 'italic 500 34px "Cormorant Garamond", Georgia, serif',
+      canvasMeaning: '500 36px "Pretendard Variable", Inter, sans-serif'
     }
   };
 
@@ -252,11 +257,19 @@
   // 3. 전용 폰트 및 안전 CSS 주입
   // --------------------------------------------------------------------------
   function injectFontsAndStyles() {
+    if (!document.getElementById('bcs-pretendard-font')) {
+      const pre = document.createElement('link');
+      pre.id = 'bcs-pretendard-font';
+      pre.rel = 'stylesheet';
+      pre.href = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
+      document.head.appendChild(pre);
+    }
+
     if (!document.getElementById('bcs-google-fonts')) {
       const link = document.createElement('link');
       link.id = 'bcs-google-fonts';
       link.rel = 'stylesheet';
-      link.href = 'https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Brush+Script&display=swap';
+      link.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Brush+Script&family=Noto+Serif+KR:wght@400;600;700&display=swap';
       document.head.appendChild(link);
     }
 
@@ -264,8 +277,15 @@
     const style = document.createElement('style');
     style.id = 'bcs-plugin-styles';
     style.textContent = [
-      ".bcs-serif { font-family: 'Gowun Batang', 'Noto Sans KR', Georgia, serif; }",
+      ".bcs-serif { font-family: 'Noto Serif KR', 'Gowun Batang', Georgia, serif; letter-spacing: -0.02em; }",
       ".bcs-brush { font-family: 'Nanum Brush Script', 'Gowun Batang', cursive, serif; }",
+      ".bcs-font-editorial { font-family: 'Noto Serif KR', 'Gowun Batang', Georgia, serif; font-weight: 600; letter-spacing: -0.025em; line-height: 1.42; word-break: keep-all; text-wrap: balance; }",
+      ".bcs-font-modern { font-family: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', sans-serif; font-weight: 700; letter-spacing: -0.03em; line-height: 1.36; word-break: keep-all; text-wrap: balance; }",
+      ".bcs-font-soft { font-family: 'Gowun Dodum', 'Pretendard Variable', sans-serif; font-weight: 400; letter-spacing: -0.015em; line-height: 1.45; word-break: keep-all; text-wrap: balance; }",
+      ".bcs-font-brush { font-family: 'Nanum Brush Script', 'Gowun Batang', cursive, serif; font-weight: 400; letter-spacing: 0.02em; line-height: 1.24; word-break: keep-all; }",
+      ".bcs-sub-editorial { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: 0.02em; }",
+      ".bcs-sub-modern { font-family: 'Pretendard Variable', 'Pretendard', Inter, sans-serif; font-weight: 500; letter-spacing: 0.015em; }",
+      '.bcs-hairline { width: 28px; height: 1.5px; border-radius: 999px; margin: 4px auto; opacity: 0.6; }',
       '.bcs-vertical { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: 0.14em; line-height: 1.3; margin: 0 auto; }',
       '.bcs-modal-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 14px; }',
       '.bcs-modal-backdrop.hidden { display: none !important; }',
@@ -343,13 +363,22 @@
           <div class="bcs-studio-body">
             <div class="bcs-studio-left no-scrollbar" style="background:linear-gradient(145deg,#0f172a,#2e1065,#0f172a);padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
               <div id="bcs-card-preview" class="bcs-ratio-post bcs-theme-film" style="position:relative;width:100%;border-radius:24px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,0.65);display:flex;flex-direction:column;justify-content:space-between;">
-                <img id="bcs-bg-img" src="" alt="Korea backdrop" crossorigin="anonymous" onerror="this.classList.add('hidden')" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
-                <div id="bcs-bg-overlay" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,0.52),rgba(15,23,42,0.34),rgba(15,23,42,0.88));"></div>
+                <img id="bcs-bg-img" src="" alt="" onerror="this.classList.add('hidden')" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;" />
+                <div id="bcs-bg-overlay" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,0.48),rgba(15,23,42,0.32),rgba(15,23,42,0.88));"></div>
 
                 <div style="position:relative;z-index:2;flex:1;padding:18px;display:flex;flex-direction:column;justify-content:space-between;">
                   <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
-                    <span id="bcs-brand-pill" style="font-size:10px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,0.16);color:#fff;">borakorean.com</span>
+                    <span id="bcs-brand-pill" style="font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,0.16);backdrop-filter:blur(6px);color:#fff;">borakorean.com</span>
                     <div id="bcs-stamp" class="bcs-stamp bcs-serif"><span>한국</span><span>보라</span></div>
+                  </div>
+
+                  <div style="margin:auto 0;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;">
+                    <span id="bcs-tag-pill" style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,0.14);backdrop-filter:blur(4px);">✨ Beautiful Korean</span>
+                    <p id="bcs-ko" class="bcs-font-editorial" style="font-size:23px;margin:2px 0 0;"></p>
+                    <div id="bcs-hairline" class="bcs-hairline" style="background:#ffffff;"></div>
+                    <p id="bcs-roman" class="bcs-sub-editorial" style="font-size:13px;opacity:0.92;margin:0;"></p>
+                    <p id="bcs-meaning" style="font-size:13px;font-weight:500;opacity:0.96;margin:1px 0 0;line-height:1.45;font-family:'Pretendard Variable','Pretendard',Inter,sans-serif;letter-spacing:-0.01em;"></p>
+                    <p id="bcs-note" class="hidden" style="font-size:10px;opacity:0.86;margin:2px 0 0;line-height:1.45;max-width:92%;"></p>
                   </div>
 
                   <div style="margin:auto 0;padding:10px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;">
@@ -412,8 +441,9 @@
               </div>
 
               <div class="space-y-1.5">
-                <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider">4. Traditional Elements</p>
-                <div class="flex flex-wrap gap-1.5">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-wider">4. Typography &amp; Traditional Elements</p>
+                <div id="bcs-font-chips" class="grid grid-cols-4 gap-1.5"></div>
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
                   <button onclick="BoraCultureSns.toggleOption('vertical')" id="bcs-opt-vertical" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold">🖌️ 세로쓰기: OFF</button>
                   <button onclick="BoraCultureSns.toggleOption('qr')" id="bcs-opt-qr" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold">QR Code: ON</button>
                   <button onclick="BoraCultureSns.toggleOption('stamp')" id="bcs-opt-stamp" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold">낙관 Stamp: ON</button>
@@ -455,6 +485,7 @@
     hubSpotIdx: 1,
     format: 'post',
     theme: 'film',
+    fontStyle: 'editorial',
     studioSpotIdx: 0,
     showPhoto: true,
     showRoman: true,
@@ -718,6 +749,7 @@
   function renderStudio() {
     const fmt = FORMATS[state.format] || FORMATS.post;
     const th = THEMES[state.theme] || THEMES.film;
+    const fnt = FONT_STYLES[state.fontStyle] || FONT_STYLES.editorial;
     const photoUrl = getActivePhotoUrl();
 
     const dimEl = document.getElementById('bcs-dim-label');
@@ -728,18 +760,21 @@
 
     const bgImg = document.getElementById('bcs-bg-img');
     if (bgImg) {
-      if (bgImg.getAttribute('src') !== photoUrl) bgImg.src = photoUrl;
       const hideImg = !state.showPhoto || (state.theme === 'hanji' && !state.customPhotoUrl);
+      if (bgImg.getAttribute('src') !== photoUrl) {
+        bgImg.classList.remove('hidden');
+        bgImg.src = photoUrl;
+      }
       bgImg.classList.toggle('hidden', hideImg);
     }
 
     const overlay = document.getElementById('bcs-bg-overlay');
     if (overlay) {
       if (th.isLight) {
-        overlay.style.background = 'linear-gradient(180deg,rgba(247,242,231,0.80),rgba(247,242,231,0.72),rgba(247,242,231,0.90))';
+        overlay.style.background = 'linear-gradient(180deg,rgba(247,242,231,0.78),rgba(247,242,231,0.68),rgba(247,242,231,0.88))';
         overlay.classList.toggle('hidden', (!state.showPhoto || state.theme === 'hanji') && !state.customPhotoUrl);
       } else {
-        overlay.style.background = 'linear-gradient(180deg,rgba(15,23,42,0.52),rgba(15,23,42,0.34),rgba(15,23,42,0.88))';
+        overlay.style.background = 'linear-gradient(180deg,rgba(12,16,32,0.52),rgba(12,16,32,0.34),rgba(10,14,28,0.88))';
         overlay.classList.remove('hidden');
       }
     }
@@ -750,27 +785,38 @@
     if (bPill) { bPill.style.background = pillBg; bPill.style.color = pillColor; }
     const tPill = document.getElementById('bcs-tag-pill');
     if (tPill) { tPill.style.background = pillBg; tPill.style.color = pillColor; }
+    const hLine = document.getElementById('bcs-hairline');
+    if (hLine) { hLine.style.background = th.isLight ? '#7c3aed' : '#e9d5ff'; }
     const fBar = document.getElementById('bcs-footer-bar');
     if (fBar) fBar.style.borderTopColor = th.isLight ? 'rgba(15,23,42,0.15)' : 'rgba(255,255,255,0.18)';
 
     const koEl = document.getElementById('bcs-ko');
     if (koEl) {
       koEl.textContent = state.ko;
+      const len = String(state.ko || '').length;
+      const textShadow = th.isLight ? 'none' : '0 2px 14px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.45)';
+      koEl.style.textShadow = textShadow;
       if (state.isVertical) {
-        koEl.className = 'bcs-brush bcs-vertical';
-        koEl.style.fontSize = state.format === 'story' ? '28px' : '26px';
+        koEl.className = 'bcs-font-brush bcs-vertical';
+        koEl.style.fontSize = state.format === 'story' ? '29px' : '27px';
         koEl.style.maxHeight = state.format === 'story' ? '210px' : '150px';
-        koEl.style.fontWeight = '400';
       } else {
-        koEl.className = th.serif ? 'bcs-serif' : '';
-        koEl.style.fontSize = state.format === 'story' ? '21px' : '24px';
+        koEl.className = fnt.koClass;
+        let sz = state.fontStyle === 'brush' ? 28 : (state.format === 'story' ? 20 : 23);
+        if (len > 18) sz -= 2;
+        if (len < 10) sz += 3;
+        koEl.style.fontSize = sz + 'px';
         koEl.style.maxHeight = 'none';
-        koEl.style.fontWeight = th.serif ? '700' : '900';
       }
     }
 
     const rEl = document.getElementById('bcs-roman');
-    if (rEl) { rEl.textContent = state.roman; rEl.classList.toggle('hidden', !state.showRoman || !state.roman); }
+    if (rEl) {
+      rEl.className = fnt.subClass;
+      rEl.style.fontSize = state.fontStyle === 'editorial' || state.fontStyle === 'brush' ? '13.5px' : '11px';
+      rEl.textContent = state.roman;
+      rEl.classList.toggle('hidden', !state.showRoman || !state.roman);
+    }
     const mEl = document.getElementById('bcs-meaning');
     if (mEl) { mEl.textContent = state.meaning; mEl.classList.toggle('hidden', !state.showMeaning || !state.meaning); }
     const nEl = document.getElementById('bcs-note');
@@ -798,6 +844,24 @@
       thWrap.innerHTML = Object.keys(THEMES).map(function (k) {
         const t = THEMES[k];
         return `<button onclick="BoraCultureSns.setTheme('${k}')" class="py-1.5 px-1 rounded-xl text-[10px] font-extrabold flex flex-col items-center gap-0.5 border ${state.theme === k ? 'bg-bora-600 text-white border-bora-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-bora-50'}"><span>${t.icon}</span><span>${t.name}</span></button>`;
+      }).join('');
+    }
+
+    const fontWrap = document.getElementById('bcs-font-chips');
+    if (fontWrap) {
+      fontWrap.innerHTML = Object.keys(FONT_STYLES).map(function (k) {
+        const f = FONT_STYLES[k];
+        const on = state.fontStyle === k;
+        return `<button onclick="BoraCultureSns.setFontStyle('${k}')" class="py-1.5 px-1.5 rounded-xl border text-center transition-all ${on ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-bora-50'}"><span class="block text-[11px] ${f.koClass}" style="line-height:1.1;">가나다</span><span class="block text-[9px] font-bold opacity-75 mt-0.5">${f.sub}</span></button>`;
+      }).join('');
+    }
+
+    const strip = document.getElementById('bcs-spot-strip');
+    if (strip) {
+      strip.innerHTML = KOREA_SPOTS.map(function (s, i) {
+        const active = !state.customPhotoUrl && !state.externalPhotoUrl && state.studioSpotIdx === i;
+        const shortLbl = (s.short || '').replace(/^[^\w가-힣]+\s*/, '').split(' ')[0];
+        return `<button onclick="BoraCultureSns.selectStudioSpot(${i})" class="relative w-14 h-12 rounded-xl overflow-hidden shrink-0 border-2 ${active ? 'border-bora-600 ring-2 ring-bora-200' : 'border-transparent opacity-80 hover:opacity-100'}" title="${s.loc}"><img src="${s.img}" alt="${s.loc}" class="w-full h-full object-cover" /><span style="position:absolute;left:0;right:0;bottom:0;background:rgba(15,23,42,0.68);color:#fff;font-size:8.5px;font-weight:700;padding:1px 2px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${shortLbl}</span></button>`;
       }).join('');
     }
 
@@ -904,16 +968,23 @@
     return new Promise(function (resolve) {
       if (!url) { resolve(null); return; }
       const img = new Image();
-      if (!url.startsWith('data:')) img.crossOrigin = 'anonymous';
+      let finalUrl = url;
+      if (!url.startsWith('data:')) {
+        img.crossOrigin = 'anonymous';
+        // 브라우저의 non-CORS 미리보기 캐시와 분리해 1080px PNG 저장 시 이미지 누락 방지
+        const sep = url.indexOf('?') >= 0 ? '&' : '?';
+        finalUrl = url + sep + 'bcs_cors=1';
+      }
       img.onload = function () { resolve(img); };
       img.onerror = function () { resolve(null); };
-      img.src = url;
+      img.src = finalUrl;
     });
   }
 
   async function renderCardBlob() {
     const fmt = FORMATS[state.format] || FORMATS.post;
     const th = THEMES[state.theme] || THEMES.film;
+    const fnt = FONT_STYLES[state.fontStyle] || FONT_STYLES.editorial;
     const W = fmt.w;
     const H = fmt.h;
 
@@ -978,49 +1049,61 @@
     let curY = H * 0.44;
     if (state.isVertical) {
       const cols = splitVerticalCols(state.ko, state.format === 'story' ? 10 : 7);
-      const fs = state.format === 'story' ? 94 : 84;
-      const gap = 112, step = fs * 1.02;
+      const fs = state.format === 'story' ? 96 : 86;
+      const gap = 114, step = fs * 1.02;
       const maxLen = Math.max.apply(null, cols.map(function (c) { return c.length; }).concat([1]));
       const startY = Math.max(padTop + 170, (H * 0.45) - (maxLen * step / 2));
 
-      ctx.font = '800 24px Inter, sans-serif'; ctx.fillStyle = th.sub; ctx.textAlign = 'center';
-      ctx.fillText('✨ BEAUTIFUL KOREAN', cx, startY - 62);
+      ctx.font = '700 22px "Pretendard Variable", Inter, sans-serif'; ctx.fillStyle = th.sub; ctx.textAlign = 'center';
+      ctx.fillText('✨  B E A U T I F U L   K O R E A N', cx, startY - 62);
 
       ctx.fillStyle = th.text; ctx.font = '400 ' + fs + 'px "Nanum Brush Script", "Gowun Batang", serif';
-      if (!th.isLight) { ctx.shadowColor = 'rgba(0,0,0,0.48)'; ctx.shadowBlur = 20; }
+      if (!th.isLight) { ctx.shadowColor = 'rgba(0,0,0,0.52)'; ctx.shadowBlur = 22; }
       const totalW = (cols.length - 1) * gap;
       cols.forEach(function (col, ci) {
         const x = cx + (totalW / 2) - (ci * gap);
         Array.from(col).forEach(function (ch, ri) { if (ch !== ' ') ctx.fillText(ch, x, startY + ri * step); });
       });
       ctx.shadowBlur = 0;
-      curY = startY + maxLen * step + 44;
+      curY = startY + maxLen * step + 40;
     } else {
-      ctx.font = '800 26px Inter, sans-serif'; ctx.fillStyle = th.sub; ctx.textAlign = 'center';
-      ctx.fillText('✨ BEAUTIFUL KOREAN', cx, curY - 94);
+      ctx.font = '700 22px "Pretendard Variable", Inter, sans-serif'; ctx.fillStyle = th.sub; ctx.textAlign = 'center';
+      ctx.fillText('✨  B E A U T I F U L   K O R E A N', cx, curY - 96);
+
+      const len = String(state.ko || '').length;
+      let baseSize = state.fontStyle === 'brush' ? 94 : 74;
+      if (len > 18) baseSize -= 8;
+      if (len < 10) baseSize += 8;
+
       ctx.fillStyle = th.text;
-      ctx.font = th.serif ? '700 76px "Gowun Batang", "Noto Sans KR", serif' : '900 78px "Noto Sans KR", Inter, sans-serif';
-      if (!th.isLight) { ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 22; }
+      ctx.font = fnt.canvasKo.replace('{size}', String(baseSize));
+      if (!th.isLight) { ctx.shadowColor = 'rgba(0,0,0,0.52)'; ctx.shadowBlur = 24; }
       const lines = wrapLines(ctx, state.ko, maxW);
-      lines.forEach(function (l, i) { ctx.fillText(l, cx, curY + i * 96); });
+      const lineStep = Math.round(baseSize * 1.32);
+      lines.forEach(function (l, i) { ctx.fillText(l, cx, curY + i * lineStep); });
       ctx.shadowBlur = 0;
-      curY += lines.length * 96 + 22;
+      curY += lines.length * lineStep + 14;
     }
 
+    // 얇은 매거진 헤어라인 구분선
+    ctx.fillStyle = th.isLight ? 'rgba(124,58,237,0.45)' : 'rgba(233,213,255,0.65)';
+    ctx.fillRect(cx - 42, curY - 12, 84, 3);
+    curY += 26;
+
     if (state.showRoman && state.roman) {
-      ctx.font = '600 32px Inter, sans-serif'; ctx.fillStyle = th.sub; ctx.textAlign = 'center';
+      ctx.font = fnt.canvasRoman; ctx.fillStyle = th.sub; ctx.textAlign = 'center';
       const rl = wrapLines(ctx, state.roman, maxW);
-      rl.forEach(function (l, i) { ctx.fillText(l, cx, curY + i * 42); });
-      curY += rl.length * 42 + 24;
+      rl.forEach(function (l, i) { ctx.fillText(l, cx, curY + i * 44); });
+      curY += rl.length * 44 + 22;
     }
     if (state.showMeaning && state.meaning) {
-      ctx.font = '700 40px Inter, "Noto Sans KR", sans-serif'; ctx.fillStyle = th.text; ctx.textAlign = 'center';
+      ctx.font = fnt.canvasMeaning; ctx.fillStyle = th.text; ctx.textAlign = 'center';
       const ml = wrapLines(ctx, state.meaning, maxW);
-      ml.forEach(function (l, i) { ctx.fillText(l, cx, curY + i * 52); });
-      curY += ml.length * 52 + 20;
+      ml.forEach(function (l, i) { ctx.fillText(l, cx, curY + i * 50); });
+      curY += ml.length * 50 + 20;
     }
     if (state.showNote && state.note) {
-      ctx.font = '500 26px Inter, "Noto Sans KR", sans-serif'; ctx.fillStyle = th.sub; ctx.textAlign = 'center';
+      ctx.font = '500 26px "Pretendard Variable", "Noto Sans KR", sans-serif'; ctx.fillStyle = th.sub; ctx.textAlign = 'center';
       wrapLines(ctx, '💡 ' + state.note, maxW - 40).slice(0, 2).forEach(function (l, i) { ctx.fillText(l, cx, curY + i * 36); });
     }
 
@@ -1181,7 +1264,16 @@
       if (modal) modal.classList.add('hidden');
     },
     setFormat: function (f) { if (FORMATS[f]) { state.format = f; renderStudio(); } },
-    setTheme: function (t) { if (THEMES[t]) { state.theme = t; renderStudio(); } },
+    setTheme: function (t) {
+      if (!THEMES[t]) return;
+      state.theme = t;
+      // 테마에 가장 잘 어울리는 정교한 서체 자동 추천
+      if (t === 'hanji' || t === 'dancheong') state.fontStyle = 'editorial';
+      else if (t === 'pastel') state.fontStyle = 'soft';
+      else if (t === 'neon') state.fontStyle = 'modern';
+      renderStudio();
+    },
+    setFontStyle: function (f) { if (FONT_STYLES[f]) { state.fontStyle = f; renderStudio(); } },
     selectStudioSpot: function (i) {
       state.customPhotoUrl = ''; state.externalPhotoUrl = '';
       state.studioSpotIdx = i % KOREA_SPOTS.length;
@@ -1194,6 +1286,17 @@
     applyPreset: function (i) {
       const p = PHRASE_PRESETS[i]; if (!p) return;
       state.ko = p.ko; state.roman = p.roman; state.meaning = p[state.lang] || p.en;
+      if (p.spotId && !state.customPhotoUrl) {
+        const matchIdx = KOREA_SPOTS.findIndex(function (s) { return s.id === p.spotId; });
+        if (matchIdx >= 0) {
+          state.studioSpotIdx = matchIdx;
+          state.externalPhotoUrl = '';
+          const matched = KOREA_SPOTS[matchIdx];
+          const loc = matched[state.lang] || matched.en;
+          state.location = matched.loc;
+          state.note = loc.tip;
+        }
+      }
       syncStudioInputs(); renderStudio();
     },
     triggerUpload: function () {
