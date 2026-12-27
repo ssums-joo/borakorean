@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BoraKorean — 통합 K-Culture 허브 & SNS 공유카드 스튜디오 (js/bora-culture-sns.js) v4.1
+ * BoraKorean — 통합 K-Culture 허브 & SNS 공유카드 스튜디오 (js/bora-culture-sns.js) v4.2
  * ============================================================================
  * 클린 index.html(BoraBizEngine 제거 버전)과 기존 index.html 모두에 호환됩니다.
  * 트랙 드로어, 4개 국어 UI 보완 번역, PWA 설치, Discover 갤러리 모달,
@@ -731,47 +731,57 @@
 
     const affEl = document.getElementById('culture-spotlight-slot') || document.getElementById('biz-affiliate-card');
     if (affEl) {
+      // 상단 풀컬러 선명 사진 + 하단 밝은 화이트 매거진 본문 (Tailwind v3 표준 클래스 + 높이 인라인 보강)
       affEl.innerHTML = `
-        <div class="relative overflow-hidden rounded-3xl shadow-md border border-bora-100 bg-slate-900 text-white">
-          <img src="${spot.img}" alt="${spot.loc}" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover" />
-          <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(8,12,24,0.78) 0%, rgba(15,23,42,0.62) 44%, rgba(10,14,28,0.92) 78%, rgba(6,9,20,0.97) 100%);"></div>
-          <div class="relative z-10 p-4 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/15 text-[10px] font-extrabold uppercase tracking-wider truncate">${loc.badge}</span>
+        <div class="overflow-hidden rounded-3xl shadow-sm border border-bora-100 bg-white">
+          <div class="relative bg-bora-100 overflow-hidden" style="height:176px;">
+            <img src="${spot.img}" alt="${spot.loc}" onerror="this.style.opacity='0'" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(180deg, rgba(15,23,42,0.22) 0%, rgba(15,23,42,0) 36%, rgba(15,23,42,0) 64%, rgba(15,23,42,0.52) 100%);"></div>
+
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md text-bora-700 text-[10px] font-extrabold uppercase tracking-wider shadow-sm truncate">${loc.badge}</span>
               <div class="flex items-center gap-1 shrink-0">
-                <span class="text-[10px] font-bold text-white/80 mr-1">${(state.hubSpotIdx % KOREA_SPOTS.length) + 1}/${KOREA_SPOTS.length}</span>
-                <button onclick="BoraCultureSns.stepHubSpot(-1)" class="w-6 h-6 rounded-full bg-slate-950/45 hover:bg-slate-950/75 border border-white/20 flex items-center justify-center" aria-label="Previous"><i class="fa-solid fa-chevron-left text-[9px]"></i></button>
-                <button onclick="BoraCultureSns.stepHubSpot(1)" class="w-6 h-6 rounded-full bg-slate-950/45 hover:bg-slate-950/75 border border-white/20 flex items-center justify-center" aria-label="Next"><i class="fa-solid fa-chevron-right text-[9px]"></i></button>
+                <span class="px-2 py-0.5 rounded-full bg-slate-900/60 backdrop-blur-md text-[10px] font-bold text-white">${(state.hubSpotIdx % KOREA_SPOTS.length) + 1}/${KOREA_SPOTS.length}</span>
+                <button onclick="BoraCultureSns.stepHubSpot(-1)" class="w-6 h-6 rounded-full bg-white/95 hover:bg-white text-slate-700 shadow-sm flex items-center justify-center transition-colors" aria-label="Previous"><i class="fa-solid fa-chevron-left text-[9px]"></i></button>
+                <button onclick="BoraCultureSns.stepHubSpot(1)" class="w-6 h-6 rounded-full bg-white/95 hover:bg-white text-slate-700 shadow-sm flex items-center justify-center transition-colors" aria-label="Next"><i class="fa-solid fa-chevron-right text-[9px]"></i></button>
               </div>
             </div>
 
+            <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-900/65 backdrop-blur-md text-white text-[10px] font-bold truncate">
+                <i class="fa-solid fa-location-dot text-bora-300"></i>${spot.loc}
+              </span>
+            </div>
+          </div>
+
+          <div class="p-3.5 space-y-2.5">
             <div class="flex gap-1 overflow-x-auto no-scrollbar">
               ${KOREA_SPOTS.map(function (s, i) {
-                return `<button onclick="BoraCultureSns.selectHubSpot(${i})" class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold shrink-0 transition-all ${i === state.hubSpotIdx ? 'bg-white text-bora-800 shadow-sm' : 'bg-slate-950/55 text-white/90 hover:bg-white/20'}">${s.short}</button>`;
+                return `<button onclick="BoraCultureSns.selectHubSpot(${i})" class="px-2.5 py-1 rounded-xl text-[10px] font-extrabold shrink-0 transition-all ${i === state.hubSpotIdx ? 'bg-bora-600 text-white shadow-sm' : 'bg-bora-50 text-slate-600 hover:bg-bora-100'}">${s.short}</button>`;
               }).join('')}
             </div>
 
-            <div style="text-shadow:0 1px 6px rgba(0,0,0,0.7);">
-              <p class="text-[10px] font-bold text-bora-200"><i class="fa-solid fa-location-dot mr-1"></i>${spot.loc}</p>
-              <h3 class="text-[15px] font-black leading-snug mt-0.5">${loc.title}</h3>
-              <p class="text-[11px] text-white/95 leading-relaxed mt-1">${loc.desc}</p>
+            <div>
+              <h3 class="text-[15px] font-black text-slate-900 leading-snug">${loc.title}</h3>
+              <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">${loc.desc}</p>
             </div>
 
-            <div class="border border-white/20 rounded-2xl p-2.5 flex items-center justify-between gap-2" style="background:rgba(15,23,42,0.56);backdrop-filter:blur(10px);">
+            <div class="bg-bora-50 border border-bora-100 rounded-2xl p-2.5 flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <p class="bcs-serif text-sm font-bold text-white truncate">${spot.ko}</p>
-                <p class="text-[10px] text-bora-100 truncate">${loc.meaning}</p>
+                <p class="bcs-serif text-sm font-bold text-slate-900 truncate">${spot.ko}</p>
+                <p class="text-[10px] text-slate-500 font-medium truncate">${loc.meaning}</p>
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                <button onclick="BoraCultureSns.speakHubSpot()" class="px-2.5 py-1.5 rounded-xl bg-white text-bora-700 hover:bg-bora-50 text-[10px] font-black shadow-sm">
+                <button onclick="BoraCultureSns.speakHubSpot()" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-bora-100 border border-bora-200 text-bora-700 text-[10px] font-black shadow-sm transition-colors">
                   <i class="fa-solid fa-volume-high mr-1"></i>${copy.listen}
                 </button>
-                <button onclick="BoraCultureSns.openStudioFromHub()" class="px-2.5 py-1.5 rounded-xl bg-bora-600 hover:bg-bora-500 text-white text-[10px] font-black shadow-sm" title="Create SNS Card">
+                <button onclick="BoraCultureSns.openStudioFromHub()" class="px-2.5 py-1.5 rounded-xl bg-bora-600 hover:bg-bora-700 text-white text-[10px] font-black shadow-sm transition-colors" title="Create SNS Card">
                   <i class="fa-solid fa-wand-magic-sparkles"></i>
                 </button>
               </div>
             </div>
-            <p class="text-[10px] text-amber-200 font-medium leading-snug" style="text-shadow:0 1px 4px rgba(0,0,0,0.7);">💡 ${loc.tip}</p>
+
+            <p class="text-[10px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 font-semibold leading-snug">💡 ${loc.tip}</p>
           </div>
         </div>
       `;
