@@ -1,19 +1,18 @@
 /**
  * ============================================================================
- * BoraKorean — Offline PWA Service Worker (sw.js) v5.2
+ * BoraKorean — Offline PWA Service Worker (sw.js) v5.4
  * ============================================================================
- * 1. App Shell (index.html, manifest.webmanifest): Network-First + 오프라인 폴백
+ * 1. App Shell (index.html, output.css, bora-modern.css, culture-guides-i18n.js):
+ *    Network-First + 오프라인 폴백
  * 2. Google Sheets JSON & HD Manifest (data/*.json, audio/hd_manifest.json):
  *    Network-First (온라인 시 항상 최신 구글 시트 반영, 오프라인 시 캐시 반환)
  * 3. HD AI Audio MP3 (audio/hd/*.mp3) & 이미지:
  *    Cache-First Runtime Cache (사용자가 재생한 오디오만 스마트 저장, 최대 160개 제한)
- * 4. 상대 경로(./) 기반으로 borakorean.com 및 GitHub Pages 서브경로 모두 호환
  * ============================================================================
  */
-
-const SHELL_CACHE = 'borakorean-shell-v5.2';
-const DATA_CACHE = 'borakorean-data-v5.2';
-const MEDIA_CACHE = 'borakorean-media-v5.2';
+const SHELL_CACHE = 'borakorean-shell-v5.4';
+const DATA_CACHE = 'borakorean-data-v5.4';
+const MEDIA_CACHE = 'borakorean-media-v5.4';
 const MAX_MEDIA_ENTRIES = 160;
 
 const ACTIVE_CACHES = [SHELL_CACHE, DATA_CACHE, MEDIA_CACHE];
@@ -21,6 +20,9 @@ const ACTIVE_CACHES = [SHELL_CACHE, DATA_CACHE, MEDIA_CACHE];
 const SHELL_PRECACHE_URLS = [
   './',
   './index.html',
+  './dist/output.css',
+  './css/bora-modern.css',
+  './js/culture-guides-i18n.js',
   './manifest.webmanifest'
 ];
 
@@ -58,7 +60,7 @@ async function trimCache(cacheName, maxItems) {
   } catch (e) {}
 }
 
-// 전략 A: Network-First (HTML 페이지, 구글 시트 JSON, 매니페스트용)
+// 전략 A: Network-First (HTML, CSS, JS, 구글 시트 JSON, 매니페스트용)
 async function networkFirst(request, cacheName, fallbackUrl) {
   try {
     const response = await fetch(request);
@@ -104,6 +106,15 @@ self.addEventListener('fetch', (event) => {
   // 1) 페이지 이동(HTML Navigation) -> Network-First + 오프라인 index.html 폴백
   if (request.mode === 'navigate') {
     event.respondWith(networkFirst(request, SHELL_CACHE, './index.html'));
+    return;
+  }
+
+  // 1-2) 동일 출처 CSS 및 JS 자산 (output.css, bora-modern.css, culture-guides-i18n.js 등)
+  if (
+    url.origin === self.location.origin &&
+    (url.pathname.endsWith('.css') || (url.pathname.endsWith('.js') && !url.pathname.endsWith('/sw.js')))
+  ) {
+    event.respondWith(networkFirst(request, SHELL_CACHE));
     return;
   }
 
