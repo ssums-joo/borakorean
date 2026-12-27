@@ -76,23 +76,16 @@
             t.async = 1;
             t.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(i);
             y = l.getElementsByTagName(r)[0];
-            if (y && y.parentNode) y.parentNode.insertBefore(t, y);
-            else l.head.appendChild(t);
+            y.parentNode.insertBefore(t, y);
           })(window, document, 'clarity', 'script', clarityId);
         } catch (e) {}
       }
 
       return {
-        isReady: function () {
-          return Boolean((ga4Id.indexOf('G-') === 0 && ga4Id.indexOf('XXXX') === -1) || clarityId.length >= 6);
-        },
         track: function (eventName, params) {
           try {
             if (typeof window.gtag === 'function') {
               window.gtag('event', eventName, params || {});
-            }
-            if (typeof window.clarity === 'function') {
-              window.clarity('event', eventName);
             }
           } catch (e) {}
         }
@@ -100,25 +93,52 @@
     })();
   </script>
 
-  <!-- Tailwind CSS & Bora 컬러 팔레트 -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind CSS & Bora 컬러 팔레트 (프로덕션 ./dist/output.css 우선 로드 + 오프라인/미리보기 CDN 폴백) -->
   <script>
-    if (typeof tailwind !== 'undefined') {
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'Inter', 'Noto Sans KR', 'sans-serif'] },
-            colors: {
-              bora: {
-                50: '#f5f3ff', 100: '#ede9fe', 200: '#ddd6fe', 300: '#c4b5fd',
-                400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9',
-                800: '#5b21b6', 900: '#4c1d95'
+    window.__applyTailwindConfig = function () {
+      if (typeof tailwind !== 'undefined') {
+        tailwind.config = {
+          theme: {
+            extend: {
+              fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'Inter', 'Noto Sans KR', 'sans-serif'] },
+              colors: {
+                bora: {
+                  50: '#f5f3ff', 100: '#ede9fe', 200: '#ddd6fe', 300: '#c4b5fd',
+                  400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9',
+                  800: '#5b21b6', 900: '#4c1d95'
+                }
               }
             }
           }
-        }
-      };
-    }
+        };
+      }
+    };
+    window.__loadTailwindFallback = function () {
+      if (document.getElementById('tw-dev-fallback')) return;
+      var s = document.createElement('script');
+      s.id = 'tw-dev-fallback';
+      s.src = 'https://cdn.tailwindcss.com';
+      s.onload = window.__applyTailwindConfig;
+      document.head.appendChild(s);
+    };
+  </script>
+  <link id="tw-prod-css" rel="stylesheet" href="./dist/output.css" onerror="window.__loadTailwindFallback()" />
+  <script>
+    (function ensureTailwindLoaded() {
+      var p = window.location.protocol;
+      if (p === 'about:' || p === 'blob:' || p === 'data:' || p === 'file:') {
+        window.__loadTailwindFallback();
+        return;
+      }
+      window.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () {
+          var probe = document.querySelector('.text-bora-600');
+          if (probe && window.getComputedStyle(probe).color !== 'rgb(124, 58, 237)') {
+            window.__loadTailwindFallback();
+          }
+        }, 80);
+      });
+    })();
   </script>
 
   <!-- 정교한 한국어·영문 서체 (Pretendard · Noto Serif KR · Cormorant Garamond · 고운돋움 · 나눔손글씨 붓) & 아이콘 -->
@@ -662,9 +682,12 @@
                 <div class="p-3 rounded-xl bg-orange-50"><p class="text-[10px] font-bold text-orange-500 uppercase" data-i18n="statStreak">Streak</p><p class="text-xl font-black text-orange-600"><span id="prof-streak">0</span> d</p></div>
                 <div class="p-3 rounded-xl bg-bora-50"><p class="text-[10px] font-bold text-bora-600 uppercase" data-i18n="statXp">Total XP</p><p class="text-xl font-black text-bora-700"><span id="prof-xp">0</span></p></div>
               </div>
-              <div class="flex gap-2">
-                <button onclick="verifySavedData()" class="flex-1 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold"><i class="fa-solid fa-shield-halved mr-1 text-emerald-600"></i><span data-i18n="btnVerify">Verify</span></button>
-                <button onclick="document.getElementById('reset-modal').classList.remove('hidden')" class="py-2 px-3 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold border border-rose-200"><i class="fa-solid fa-trash-can mr-1"></i><span data-i18n="btnReset">Reset</span></button>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="verifySavedData()" class="flex-1 py-2 px-2.5 rounded-xl bg-slate-100 hover:bg-bora-50 text-slate-700 text-xs font-bold"><i class="fa-solid fa-shield-halved mr-1 text-emerald-600"></i><span data-i18n="btnVerify">Verify</span></button>
+                <button onclick="exportBackupJson()" class="flex-1 py-2 px-2.5 rounded-xl bg-bora-50 hover:bg-bora-100 text-bora-700 text-xs font-bold"><i class="fa-solid fa-download mr-1"></i><span data-i18n="btnExport">Export</span></button>
+                <button onclick="triggerImportBackup()" class="flex-1 py-2 px-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold"><i class="fa-solid fa-upload mr-1"></i><span data-i18n="btnImport">Import</span></button>
+                <button onclick="document.getElementById('reset-modal').classList.remove('hidden')" class="py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200"><i class="fa-solid fa-trash-can mr-1"></i><span data-i18n="btnReset">Reset</span></button>
+                <input id="import-file-input" type="file" accept=".json,application/json" class="hidden" onchange="handleImportFile(event)" />
               </div>
               <button id="mob-pwa-install-btn" onclick="triggerPwaInstall()" class="hidden w-full py-2.5 rounded-xl bg-bora-600 hover:bg-bora-700 text-white text-xs font-extrabold">
                 <i class="fa-solid fa-download mr-1.5"></i><span data-i18n="btnInstallPwa">Install Offline App (PWA)</span>
@@ -803,6 +826,18 @@
             <div class="flex gap-2">
               <button onclick="document.getElementById('reset-modal').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold" data-i18n="btnCancel">Cancel</button>
               <button onclick="confirmReset()" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold" data-i18n="btnDelete">Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 백업 복원 확인 모달 (Export/Import 지원) -->
+        <div id="import-confirm-modal" class="hidden absolute inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-5">
+          <div class="w-full bg-white rounded-3xl p-5 shadow-2xl space-y-3 text-center">
+            <p class="text-sm font-black text-slate-900" data-i18n="restoreTitle">Restore Backup?</p>
+            <p id="import-confirm-desc" class="text-xs text-slate-500" data-i18n="restoreDesc">This will replace your current local progress with the selected backup file.</p>
+            <div class="flex gap-2">
+              <button onclick="cancelImportBackup()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold" data-i18n="btnCancel">Cancel</button>
+              <button onclick="confirmImportBackup()" class="flex-1 py-2.5 rounded-xl bg-bora-600 text-white text-xs font-extrabold" data-i18n="btnRestore">Restore</button>
             </div>
           </div>
         </div>
@@ -958,10 +993,11 @@
   <script>
     /* =====================================================================
      * 1. 대한민국 10대 명소 & 문화 가이드 & SNS 프리셋 데이터
+     *    (고유 키를 spotId로 분리해 인도네시아어 객체 키 id와 충돌 원천 차단)
      * ===================================================================== */
     const KOREA_SPOTS = [
       {
-        id: 'gyeongbokgung', short: '🏯 Gyeongbok 경복궁', tracks: ['culture', 'culture2', 'basic'],
+        spotId: 'gyeongbokgung', short: '🏯 Gyeongbok 경복궁', tracks: ['culture', 'culture2', 'basic'],
         img: 'https://images.unsplash.com/photo-1611288618898-e2a93f848cf6?auto=format&fit=crop&w=1080&q=85',
         loc: 'Gyeongbokgung Palace, Seoul (경복궁)',
         ko: '한국의 전통은 정말 아름다워요.', roman: 'han-gu-gui jeon-tong-eun jeong-mal a-reum-da-wo-yo.',
@@ -971,7 +1007,7 @@
         id: { badge: 'Warisan Kerajaan · Seoul', title: '600 Tahun Kemegahan Joseon', desc: 'Atap Dancheong penuh warna berlatar Gunung Bukhansan.', meaning: 'Tradisi Korea sungguh sangat indah.', tip: 'Pakai Hanbok untuk masuk gratis ke istana!' }
       },
       {
-        id: 'seongsu', short: '☕ Seongsu 성수', tracks: ['cafe', 'unit3_seongsu'],
+        spotId: 'seongsu', short: '☕ Seongsu 성수', tracks: ['cafe', 'unit3_seongsu'],
         img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1080&q=85',
         loc: 'Seongsu-dong, Seoul (성수동)',
         ko: '분위기가 너무 좋아요.', roman: 'bun-wi-gi-ga neo-mu jo-a-yo.',
@@ -981,7 +1017,7 @@
         id: { badge: 'Distrik Kreatif · Seoul', title: 'Pabrik Bata Jadi Kafe Seni', desc: 'Pusat kafe estetik dan galeri desain di Seoul.', meaning: 'Suasananya sangat nyaman dan indah.', tip: 'Orang Korea suka Es Americano (아아) bahkan saat salju!' }
       },
       {
-        id: 'cheonggyecheon', short: '🌃 Cheonggye 청계천', tracks: ['airport', 'drama'],
+        spotId: 'cheonggyecheon', short: '🌃 Cheonggye 청계천', tracks: ['airport', 'drama'],
         img: 'https://images.unsplash.com/photo-1601621915196-2621bfb0cd6e?auto=format&fit=crop&w=1080&q=85',
         loc: 'Cheonggyecheon Stream, Seoul (청계천)',
         ko: '서울의 밤은 정말 빛나요.', roman: 'seo-u-rui ba-meun jeong-mal bin-na-yo.',
@@ -991,7 +1027,7 @@
         id: { badge: 'Oase Kota · Seoul', title: 'Sungai Damai di Tengah Kota', desc: 'Tempat jalan santai favorit di malam hari Seoul.', meaning: 'Malam di Seoul sungguh bersinar.', tip: 'Nikmati Festival Lentera Seoul setiap November.' }
       },
       {
-        id: 'hongdae', short: '🎤 Hongdae 홍대', tracks: ['kpop'],
+        spotId: 'hongdae', short: '🎤 Hongdae 홍대', tracks: ['kpop'],
         img: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1080&q=85',
         loc: 'Hongdae Street, Seoul (홍대)',
         ko: '열정이 가득한 거리예요!', roman: 'yeol-jeong-i ga-deu-kan geo-ri-ye-yo!',
@@ -1001,7 +1037,7 @@
         id: { badge: 'K-Pop · Seoul', title: 'Musik & Energi Tanpa Henti', desc: 'Penampilan indie dan tari K-Pop langsung setiap malam.', meaning: 'Jalanan ini penuh semangat!', tip: 'Ucapkan "잘한다!" untuk menyemangati penampil.' }
       },
       {
-        id: 'gwangjang', short: '🍲 Gwangjang 광장', tracks: ['streetfood', 'unit2_meal'],
+        spotId: 'gwangjang', short: '🍲 Gwangjang 광장', tracks: ['streetfood', 'unit2_meal'],
         img: 'https://images.unsplash.com/photo-1580651315530-69c8e0026377?auto=format&fit=crop&w=1080&q=85',
         loc: 'Gwangjang Market, Seoul (광장시장)',
         ko: '같이 먹으니까 더 맛있어요.', roman: 'ga-chi meo-geu-ni-kka deo ma-si-sseo-yo.',
@@ -1011,7 +1047,7 @@
         id: { badge: 'Kuliner · Seoul', title: 'Kehangatan Pasar Rakyat', desc: 'Pasar tradisional tertua di Korea.', meaning: 'Lebih enak saat makan bersama.', tip: 'Ucapkan "잘 먹겠습니다" sebelum makan.' }
       },
       {
-        id: 'bukchon', short: '✨ Bukchon 북촌', tracks: ['shopping'],
+        spotId: 'bukchon', short: '✨ Bukchon 북촌', tracks: ['shopping'],
         img: 'https://images.unsplash.com/photo-1669764372822-3cb8476d4f47?auto=format&fit=crop&w=1080&q=85',
         loc: 'Bukchon Hanok Village, Seoul (북촌 한옥마을)',
         ko: '오늘 하루도 수고했어요.', roman: 'o-neul ha-ru-do su-go-hae-sseo-yo.',
@@ -1021,7 +1057,7 @@
         id: { badge: 'Gaya Hidup · Seoul', title: 'Seni Apresiasi Harian', desc: 'Apresiasi tulus atas kerja keras setiap hari.', meaning: 'Kamu sudah bekerja keras hari ini.', tip: '"수고했어요" menghargai usaha seseorang.' }
       },
       {
-        id: 'jeju', short: '🏝️ Jeju 제주', tracks: ['travel'],
+        spotId: 'jeju', short: '🏝️ Jeju 제주', tracks: ['travel'],
         img: 'https://images.unsplash.com/photo-1579169825453-8d4b4653cc2c?auto=format&fit=crop&w=1080&q=85',
         loc: 'Jeju Island · Seongsan (제주도)',
         ko: '제주의 바다는 정말 평화로워요.', roman: 'je-ju-ui ba-da-neun jeong-mal pyeong-hwa-ro-wo-yo.',
@@ -1031,7 +1067,7 @@
         id: { badge: 'Pulau UNESCO · Jeju', title: 'Tebing Vulkanik & Laut Zamrud', desc: 'Terkenal dengan Gunung Hallasan dan jeruk manis.', meaning: 'Laut Jeju sungguh damai.', tip: '"혼저 옵서예" berarti Selamat Datang!' }
       },
       {
-        id: 'busan', short: '🌊 Busan 부산', tracks: ['friends'],
+        spotId: 'busan', short: '🌊 Busan 부산', tracks: ['friends'],
         img: 'https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=1080&q=85',
         loc: 'Busan · Haeundae & Gamcheon (부산)',
         ko: '부산 바다 보러 갈래요?', roman: 'bu-san ba-da bo-reo gal-lae-yo?',
@@ -1041,7 +1077,7 @@
         id: { badge: 'Kota Pesisir · Busan', title: 'Desa Warna & Cahaya Laut', desc: 'Desa Gamcheon dan pantai Haeundae.', meaning: 'Mau lihat laut di Busan?', tip: 'Dialek Busan terkenal hangat dan ramah.' }
       },
       {
-        id: 'gyeongju', short: '🏛️ Gyeongju 경주', tracks: [],
+        spotId: 'gyeongju', short: '🏛️ Gyeongju 경주', tracks: [],
         img: 'https://images.unsplash.com/photo-1717346486980-1944518800fb?auto=format&fit=crop&w=1080&q=85',
         loc: 'Gyeongju · Wolji & Bulguksa (경주)',
         ko: '천년의 역사가 살아 숨 쉬어요.', roman: 'cheon-nyeon-ui yeok-sa-ga sa-ra sum swi-eo-yo.',
@@ -1051,7 +1087,7 @@
         id: { badge: 'Ibu Kota Kuno · Gyeongju', title: '1.000 Tahun Kerajaan Silla', desc: 'Kuil Bulguksa dan Kolam Wolji yang memukau.', meaning: 'Sejarah seribu tahun hidup di sini.', tip: 'Datanglah saat senja ke Kolam Wolji.' }
       },
       {
-        id: 'jeonju', short: '🍵 Jeonju 전주', tracks: [],
+        spotId: 'jeonju', short: '🍵 Jeonju 전주', tracks: [],
         img: 'https://images.unsplash.com/photo-1668850443435-c01eec56c4e5?auto=format&fit=crop&w=1080&q=85',
         loc: 'Jeonju Hanok Village (전주 한옥마을)',
         ko: '따뜻한 한옥에서 차 한 잔 어때요?', roman: 'tta-tteu-tan ha-no-ge-seo cha han jan eo-ttae-yo?',
@@ -1263,9 +1299,18 @@
       return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
     function speakFromEl(el, r = 0.95) {
       if (!el) return;
       speakText(el.getAttribute('data-ko') || '', r);
+    }
+
+    function openQuizFromEl(el) {
+      if (!el) return;
+      openQuiz(el.getAttribute('data-lesson-id') || '');
     }
 
     /* =====================================================================
@@ -1319,11 +1364,11 @@
         document.getElementById('culture-spotlight-slot').innerHTML = `
           <div class="overflow-hidden rounded-3xl shadow-sm border border-bora-100 bg-white">
             <div class="relative bg-bora-100 overflow-hidden" style="height:176px;">
-              <img src="${spot.img}" alt="${spot.loc}" onerror="this.style.opacity='0'" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+              <img src="${escapeAttr(spot.img)}" alt="${escapeAttr(spot.loc)}" onerror="this.style.opacity='0'" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
               <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(180deg, rgba(15,23,42,0.22) 0%, rgba(15,23,42,0) 36%, rgba(15,23,42,0) 64%, rgba(15,23,42,0.52) 100%);"></div>
 
               <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                <span class="px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md text-bora-700 text-[10px] font-extrabold uppercase tracking-wider shadow-sm truncate">${loc.badge}</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md text-bora-700 text-[10px] font-extrabold uppercase tracking-wider shadow-sm truncate">${escapeHtml(loc.badge)}</span>
                 <div class="flex items-center gap-1 shrink-0">
                   <span class="px-2 py-0.5 rounded-full bg-slate-900/60 backdrop-blur-md text-[10px] font-bold text-white">${(state.hubSpotIdx % KOREA_SPOTS.length) + 1}/${KOREA_SPOTS.length}</span>
                   <button onclick="BoraCultureSns.stepHubSpot(-1)" class="w-6 h-6 rounded-full bg-white/95 hover:bg-white text-slate-700 shadow-sm flex items-center justify-center transition-colors" aria-label="Previous"><i class="fa-solid fa-chevron-left text-[9px]"></i></button>
@@ -1333,33 +1378,33 @@
 
               <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-900/65 backdrop-blur-md text-white text-[10px] font-bold truncate">
-                  <i class="fa-solid fa-location-dot text-bora-300"></i>${spot.loc}
+                  <i class="fa-solid fa-location-dot text-bora-300"></i>${escapeHtml(spot.loc)}
                 </span>
               </div>
             </div>
 
             <div class="p-3.5 space-y-2.5">
               <div class="flex gap-1 overflow-x-auto no-scrollbar">
-                ${KOREA_SPOTS.map((s, i) => `<button onclick="BoraCultureSns.selectHubSpot(${i})" class="px-2.5 py-1 rounded-xl text-[10px] font-extrabold shrink-0 transition-all ${i === state.hubSpotIdx ? 'bg-bora-600 text-white shadow-sm' : 'bg-bora-50 text-slate-600 hover:bg-bora-100'}">${s.short}</button>`).join('')}
+                ${KOREA_SPOTS.map((s, i) => `<button onclick="BoraCultureSns.selectHubSpot(${i})" class="px-2.5 py-1 rounded-xl text-[10px] font-extrabold shrink-0 transition-all ${i === state.hubSpotIdx ? 'bg-bora-600 text-white shadow-sm' : 'bg-bora-50 text-slate-600 hover:bg-bora-100'}">${escapeHtml(s.short)}</button>`).join('')}
               </div>
 
               <div>
-                <h3 class="text-[15px] font-black text-slate-900 leading-snug">${loc.title}</h3>
-                <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">${loc.desc}</p>
+                <h3 class="text-[15px] font-black text-slate-900 leading-snug">${escapeHtml(loc.title)}</h3>
+                <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">${escapeHtml(loc.desc)}</p>
               </div>
 
               <div class="bg-bora-50 border border-bora-100 rounded-2xl p-2.5 flex items-center justify-between gap-2">
                 <div class="min-w-0">
-                  <p class="bcs-serif text-sm font-bold text-slate-900 truncate">${spot.ko}</p>
-                  <p class="text-[10px] text-slate-500 font-medium truncate">${loc.meaning}</p>
+                  <p class="bcs-serif text-sm font-bold text-slate-900 truncate">${escapeHtml(spot.ko)}</p>
+                  <p class="text-[10px] text-slate-500 font-medium truncate">${escapeHtml(loc.meaning)}</p>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
-                  <button onclick="BoraCultureSns.speakHubSpot()" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-bora-100 border border-bora-200 text-bora-700 text-[10px] font-black shadow-sm transition-colors"><i class="fa-solid fa-volume-high mr-1"></i>${copy.listen}</button>
+                  <button onclick="BoraCultureSns.speakHubSpot()" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-bora-100 border border-bora-200 text-bora-700 text-[10px] font-black shadow-sm transition-colors"><i class="fa-solid fa-volume-high mr-1"></i>${escapeHtml(copy.listen)}</button>
                   <button onclick="BoraCultureSns.openStudioFromHub()" class="px-2.5 py-1.5 rounded-xl bg-bora-600 hover:bg-bora-700 text-white text-[10px] font-black shadow-sm transition-colors" title="Create SNS Card"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
                 </div>
               </div>
 
-              <p class="text-[10px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 font-semibold leading-snug">💡 ${loc.tip}</p>
+              <p class="text-[10px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 font-semibold leading-snug">💡 ${escapeHtml(loc.tip)}</p>
             </div>
           </div>`;
 
@@ -1413,8 +1458,8 @@
 
         document.getElementById('discover-photo-grid').innerHTML = KOREA_SPOTS.map((s, i) => `
           <button onclick="BoraCultureSns.openStudioFromSpot(${i})" class="rounded-2xl overflow-hidden border border-bora-100 bg-white text-left shadow-sm">
-            <img src="${s.img}" alt="${escapeAttr(s.loc)}" class="w-full h-28 object-cover" />
-            <div class="p-2"><p class="text-[11px] font-black text-slate-900 truncate">${s.short}</p><p class="text-[10px] text-slate-500 truncate">${s.ko}</p></div>
+            <img src="${escapeAttr(s.img)}" alt="${escapeAttr(s.loc)}" class="w-full h-28 object-cover" />
+            <div class="p-2"><p class="text-[11px] font-black text-slate-900 truncate">${escapeHtml(s.short)}</p><p class="text-[10px] text-slate-500 truncate">${escapeHtml(s.ko)}</p></div>
           </button>`).join('');
       }
 
@@ -1862,7 +1907,7 @@
         applyPreset(i) {
           const p = PHRASE_PRESETS[i]; if (!p) return;
           state.ko = p.ko; state.roman = p.roman; state.meaning = p[state.lang] || p.en;
-          const mi = KOREA_SPOTS.findIndex((s) => s.id === p.spotId);
+          const mi = KOREA_SPOTS.findIndex((s) => s.spotId === p.spotId);
           if (mi >= 0 && !state.customPhotoUrl) {
             state.studioSpotIdx = mi; state.location = KOREA_SPOTS[mi].loc; state.note = (KOREA_SPOTS[mi][state.lang] || KOREA_SPOTS[mi].en).tip;
           }
@@ -1973,7 +2018,9 @@
         speakTitle: 'Speaking & Listening Studio', speakDesc: 'Listen at 1.0x or slow speed (🐢 0.65x) and shadow aloud.', btnPlayAll: 'Play All', btnStop: 'Stop',
         goalUpdatedToast: '🎯 Starting track set: {track}',
         profileTitle: 'My Progress', btnGoal: 'Goal', statStreak: 'Streak', statXp: 'Total XP',
-        btnVerify: 'Verify', btnReset: 'Reset', btnInstallPwa: 'Install Offline App (PWA)',
+        btnVerify: 'Verify', btnExport: 'Export', btnImport: 'Import', btnReset: 'Reset', btnInstallPwa: 'Install Offline App (PWA)',
+        restoreTitle: 'Restore Backup?', restoreDesc: 'This will replace your current local progress with the selected backup file.', btnRestore: 'Restore',
+        exportDone: '💾 Backup JSON downloaded!', importDone: '✅ Backup restored successfully!', importInvalid: '⚠️ Invalid BoraKorean backup file.',
         legalSectionTitle: 'About & Legal', btnAbout: 'About', btnPrivacy: 'Privacy', btnTerms: 'Terms', btnContact: 'Contact',
         quizPrompt: 'Choose the correct meaning', btnDone: 'Done →', cultureNoteLabel: 'Culture Note',
         btnSkip: 'Skip', onbTitle: "What's your main goal?", goalTravel: 'Travel', goalShop: 'Shopping', goalBasics: 'Basics',
@@ -2012,7 +2059,9 @@
         speakTitle: 'Estudio de Habla y Escucha', speakDesc: 'Escucha a 1.0x o lento (🐢 0.65x) y repite en voz alta.', btnPlayAll: 'Reproducir todo', btnStop: 'Detener',
         goalUpdatedToast: '🎯 Meta actualizada: {track}',
         profileTitle: 'Mi progreso', btnGoal: 'Meta', statStreak: 'Racha', statXp: 'XP Total',
-        btnVerify: 'Verificar', btnReset: 'Reiniciar', btnInstallPwa: 'Instalar App Sin Conexión (PWA)',
+        btnVerify: 'Verificar', btnExport: 'Exportar', btnImport: 'Importar', btnReset: 'Reiniciar', btnInstallPwa: 'Instalar App Sin Conexión (PWA)',
+        restoreTitle: '¿Restaurar copia de seguridad?', restoreDesc: 'Esto reemplazará tu progreso local actual con el archivo seleccionado.', btnRestore: 'Restaurar',
+        exportDone: '💾 ¡Copia JSON descargada!', importDone: '✅ ¡Progreso restaurado con éxito!', importInvalid: '⚠️ Archivo de respaldo no válido.',
         legalSectionTitle: 'Acerca y Legal', btnAbout: 'Acerca', btnPrivacy: 'Privacidad', btnTerms: 'Términos', btnContact: 'Contacto',
         quizPrompt: 'Elige el significado correcto', btnDone: 'Listo →', cultureNoteLabel: 'Nota cultural',
         btnSkip: 'Omitir', onbTitle: '¿Cuál es tu meta principal?', goalTravel: 'Viaje', goalShop: 'Compras', goalBasics: 'Básicos',
@@ -2051,7 +2100,9 @@
         speakTitle: 'Phòng luyện Nói & Nghe', speakDesc: 'Nghe tốc độ 1.0x hoặc chậm (🐢 0.65x) và đọc theo.', btnPlayAll: 'Phát tất cả', btnStop: 'Dừng lại',
         goalUpdatedToast: '🎯 Đã chọn chủ đề: {track}',
         profileTitle: 'Tiến độ của tôi', btnGoal: 'Mục tiêu', statStreak: 'Chuỗi ngày', statXp: 'Tổng XP',
-        btnVerify: 'Kiểm tra', btnReset: 'Đặt lại', btnInstallPwa: 'Cài đặt ứng dụng Offline (PWA)',
+        btnVerify: 'Kiểm tra', btnExport: 'Xuất file', btnImport: 'Nhập file', btnReset: 'Đặt lại', btnInstallPwa: 'Cài đặt ứng dụng Offline (PWA)',
+        restoreTitle: 'Khôi phục bản sao lưu?', restoreDesc: 'Tiến độ hiện tại trên máy sẽ được thay thế bằng tệp sao lưu đã chọn.', btnRestore: 'Khôi phục',
+        exportDone: '💾 Đã tải tệp sao lưu JSON!', importDone: '✅ Đã khôi phục tiến độ thành công!', importInvalid: '⚠️ Tệp sao lưu BoraKorean không hợp lệ.',
         legalSectionTitle: 'Giới thiệu & Pháp lý', btnAbout: 'Giới thiệu', btnPrivacy: 'Bảo mật', btnTerms: 'Điều khoản', btnContact: 'Liên hệ',
         quizPrompt: 'Chọn nghĩa đúng', btnDone: 'Hoàn thành →', cultureNoteLabel: 'Ghi chú văn hóa',
         btnSkip: 'Bỏ qua', onbTitle: 'Mục tiêu chính của bạn là gì?', goalTravel: 'Du lịch', goalShop: 'Mua sắm', goalBasics: 'Cơ bản',
@@ -2090,7 +2141,9 @@
         speakTitle: 'Studio Bicara & Dengar', speakDesc: 'Dengarkan 1.0x atau pelan (🐢 0.65x) lalu tirukan.', btnPlayAll: 'Putar Semua', btnStop: 'Berhenti',
         goalUpdatedToast: '🎯 Topik dipilih: {track}',
         profileTitle: 'Progres Saya', btnGoal: 'Target', statStreak: 'Beruntun', statXp: 'Total XP',
-        btnVerify: 'Verifikasi', btnReset: 'Reset', btnInstallPwa: 'Pasang Aplikasi Offline (PWA)',
+        btnVerify: 'Verifikasi', btnExport: 'Ekspor', btnImport: 'Impor', btnReset: 'Reset', btnInstallPwa: 'Pasang Aplikasi Offline (PWA)',
+        restoreTitle: 'Pulihkan Cadangan?', restoreDesc: 'Progres lokal saat ini akan diganti dengan file cadangan yang dipilih.', btnRestore: 'Pulihkan',
+        exportDone: '💾 File cadangan JSON diunduh!', importDone: '✅ Cadangan berhasil dipulihkan!', importInvalid: '⚠️ File cadangan BoraKorean tidak valid.',
         legalSectionTitle: 'Tentang & Legal', btnAbout: 'Tentang', btnPrivacy: 'Privasi', btnTerms: 'Ketentuan', btnContact: 'Kontak',
         quizPrompt: 'Pilih arti yang benar', btnDone: 'Selesai →', cultureNoteLabel: 'Catatan Budaya',
         btnSkip: 'Lewati', onbTitle: 'Apa tujuan utama Anda?', goalTravel: 'Wisata', goalShop: 'Belanja', goalBasics: 'Dasar',
@@ -2112,7 +2165,7 @@
       }
     };
 
-    // 13개 전체 트랙 (4개 국어 번역 + 문화 팁 완비)
+    // 13개 전체 트랙 (4개 국어 번역 + 문화 팁 완비, 고유 키 lessonId로 id 충돌 완전 해결)
     const TRACKS = {
       cafe: {
         loc: 'Seongsu-dong, Seoul',
@@ -2127,7 +2180,7 @@
         },
         items: [
           {
-            id: 'c1', lv: 1, ko: '아아 한 잔 주세요.', roman: 'a-a han jan ju-se-yo.',
+            lessonId: 'c1', lv: 1, ko: '아아 한 잔 주세요.', roman: 'a-a han jan ju-se-yo.',
             en: 'One Iced Americano, please.', es: 'Un americano helado, por favor.', vi: 'Cho tôi một ly Americano đá.', id: 'Tolong satu Es Americano.',
             note: {
               en: "아아 is short for 아이스 아메리카노, Korea's #1 cafe drink.",
@@ -2137,7 +2190,7 @@
             }
           },
           {
-            id: 'c2', lv: 1, ko: '매장에서 먹고 갈게요.', roman: 'mae-jang-e-seo meok-go gal-ge-yo.',
+            lessonId: 'c2', lv: 1, ko: '매장에서 먹고 갈게요.', roman: 'mae-jang-e-seo meok-go gal-ge-yo.',
             en: 'For here, please.', es: 'Para tomar aquí, por favor.', vi: 'Tôi dùng tại quán nhé.', id: 'Minum di sini, ya.',
             note: {
               en: 'Used when drinking inside the cafe.',
@@ -2147,7 +2200,7 @@
             }
           },
           {
-            id: 'c3', lv: 2, ko: '덜 달게 해주세요.', roman: 'deol dal-ge hae-ju-se-yo.',
+            lessonId: 'c3', lv: 2, ko: '덜 달게 해주세요.', roman: 'deol dal-ge hae-ju-se-yo.',
             en: 'Please make it less sweet.', es: 'Hazlo menos dulce, por favor.', vi: 'Làm ít ngọt giúp tôi nhé.', id: 'Tolong buat kurang manis.',
             note: {
               en: '덜 means "less". Very helpful for lattes and fruit ades.',
@@ -2171,7 +2224,7 @@
         },
         items: [
           {
-            id: 'sf1', lv: 1, ko: '안 맵게 해주세요.', roman: 'an maep-ge hae-ju-se-yo.',
+            lessonId: 'sf1', lv: 1, ko: '안 맵게 해주세요.', roman: 'an maep-ge hae-ju-se-yo.',
             en: 'Please make it not spicy.', es: 'Sin picante, por favor.', vi: 'Làm không cay giúp tôi nhé.', id: 'Tolong buat tidak pedas.',
             note: {
               en: 'Essential phrase when ordering tteokbokki or stews in Korea.',
@@ -2181,7 +2234,7 @@
             }
           },
           {
-            id: 'sf2', lv: 1, ko: '여기 계산해 주세요.', roman: 'yeo-gi gye-san-hae ju-se-yo.',
+            lessonId: 'sf2', lv: 1, ko: '여기 계산해 주세요.', roman: 'yeo-gi gye-san-hae ju-se-yo.',
             en: 'Check, please.', es: 'La cuenta, por favor.', vi: 'Tính tiền giúp tôi với ạ.', id: 'Tolong hitung tagihannya.',
             note: {
               en: 'In Korea, you usually pay at the counter near the exit.',
@@ -2205,7 +2258,7 @@
         },
         items: [
           {
-            id: 'tr1', lv: 1, ko: '2호선 어디서 타요?', roman: 'i-ho-seon eo-di-seo ta-yo?',
+            lessonId: 'tr1', lv: 1, ko: '2호선 어디서 타요?', roman: 'i-ho-seon eo-di-seo ta-yo?',
             en: 'Where do I take Subway Line 2?', es: '¿Dónde tomo la Línea 2 del metro?', vi: 'Đi tuyến tàu điện số 2 ở đâu ạ?', id: 'Di mana saya naik Subway Jalur 2?',
             note: {
               en: 'Line 2 (green) connects Hongdae, Gangnam, and Seongsu.',
@@ -2215,7 +2268,7 @@
             }
           },
           {
-            id: 'tr2', lv: 2, ko: '여기서 내려 주세요.', roman: 'yeo-gi-seo nae-ryeo ju-se-yo.',
+            lessonId: 'tr2', lv: 2, ko: '여기서 내려 주세요.', roman: 'yeo-gi-seo nae-ryeo ju-se-yo.',
             en: 'Please drop me off here.', es: 'Déjeme aquí, por favor.', vi: 'Cho tôi xuống ở đây nhé.', id: 'Tolong turunkan saya di sini.',
             note: {
               en: 'Polite phrase to tell a Korean taxi driver when arriving.',
@@ -2239,7 +2292,7 @@
         },
         items: [
           {
-            id: 's1', lv: 1, ko: '이거 얼마예요?', roman: 'i-geo eol-ma-ye-yo?',
+            lessonId: 's1', lv: 1, ko: '이거 얼마예요?', roman: 'i-geo eol-ma-ye-yo?',
             en: 'How much is this?', es: '¿Cuánto cuesta esto?', vi: 'Cái này bao nhiêu tiền ạ?', id: 'Berapa harga ini?',
             note: {
               en: 'Essential at traditional markets, pop-ups, and boutiques.',
@@ -2249,7 +2302,7 @@
             }
           },
           {
-            id: 's2', lv: 2, ko: '카드 결제 되나요?', roman: 'ka-deu gyeol-je doe-na-yo?',
+            lessonId: 's2', lv: 2, ko: '카드 결제 되나요?', roman: 'ka-deu gyeol-je doe-na-yo?',
             en: 'Can I pay by card?', es: '¿Puedo pagar con tarjeta?', vi: 'Có thanh toán bằng thẻ được không ạ?', id: 'Bisakah bayar dengan kartu?',
             note: {
               en: 'Korea is nearly cashless—cards work almost everywhere.',
@@ -2273,7 +2326,7 @@
         },
         items: [
           {
-            id: 'fr1', lv: 1, ko: '만나서 반가워요!', roman: 'man-na-seo ban-ga-wo-yo!',
+            lessonId: 'fr1', lv: 1, ko: '만나서 반가워요!', roman: 'man-na-seo ban-ga-wo-yo!',
             en: 'Nice to meet you!', es: '¡Mucho gusto en conocerte!', vi: 'Rất vui được gặp bạn!', id: 'Senang bertemu dengan Anda!',
             note: {
               en: 'Pair with a gentle nod for a warm first impression.',
@@ -2283,7 +2336,7 @@
             }
           },
           {
-            id: 'fr2', lv: 2, ko: '부산 바다 보러 갈래요?', roman: 'bu-san ba-da bo-reo gal-lae-yo?',
+            lessonId: 'fr2', lv: 2, ko: '부산 바다 보러 갈래요?', roman: 'bu-san ba-da bo-reo gal-lae-yo?',
             en: 'Want to go see the sea in Busan?', es: '¿Vamos a ver el mar en Busán?', vi: 'Đi ngắm biển Busan cùng mình nhé?', id: 'Mau pergi melihat laut di Busan?',
             note: {
               en: '-(으)ㄹ래요? is a friendly way to suggest plans.',
@@ -2307,7 +2360,7 @@
         },
         items: [
           {
-            id: 'b1', lv: 1, ko: '안녕하세요.', roman: 'an-nyeong-ha-se-yo.',
+            lessonId: 'b1', lv: 1, ko: '안녕하세요.', roman: 'an-nyeong-ha-se-yo.',
             en: 'Hello. (polite)', es: 'Hola. (formal)', vi: 'Xin chào. (lịch sự)', id: 'Halo. (sopan)',
             note: {
               en: 'Literally asks "Are you at peace?" — works morning, noon, and night.',
@@ -2317,7 +2370,7 @@
             }
           },
           {
-            id: 'b2', lv: 1, ko: '정말 감사합니다.', roman: 'jeong-mal gam-sa-ham-ni-da.',
+            lessonId: 'b2', lv: 1, ko: '정말 감사합니다.', roman: 'jeong-mal gam-sa-ham-ni-da.',
             en: 'Thank you very much.', es: 'Muchas gracias.', vi: 'Cảm ơn bạn rất nhiều.', id: 'Terima kasih banyak.',
             note: {
               en: 'Adding 정말 (really) makes your thanks feel deeply sincere.',
@@ -2341,7 +2394,7 @@
         },
         items: [
           {
-            id: 'a1', lv: 1, ko: '공항철도 어디서 타요?', roman: 'gong-hang-cheol-do eo-di-seo ta-yo?',
+            lessonId: 'a1', lv: 1, ko: '공항철도 어디서 타요?', roman: 'gong-hang-cheol-do eo-di-seo ta-yo?',
             en: 'Where is the Airport Railroad?', es: '¿Dónde tomo el tren del aeropuerto?', vi: 'Đi tàu sân bay ở đâu ạ?', id: 'Di mana naik kereta bandara?',
             note: {
               en: 'AREX connects Incheon Airport directly to Seoul Station.',
@@ -2351,7 +2404,7 @@
             }
           },
           {
-            id: 'a2', lv: 2, ko: '유심 여기서 살 수 있어요?', roman: 'yu-sim yeo-gi-seo sal su i-sseo-yo?',
+            lessonId: 'a2', lv: 2, ko: '유심 여기서 살 수 있어요?', roman: 'yu-sim yeo-gi-seo sal su i-sseo-yo?',
             en: 'Can I buy a SIM card here?', es: '¿Puedo comprar una tarjeta SIM aquí?', vi: 'Tôi có thể mua SIM ở đây không?', id: 'Bisakah saya beli kartu SIM di sini?',
             note: {
               en: '유심 (USIM) is understood everywhere at Incheon Airport.',
@@ -2375,7 +2428,7 @@
         },
         items: [
           {
-            id: 'm1', lv: 1, ko: '밥 먹었어요?', roman: 'bap meo-geo-sseo-yo?',
+            lessonId: 'm1', lv: 1, ko: '밥 먹었어요?', roman: 'bap meo-geo-sseo-yo?',
             en: 'Have you eaten?', es: '¿Ya comiste?', vi: 'Bạn đã ăn cơm chưa?', id: 'Apakah Anda sudah makan?',
             note: {
               en: "Korea's warmest everyday greeting — meaning “How are you?”",
@@ -2385,7 +2438,7 @@
             }
           },
           {
-            id: 'm2', lv: 1, ko: '잘 먹겠습니다!', roman: 'jal meok-ge-sseum-ni-da!',
+            lessonId: 'm2', lv: 1, ko: '잘 먹겠습니다!', roman: 'jal meok-ge-sseum-ni-da!',
             en: 'Thank you for the meal! (before eating)', es: '¡Gracias por la comida! (antes de comer)', vi: 'Chúc ngon miệng / Cảm ơn vì bữa ăn!', id: 'Terima kasih atas makanannya! (sebelum makan)',
             note: {
               en: 'Said before starting a meal to honor whoever cooked or treated.',
@@ -2409,7 +2462,7 @@
         },
         items: [
           {
-            id: 'ss1', lv: 2, ko: '분위기가 너무 좋아요.', roman: 'bun-wi-gi-ga neo-mu jo-a-yo.',
+            lessonId: 'ss1', lv: 2, ko: '분위기가 너무 좋아요.', roman: 'bun-wi-gi-ga neo-mu jo-a-yo.',
             en: 'The atmosphere is so lovely.', es: 'El ambiente es encantador.', vi: 'Không khí ở đây thật tuyệt vời.', id: 'Suasananya sangat nyaman dan indah.',
             note: {
               en: '분위기 (atmosphere/vibe) is a favorite word among young Koreans.',
@@ -2419,7 +2472,7 @@
             }
           },
           {
-            id: 'ss2', lv: 2, ko: '제일 인기 있는 메뉴가 뭐예요?', roman: 'je-il in-gi in-neun me-nyu-ga mwo-ye-yo?',
+            lessonId: 'ss2', lv: 2, ko: '제일 인기 있는 메뉴가 뭐예요?', roman: 'je-il in-gi in-neun me-nyu-ga mwo-ye-yo?',
             en: 'What is the most popular menu item?', es: '¿Cuál es el menú más popular?', vi: 'Món nào nổi tiếng nhất ở đây ạ?', id: 'Apa menu yang paling populer?',
             note: {
               en: 'Great for Korean bakery cafes with seasonal signature drinks.',
@@ -2443,7 +2496,7 @@
         },
         items: [
           {
-            id: 'd1', lv: 2, ko: '오늘 하루도 수고했어요.', roman: 'o-neul ha-ru-do su-go-hae-sseo-yo.',
+            lessonId: 'd1', lv: 2, ko: '오늘 하루도 수고했어요.', roman: 'o-neul ha-ru-do su-go-hae-sseo-yo.',
             en: 'You worked hard today.', es: 'Te esforzaste mucho hoy.', vi: 'Hôm nay bạn đã vất vả rồi.', id: 'Kamu sudah bekerja keras hari ini.',
             note: {
               en: "A beloved Korean line that comforts someone at day's end.",
@@ -2453,7 +2506,7 @@
             }
           },
           {
-            id: 'd2', lv: 3, ko: '괜찮아요, 다 잘 될 거예요.', roman: 'gwaen-cha-na-yo, da jal doel geo-ye-yo.',
+            lessonId: 'd2', lv: 3, ko: '괜찮아요, 다 잘 될 거예요.', roman: 'gwaen-cha-na-yo, da jal doel geo-ye-yo.',
             en: "It's okay, everything will be fine.", es: 'Está bien, todo saldrá bien.', vi: 'Không sao đâu, mọi chuyện sẽ ổn thôi.', id: 'Tidak apa-apa, semuanya akan baik-baik saja.',
             note: {
               en: '다 잘 될 거예요 brings warmth and encouragement.',
@@ -2477,7 +2530,7 @@
         },
         items: [
           {
-            id: 'k1', lv: 1, ko: '최애가 누구예요?', roman: 'choe-ae-ga nu-gu-ye-yo?',
+            lessonId: 'k1', lv: 1, ko: '최애가 누구예요?', roman: 'choe-ae-ga nu-gu-ye-yo?',
             en: 'Who is your bias?', es: '¿Quién es tu bias favorito?', vi: 'Bias của bạn là ai thế?', id: 'Siapa bias kamu?',
             note: {
               en: '최애 means "ultimate favorite" (최고로 애정하는).',
@@ -2487,7 +2540,7 @@
             }
           },
           {
-            id: 'k2', lv: 2, ko: '컴백 너무 기대돼요!', roman: 'keom-baek neo-mu gi-dae-dwae-yo!',
+            lessonId: 'k2', lv: 2, ko: '컴백 너무 기대돼요!', roman: 'keom-baek neo-mu gi-dae-dwae-yo!',
             en: "I'm so excited for the comeback!", es: '¡Qué emoción por el comeback!', vi: 'Mình cực kỳ mong chờ màn comeback!', id: 'Aku sangat menantikan comeback-nya!',
             note: {
               en: '기대돼요 expresses joyful anticipation for any event.',
@@ -2511,7 +2564,7 @@
         },
         items: [
           {
-            id: 'cu1', lv: 2, ko: '한국의 전통은 정말 아름다워요.', roman: 'han-gu-gui jeon-tong-eun jeong-mal a-reum-da-wo-yo.',
+            lessonId: 'cu1', lv: 2, ko: '한국의 전통은 정말 아름다워요.', roman: 'han-gu-gui jeon-tong-eun jeong-mal a-reum-da-wo-yo.',
             en: 'Korean tradition is truly beautiful.', es: 'La tradición coreana es realmente hermosa.', vi: 'Truyền thống Hàn Quốc thật sự rất đẹp.', id: 'Tradisi Korea sungguh sangat indah.',
             note: {
               en: '아름다워요 is used for breathtaking scenery, art, and heritage.',
@@ -2521,7 +2574,7 @@
             }
           },
           {
-            id: 'cu2', lv: 3, ko: '천년의 역사가 살아 숨 쉬어요.', roman: 'cheon-nyeon-ui yeok-sa-ga sa-ra sum swi-eo-yo.',
+            lessonId: 'cu2', lv: 3, ko: '천년의 역사가 살아 숨 쉬어요.', roman: 'cheon-nyeon-ui yeok-sa-ga sa-ra sum swi-eo-yo.',
             en: 'A thousand years of history lives here.', es: 'Mil años de historia viven aquí.', vi: 'Lịch sử ngàn năm sống động nơi đây.', id: 'Sejarah seribu tahun hidup di sini.',
             note: {
               en: 'A poetic expression often used for Gyeongju and royal palaces.',
@@ -2545,7 +2598,7 @@
         },
         items: [
           {
-            id: 'et1', lv: 1, ko: '잠시만요, 지나갈게요.', roman: 'jam-si-man-yo, ji-na-gal-ge-yo.',
+            lessonId: 'et1', lv: 1, ko: '잠시만요, 지나갈게요.', roman: 'jam-si-man-yo, ji-na-gal-ge-yo.',
             en: 'Excuse me, coming through.', es: 'Disculpe, permiso para pasar.', vi: 'Xin lỗi, cho tôi đi qua nhờ chút ạ.', id: 'Permisi, saya numpang lewat.',
             note: {
               en: 'Super useful on crowded Seoul subways and busy streets.',
@@ -2555,7 +2608,7 @@
             }
           },
           {
-            id: 'et2', lv: 2, ko: '사진 찍어도 될까요?', roman: 'sa-jin jji-geo-do doel-kka-yo?',
+            lessonId: 'et2', lv: 2, ko: '사진 찍어도 될까요?', roman: 'sa-jin jji-geo-do doel-kka-yo?',
             en: 'May I take a photo?', es: '¿Puedo tomar una foto?', vi: 'Tôi chụp ảnh được không ạ?', id: 'Bolehkah saya mengambil foto?',
             note: {
               en: 'Always polite to ask in Hanok alleys, galleries, and small cafes.',
@@ -2717,8 +2770,16 @@
     let activeRpType = 'cafe';
     let activeRpStep = 0;
     let deferredPwaPrompt = null;
+    let pendingImportData = null;
     let hCho = 0, hJung = 0, hJong = 0, cGrp = 'basic', vGrp = 'basic', traceOn = true;
 
+    // 다국어 UI 문자열 조회 헬퍼
+    function t(key) {
+      const dict = APP_I18N[appLang] || APP_I18N.en;
+      return dict[key] !== undefined ? dict[key] : (APP_I18N.en[key] || key);
+    }
+
+    // 한글 조합기 상수 (초성 19 · 중성 21 · 주요 받침 8)
     const CHO_ALL = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
     const CHO_BASIC = ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
     const CHO_DOUBLE = ['ㄲ','ㄸ','ㅃ','ㅆ','ㅉ'];
@@ -2727,12 +2788,16 @@
     const JUNG_BASIC = ['ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ','ㅜ','ㅠ','ㅡ','ㅣ'];
     const JUNG_COMP = ['ㅐ','ㅒ','ㅔ','ㅖ','ㅘ','ㅙ','ㅚ','ㅝ','ㅞ','ㅟ','ㅢ'];
     const JUNG_ROM = ['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
-    const JONG_OPTS = [{ ch: '', idx: 0, rom: '', lbl: 'None' }, { ch: 'ㄱ', idx: 1, rom: 'k', lbl: 'ㄱ' }, { ch: 'ㄴ', idx: 4, rom: 'n', lbl: 'ㄴ' }, { ch: 'ㄹ', idx: 8, rom: 'l', lbl: 'ㄹ' }, { ch: 'ㅁ', idx: 16, rom: 'm', lbl: 'ㅁ' }, { ch: 'ㅂ', idx: 17, rom: 'p', lbl: 'ㅂ' }, { ch: 'ㅅ', idx: 19, rom: 't', lbl: 'ㅅ' }, { ch: 'ㅇ', idx: 21, rom: 'ng', lbl: 'ㅇ' }];
-
-    function t(key) {
-      const dict = APP_I18N[appLang] || APP_I18N.en;
-      return dict[key] || APP_I18N.en[key] || key;
-    }
+    const JONG_OPTS = [
+      { idx: 0, ch: '', lbl: 'None', rom: '' },
+      { idx: 1, ch: 'ㄱ', lbl: 'ㄱ (k)', rom: 'k' },
+      { idx: 4, ch: 'ㄴ', lbl: 'ㄴ (n)', rom: 'n' },
+      { idx: 7, ch: 'ㄷ', lbl: 'ㄷ (t)', rom: 't' },
+      { idx: 8, ch: 'ㄹ', lbl: 'ㄹ (l)', rom: 'l' },
+      { idx: 16, ch: 'ㅁ', lbl: 'ㅁ (m)', rom: 'm' },
+      { idx: 17, ch: 'ㅂ', lbl: 'ㅂ (p)', rom: 'p' },
+      { idx: 21, ch: 'ㅇ', lbl: 'ㅇ (ng)', rom: 'ng' }
+    ];
 
     // localStorage 로드 & 날짜 경계 정합성 보정
     function loadProgress() {
@@ -2911,7 +2976,7 @@
       const trBadge = data.badge[appLang] || data.badge.en;
       const trGoal = data.goal[appLang] || data.goal.en;
 
-      const nextLesson = data.items.find((i) => !doneIds.has(i.id)) || data.items[0];
+      const nextLesson = data.items.find((i) => !doneIds.has(i.lessonId)) || data.items[0];
       document.getElementById('continue-title').textContent = nextLesson.ko;
       document.getElementById('continue-sub').textContent = `${nextLesson[appLang] || nextLesson.en} · ${trTitle}`;
       document.getElementById('track-badge').textContent = trBadge;
@@ -2919,7 +2984,7 @@
       document.getElementById('track-goal').textContent = trGoal;
       document.getElementById('track-location').textContent = data.loc;
       document.getElementById('track-banner-img').src = data.img;
-      document.getElementById('track-progress').textContent = `${data.items.filter((i) => doneIds.has(i.id)).length}/${data.items.length}`;
+      document.getElementById('track-progress').textContent = `${data.items.filter((i) => doneIds.has(i.lessonId)).length}/${data.items.length}`;
 
       const listEl = document.getElementById('lesson-track');
       if (!list.length) {
@@ -2928,12 +2993,12 @@
         listEl.innerHTML = list.map((it) => {
           const meaning = it[appLang] || it.en;
           return `
-            <div onclick="openQuiz('${it.id}')" class="cursor-pointer bg-white hover:bg-bora-50/50 rounded-2xl p-3.5 border border-bora-100 shadow-sm flex items-center justify-between gap-3">
+            <div data-lesson-id="${escapeAttr(it.lessonId)}" onclick="openQuizFromEl(this)" class="cursor-pointer bg-white hover:bg-bora-50/50 rounded-2xl p-3.5 border border-bora-100 shadow-sm flex items-center justify-between gap-3">
               <div class="min-w-0">
-                <div class="flex items-center gap-1.5 mb-0.5"><span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-bora-50 text-bora-700">LV.${it.lv}</span>${doneIds.has(it.id) ? `<span class="text-[10px] font-extrabold text-emerald-600">✓ ${t('doneBadge')}</span>` : ''}</div>
-                <p class="text-sm font-black text-slate-900 truncate">${it.ko}</p>
-                ${showRoman ? `<p class="text-[11px] font-semibold text-bora-600 truncate">${it.roman}</p>` : ''}
-                <p class="text-xs text-slate-500 truncate">${meaning}</p>
+                <div class="flex items-center gap-1.5 mb-0.5"><span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-bora-50 text-bora-700">LV.${it.lv}</span>${doneIds.has(it.lessonId) ? `<span class="text-[10px] font-extrabold text-emerald-600">✓ ${escapeHtml(t('doneBadge'))}</span>` : ''}</div>
+                <p class="text-sm font-black text-slate-900 truncate">${escapeHtml(it.ko)}</p>
+                ${showRoman ? `<p class="text-[11px] font-semibold text-bora-600 truncate">${escapeHtml(it.roman)}</p>` : ''}
+                <p class="text-xs text-slate-500 truncate">${escapeHtml(meaning)}</p>
               </div>
               <button data-ko="${escapeAttr(it.ko)}" onclick="event.stopPropagation(); speakFromEl(this)" class="w-9 h-9 rounded-xl bg-bora-50 text-bora-600 flex items-center justify-center shrink-0" aria-label="Listen"><i class="fa-solid fa-volume-high text-xs"></i></button>
             </div>`;
@@ -2944,9 +3009,9 @@
         const meaning = it[appLang] || it.en;
         return `
           <div class="bg-white rounded-2xl p-3.5 border border-bora-100 shadow-sm space-y-2">
-            <p class="text-sm font-black text-slate-900">${it.ko}</p>
-            ${showRoman ? `<p class="text-[11px] font-semibold text-bora-600">${it.roman}</p>` : ''}
-            <p class="text-xs text-slate-500">${meaning}</p>
+            <p class="text-sm font-black text-slate-900">${escapeHtml(it.ko)}</p>
+            ${showRoman ? `<p class="text-[11px] font-semibold text-bora-600">${escapeHtml(it.roman)}</p>` : ''}
+            <p class="text-xs text-slate-500">${escapeHtml(meaning)}</p>
             <div class="flex gap-2">
               <button data-ko="${escapeAttr(it.ko)}" onclick="speakFromEl(this, ${rate})" class="flex-1 py-2 rounded-xl bg-bora-50 text-bora-700 text-xs font-extrabold"><i class="fa-solid fa-volume-high mr-1"></i>${rate}x</button>
               <button data-ko="${escapeAttr(it.ko)}" onclick="speakFromEl(this, 0.65)" class="flex-1 py-2 rounded-xl bg-purple-50 text-purple-700 text-xs font-extrabold">🐢 0.65x</button>
@@ -2962,22 +3027,22 @@
       const revCard = document.getElementById('today-review-card');
       revCard.classList.toggle('hidden', srs.length === 0);
       document.getElementById('today-review-list').innerHTML = srs.map((w) =>
-        `<button data-ko="${escapeAttr(w.ko)}" onclick="speakFromEl(this)" class="px-2.5 py-1 rounded-xl bg-white border border-rose-200 text-[11px] font-extrabold text-rose-800">${w.ko}</button>`
+        `<button data-ko="${escapeAttr(w.ko)}" onclick="speakFromEl(this)" class="px-2.5 py-1 rounded-xl bg-white border border-rose-200 text-[11px] font-extrabold text-rose-800">${escapeHtml(w.ko)}</button>`
       ).join('');
       const wbList = document.getElementById('wordbook-list');
       wbList.innerHTML = srs.length
         ? srs.map((w, idx) => `
             <div class="p-3 rounded-xl bg-bora-50/70 border border-bora-100 flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <p class="text-sm font-black text-slate-900 truncate">${w.ko}</p>
-                <p class="text-[11px] text-slate-500 truncate">${w[appLang] || w.meaning || w.en || ''}</p>
+                <p class="text-sm font-black text-slate-900 truncate">${escapeHtml(w.ko)}</p>
+                <p class="text-[11px] text-slate-500 truncate">${escapeHtml(w[appLang] || w.meaning || w.en || '')}</p>
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 <button data-ko="${escapeAttr(w.ko)}" onclick="speakFromEl(this)" class="w-8 h-8 rounded-lg bg-white text-bora-600"><i class="fa-solid fa-volume-high text-xs"></i></button>
                 <button onclick="removeSrsItem(${idx})" class="w-8 h-8 rounded-lg bg-white text-rose-500" aria-label="Remove"><i class="fa-solid fa-xmark text-xs"></i></button>
               </div>
             </div>`).join('')
-        : `<p class="text-xs text-slate-400 text-center py-4">${t('srsEmpty')}</p>`;
+        : `<p class="text-xs text-slate-400 text-center py-4">${escapeHtml(t('srsEmpty'))}</p>`;
     }
 
     function addSrsUnique(entry) {
@@ -3209,9 +3274,9 @@
       showToast(`Language: ${l.toUpperCase()}`);
     };
 
-    window.openQuiz = (id) => {
+    window.openQuiz = (lessonId) => {
       const all = Object.values(TRACKS).flatMap((tr) => tr.items);
-      activeQuiz = all.find((x) => x.id === id) || TRACKS.cafe.items[0];
+      activeQuiz = all.find((x) => String(x.lessonId) === String(lessonId)) || TRACKS.cafe.items[0];
       quizLocked = false;
       document.getElementById('quiz-korean').textContent = activeQuiz.ko;
       const romEl = document.getElementById('quiz-roman');
@@ -3247,11 +3312,11 @@
           clickedBtn.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-900');
         }
         fb.className = 'rounded-2xl p-3.5 text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
-        const firstTime = !doneIds.has(activeQuiz.id);
+        const firstTime = !doneIds.has(activeQuiz.lessonId);
         if (firstTime) {
-          doneIds.add(activeQuiz.id);
+          doneIds.add(activeQuiz.lessonId);
           awardXp(10);
-          if (window.BoraAnalytics) window.BoraAnalytics.track('lesson_complete', { lesson_id: activeQuiz.id, track: curTrack, lang: appLang });
+          if (window.BoraAnalytics) window.BoraAnalytics.track('lesson_complete', { lesson_id: activeQuiz.lessonId, track: curTrack, lang: appLang });
           fb.textContent = t('quizCorrectXp');
         } else {
           fb.textContent = t('quizCorrectRepeat');
@@ -3270,12 +3335,12 @@
     window.closeQuiz = () => document.getElementById('quiz-modal').classList.add('hidden');
     window.continueLearning = () => {
       const tr = TRACKS[curTrack] || TRACKS.cafe;
-      const target = tr.items.find((i) => !doneIds.has(i.id)) || tr.items[0];
-      openQuiz(target.id);
+      const target = tr.items.find((i) => !doneIds.has(i.lessonId)) || tr.items[0];
+      openQuiz(target.lessonId);
     };
     window.speakCurrentQuiz = (r) => speakText(activeQuiz.ko, r);
     window.saveQuizToSrs = () => addSrsUnique({
-      cat: curTrack, ko: activeQuiz.ko, roman: activeQuiz.roman,
+      cat: curTrack, lessonId: activeQuiz.lessonId, ko: activeQuiz.ko, roman: activeQuiz.roman,
       en: activeQuiz.en, es: activeQuiz.es, vi: activeQuiz.vi, id: activeQuiz.id
     });
     window.openShareFromQuiz = () => BoraCultureSns.openStudio({
@@ -3500,6 +3565,90 @@
       showToast(t('resetDone'));
     };
 
+    // 학습 기록 JSON 백업(Export) 및 복원(Import) — iOS Safari 7일 로컬 초기화 및 기기 이동 대비
+    window.exportBackupJson = () => {
+      saveProgress();
+      try {
+        const stored = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
+        const backupPayload = {
+          app: 'BoraKorean',
+          schemaVersion: 1,
+          exportedAt: new Date().toISOString(),
+          data: stored
+        };
+        const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `borakorean-backup-${getDateKey()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast(t('exportDone'));
+      } catch (e) {
+        showToast(t('importInvalid'));
+      }
+    };
+
+    window.triggerImportBackup = () => {
+      const input = document.getElementById('import-file-input');
+      if (input) input.click();
+    };
+
+    window.handleImportFile = (event) => {
+      const file = event && event.target && event.target.files ? event.target.files[0] : null;
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(String(ev.target.result || ''));
+          const payload = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+          if (!payload || typeof payload !== 'object' || (typeof payload.xp !== 'number' && !Array.isArray(payload.doneIds) && !Array.isArray(payload.srs))) {
+            throw new Error('Invalid backup structure');
+          }
+          pendingImportData = payload;
+          const desc = document.getElementById('import-confirm-desc');
+          if (desc) {
+            const pXp = Math.max(0, Number(payload.xp) || 0);
+            const pDone = Array.isArray(payload.doneIds) ? payload.doneIds.length : 0;
+            const pSrs = Array.isArray(payload.srs) ? payload.srs.length : 0;
+            desc.textContent = `${t('restoreDesc')} (${pXp} XP · ${pDone} lessons · ${pSrs} SRS)`;
+          }
+          document.getElementById('import-confirm-modal').classList.remove('hidden');
+        } catch (e) {
+          pendingImportData = null;
+          showToast(t('importInvalid'));
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    };
+
+    window.confirmImportBackup = () => {
+      if (!pendingImportData) return;
+      try {
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(pendingImportData));
+        loadProgress();
+        document.documentElement.classList.toggle('large-text', largeText);
+        document.getElementById('pc-roman-btn').textContent = `ABC: ${showRoman ? 'ON' : 'OFF'}`;
+        BoraCultureSns.syncTrack(curTrack);
+        applyAppLanguage();
+        renderSrs();
+        syncStats();
+        pendingImportData = null;
+        document.getElementById('import-confirm-modal').classList.add('hidden');
+        showToast(t('importDone'));
+      } catch (e) {
+        showToast(t('importInvalid'));
+      }
+    };
+
+    window.cancelImportBackup = () => {
+      pendingImportData = null;
+      document.getElementById('import-confirm-modal').classList.add('hidden');
+    };
+
     window.openLegalModal = (type) => {
       const titles = { about: t('btnAbout'), privacy: t('btnPrivacy'), terms: t('btnTerms'), contact: t('btnContact') };
       const bodies = { about: t('legalAbout'), privacy: t('legalPrivacy'), terms: t('legalTerms'), contact: t('legalContact') };
@@ -3552,6 +3701,7 @@
         BoraCultureSns.closeGuide(); BoraCultureSns.closeStudio();
         BoraCultureSns.closeDiscoverGallery();
         closeQuiz(); closeRoleplay(); closeLanguageModal();
+        cancelImportBackup();
         ['onboarding-modal', 'legal-modal', 'reset-modal'].forEach((id) => {
           const el = document.getElementById(id);
           if (el) el.classList.add('hidden');
@@ -3645,13 +3795,13 @@
         const en = String(pickLangMeaning(r, 'en', '') || '').trim();
         if (!en) return;
 
-        const itemId = String(r.id || r.lessonId || `${cat}_sh_${idx + 1}`);
+        const itemId = String(r.lessonId || r.id || `${cat}_sh_${idx + 1}`);
         const lvNum = Math.min(3, Math.max(1, parseInt(r.lv || r.level || 1, 10) || 1));
         const roman = String(r.roman || r.romanization || '').trim();
         const noteEn = String(pickLangNote(r, 'en', 'Synced from Google Sheets.') || '').trim();
 
         const normalized = {
-          id: itemId,
+          lessonId: itemId,
           lv: lvNum,
           ko,
           roman,
@@ -3777,7 +3927,7 @@
         const shortName = loc.split(',')[0].slice(0, 12);
 
         KOREA_SPOTS.push({
-          id: String(p.id || `sheet_photo_${idx + 1}`),
+          spotId: String(p.spotId || p.id || `sheet_photo_${idx + 1}`),
           short: `📸 ${shortName}`,
           tracks: p.track ? [normalizeCategoryKey(p.track)] : [],
           img: imgUrl,
@@ -3874,10 +4024,10 @@
           }
           if (pendingQuizDeepLink) {
             const allItems = Object.values(TRACKS).flatMap((tr) => tr.items || []);
-            const found = allItems.find((it) => String(it.id) === String(pendingQuizDeepLink));
+            const found = allItems.find((it) => String(it.lessonId) === String(pendingQuizDeepLink));
             if (found) {
               pendingQuizDeepLink = '';
-              openQuiz(found.id);
+              openQuiz(found.lessonId);
             }
           }
         }
