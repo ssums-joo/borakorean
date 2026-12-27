@@ -785,18 +785,32 @@
         </div>
 
         <!-- 온보딩 목표 선택 모달 -->
-        <div id="onboarding-modal" class="hidden absolute inset-0 bg-gradient-to-b from-[#faf8ff] to-[#e9e1ff] z-50 flex flex-col justify-between p-6">
-          <div class="flex justify-end"><button onclick="document.getElementById('onboarding-modal').classList.add('hidden')" class="text-xs font-bold text-slate-500" data-i18n="btnSkip">Skip</button></div>
-          <div class="space-y-4 my-auto text-center">
-            <h2 class="text-2xl font-black text-slate-900" data-i18n="onbTitle">What's your main goal?</h2>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button onclick="pickGoal('cafe')" class="p-4 rounded-2xl bg-white border border-bora-200 shadow-sm text-left"><p class="text-2xl">✈️</p><p class="text-sm font-black" data-i18n="goalTravel">Travel</p></button>
-              <button onclick="pickGoal('kpop')" class="p-4 rounded-2xl bg-white border border-bora-200 shadow-sm text-left"><p class="text-2xl">🎤</p><p class="text-sm font-black">K-Pop</p></button>
-              <button onclick="pickGoal('shopping')" class="p-4 rounded-2xl bg-white border border-bora-200 shadow-sm text-left"><p class="text-2xl">🛍️</p><p class="text-sm font-black" data-i18n="goalShop">Shopping</p></button>
-              <button onclick="pickGoal('basic')" class="p-4 rounded-2xl bg-white border border-bora-200 shadow-sm text-left"><p class="text-2xl">🌱</p><p class="text-sm font-black" data-i18n="goalBasics">Basics</p></button>
+        <div id="onboarding-modal" class="hidden absolute inset-0 bg-gradient-to-b from-[#faf8ff] via-[#f4efff] to-[#eae2ff] z-50 flex flex-col overflow-y-auto no-scrollbar text-slate-800">
+          <div class="relative h-52 shrink-0 overflow-hidden bg-slate-900">
+            <img id="onb-palace-img" src="https://images.unsplash.com/photo-1601621915196-2621bfb0cd6e?auto=format&fit=crop&w=1080&q=85" alt="Cheonggyecheon Stream, Seoul" onerror="this.classList.add('hidden')" class="w-full h-full object-cover" style="filter: brightness(1.08) saturate(1.08);" />
+            <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(15,23,42,0.42) 0%, rgba(15,23,42,0.12) 48%, rgba(250,248,255,0.96) 100%);"></div>
+            <div class="pt-safe absolute top-0 left-0 right-0 px-5 pb-3 flex items-center justify-between">
+              <span class="text-xs font-extrabold tracking-wide text-white drop-shadow-sm">borakorean.com</span>
+              <button onclick="document.getElementById('onboarding-modal').classList.add('hidden')" class="text-xs font-bold text-white hover:bg-white/30 px-3 py-1 rounded-full bg-slate-950/35 border border-white/25 backdrop-blur-md shadow-sm transition-colors" data-i18n="btnSkip">Skip</button>
+            </div>
+            <div class="absolute bottom-3 left-5">
+              <span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-white bg-slate-950/50 border border-white/20 backdrop-blur-md px-2.5 py-1 rounded-full shadow-sm">
+                <i class="fa-solid fa-location-dot text-bora-200"></i>Cheonggyecheon Stream (청계천)
+              </span>
             </div>
           </div>
-          <p class="text-center text-[11px] text-bora-700/70 font-medium" data-i18n="onbFoot">You can switch tracks anytime.</p>
+          <div class="flex-1 flex flex-col justify-between px-6 pt-4 pb-6 gap-4">
+            <div class="space-y-4 my-auto text-center">
+              <h2 class="text-2xl font-black text-slate-900 leading-tight" data-i18n="onbTitle">What's your main goal?</h2>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="pickGoal('cafe')" class="p-4 rounded-2xl bg-white hover:bg-bora-50/60 border border-slate-200/80 shadow-sm text-left transition-all"><p class="text-2xl">✈️</p><p class="text-sm font-black mt-1" data-i18n="goalTravel">Travel</p></button>
+                <button onclick="pickGoal('kpop')" class="p-4 rounded-2xl bg-white hover:bg-bora-50/60 border border-slate-200/80 shadow-sm text-left transition-all"><p class="text-2xl">🎤</p><p class="text-sm font-black mt-1">K-Pop</p></button>
+                <button onclick="pickGoal('shopping')" class="p-4 rounded-2xl bg-white hover:bg-bora-50/60 border border-slate-200/80 shadow-sm text-left transition-all"><p class="text-2xl">🛍️</p><p class="text-sm font-black mt-1" data-i18n="goalShop">Shopping</p></button>
+                <button onclick="pickGoal('basic')" class="p-4 rounded-2xl bg-white hover:bg-bora-50/60 border border-slate-200/80 shadow-sm text-left transition-all"><p class="text-2xl">🌱</p><p class="text-sm font-black mt-1" data-i18n="goalBasics">Basics</p></button>
+              </div>
+            </div>
+            <p class="pb-safe text-center text-[11px] text-bora-700/75 font-medium" data-i18n="onbFoot">You can switch tracks anytime.</p>
+          </div>
         </div>
 
         <!-- 언어 선택 모달 -->
