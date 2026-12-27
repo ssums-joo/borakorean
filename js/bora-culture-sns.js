@@ -1,10 +1,10 @@
 /**
  * ============================================================================
- * BoraKorean — 3단계 통합 플러그인 (js/bora-culture-sns.js) v3.4
+ * BoraKorean — 통합 K-Culture 허브 & SNS 공유카드 스튜디오 (js/bora-culture-sns.js) v4.1
  * ============================================================================
- * 기존 index.html 전체를 덮어쓰지 않고, </body> 바로 위에 1줄만 추가하여
- * 1단계(좌측 대한민국 문화 홍보 허브) + 2단계(SNS 공유카드 스튜디오)를
- * 실서버(borakorean.com / github.io)에 충돌 없이 즉시 적용합니다.
+ * 클린 index.html(BoraBizEngine 제거 버전)과 기존 index.html 모두에 호환됩니다.
+ * 트랙 드로어, 4개 국어 UI 보완 번역, PWA 설치, Discover 갤러리 모달,
+ * 운영자 콘솔(Live Server Health Check), 명소 10선, SNS 카드 스튜디오를 통합 제공합니다.
  * ============================================================================
  */
 (function initBoraCultureAndSnsPlugin() {
@@ -254,6 +254,7 @@
   // 누락되었던 4개 국어 허브 UI 문구 사전 복원
   const UI_COPY = {
     en: {
+      quickTracks: 'Quick Tracks', allTracks: 'All 13 Tracks', hideTracks: 'Hide Tracks',
       listen: 'Listen',
       studioTag: 'SNS Card Studio',
       studioTitle: 'Create Beautiful Korean Cards',
@@ -268,6 +269,7 @@
       mobHubTitle: '🇰🇷 K-Culture & SNS Studio'
     },
     es: {
+      quickTracks: 'Temas Rápidos', allTracks: 'Ver los 13 Temas', hideTracks: 'Ocultar',
       listen: 'Escuchar',
       studioTag: 'Estudio de Tarjetas SNS',
       studioTitle: 'Crea Tarjetas Coreanas',
@@ -282,6 +284,7 @@
       mobHubTitle: '🇰🇷 Cultura K y Estudio SNS'
     },
     vi: {
+      quickTracks: 'Chủ đề nhanh', allTracks: 'Xem 13 chủ đề', hideTracks: 'Thu gọn',
       listen: 'Nghe',
       studioTag: 'Studio Thẻ SNS',
       studioTitle: 'Tạo Thẻ Tiếng Hàn Đẹp',
@@ -296,6 +299,7 @@
       mobHubTitle: '🇰🇷 Văn hóa Hàn & Studio SNS'
     },
     id: {
+      quickTracks: 'Topik Cepat', allTracks: 'Lihat 13 Topik', hideTracks: 'Tutup',
       listen: 'Dengar',
       studioTag: 'Studio Kartu SNS',
       studioTitle: 'Buat Kartu Korea Estetik',
@@ -310,6 +314,69 @@
       mobHubTitle: '🇰🇷 Budaya Korea & Studio SNS'
     }
   };
+
+  // 트랙별 드로어 그룹 매핑 & 기존 BoraBizEngine에서 이관한 4개 국어 보완 사전
+  const TRACK_TO_GROUP = {
+    cafe: 'real', streetfood: 'real', travel: 'real', shopping: 'real', friends: 'real',
+    basic: 'daily', airport: 'daily', unit2_meal: 'daily', unit3_seongsu: 'daily',
+    drama: 'culture', kpop: 'culture', culture: 'culture', culture2: 'culture'
+  };
+
+  const GAP_I18N = {
+    en: {
+      quizModeMeaning: 'Meaning', quizModeListen: 'Listen', quizModeBuild: 'Build', quizModeTone: 'Tone',
+      quizPromptMeaning: 'Choose the correct meaning', speechPolite: 'Polite (존댓말)', speechCasual: 'Casual (반말)',
+      btnHint: 'Hint', listenReplays: 'Replays', btnNextStep: 'Next Step →',
+      grammarCultureNote: 'Grammar & Culture Note', realClipLabel: 'Real Clip', btnReplay: 'Replay',
+      cultureStoryCards: '🃏 K-Culture Story Cards', btnPhoto: 'Photo', btnCopyText: 'Copy Text', btnSavePng: 'Save PNG',
+      btnSaveSrs: 'Save SRS', btnPrevArrow: '← Prev', btnNextArrow: 'Next →',
+      studioModeSpeak: '🎙️ Speak (Shadowing)', studioModeListen: '🎧 Listen (Quiz)',
+      labelToday: 'Today', badgeCurated: 'Curated', btnOpenGallery: 'Open',
+      subTabLessons: '📚 Lessons', subTabPractice: '🎭 Roleplay & Daily'
+    },
+    es: {
+      quizModeMeaning: 'Significado', quizModeListen: 'Escuchar', quizModeBuild: 'Armar', quizModeTone: 'Tono',
+      quizPromptMeaning: 'Elige el significado correcto', speechPolite: 'Formal (존댓말)', speechCasual: 'Informal (반말)',
+      btnHint: 'Pista', listenReplays: 'Repeticiones', btnNextStep: 'Siguiente paso →',
+      grammarCultureNote: 'Gramática y Cultura', realClipLabel: 'Clip Real', btnReplay: 'Repetir',
+      cultureStoryCards: '🃏 Tarjetas K-Cultura', btnPhoto: 'Foto', btnCopyText: 'Copiar texto', btnSavePng: 'Guardar PNG',
+      btnSaveSrs: 'Guardar SRS', btnPrevArrow: '← Anterior', btnNextArrow: 'Siguiente →',
+      studioModeSpeak: '🎙️ Hablar (Shadowing)', studioModeListen: '🎧 Escuchar (Quiz)',
+      labelToday: 'Hoy', badgeCurated: 'Selección', btnOpenGallery: 'Abrir',
+      subTabLessons: '📚 Lecciones', subTabPractice: '🎭 Práctica diaria'
+    },
+    vi: {
+      quizModeMeaning: 'Ý nghĩa', quizModeListen: 'Nghe', quizModeBuild: 'Ghép câu', quizModeTone: 'Ngữ điệu',
+      quizPromptMeaning: 'Chọn nghĩa đúng', speechPolite: 'Kính ngữ (존댓말)', speechCasual: 'Thân mật (반말)',
+      btnHint: 'Gợi ý', listenReplays: 'Số lần nghe', btnNextStep: 'Bước tiếp theo →',
+      grammarCultureNote: 'Ghi chú Ngữ pháp & Văn hóa', realClipLabel: 'Video thực tế', btnReplay: 'Xem lại',
+      cultureStoryCards: '🃏 Thẻ văn hóa K-Culture', btnPhoto: 'Ảnh', btnCopyText: 'Sao chép chữ', btnSavePng: 'Lưu ảnh PNG',
+      btnSaveSrs: 'Lưu vào SRS', btnPrevArrow: '← Trước', btnNextArrow: 'Tiếp →',
+      studioModeSpeak: '🎙️ Luyện nói (Shadowing)', studioModeListen: '🎧 Luyện nghe (Quiz)',
+      labelToday: 'Hôm nay', badgeCurated: 'Tuyển chọn', btnOpenGallery: 'Mở',
+      subTabLessons: '📚 Bài học', subTabPractice: '🎭 Hội thoại & Hàng ngày'
+    },
+    id: {
+      quizModeMeaning: 'Arti', quizModeListen: 'Dengar', quizModeBuild: 'Susun', quizModeTone: 'Nada',
+      quizPromptMeaning: 'Pilih arti yang tepat', speechPolite: 'Sopan (존댓말)', speechCasual: 'Santai (반말)',
+      btnHint: 'Petunjuk', listenReplays: 'Putar ulang', btnNextStep: 'Langkah Berikutnya →',
+      grammarCultureNote: 'Catatan Tata Bahasa & Budaya', realClipLabel: 'Klip Asli', btnReplay: 'Putar Ulang',
+      cultureStoryCards: '🃏 Kartu Cerita K-Culture', btnPhoto: 'Foto', btnCopyText: 'Salin Teks', btnSavePng: 'Simpan PNG',
+      btnSaveSrs: 'Simpan SRS', btnPrevArrow: '← Sebelumnya', btnNextArrow: 'Lanjut →',
+      studioModeSpeak: '🎙️ Bicara (Shadowing)', studioModeListen: '🎧 Dengar (Kuis)',
+      labelToday: 'Hari ini', badgeCurated: 'Pilihan', btnOpenGallery: 'Buka',
+      subTabLessons: '📚 Pelajaran', subTabPractice: '🎭 Roleplay & Harian'
+    }
+  };
+
+  function applyGapTranslations(lang) {
+    const dict = GAP_I18N[lang] || GAP_I18N.en;
+    Object.keys(dict).forEach(function (key) {
+      document.querySelectorAll('[data-i18n="' + key + '"]').forEach(function (el) {
+        el.textContent = dict[key];
+      });
+    });
+  }
 
   const QR_URL = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=2&data=https%3A%2F%2Fborakorean.com';
 
@@ -534,6 +601,7 @@
   // --------------------------------------------------------------------------
   const state = {
     lang: 'en',
+    currentTrack: 'cafe',
     hubSpotIdx: 1,
     format: 'post',
     theme: 'film',
@@ -555,6 +623,30 @@
     location: KOREA_SPOTS[0].loc,
     handle: ''
   };
+
+  const STATS_KEY = 'borakorean_culture_stats_v1';
+  let drawerOpen = false;
+  let deferredPwaPrompt = null;
+  let adminTapCount = 0;
+  let adminTapTimer = null;
+  let photosSyncedCount = 0;
+
+  function trackStat(slot, detail) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'culture_action', {
+          action_slot: slot,
+          track: state.currentTrack,
+          lang: state.lang,
+          detail: detail || ''
+        });
+      }
+      const stats = JSON.parse(localStorage.getItem(STATS_KEY) || '{}');
+      const key = slot + ' (' + state.lang.toUpperCase() + ')';
+      stats[key] = (stats[key] || 0) + 1;
+      localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+    } catch (e) {}
+  }
 
   function toast(msg) {
     if (typeof window.showToast === 'function') {
@@ -624,7 +716,20 @@
     const spot = KOREA_SPOTS[state.hubSpotIdx % KOREA_SPOTS.length];
     const loc = spot[lang] || spot.en;
 
-    const affEl = document.getElementById('biz-affiliate-card');
+    const qLabel = document.getElementById('culture-quick-track-label') || document.getElementById('biz-quick-track-label');
+    if (qLabel) qLabel.textContent = copy.quickTracks;
+    const dText = document.getElementById('culture-track-drawer-text') || document.getElementById('biz-track-drawer-text');
+    if (dText) dText.textContent = drawerOpen ? copy.hideTracks : copy.allTracks;
+    applyGapTranslations(lang);
+
+    document.querySelectorAll('[data-quick-cat]').forEach(function (btn) {
+      const active = btn.dataset.quickCat === state.currentTrack;
+      btn.className = active
+        ? 'culture-quick-pill py-1.5 px-1 rounded-xl text-[11px] font-extrabold bg-bora-600 text-white shadow-sm transition-all truncate'
+        : 'culture-quick-pill py-1.5 px-1 rounded-xl text-[11px] font-extrabold bg-slate-100 hover:bg-bora-50 text-slate-600 transition-all truncate';
+    });
+
+    const affEl = document.getElementById('culture-spotlight-slot') || document.getElementById('biz-affiliate-card');
     if (affEl) {
       affEl.innerHTML = `
         <div class="relative overflow-hidden rounded-3xl shadow-md border border-bora-100 bg-slate-900 text-white">
@@ -672,7 +777,7 @@
       `;
     }
 
-    const digEl = document.getElementById('biz-digital-card');
+    const digEl = document.getElementById('culture-studio-slot') || document.getElementById('biz-digital-card');
     if (digEl) {
       digEl.innerHTML = `
         <div class="bg-white rounded-3xl p-4 border border-bora-200/80 shadow-sm space-y-2.5">
@@ -698,7 +803,7 @@
       `;
     }
 
-    const grwEl = document.getElementById('biz-growth-cards');
+    const grwEl = document.getElementById('culture-guides-slot') || document.getElementById('biz-growth-cards');
     if (grwEl) {
       grwEl.innerHTML = `
         <button onclick="BoraCultureSns.openGuide('etiquette')" class="bg-white hover:bg-rose-50/50 rounded-2xl p-3 border border-rose-200/70 shadow-sm text-left space-y-1 transition-all">
@@ -724,9 +829,9 @@
       `;
     }
 
-    const qrT = document.getElementById('biz-qr-title');
+    const qrT = document.getElementById('culture-qr-title') || document.getElementById('biz-qr-title');
     if (qrT) qrT.textContent = copy.qrTitle;
-    const qrD = document.getElementById('biz-qr-desc');
+    const qrD = document.getElementById('culture-qr-desc') || document.getElementById('biz-qr-desc');
     if (qrD) qrD.textContent = copy.qrDesc;
 
     document.querySelectorAll('button[onclick*="openSupportLink"]').forEach(function (btn) {
@@ -747,9 +852,9 @@
       btn.classList.add('hidden');
     });
 
-    const mobHubTitle = document.querySelector('#mobile-biz-hub h3');
+    const mobHubTitle = document.querySelector('#mobile-culture-hub h3') || document.querySelector('#mobile-biz-hub h3');
     if (mobHubTitle) mobHubTitle.textContent = copy.mobHubTitle;
-    const mobSlot = document.getElementById('mobile-biz-slot');
+    const mobSlot = document.getElementById('mobile-culture-slot') || document.getElementById('mobile-biz-slot');
     if (mobSlot) {
       mobSlot.innerHTML = `
         <button onclick="BoraCultureSns.openStudioFromHub()" class="w-full p-3 rounded-xl bg-white hover:bg-bora-50 border border-bora-200/70 flex items-center justify-between gap-2 text-left transition-all">
@@ -822,9 +927,10 @@
 
     const overlay = document.getElementById('bcs-bg-overlay');
     if (overlay) {
+      const hideImg = !state.showPhoto || (state.theme === 'hanji' && !state.customPhotoUrl);
       if (th.isLight) {
         overlay.style.background = 'linear-gradient(180deg,rgba(247,242,231,0.78),rgba(247,242,231,0.68),rgba(247,242,231,0.88))';
-        overlay.classList.toggle('hidden', (!state.showPhoto || state.theme === 'hanji') && !state.customPhotoUrl);
+        overlay.classList.toggle('hidden', hideImg);
       } else {
         overlay.style.background = 'linear-gradient(180deg,rgba(12,16,32,0.52),rgba(12,16,32,0.34),rgba(10,14,28,0.88))';
         overlay.classList.remove('hidden');
@@ -988,39 +1094,39 @@
     return lines;
   }
 
-  function splitVerticalCols(text, maxChars) {
-    const clean = String(text || '').trim();
-    if (!clean) return [''];
-    const words = clean.split(/\s+/);
-    const cols = [];
-    let cur = '';
-    for (let i = 0; i < words.length; i++) {
-      const w = words[i];
-      if (cur && (cur.length + w.length) > maxChars) { cols.push(cur); cur = w; }
-      else cur = cur ? (cur + ' ' + w) : w;
+  // 캔버스 하단 텍스트가 QR코드 영역과 겹치지 않도록 말줄임 보정
+  function fitCanvasText(ctx, text, maxW) {
+    const str = String(text || '');
+    if (ctx.measureText(str).width <= maxW) return str;
+    let out = str;
+    while (out.length > 1 && ctx.measureText(out + '…').width > maxW) {
+      out = out.slice(0, -1);
     }
-    if (cur) cols.push(cur);
-    const out = [];
-    cols.forEach(function (c) {
-      if (c.length <= maxChars + 2) out.push(c);
-      else for (let i = 0; i < c.length; i += maxChars) out.push(c.slice(i, i + maxChars));
-    });
-    return out;
+    return out + '…';
   }
 
   function loadImg(url) {
     return new Promise(function (resolve) {
       if (!url) { resolve(null); return; }
+      let settled = false;
+      const done = function (result) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(result);
+      };
+      // 원격 이미지 응답 지연 시 PNG 저장이 무한 대기하지 않도록 안전 타임아웃 설정
+      const timer = setTimeout(function () { done(null); }, 6000);
       const img = new Image();
       let finalUrl = url;
-      if (!url.startsWith('data:')) {
+      if (!url.startsWith('data:') && !url.startsWith('blob:')) {
         img.crossOrigin = 'anonymous';
         // 브라우저의 non-CORS 미리보기 캐시와 분리해 1080px PNG 저장 시 이미지 누락 방지
         const sep = url.indexOf('?') >= 0 ? '&' : '?';
         finalUrl = url + sep + 'bcs_cors=1';
       }
-      img.onload = function () { resolve(img); };
-      img.onerror = function () { resolve(null); };
+      img.onload = function () { done(img); };
+      img.onerror = function () { done(null); };
       img.src = finalUrl;
     });
   }
@@ -1104,68 +1210,126 @@
       ctx.fillStyle = th.text; ctx.font = '400 ' + fs + 'px "Nanum Brush Script", "Gowun Batang", serif';
       if (!th.isLight) { ctx.shadowColor = 'rgba(0,0,0,0.52)'; ctx.shadowBlur = 22; }
       const totalW = (cols.length - 1) * gap;
-      cols.forEach(function (col, ci) {
-        const x = cx + (totalW / 2) - (ci * gap);
-        Array.from(col).forEach(function (ch, ri) { if (ch !== ' ') ctx.fillText(ch, x, startY + ri * step); });
+      // 전통 세로쓰기: 오른쪽 열에서 왼쪽 열 순서로 배치
+      cols.forEach(function (colStr, colIdx) {
+        const x = cx + (totalW / 2) - (colIdx * gap);
+        Array.from(colStr).forEach(function (ch, rowIdx) {
+          if (ch === ' ') return;
+          ctx.fillText(ch, x, startY + rowIdx * step);
+        });
       });
       ctx.shadowBlur = 0;
-      curY = startY + maxLen * step + 40;
+      ctx.shadowColor = 'transparent';
+      curY = startY + (maxLen * step) + 46;
     } else {
-      ctx.font = '700 22px "Pretendard Variable", Inter, sans-serif'; ctx.fillStyle = th.sub; ctx.textAlign = 'center';
-      ctx.fillText('✨  B E A U T I F U L   K O R E A N', cx, curY - 96);
+      // 가로쓰기: 선택된 서체 프리셋(Editorial / Modern / Soft / Brush)과 길이별 크기 자동 보정
+      const koLen = String(state.ko || '').length;
+      let baseKoSize = state.fontStyle === 'brush' ? 96 : (state.format === 'story' ? 74 : 80);
+      if (koLen > 18) baseKoSize -= 10;
+      else if (koLen > 13) baseKoSize -= 4;
+      else if (koLen < 10) baseKoSize += 10;
 
-      const len = String(state.ko || '').length;
-      let baseSize = state.fontStyle === 'brush' ? 94 : 74;
-      if (len > 18) baseSize -= 8;
-      if (len < 10) baseSize += 8;
+      const koLineH = Math.round(baseKoSize * 1.28);
+      ctx.font = fnt.canvasKo.replace('{size}', String(baseKoSize));
+      const koLines = wrapLines(ctx, state.ko, maxW);
+      const koStartY = Math.max(padTop + 190, (H * 0.44) - ((koLines.length - 1) * koLineH) / 2);
+
+      ctx.font = '700 22px "Pretendard Variable", Inter, sans-serif';
+      ctx.fillStyle = th.sub;
+      ctx.textAlign = 'center';
+      ctx.fillText('✨  B E A U T I F U L   K O R E A N', cx, koStartY - 82);
 
       ctx.fillStyle = th.text;
-      ctx.font = fnt.canvasKo.replace('{size}', String(baseSize));
-      if (!th.isLight) { ctx.shadowColor = 'rgba(0,0,0,0.52)'; ctx.shadowBlur = 24; }
-      const lines = wrapLines(ctx, state.ko, maxW);
-      const lineStep = Math.round(baseSize * 1.32);
-      lines.forEach(function (l, i) { ctx.fillText(l, cx, curY + i * lineStep); });
+      ctx.font = fnt.canvasKo.replace('{size}', String(baseKoSize));
+      if (!th.isLight) { ctx.shadowColor = 'rgba(0,0,0,0.48)'; ctx.shadowBlur = 24; }
+      koLines.forEach(function (line, i) {
+        ctx.fillText(line, cx, koStartY + i * koLineH);
+      });
       ctx.shadowBlur = 0;
-      curY += lines.length * lineStep + 14;
+      ctx.shadowColor = 'transparent';
+
+      // 얇은 헤어라인 구분선
+      const lineY = koStartY + (koLines.length - 1) * koLineH + Math.round(baseKoSize * 0.72);
+      ctx.fillStyle = th.isLight ? '#7c3aed' : '#e9d5ff';
+      ctx.globalAlpha = 0.65;
+      drawRoundedRect(ctx, cx - 32, lineY, 64, 4, 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      curY = lineY + 42;
     }
 
-    // 얇은 매거진 헤어라인 구분선
-    ctx.fillStyle = th.isLight ? 'rgba(124,58,237,0.45)' : 'rgba(233,213,255,0.65)';
-    ctx.fillRect(cx - 42, curY - 12, 84, 3);
-    curY += 26;
-
+    // 로마자 발음
     if (state.showRoman && state.roman) {
-      ctx.font = fnt.canvasRoman; ctx.fillStyle = th.sub; ctx.textAlign = 'center';
-      const rl = wrapLines(ctx, state.roman, maxW);
-      rl.forEach(function (l, i) { ctx.fillText(l, cx, curY + i * 44); });
-      curY += rl.length * 44 + 22;
+      ctx.font = fnt.canvasRoman;
+      ctx.fillStyle = th.sub;
+      ctx.textAlign = 'center';
+      const rLines = wrapLines(ctx, state.roman, maxW);
+      rLines.forEach(function (line, i) {
+        ctx.fillText(line, cx, curY + i * 42);
+      });
+      curY += rLines.length * 42 + 16;
     }
+
+    // 번역 뜻
     if (state.showMeaning && state.meaning) {
-      ctx.font = fnt.canvasMeaning; ctx.fillStyle = th.text; ctx.textAlign = 'center';
-      const ml = wrapLines(ctx, state.meaning, maxW);
-      ml.forEach(function (l, i) { ctx.fillText(l, cx, curY + i * 50); });
-      curY += ml.length * 50 + 20;
+      ctx.font = fnt.canvasMeaning;
+      ctx.fillStyle = th.text;
+      ctx.textAlign = 'center';
+      const mLines = wrapLines(ctx, state.meaning, maxW);
+      mLines.forEach(function (line, i) {
+        ctx.fillText(line, cx, curY + i * 48);
+      });
+      curY += mLines.length * 48 + 14;
     }
+
+    // 선택형 문화 팁
     if (state.showNote && state.note) {
-      ctx.font = '500 26px "Pretendard Variable", "Noto Sans KR", sans-serif'; ctx.fillStyle = th.sub; ctx.textAlign = 'center';
-      wrapLines(ctx, '💡 ' + state.note, maxW - 40).slice(0, 2).forEach(function (l, i) { ctx.fillText(l, cx, curY + i * 36); });
+      ctx.font = '500 26px "Pretendard Variable", Inter, "Noto Sans KR", sans-serif';
+      ctx.fillStyle = th.sub;
+      ctx.textAlign = 'center';
+      const nLines = wrapLines(ctx, '💡 ' + state.note, maxW - 32).slice(0, 2);
+      nLines.forEach(function (line, i) {
+        ctx.fillText(line, cx, curY + i * 36);
+      });
     }
 
+    // 하단 구분선 · 명소 위치 · SNS 계정 서명 · 선택형 QR코드
     const footY = H - padBottom;
-    ctx.strokeStyle = th.isLight ? 'rgba(30,41,59,0.16)' : 'rgba(255,255,255,0.22)';
-    ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(padX, footY - 82); ctx.lineTo(W - padX, footY - 82); ctx.stroke();
+    const qrBoxSize = state.showQr ? 112 : 0;
+    const maxFootTextW = maxW - (state.showQr ? (qrBoxSize + 28) : 0);
 
-    ctx.textAlign = 'left'; ctx.font = '700 30px Inter, "Noto Sans KR", sans-serif'; ctx.fillStyle = th.text;
-    ctx.fillText('📍 ' + (state.location || 'Korea'), padX, footY - 26);
-    ctx.font = '800 26px Inter, sans-serif'; ctx.fillStyle = th.sub;
-    ctx.fillText(state.handle || '#BoraKorean · borakorean.com', padX, footY + 18);
+    ctx.strokeStyle = th.isLight ? 'rgba(30,41,59,0.16)' : 'rgba(255,255,255,0.22)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(padX, footY - 88);
+    ctx.lineTo(W - padX, footY - 88);
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.font = '700 30px "Pretendard Variable", Inter, "Noto Sans KR", sans-serif';
+    ctx.fillStyle = th.text;
+    const locText = fitCanvasText(ctx, '📍 ' + (state.location || 'Korea'), maxFootTextW);
+    ctx.fillText(locText, padX, footY - 32);
+
+    ctx.font = '700 26px "Pretendard Variable", Inter, "Noto Sans KR", sans-serif';
+    ctx.fillStyle = th.sub;
+    const handleText = fitCanvasText(ctx, state.handle || '#BoraKorean · borakorean.com', maxFootTextW);
+    ctx.fillText(handleText, padX, footY + 14);
 
     if (state.showQr) {
-      const qs = 116, qx = W - padX - qs, qy = footY - 62;
-      ctx.fillStyle = '#ffffff'; drawRoundedRect(ctx, qx, qy, qs, qs, 16); ctx.fill();
+      const qx = W - padX - qrBoxSize;
+      const qy = footY - 66;
+      ctx.fillStyle = '#ffffff';
+      drawRoundedRect(ctx, qx, qy, qrBoxSize, qrBoxSize, 16);
+      ctx.fill();
+
       const qrImg = await loadImg(QR_URL);
-      if (qrImg) ctx.drawImage(qrImg, qx + 10, qy + 10, qs - 20, qs - 20);
-      else drawQrFallback(ctx, qx + 12, qy + 12, qs - 24);
+      if (qrImg) {
+        ctx.drawImage(qrImg, qx + 10, qy + 10, qrBoxSize - 20, qrBoxSize - 20);
+      } else {
+        drawQrFallback(ctx, qx + 12, qy + 12, qrBoxSize - 24);
+      }
     }
 
     return new Promise(function (resolve) {
@@ -1173,53 +1337,95 @@
     });
   }
 
+  // 다국어 SNS 캡션 + 해시태그 자동 생성
   function buildCaption() {
-    const l = UI_COPY[state.lang] ? state.lang : 'en';
-    const intros = { en: '✨ Beautiful Korean Phrase', es: '✨ Frase Coreana de Hoy', vi: '✨ Câu tiếng Hàn đẹp hôm nay', id: '✨ Frasa Korea Indah Hari Ini' };
-    const footers = { en: 'Learn Korean & feel K-Culture free 👉 https://borakorean.com', es: 'Aprende coreano gratis 👉 https://borakorean.com', vi: 'Học tiếng Hàn miễn phí 👉 https://borakorean.com', id: 'Belajar bahasa Korea gratis 👉 https://borakorean.com' };
-    const tags = { en: '#BoraKorean #LearnKorean #KoreanCulture #VisitKorea #Seoul', es: '#BoraKorean #AprenderCoreano #CulturaCoreana #CoreaDelSur #Seul', vi: '#BoraKorean #HocTiengHan #VanHoaHanQuoc #DuLichHanQuoc #Seoul', id: '#BoraKorean #BelajarBahasaKorea #BudayaKorea #WisataKorea #Seoul' };
-    return [
+    const intros = {
+      en: "✨ Today's Beautiful Korean Phrase",
+      es: '✨ Frase Coreana de Hoy',
+      vi: '✨ Câu tiếng Hàn đẹp hôm nay',
+      id: '✨ Frasa Korea Indah Hari Ini'
+    };
+    const footers = {
+      en: 'Learn Korean & feel K-Culture for free 👉 https://borakorean.com',
+      es: 'Aprende coreano y siente K-Cultura gratis 👉 https://borakorean.com',
+      vi: 'Học tiếng Hàn & khám phá văn hóa Hàn miễn phí 👉 https://borakorean.com',
+      id: 'Belajar bahasa & budaya Korea gratis 👉 https://borakorean.com'
+    };
+    const tags = {
+      en: '#BoraKorean #LearnKorean #KoreanCulture #VisitKorea #Seoul #Hangul',
+      es: '#BoraKorean #AprenderCoreano #CulturaCoreana #CoreaDelSur #Seul #Hangul',
+      vi: '#BoraKorean #HocTiengHan #VanHoaHanQuoc #DuLichHanQuoc #Seoul #Hangul',
+      id: '#BoraKorean #BelajarBahasaKorea #BudayaKorea #WisataKorea #Seoul #Hangul'
+    };
+    const l = intros[state.lang] ? state.lang : 'en';
+    const rawLines = [
       intros[l],
       '',
-      '🇰🇷 "' + state.ko + '"',
+      '🇰🇷 "' + (state.ko || '') + '"',
       state.roman ? ('🗣️ ' + state.roman) : '',
       state.meaning ? ('💬 ' + state.meaning) : '',
       state.location ? ('📍 ' + state.location) : '',
       '',
       footers[l],
       tags[l]
-    ].filter(function (v, idx, arr) { return v !== '' || (idx > 0 && arr[idx - 1] !== ''); }).join('\n');
+    ];
+    return rawLines.filter(function (v, idx, arr) {
+      return v !== '' || (idx > 0 && arr[idx - 1] !== '');
+    }).join('\n');
   }
 
+  // 구글 시트 자동 동기화 파일(./data/photos.json) 병합
   async function syncPhotosJson() {
     try {
       const res = await fetch('./data/photos.json', { cache: 'no-cache' });
       if (!res.ok) return;
       const raw = await res.json();
-      const list = Array.isArray(raw) ? raw : (raw.photos || raw.items || []);
-      const existing = new Set(KOREA_SPOTS.map(function (s) { return s.img; }));
+      const list = Array.isArray(raw) ? raw : (raw.photos || raw.items || raw.gallery || []);
+      if (!Array.isArray(list) || !list.length) return;
+
+      const existingImgs = new Set(KOREA_SPOTS.map(function (s) { return s.img; }));
       let added = 0;
-      list.forEach(function (p, i) {
-        const img = p.url || p.img || p.image || '';
-        if (!img || existing.has(img)) return;
-        existing.add(img);
-        const loc = p.location || p.loc || 'Korea';
-        const ko = p.ko || p.phrase || '한국은 정말 아름다워요.';
-        const mean = p.meaning || p.en || loc;
+
+      list.forEach(function (p, idx) {
+        if (!p || typeof p !== 'object') return;
+        const imgUrl = p.url || p.img || p.image || p.src || '';
+        if (!imgUrl || existingImgs.has(imgUrl)) return;
+        existingImgs.add(imgUrl);
+
+        const loc = p.location || p.loc || p.place || p.region || 'Korea';
+        const ko = p.ko || p.phrase || p.korean || '한국은 정말 아름다워요.';
+        const roman = p.roman || p.romanization || '';
+        const enMean = p.meaning || p.en || p.meaning_en || p.caption || loc;
+        const title = p.title || loc;
+        const desc = p.desc || p.description || p.story || ('Explore ' + loc + ' and feel the authentic charm of Korea.');
+        const tip = p.tip || p.note || ('Captured in ' + loc + ' — share this moment on SNS!');
+        const badge = p.tag || p.theme || p.category || 'Korea Gallery';
+        const shortLabel = '📸 ' + String(loc).split(',')[0].slice(0, 12);
+
         KOREA_SPOTS.push({
-          id: p.id || ('sheet_' + i),
-          short: '📸 ' + loc.split(',')[0].slice(0, 12),
-          tracks: [],
-          img: img,
+          id: p.id || ('sheet_photo_' + (idx + 1)),
+          short: shortLabel,
+          tracks: p.track ? [String(p.track).toLowerCase()] : [],
+          img: imgUrl,
           loc: loc,
           ko: ko,
-          roman: p.roman || '',
-          en: { badge: p.tag || 'Korea Gallery', title: p.title || loc, desc: p.desc || ('Explore ' + loc + '.'), meaning: mean, tip: p.tip || ('Captured in ' + loc + '.') }
+          roman: roman,
+          en: { badge: badge, title: title, desc: desc, meaning: enMean, tip: tip },
+          es: { badge: badge, title: title, desc: p.desc_es || desc, meaning: p.es || p.meaning_es || enMean, tip: p.tip_es || tip },
+          vi: { badge: badge, title: title, desc: p.desc_vi || desc, meaning: p.vi || p.meaning_vi || enMean, tip: p.tip_vi || tip },
+          id: { badge: badge, title: title, desc: p.desc_id || desc, meaning: p.id_lang || p.meaning_id || enMean, tip: p.tip_id || tip }
         });
         added += 1;
       });
-      if (added > 0) { renderCultureHub(); renderStudio(); }
-    } catch (e) {}
+
+      if (added > 0) {
+        photosSyncedCount += added;
+        renderCultureHub();
+        renderStudio();
+      }
+    } catch (e) {
+      // data/photos.json이 없거나 로컬 file:// 환경인 경우 기본 10대 명소로 안전 유지
+    }
   }
 
   // --------------------------------------------------------------------------
@@ -1234,17 +1440,127 @@
 
     syncTrack: function (track) {
       if (!track) return;
+      state.currentTrack = track;
+      const grp = TRACK_TO_GROUP[track];
+      if (grp) this.setTrackGroupTab(grp);
       const found = KOREA_SPOTS.findIndex(function (s) { return s.tracks && s.tracks.indexOf(track) >= 0; });
       if (found >= 0) state.hubSpotIdx = found;
       renderCultureHub();
     },
 
+    toggleTrackDrawer: function () {
+      drawerOpen = !drawerOpen;
+      const drawer = document.getElementById('pc-all-tracks-drawer');
+      const icon = document.getElementById('culture-track-drawer-icon') || document.getElementById('biz-track-drawer-icon');
+      if (drawer) drawer.classList.toggle('hidden', !drawerOpen);
+      if (icon) icon.style.transform = drawerOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      renderCultureHub();
+    },
+
+    setTrackGroupTab: function (grp) {
+      ['real', 'daily', 'culture'].forEach(function (g) {
+        const tab = document.getElementById('pc-grp-tab-' + g);
+        const panel = document.getElementById('pc-grp-panel-' + g);
+        const active = g === grp;
+        if (tab) {
+          tab.className = active
+            ? 'flex-1 py-1 rounded-lg text-[10px] font-extrabold bg-white text-bora-700 shadow-sm transition-all'
+            : 'flex-1 py-1 rounded-lg text-[10px] font-extrabold text-slate-500 transition-all';
+        }
+        if (panel) panel.classList.toggle('hidden', !active);
+      });
+    },
+
+    triggerPwaInstall: async function () {
+      if (!deferredPwaPrompt) {
+        toast('Use browser menu → "Add to Home Screen"');
+        return;
+      }
+      trackStat('pwa_install_click');
+      deferredPwaPrompt.prompt();
+      try { await deferredPwaPrompt.userChoice; } catch (e) {}
+      deferredPwaPrompt = null;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.classList.add('hidden');
+    },
+
+    openDiscoverGallery: function () {
+      const modal = document.getElementById('discover-gallery-modal');
+      if (modal) modal.classList.remove('hidden');
+    },
+
+    closeDiscoverGallery: function () {
+      const modal = document.getElementById('discover-gallery-modal');
+      if (modal) modal.classList.add('hidden');
+    },
+
+    handleAdminTap: function () {
+      adminTapCount += 1;
+      clearTimeout(adminTapTimer);
+      adminTapTimer = setTimeout(function () { adminTapCount = 0; }, 1200);
+      if (adminTapCount >= 3) {
+        adminTapCount = 0;
+        this.openOwnerConsole();
+      }
+    },
+
+    openOwnerConsole: function () {
+      const modal = document.getElementById('owner-console-modal') || document.getElementById('biz-analytics-modal');
+      const body = document.getElementById('owner-stats-body') || document.getElementById('biz-analytics-body');
+      this.runHealthCheck();
+      if (body) {
+        let stats = {};
+        try { stats = JSON.parse(localStorage.getItem(STATS_KEY) || '{}'); } catch (e) {}
+        const entries = Object.entries(stats).sort(function (a, b) { return b[1] - a[1]; });
+        body.innerHTML = entries.length
+          ? entries.map(function (kv) {
+              return '<div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><span class="font-bold text-slate-700 truncate pr-2">' + kv[0] + '</span><span class="px-2 py-0.5 rounded-lg bg-bora-100 text-bora-700 font-black shrink-0">' + kv[1] + '</span></div>';
+            }).join('')
+          : '<p class="text-slate-400 text-center py-3">No culture/SNS card actions recorded yet.</p>';
+      }
+      if (modal) modal.classList.remove('hidden');
+    },
+
+    closeOwnerConsole: function () {
+      const modal = document.getElementById('owner-console-modal') || document.getElementById('biz-analytics-modal');
+      if (modal) modal.classList.add('hidden');
+    },
+
+    runHealthCheck: function () {
+      const listEl = document.getElementById('owner-health-list');
+      if (!listEl) return;
+      const isLiveJs = typeof window.switchLessonCategory === 'function' && typeof window.switchTab === 'function';
+      const hasHd = Boolean(window.BoraHdAudio);
+      const hdCount = (hasHd && window.BoraHdAudio.getManifest) ? ((window.BoraHdAudio.getManifest() || {}).count || 0) : 0;
+      const checks = [
+        { label: 'Core/Learn/Tools', ok: isLiveJs, text: isLiveJs ? 'Live JS' : 'Missing' },
+        { label: 'HD AI Audio', ok: hasHd && hdCount > 0, text: hasHd ? (hdCount + ' MP3s') : 'TTS Only' },
+        { label: 'Korea Spots', ok: KOREA_SPOTS.length >= 10, text: KOREA_SPOTS.length + ' (' + photosSyncedCount + ' sheet)' },
+        { label: 'SNS PNG Engine', ok: typeof HTMLCanvasElement !== 'undefined', text: '1080px Ready' },
+        { label: 'Web Share API', ok: Boolean(navigator.share), text: navigator.share ? 'Native Share' : 'Desktop DL' },
+        { label: 'Service Worker', ok: 'serviceWorker' in navigator, text: 'serviceWorker' in navigator ? 'PWA Ready' : 'No SW' }
+      ];
+      listEl.innerHTML = checks.map(function (c) {
+        return '<div class="flex items-center justify-between bg-white border ' + (c.ok ? 'border-emerald-200' : 'border-amber-200') + ' rounded-xl px-2.5 py-1.5"><span class="font-bold text-slate-700 truncate pr-1">' + c.label + '</span><span class="font-black shrink-0 ' + (c.ok ? 'text-emerald-600' : 'text-amber-600') + '">' + (c.ok ? '✓ ' : '• ') + c.text + '</span></div>';
+      }).join('');
+    },
+
+    resetStats: function () {
+      try { localStorage.removeItem(STATS_KEY); } catch (e) {}
+      this.openOwnerConsole();
+      toast('Local activity stats cleared.');
+    },
+
     selectHubSpot: function (i) { state.hubSpotIdx = i % KOREA_SPOTS.length; renderCultureHub(); },
     stepHubSpot: function (dir) { state.hubSpotIdx = (state.hubSpotIdx + dir + KOREA_SPOTS.length) % KOREA_SPOTS.length; renderCultureHub(); },
-    speakHubSpot: function () { speakKorean(KOREA_SPOTS[state.hubSpotIdx % KOREA_SPOTS.length].ko); },
+    speakHubSpot: function () {
+      trackStat('spotlight_listen');
+      speakKorean(KOREA_SPOTS[state.hubSpotIdx % KOREA_SPOTS.length].ko);
+    },
 
     openGuide: function (tabKey) {
       const key = tabKey || 'etiquette';
+      trackStat('culture_guide', key);
       const data = CULTURE_GUIDES[key] || CULTURE_GUIDES.etiquette;
       document.getElementById('bcs-cg-badge').textContent = data.badge;
       document.getElementById('bcs-cg-title').textContent = data.title;
@@ -1286,6 +1602,7 @@
 
       syncStudioInputs();
       renderStudio();
+      trackStat('sns_studio_open', state.format + '_' + state.theme);
       const modal = document.getElementById('bcs-studio-modal');
       if (modal) modal.classList.remove('hidden');
     },
@@ -1405,6 +1722,7 @@
         a.href = url; a.download = 'borakorean-' + state.format + '-' + state.theme + '.png';
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+        trackStat('sns_png_saved', state.format + '_' + state.theme);
         toast('✅ 1080px PNG saved!');
       } catch (e) {
         toast('Could not export PNG. Try Photo: OFF or local upload.');
@@ -1534,6 +1852,13 @@
     injectFontsAndStyles();
     injectModals();
 
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.classList.remove('hidden');
+    });
+
     const mobLangEl = document.getElementById('mob-lang-btn');
     const mobLang = mobLangEl ? mobLangEl.textContent.trim().toLowerCase() : '';
     if (mobLang && UI_COPY[mobLang]) state.lang = mobLang;
@@ -1548,8 +1873,27 @@
       if (e.key === 'Escape') {
         BoraCultureSns.closeGuide();
         BoraCultureSns.closeStudio();
+        BoraCultureSns.closeOwnerConsole();
+        BoraCultureSns.closeDiscoverGallery();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'd') {
+        e.preventDefault();
+        BoraCultureSns.openOwnerConsole();
       }
     });
+
+    try {
+      if (new URLSearchParams(window.location.search).get('admin') === '1') {
+        BoraCultureSns.openOwnerConsole();
+      }
+    } catch (e) {}
+
+    setTimeout(function () {
+      const probe = document.querySelector('.text-bora-600');
+      if (probe && window.getComputedStyle(probe).color !== 'rgb(124, 58, 237)' && typeof window.__loadTailwindFallback === 'function') {
+        window.__loadTailwindFallback();
+      }
+    }, 120);
   }
 
   if (document.readyState === 'loading') {
