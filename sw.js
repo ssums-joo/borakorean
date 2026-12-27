@@ -1,112 +1,152 @@
-// BoraKorean 오프라인 PWA 서비스 워커 (v9)
-const CACHE_NAME = 'borakorean-cache-v9';
+/**
+ * ============================================================================
+ * BoraKorean — Offline PWA Service Worker (sw.js) v5.2
+ * ============================================================================
+ * 1. App Shell (index.html, manifest.webmanifest): Network-First + 오프라인 폴백
+ * 2. Google Sheets JSON & HD Manifest (data/*.json, audio/hd_manifest.json):
+ *    Network-First (온라인 시 항상 최신 구글 시트 반영, 오프라인 시 캐시 반환)
+ * 3. HD AI Audio MP3 (audio/hd/*.mp3) & 이미지:
+ *    Cache-First Runtime Cache (사용자가 재생한 오디오만 스마트 저장, 최대 160개 제한)
+ * 4. 상대 경로(./) 기반으로 borakorean.com 및 GitHub Pages 서브경로 모두 호환
+ * ============================================================================
+ */
 
-// 오프라인에서도 반드시 열려야 하는 핵심 앱 파일 및 분리된 데이터 목록
-const CORE_ASSETS = [
+const SHELL_CACHE = 'borakorean-shell-v5.2';
+const DATA_CACHE = 'borakorean-data-v5.2';
+const MEDIA_CACHE = 'borakorean-media-v5.2';
+const MAX_MEDIA_ENTRIES = 160;
+
+const ACTIVE_CACHES = [SHELL_CACHE, DATA_CACHE, MEDIA_CACHE];
+
+const SHELL_PRECACHE_URLS = [
   './',
   './index.html',
-  './manifest.webmanifest',
-  './js/core.js',
-  './js/learn.js',
-  './js/tools.js',
-  './locales/en.json',
-  './locales/es.json',
-  './locales/vi.json',
-  './locales/id.json',
-  './data/sheet-config.json',
-  './data/lessons.json',
-  './data/lessons-vi.json',
-  './data/lessons-id.json',
-  './data/culture-cards.json',
-  './data/words.json',
-  './data/hotspots.json',
-  './data/photos.json'
+  './manifest.webmanifest'
 ];
 
-// 오프라인에서도 디자인·아이콘·폰트가 유지되도록 사전 캐싱할 핵심 외부 CDN 자원
-const EXTERNAL_CORE_ASSETS = [
-  'https://cdn.tailwindcss.com',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap'
-];
-
-// 1) 설치 단계: 내부 핵심 파일 + 외부 CSS/폰트를 브라우저 저장소(Cache)에 저장
-self.addEventListener('install', event => {
+// 설치 단계: 핵심 앱 셸 프리캐시 (개별 파일 누락 시에도 설치 중단 방지)
+self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(async cache => {
-      await Promise.allSettled(
-        CORE_ASSETS.map(url =>
-          cache.add(url).catch(err => console.warn('[SW] 캐시 건너뜀:', url, err))
-        )
-      );
-      await Promise.allSettled(
-        EXTERNAL_CORE_ASSETS.map(url =>
-          fetch(url, { mode: 'no-cors' })
-            .then(res => cache.put(url, res))
-            .catch(err => console.warn('[SW] 외부 캐시 건너뜀:', url, err))
-        )
-      );
-    })
+    caches.open(SHELL_CACHE)
+      .then((cache) => Promise.allSettled(SHELL_PRECACHE_URLS.map((u) => cache.add(u))))
+      .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
-// 2) 활성화 단계: 이전 버전의 낡은 캐시 자동 정리
-self.addEventListener('activate', event => {
+// 활성화 단계: 구버전 캐시 자동 정리 및 즉시 제어권 확보
+self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
+    caches.keys()
+      .then((keys) => Promise.all(
         keys
-          .filter(key => key !== CACHE_NAME)
-          .map(oldKey => caches.delete(oldKey))
-      )
-    )
+          .filter((key) => !ACTIVE_CACHES.includes(key))
+          .map((key) => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-// 3) 네트워크 요청 가로채기 (온라인: 최신 파일 우선 / 오프라인: 저장된 캐시 즉시 제공)
-self.addEventListener('fetch', event => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
+// 미디어 캐시 용량 상한(FIFO) 관리 — 스마트폰 저장공간 과다 점유 방지
+async function trimCache(cacheName, maxItems) {
+  try {
+    const cache = await caches.open(cacheName);
+    const keys = await cache.keys();
+    if (keys.length > maxItems) {
+      const excess = keys.slice(0, keys.length - maxItems);
+      await Promise.all(excess.map((req) => cache.delete(req)));
+    }
+  } catch (e) {}
+}
 
-  const url = new URL(req.url);
+// 전략 A: Network-First (HTML 페이지, 구글 시트 JSON, 매니페스트용)
+async function networkFirst(request, cacheName, fallbackUrl) {
+  try {
+    const response = await fetch(request);
+    if (response && response.ok) {
+      const cache = await caches.open(cacheName);
+      cache.put(request, response.clone()).catch(() => {});
+    }
+    return response;
+  } catch (err) {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    if (fallbackUrl) {
+      const fallback = await caches.match(fallbackUrl);
+      if (fallback) return fallback;
+    }
+    throw err;
+  }
+}
+
+// 전략 B: Cache-First + Runtime Caching (HD AI MP3, 아이콘, 폰트용)
+async function cacheFirstMedia(request) {
+  const cached = await caches.match(request);
+  if (cached) return cached;
+
+  const response = await fetch(request);
+  if (response && (response.ok || response.type === 'opaque')) {
+    const cache = await caches.open(MEDIA_CACHE);
+    cache.put(request, response.clone())
+      .then(() => trimCache(MEDIA_CACHE, MAX_MEDIA_ENTRIES))
+      .catch(() => {});
+  }
+  return response;
+}
+
+// 요청 라우팅
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  const isSameOrigin = url.origin === self.location.origin;
+  // 1) 페이지 이동(HTML Navigation) -> Network-First + 오프라인 index.html 폴백
+  if (request.mode === 'navigate') {
+    event.respondWith(networkFirst(request, SHELL_CACHE, './index.html'));
+    return;
+  }
 
-  if (isSameOrigin) {
+  // 2) 구글 시트 JSON 및 HD 음성 매니페스트 -> Network-First (항상 최신 데이터 우선)
+  if (
+    url.origin === self.location.origin &&
+    (url.pathname.includes('/data/') || url.pathname.endsWith('hd_manifest.json') || url.pathname.endsWith('.webmanifest'))
+  ) {
+    event.respondWith(networkFirst(request, DATA_CACHE));
+    return;
+  }
+
+  // 3) HD AI 성우 MP3 및 정적 아이콘/이미지 -> Cache-First (재생한 파일만 런타임 캐싱)
+  if (
+    url.origin === self.location.origin &&
+    (url.pathname.endsWith('.mp3') || url.pathname.includes('/icons/') || url.pathname.endsWith('.webp') || url.pathname.endsWith('.png') || url.pathname.endsWith('.svg'))
+  ) {
+    event.respondWith(cacheFirstMedia(request));
+    return;
+  }
+
+  // 4) 외부 폰트/아이콘/Unsplash 사진 -> Stale-While-Revalidate
+  if (
+    url.hostname.includes('fonts.googleapis.com') ||
+    url.hostname.includes('fonts.gstatic.com') ||
+    url.hostname.includes('cdn.jsdelivr.net') ||
+    url.hostname.includes('cdnjs.cloudflare.com') ||
+    url.hostname.includes('images.unsplash.com')
+  ) {
     event.respondWith(
-      fetch(req)
-        .then(networkRes => {
-          if (networkRes && networkRes.status === 200) {
-            const copy = networkRes.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
-          }
-          return networkRes;
-        })
-        .catch(() =>
-          caches.match(req).then(cached => {
-            if (cached) return cached;
-            if (req.mode === 'navigate') return caches.match('./index.html');
-            return new Response('', { status: 503, statusText: 'Offline' });
-          })
-        )
-    );
-  } else {
-    event.respondWith(
-      caches.match(req).then(cached => {
-        const fetchPromise = fetch(req)
-          .then(networkRes => {
-            if (networkRes && (networkRes.status === 200 || networkRes.type === 'opaque')) {
-              const copy = networkRes.clone();
-              caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+      caches.match(request).then((cached) => {
+        const networkPromise = fetch(request)
+          .then((res) => {
+            if (res && (res.ok || res.type === 'opaque')) {
+              caches.open(MEDIA_CACHE)
+                .then((c) => c.put(request, res.clone()))
+                .then(() => trimCache(MEDIA_CACHE, MAX_MEDIA_ENTRIES))
+                .catch(() => {});
             }
-            return networkRes;
+            return res;
           })
           .catch(() => cached);
-
-        return cached || fetchPromise;
+        return cached || networkPromise;
       })
     );
   }
